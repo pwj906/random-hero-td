@@ -258,7 +258,7 @@ function finish(win){
 }
 
 // ---------- combat ----------
-function inRange(t,tw,m){return inSquare(rtOf(t),m.x-tw.x,m.y-tw.y,monR(m)*.5)}
+function inRange(t,tw,m){return inSquare(rtOf(t),m.x-tw.x,m.y-tw.y,-CELL*.25)} // N칸 = N번째 칸의 3/4 지점까지(몹 중심 기준). 예전엔 칸 바깥 끝+몹 몸 반쪽까지라 한 칸 더 멀리 쳤다
 const DNUM=["#ffffff","#ffffff","#ffffff","#e8eef7","#7fe3ff","#ffb35c","#ff6a6a","#ffe066"],BOOM=[null,null,null,null,"#8fe8ff","#ffb35c","#ff5a5a","#ffe9a0"];
 const SPLASH_NUM="#d9a8ff"; // splash damage on the monsters around the main target
 function dmgNum(x,y,d,g,spl){if(typeof DM!=="undefined"&&DM&&DM.nums===false)return;S.fx.push({k:"txt",t:fmt(d),x:x+(Math.random()-.5)*14,y:y-10,vx:(Math.random()-.5)*.4,c:spl?SPLASH_NUM:DNUM[g],sm:spl?1:0,sc:g>=4?"#2a0c00":"#1d1430",lv:g,life:16+g,max:16+g})} // damage number per strike; bigger and warmer at higher levels
@@ -672,10 +672,10 @@ const ANIM={
   has:t=>!!(SPR[t.uid]&&(SPR[t.uid].attack||SPR[t.uid].pose)),
   impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*(.75+.06*t.grade)*(has("area_count")?1.25:1)*(S.splK||1),life:11,max:11});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.25:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
   release(tw,t){
-    let m=tw.pend;if(!m||m.dead||!inRange(t,tw,m))m=tw.target;if(!m||m.dead)return;
+    let m=tw.pend;if(!m||m.dead||!inRange(t,tw,m)){m=tw.target;if(m&&(m.dead||!inRange(t,tw,m)))m=null;if(!m){let best=-1;for(const o of S.mons)if(!o.dead&&o.d>best&&inRange(t,tw,o)){best=o.d;m=o}}}if(!m||m.dead)return; // 준비 동작 중 사거리 밖으로 나간 몹은 안 쏘고, 사거리 안의 다른 몹을 쏜다
     if(t.aura){fire(tw,t,m);ANIM.impact(t,m.x,m.y,.7);return} // magic bolt
     const mode=MODE[t.uid]||"proj",R=TS*1.38;
-    if(mode==="lob"&&POSE[t.uid]){if(!POSE[t.uid].stones&&t.area)m=crowdMob(tw,t,m);tw.pend=m;if(Math.abs(m.x-tw.x)>6)tw.face=m.x<tw.x?-1:1;if(POSE[t.uid].diag){const a=Math.atan2((m.y-tw.y)*TILT,Math.abs(m.x-tw.x)+1);tw.dg=a<-.4?"up":a>.4?"down":null;if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null} // face where the shot goes before finding the muzzle
+    if(mode==="lob"&&POSE[t.uid]){if(!POSE[t.uid].stones&&t.area)m=crowdMob(tw,t,m);tw.pend=m;if(Math.abs(m.x-tw.x)>6)tw.face=m.x<tw.x?-1:1;if(POSE[t.uid].diag){const a=Math.atan2((m.y-tw.y)*TILT,Math.abs(m.x-tw.x)+1);tw.dg=a<-.8?"up":a>.8?"down":null;if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null} // face where the shot goes before finding the muzzle; turn to the up/down pose only when the monster is more above/below than beside (2 right 2 up = side shot, 1 right 2 up = up shot)
       const P=POSE[t.uid],[x,y]=tipOf(tw,t),shoot=(o,ex)=>{const D=Math.hypot(o.x-x,(o.y-y)*TILT),n=Math.max(P.fmin||4,Math.round(D/CELL*P.fs));S.proj.push({fly:1,tw,t,m:o,x,y,tx:o.x,ty:o.y,n,n0:n,D,arc:P.lob||0,age:0,a:Math.atan2((o.y-y)*TILT,o.x-x),...ex})};
       if(P.stones){const fc=tw.face||1,off=o=>(Math.abs(o.x-tw.x)<CELL*.3||Math.sign(o.x-tw.x)===fc)?0:1e6,ts=S.mons.filter(o=>!o.dead&&inRange(t,tw,o)).sort((a,b)=>off(a)+Math.hypot(a.x-m.x,a.y-m.y)-off(b)-Math.hypot(b.x-m.x,b.y-m.y)).slice(0,P.stones).filter(o=>!off(o));if(!ts.length)ts.push(m);for(const o of ts)shoot(o,{single:1,stone:1});if(P.flash)S.fx.push({k:"mflash",x,y,a:Math.atan2((m.y-y)*TILT,m.x-x),s:P.flash,life:4,max:4});return} // LV1: three pebbles, one per monster, the same damage each
       if(P.flash)S.fx.push({k:"mflash",x,y,a:Math.atan2((m.y-y)*TILT,m.x-x),s:P.flash,life:4,max:4});
