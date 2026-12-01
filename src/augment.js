@@ -26,7 +26,7 @@ const AUGS=[
   {id:"cash_now",tier:0,name:"즉시 현금",desc:"지금 바로 골드 +400"},
   {id:"cheap_upg",tier:2,name:"짠돌이",desc:"업그레이드 비용 -25%"},
   {id:"junk",tier:0,name:"고물상",desc:"캐릭터를 같은 레벨 다른 캐릭터로 교환 (LV1 50골드, 레벨마다 2배)"},
-  {id:"jackpot",tier:0,name:"잭팟 체질",desc:"복권 LV4·LV5·기적 확률 3배"},
+  {id:"jackpot",tier:0,name:"잭팟 체질",desc:"복권 큰 당첨(120~1,000) 확률 3배"},
   {id:"free_ticket",tier:2,name:"공짜 한 장",desc:"3웨이브마다 무료 복권 1장"},
   {id:"summon_bless",tier:0,name:"소환 축복",desc:"캐릭터를 뽑을 때 10% 확률로 한 레벨 위"},
   {id:"double_up",tier:1,name:"겹경사",desc:"합성할 때 6% 확률로 두 레벨 위"},

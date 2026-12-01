@@ -482,7 +482,7 @@ function rollLotto(){
    5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
    30% of the prizes come as diamonds at the fixed game-average rate GEM_GOLD. */
 const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3,GEM_GOLD=1.3; /* one diamond = 1.3 gold, fixed (econRate game average 12.9 before diamonds were multiplied ×10 on 12-01) */
-function lotDraw(){if(Math.random()<LOT_MISS)return 0;const[a,b]=Math.random()<LOT_TAIL?[120,1000]:[5,120];return Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a)))}
+function lotDraw(){if(Math.random()<LOT_MISS)return 0;const[a,b]=Math.random()<LOT_TAIL*(has("jackpot")?3:1)?[120,1000]:[5,120];return Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a)))}
 function lotTop(v){if(v<=0)return 100;const h=1-LOT_MISS;return 100*h*(v<120?(1-LOT_TAIL)*Math.log(120/v)/Math.log(24)+LOT_TAIL:LOT_TAIL*Math.log(1000/v)/Math.log(1000/120))} // chance (%) of this much or more
 /* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),
    1 diamond → the best upgrade's share of team damage per diamond (dearer and smaller as levels go up). measured 12-01: wave 5 ≈4, 10 ≈8, 20 ≈16, 30 ≈21, 40 ≈27 */
