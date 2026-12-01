@@ -343,6 +343,7 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .shopCard.rare{box-shadow:0 0 14px 3px rgba(255,210,90,.8)}
 .shopCard small{color:#aab6e6;font-weight:600}
 .pic{display:block;width:64px;height:64px;background-size:400% 100%;background-position:0 0;background-repeat:no-repeat;flex:none}
+.pic.zoom{background-size:600% 150%;background-position:5% 72%}
 .shopList{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
 .shopList button{display:flex;align-items:center;gap:8px;background:#2b3c78;border:2px solid #4b5fa8;border-radius:10px;color:#fff;padding:4px 10px;font:700 13px system-ui,sans-serif;cursor:pointer;text-align:left}
 .shopList button .pic{width:44px;height:44px}.shopList em{margin-left:auto;font-style:normal;color:#ffd34f}
@@ -412,6 +413,14 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .casino.dia .cMach .spinB{-webkit-text-stroke-color:#063a4a}
 .cMach .spinB:disabled{cursor:default}.cMach .spinB.closed{filter:grayscale(.9)}
 .cMach .lever{position:absolute;left:91%;top:40%;width:12%;aspect-ratio:256/512;background:center/100% 100% no-repeat;cursor:pointer}
+</style>
+<style>
+.augOdds{margin:30px 0 2px;font:800 12px/1.2 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #1b2550;paint-order:stroke fill;text-align:center}
+.sReroll{display:flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:6px 14px;background:linear-gradient(#ffcf4a,#f29a12);color:#4a2a00;font:900 12.5px system-ui,sans-serif;box-shadow:0 3px 0 #a85d00;cursor:pointer}
+.sReroll i{width:16px;height:12px;border-radius:3px;background:#4a2a00;position:relative}.sReroll i::after{content:"";position:absolute;left:6px;top:3px;border-left:5px solid #ffcf4a;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.sReroll:disabled{filter:grayscale(.9);box-shadow:none;cursor:default}
+.adStub{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;font:800 18px system-ui,sans-serif}.adStub small{font-size:11px;color:#aaa}
+.fChip .pic{width:40px!important;height:40px!important}
 </style>
 <style>.bubble .hint2{margin:-6px 0 8px;font-size:11.5px;color:#7a86b0}</style>
 <style>.skip{margin-left:6px;padding:3px 10px;border-radius:999px;border:0;background:var(--ore);color:#43310D;font:700 12px var(--body);box-shadow:0 2px 0 #BB8424;vertical-align:middle}.skip:active{transform:translateY(2px);box-shadow:none}</style>
@@ -834,3 +843,11 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
  .shop .pct{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);text-decoration:none;font:900 15px/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #10162e;paint-order:stroke fill;pointer-events:none}
  .shop.on .pct,.shop.rolling .pct{display:none}
 }</style>
+<style>/* 12-01: no codex — the bottom bar keeps 업글·합성; owned items open from the closed item shop */
+.mnav .sub[data-sheet="codex"],#homeCodex{display:none!important}
+@media (max-width:700px){.mnav{grid-template-columns:1fr 1fr!important}}
+.myItems{width:100%;max-height:46vh;overflow:auto}.myItems .augDet{display:flex;flex-direction:column;gap:6px}
+.myItems .ad{display:flex;align-items:center;gap:8px;background:#2b3c78;border-radius:10px;padding:5px 8px;text-align:left}
+.myItems .ad img{width:36px;height:36px}.myItems .ad b{display:block;font-size:13px;color:#fff}.myItems .ad small{font-size:11px;color:#cfd8ff}
+.myItems .hint{color:#cfd8ff;font-size:13px;margin:20px 0}
+</style>

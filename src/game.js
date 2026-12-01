@@ -222,7 +222,7 @@ function startWave(){
   banner((def.boss===2?"HELL BOSS · ":def.boss?"BOSS · ":S.wi>=30&&S.wi<40?"HELL MODE · ":"")+"WAVE "+(S.wi+1),def.boss?"var(--life)":"var(--fg)");
   log("Wave "+(S.wi+1)+" · "+def.name+" (HP "+fmt(waveHP(S.wi,def))+(def.ar?", 방어 "+def.ar:"")+")","hi");
 }
-function spawn(def,hp,kind){
+function spawn(def,hp,kind){monLoad(def&&def.spr);
   const p=pathAt(0);
   S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});
   augSpawn(S.mons[S.mons.length-1]);
@@ -236,7 +236,7 @@ function endWave(){
   const gem=(i+1)%10===0?30:10;S.gas+=gem;extra=` · 보석 +${gem}`+extra;
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초","good");
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
-  shopRoll(); // chance shops replace the fixed augment waves (특수효과 상점 = augments)
+  monPreload(S.wi);shopRoll(); // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
 function leak(m){
   m.dead=true;
@@ -361,6 +361,7 @@ function tick(){
 
 // ---------- player actions ----------
 function addTower(slot,type,msg){
+  if(typeof heroFx==="function")heroFx(TOWERS[type].uid);
   const tw={id:S.nextId++,type,slot,x:slot.x,y:slot.y,ang:-Math.PI/2,cool:0,target:null,kick:0,born:S.frame};
   slot.tower=tw;S.towers.push(tw);const t=TOWERS[type];
   if(msg!==false)log(`[${GRADE[t.grade]}] ${t.name} 건설`,t.grade>=4?"hi":"");
@@ -463,9 +464,9 @@ function rollLotto(){
 function lotto(){
   if(lottoBusy)return;
   if(S.freeTix>0)S.freeTix--;
-  else{if(S.ore<100){log("골드가 부족해요 (복권 100)","warn");return}S.ore-=100}const o=rollLotto();S.missRun=o.k==="miss"?(S.missRun||0)+1:0;
+  else{if(S.ore<100){log("골드가 부족해요 (복권 100)","warn");return}S.ore-=100}const o=rollLotto(),oTot=lottoPool(false).reduce((a,x)=>a+x.w,0);S.missRun=o.k==="miss"?(S.missRun||0)+1:0;
   // decide the concrete prize now so the reels can show it
-  const pr={k:o.k};
+  const pr={k:o.k,pct:o.w/oTot*100}; // shown with the prize: "what were the odds"
   if(o.k==="gold")pr.gold=o.v;
   else if(o.k==="gem")pr.gem=[60,80,100,120,160][Math.floor(Math.random()*5)];
   else if(o.k==="big"){if(Math.random()<.5)pr.gold=400;else pr.gem=300}
@@ -517,7 +518,7 @@ function lottoShow(pr){
   const faces=face?[face,face,face]:[symHTML("gem"),symHTML("miss"),symHTML("gold")];
   box.innerHTML=`<div class="res"></div>${faces.map(f=>`<div class="reel hit">${f}</div>`).join("")}`;
   const txt={miss:"꽝",gold:`골드 +${pr.gold}`,gem:`보석 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:t&&`신의 기적! ${t.name}`}[pr.k];
-  box.querySelector(".res").textContent=txt;box.className="slotm show "+(pr.k==="miss"?"lose":rare?"jackpot":"win");
+  box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}% 확률`:"");box.className="slotm show "+(pr.k==="miss"?"lose":rare?"jackpot":"win");
   sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
   if(pr.k==="legend"||pr.k==="miracle"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
   if(S)givePrize(pr);
@@ -540,7 +541,7 @@ function slotSpin(pr){
   setTimeout(()=>{clearInterval(iv);box.classList.remove("tension");
     const t=pr.type!=null?TOWERS[pr.type]:null;
     const txt={miss:box.dataset.tease?"아깝다! 꽝":"꽝",gold:`골드 +${pr.gold}`,gem:`보석 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:"신의 기적! 적 전멸"}[pr.k];
-    box.querySelector(".res").textContent=txt;box.classList.add(pr.k==="miss"?"lose":rare?"jackpot":"win");sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
+    box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}% 확률`:"");box.classList.add(pr.k==="miss"?"lose":rare?"jackpot":"win");sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
     if(pr.k==="legend"||pr.k==="miracle"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
     if(S)givePrize(pr);
     setTimeout(()=>{box.className="slotm";lottoBusy=false;if(S)hud()},rare?1500:650);
@@ -630,16 +631,21 @@ function lvText(c,tw){if(tdrag&&tdrag.active&&tdrag.tw===tw)return;const t=TOWER
 function tipOf(tw,t){const P=POSE[t.uid],R0=TS*1.38/K,dd=tw.dg&&P.diag,u=R0*P.k/256*(dd&&P.dsz?P.dsz[tw.dg]||1:1),mz=dd?(P.doff&&P.doff[tw.dg]?[P.diag[tw.dg][0]+P.doff[tw.dg][0],P.diag[tw.dg][1]+P.doff[tw.dg][1]]:P.diag[tw.dg]):(P.foff?[P.mz[0]+P.foff[2][0],P.mz[1]+P.foff[2][1]]:P.mz);return[tw.x+faceOf(tw,tw.ang)*((mz[0]-128)*u+R0*(P.dx||0)),tw.y+(R0*(POSE_FOOT+(P.dy||0))+(mz[1]-232)*u)/TILT]}
 const faceOf=(tw,ang)=>{const x=Math.cos(ang);if(!tw)return x<-.05?-1:1;const m=tw.atk!=null&&tw.pend&&!tw.pend.dead?tw.pend:tw.target;if(m&&!m.dead&&Math.abs(m.x-tw.x)>6){tw.face=m.x<tw.x?-1:1;return tw.face}if((!m||m.dead)&&tw.atk==null&&!(tw.rec>0)){tw.face=-1;return -1}if(!tw.face)tw.face=tw.x<=96?-1:tw.x>=COLS*WT-96?1:x<0?-1:1;return tw.face}; // face the monster being hit (not the slowly turning aim), so a swing never lands on the hero next door; with nothing to hit, every hero waits facing left
 const SPR={};
-function loadSprites(done){
+function heroSprites(u,P){
   const list=[];
   for(const[u,id]of Object.entries(SPRITE_IDS))if(!(TOWERS[UID(+u)]||{}).off&&!POSE[u])for(const p of["idle","attack","impact","proj"])if(!(p==="proj"&&MODE[u]&&MODE[u]!=="proj"))list.push([u+":"+p,`sprites/${id}/${p}.png`]);
-  for(const[u,P]of Object.entries(POSE)){list.push([u+":pose",`sprites/${P.dir}/pose.webp`]);if(P.orbit||P.front)for(const n of P.orbit?["aura_rays","aura_front"]:["aura_front"])list.push([u+":"+n,`sprites/${P.dir}/${n}.webp`]);if(P.aura)list.push([u+":aura",`sprites/${P.aura===1?P.dir:P.aura}/aura.webp`]);if(P.swing)list.push([u+":swing",`sprites/${P.dir}/swing.webp`]);if(P.diag)for(const k of Object.keys(P.diag))for(const n of["fire_","swing_"])list.push([u+":"+n+k,`sprites/${P.dir}/${n}${k}.webp`]);if(P.dust)list.push([u+":dust",`sprites/${P.dir}/dust.webp`]);if(P.glow)list.push([u+":glow",`sprites/${P.dir}/glow.webp`]);if(P.halo)list.push([u+":halo",`sprites/${P.dir}/halo.webp`]);if(P.smoke)list.push([u+":smoke",`sprites/${P.dir}/smoke.webp`]);if(P.shot)list.push([u+":shot",`sprites/${P.dir}/shot.webp`]);if(P.hit)list.push([u+":hit",`sprites/${P.dir}/hit.webp`]);if(P.body)list.push([u+":body",`sprites/${P.dir}/impact.webp`]);if(P.wpn)list.push([u+":wpn",`sprites/${P.dir}/weapon.webp`]);if(P.body2)list.push([u+":body2",`sprites/${P.dir}/impact2.webp`]);if(P.xfer&&P.xfer!=="dust")list.push([u+":xfer",`sprites/${P.dir}/${P.xfer}.webp`]);if(P.swords)for(const n of["orbit","orbit_ready","orbit_recover"])list.push([u+":"+n,`sprites/${P.dir}/${n}.webp`]);if(P.imp)list.push([u+":impact",`sprites/${SPRITE_IDS[u]}/impact.png`])}
-  let left=list.length;
-  for(const[k,src]of list){const im=new Image();im.onload=im.onerror=()=>{if(im.naturalWidth){const[a,b]=k.split(":");(SPR[a]=SPR[a]||{})[b]=im}if(--left===0)done()};im.src=src}
-}
+  {list.push([u+":pose",`sprites/${P.dir}/pose.webp`]);if(P.orbit||P.front)for(const n of P.orbit?["aura_rays","aura_front"]:["aura_front"])list.push([u+":"+n,`sprites/${P.dir}/${n}.webp`]);if(P.aura)list.push([u+":aura",`sprites/${P.aura===1?P.dir:P.aura}/aura.webp`]);if(P.swing)list.push([u+":swing",`sprites/${P.dir}/swing.webp`]);if(P.diag)for(const k of Object.keys(P.diag))for(const n of["fire_","swing_"])list.push([u+":"+n+k,`sprites/${P.dir}/${n}${k}.webp`]);if(P.dust)list.push([u+":dust",`sprites/${P.dir}/dust.webp`]);if(P.glow)list.push([u+":glow",`sprites/${P.dir}/glow.webp`]);if(P.halo)list.push([u+":halo",`sprites/${P.dir}/halo.webp`]);if(P.smoke)list.push([u+":smoke",`sprites/${P.dir}/smoke.webp`]);if(P.shot)list.push([u+":shot",`sprites/${P.dir}/shot.webp`]);if(P.hit)list.push([u+":hit",`sprites/${P.dir}/hit.webp`]);if(P.body)list.push([u+":body",`sprites/${P.dir}/impact.webp`]);if(P.wpn)list.push([u+":wpn",`sprites/${P.dir}/weapon.webp`]);if(P.body2)list.push([u+":body2",`sprites/${P.dir}/impact2.webp`]);if(P.xfer&&P.xfer!=="dust")list.push([u+":xfer",`sprites/${P.dir}/${P.xfer}.webp`]);if(P.swords)for(const n of["orbit","orbit_ready","orbit_recover"])list.push([u+":"+n,`sprites/${P.dir}/${n}.webp`]);if(P.imp)list.push([u+":impact",`sprites/${SPRITE_IDS[u]}/impact.png`])}
+  return list}
+const SPR_ASKED=new Set();
+function sprLoad(list,done){let left=list.length;if(!left){done&&done();return}for(const[k,src]of list){if(SPR_ASKED.has(k)){if(--left===0&&done)done();continue}SPR_ASKED.add(k);const im=new Image();im.onload=im.onerror=()=>{if(im.naturalWidth){const[a,b]=k.split(":");(SPR[a]=SPR[a]||{})[b]=im}if(--left===0&&done)done()};im.src=src}}
+function heroFx(uid){const P=POSE[uid];if(P)sprLoad(heroSprites(uid,P).filter(([k])=>!/:(pose|aura)$/.test(k)))} // a hero's attack sheets, asked for when it is placed
+function loadSprites(done){ // 12-01: only what the board and codex show first; every attack/effect sheet follows a moment later in the background
+  const all=Object.entries(POSE).map(([u,P])=>heroSprites(u,P)).flat(),first=all.filter(([k])=>/:(pose|aura)$/.test(k)),rest=all.filter(([k])=>!/:(pose|aura)$/.test(k));
+  sprLoad(first,()=>{done&&done();setTimeout(()=>sprLoad(rest),1500)})}
 const MSPR={};
-function loadMonsters(){for(const k of new Set([...WAVE_SPR,...MAP_POOL.flat(),...MAP_BOSS,"b_endless","q_dino","q_steel_knight","q_flyer"]))for(const p of["walk","death"]){const im=new Image();im.onload=()=>{(MSPR[k]=MSPR[k]||{})[p]=im};im.src=`sprites/mon/${k}/${p}.png`}}
-loadMonsters();
+const MON_ASKED=new Set();function monLoad(k){if(!k||MON_ASKED.has(k))return;MON_ASKED.add(k);for(const p of["walk","death"]){const im=new Image();im.onload=()=>{(MSPR[k]=MSPR[k]||{})[p]=im};im.src=`sprites/mon/${k}/${p}.webp`}}
+function monPreload(w){for(let i=w;i<w+4;i++){try{monLoad(waveDef(i).spr)}catch(e){}}} // 12-01: the next few waves only (was: all 70 monsters at start)
+monPreload(0);
 function cell(c,im,i,n,dx,dy,w,h){const cw=im.naturalWidth/n;c.drawImage(im,i*cw,0,cw,im.naturalHeight,dx,dy,w,h)}
 // visible size of each idle sprite (sqrt of opaque px at 192px), used to even out how big characters look
 const SPR_AREA={211:75.4,212:33.7,213:30.5,305:91.9,306:92.1,204:75.4,205:79.7,301:105.4,302:105.0,303:99.7,304:102.5,201:43.5,202:56.3,203:81.4,39:47.3,38:39.8,8:40.1,2:44.2,70:41.0,66:39.4,43:42.5,0:34.7,54:71.7,44:57.6,20:68.0,58:71.6,76:68.3,53:61.0,81:63.6,67:75.7,82:73.6,19:82.8,79:72.9,55:77.3,100:73.5,51:89.3,99:72.7,103:58.4,16:32.0,3:52.4,71:58.0,62:54.4,52:68.8,21:53.1,104:49.8,78:52.2,10:53.9,30:32.8,61:30.5,88:31.1,68:33.7,1:31.9,46:33.6,32:32.2};
@@ -797,7 +803,7 @@ const BADGE=new Image();BADGE.src="ui/badge_merge.png";
 // themed boards, one per 20 waves (all drawn from 3D at the game angle, same cells and path): 1~20 forest, cave, country, city, sea, snow, desert, volcano, dino, 181~200 Mars, 201~ space (endless). cy: entrance foot, in TS
 const THEMES=[{id:"map_meadow",name:"숲",d3:1,cx:1.0,cy:1.38,goal:1},{id:"map_cave",name:"동굴",d3:1,cy:1.6},{id:"map_country",name:"시골",d3:1,cy:1.66},{id:"map_city",name:"도시",d3:1,cy:1.66},{id:"map_sea",name:"바다",d3:1},{id:"map_snow",name:"설원",d3:1,cy:1.5},{id:"map_desert",name:"사막",d3:1,cy:1.66},{id:"map_volcano",name:"화산",d3:1},{id:"map_dino",name:"공룡시대",d3:1,cy:1.66},{id:"map_mars",name:"화성",d3:1,cy:1.5},{id:"map_space",name:"우주",d3:1,cy:1.66}];
 function themeLoad(k){const th=THEMES[k];if(!th||th.img)return;th.img=new Image();th.img.onload=()=>{if(MAP_TEXTURE===th.img)mapLayer=null};th.img.src=th.d3?`ui/maps/${th.id}/floor.webp`:`ui/maps/${th.id}/board.jpg`;new Image().src=`ui/maps/${th.id}/${th.d3?"bg3d":"bg"}.jpg`;
-  if(th.d3){th.cave=new Image();th.cave.src=`ui/maps/${th.id}/cave.webp`}if(th.goal){th.gim=new Image();th.gim.src=`ui/maps/${th.id}/goal.webp`;th.gglow=new Image();th.gglow.src=`ui/maps/${th.id}/goal_glow.webp`}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
+  if(th.goal){th.gim=new Image();th.gim.src=`ui/maps/${th.id}/goal.webp`;th.gglow=new Image();th.gglow.src=`ui/maps/${th.id}/goal_glow.webp`}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
 document.body.classList.add("d3");themeLoad(0);themeLoad(1); // later maps load a few waves before they are needed
 let MAP_TEXTURE=THEMES[0].img,themeI=0,oldLayer=null,fadeT=0;
 const themeOf=wi=>Math.min(10,Math.floor(wi/20));
@@ -932,7 +938,6 @@ function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*
     const art=THEMES[themeI].gim&&THEMES[themeI].gim.naturalWidth;if(!art){c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath();
     c.fillStyle="#ff4860";c.fill();c.lineWidth=TS*.07;c.strokeStyle="#fff";c.stroke()}
     c.font=`900 ${TS*.34}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.08;c.strokeStyle="#7a0f1e";c.strokeText("-1",0,-r*.08);c.fillStyle="#fff";c.fillText("-1",0,-r*.08);c.restore()}if(S&&S.goalFlash>0)S.goalFlash--}
-function drawCaveOld(c){const im=THEMES[themeI].cave;if(!im||!im.naturalWidth)return;const z=TS*2.9,x=TS*((THEMES[themeI].cx||1.04)-(1-PADX/2)),y=TS*((THEMES[themeI].cy||1.38)-(1-PADY/2)*TILT);bb(c,x,y,()=>c.drawImage(im,x-z*.5,y-z*.667,z,z))}
 function drawMon(c,m,time){bb(c,m.x*K,m.y*K,()=>drawMon1(c,m,time))}
 function drawMon1(c,m,time){
   if(TILT<1){const r=monR(m)*K*1.5*(m.def.boss?1.5:1);c.fillStyle="rgba(20,20,10,.26)";c.beginPath();c.ellipse(m.x*K,m.y*K+r*.35,r*.95,r*.5,0,0,7);c.fill()}
