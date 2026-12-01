@@ -264,7 +264,7 @@ function crateState(st,txt){cratePlace();const el=crateEl();el.className="crateB
   const b=el.querySelector(".cb");b.textContent=txt||"";if(txt){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
 // supply crate removed from play (2026-10-28); code kept dormant
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
-const SHOPS=[{id:"recruit",name:"인력사무소",p:.05},{id:"effect",name:"아이템상점",p:.05},{id:"forge",name:"영웅강화소",p:.05},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.03}];
+const SHOPS=[{id:"recruit",name:"인력사무소",p:.09},{id:"effect",name:"아이템상점",p:.09},{id:"forge",name:"영웅강화소",p:.09},{id:"goldcasino",name:"골드카지노",p:.05},{id:"diacasino",name:"다이아카지노",p:.05}];
 const RECRUIT_W=[70,20,7,2.4,.5,.08,.02]; // card level odds (%), LV1..LV7
 const FORGE_P=[.8,.6,.4,.2,.05,.01,.001]; // forge success by level LV1..LV7
 const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
