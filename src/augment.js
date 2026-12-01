@@ -323,9 +323,10 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
           else{removeTower(tw);ov.querySelector(".fHero").innerHTML="";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`강화 실패… ${t.name}이(가) 사라졌어요`,"warn");ov.querySelectorAll(".fChip")[sel].style.visibility="hidden";shopDone(ov,"강화 실패… 영웅이 사라졌어요","lose")} /* 12-01: a failed forge destroys the hero */
           shopUsed("forge");renderPanels()},250)};hit()};return}
   const gem=id==="diacasino",unit=gem?"다이아":"골드",P=gem?"dia_":"gold_";
-  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기 ${unit} 100</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
+  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기 ${unit} 100</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>${gem?`<button type="button" class="payG" style="background-image:url(${SUI}gold_btn_spin.webp)"><span>골드 ${(100*GEM_GOLD).toLocaleString()}로 돌리기</span></button>`:""}`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
   const spinB=ov.querySelector(".spinB"),lev=ov.querySelector(".lever"),M=ov.querySelector(".cMach"),reels=[...ov.querySelectorAll(".cReel")],marq=ov.querySelector(".marq"),sym=k=>`url(${SUI}${P}sym_${k}.webp)`;
-  const spin=()=>{if(spinB.disabled)return;if((gem?S.gas:S.ore)<100){shopMsg(`${unit}가 부족해요`);marq.textContent=`${unit}가 부족해요`;return}if(gem)S.gas-=100;else S.ore-=100;renderPanels();
+  const payG=ov.querySelector(".payG"),GC=100*GEM_GOLD; /* 12-01: the diamond casino also takes gold, at the fixed rate (100 diamonds = 1,300 gold); prizes stay in diamonds */
+  const spin=byGold=>{if(spinB.disabled)return;if(byGold===true){if(S.ore<GC){shopMsg("골드가 부족해요");marq.textContent="골드가 부족해요";return}S.ore-=GC}else{if((gem?S.gas:S.ore)<100){shopMsg(`${unit}가 부족해요`);marq.textContent=`${unit}가 부족해요`;return}if(gem)S.gas-=100;else S.ore-=100}if(payG)payG.disabled=true;renderPanels();
     spinB.disabled=true;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin_down.webp)`;lev.style.backgroundImage=`url(${SUI}${P}lever_down.webp)`;setTimeout(()=>lev.style.backgroundImage=`url(${SUI}${P}lever.webp)`,260);M.classList.remove("won");
     let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}const v=CASINO[k][1];
     const fin=k?[k,k,k]:(()=>{const a=[1+Math.floor(Math.random()*5),6,1+Math.floor(Math.random()*5)];return a.sort(()=>Math.random()-.5)})(); // prize k=1..5 → three sym_k (sym_5 = 7 = jackpot); miss → a mix with the bomb/broken crystal
@@ -335,7 +336,7 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
       let pot=v,pp=.5,busy=false;const pay=()=>{if(pot==null)return;if(gem)S.gas+=pot;else S.ore+=pot;log(`${name}: ${unit} +${pot.toLocaleString()}`,"good");pot=null;renderPanels()};
       const xb=ov.querySelector(".sX");xb.onclick=()=>{if(busy)return;pay();shopClose()}; // closing pays out what is on the table
       const gam=document.createElement("div");gam.className="cGam";ov.querySelector(".sBody").append(gam);
-      const offer=(msg)=>{gam.innerHTML=`<p>${msg||"받거나, 2배에 도전해요. 실패하면 0!"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 뽑기<small>${(pot*2).toLocaleString()} · ${pcTxt(pp)}</small></button></div>`;
+      const offer=(msg)=>{gam.innerHTML=`<p>${msg||"보상을 받거나 2배에 도전하세요. 실패하면 받지 못해요"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 뽑기<small>${(pot*2).toLocaleString()} · 성공 ${pcTxt(pp)}</small></button></div>`;
         gam.querySelector(".cTake").onclick=()=>{if(busy)return;const a=pot;pay();sfx("coin");gam.innerHTML=`<p class="won">${unit} +${a.toLocaleString()} 받았어요</p>`};
         gam.querySelector(".cDbl").onclick=()=>{if(busy)return;busy=true;const win=Math.random()<pp,a=pot,b=a*2;let n=0;gam.classList.add("rolling");
           const t=setInterval(()=>{marq.textContent=(n%2?b:0).toLocaleString();sfx("tick");if(++n<14)return;clearInterval(t);gam.classList.remove("rolling");busy=false;
@@ -346,5 +347,5 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
       else{fxPlay(M,`${P}fx_miss_4`,4,160,"cen");sfx("miss");marq.textContent=`아쉽다! ${unit} +${v}`}
       shopUsed(id);
       setTimeout(()=>{spinB.style.backgroundImage=`url(${SUI}${P}btn_spin.webp)`;spinB.querySelector("span").textContent="오늘은 끝!";spinB.classList.add("closed")},600)}},700+i*450))};
-  spinB.onclick=spin;lev.onclick=spin;
+  spinB.onclick=()=>spin(false);lev.onclick=()=>spin(false);if(payG)payG.onclick=()=>spin(true);
 }
