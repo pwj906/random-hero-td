@@ -16,7 +16,7 @@ function showResult(){
   $("resWave").textContent=wave;$("resBest").textContent=`최고 기록 ${Math.max(prev,wave)} 웨이브`;
   $("resAugs").innerHTML=S.aug.length?S.aug.map(id=>`<img alt="${AUG[id].name}" title="${AUG[id].name}" src="ui/aug/icons/${id}.png">`).join(""):`<small>고른 아이템 없음</small>`;
   const top=[...S.towers].sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade||(b.conc||0)-(a.conc||0))[0];
-  $("resHero").innerHTML=top?`<img alt="${TOWERS[top.type].name}" src="${ICON[top.type]}"><small>${TOWERS[top.type].name}${top.conc?" ★"+(top.conc+1):""}</small>`:"";
+  $("resHero").innerHTML=top?`${(typeof heroPic==="function"&&heroPic(TOWERS[top.type],1))||`<img alt="" src="${ICON[top.type]}">`}<small>${TOWERS[top.type].name}${top.conc?" ★"+(top.conc+1):""}</small>`:"";{const hn=$("resHeroName");if(hn)hn.textContent=top?TOWERS[top.type].name+(top.conc?" ★"+(top.conc+1):""):""}
 }
 showHome();
 
@@ -47,7 +47,7 @@ function tipShow(id){
   clearTimeout(el._t);el._t=setTimeout(()=>{if(tipNow===id)tipClose()},14000)}
 setInterval(()=>{if(!S||window.AUG_AUTO)return;
   if(tipNow){let still=true;try{still=TIPS[tipNow].when()}catch(e){}if(!still)tipClose();return}if(!running&&!augOpen&&!rewardOpen)return;
-  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
+  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen)||(id!=="boss"&&typeof rewardOpen!=="undefined"&&rewardOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
 $("tipReset").onclick=()=>{tipSeen={};try{localStorage.removeItem("rhd_tips")}catch(e){}$("tipReset").textContent="다음 판에 다시 보여 줄게요";$("tipReset").disabled=true};
 
 // no page zoom: pinch or double-tap anywhere (e.g. on the bottom tab bar) used to zoom the whole page
