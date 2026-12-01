@@ -244,7 +244,7 @@ function leak(m){
   if(m.kind==="mission"){pen=10;msg="도전 미션 실패! 목숨 -10"}
   else if(m.def.boss===2){pen=S.life;msg="보스전 실패! 목숨을 모두 잃었습니다."}
   else if(m.def.boss){pen=15;msg="보스전 실패! 목숨 -15"}
-  S.life=Math.max(0,S.life-pen);log(msg,"warn");sfx("hurt");
+  S.life=Math.max(0,S.life-pen);S.goalFlash=14;log(msg,"warn");sfx("hurt");
   if(S.life<=0)finish(false);
 }
 function kill(m){
@@ -795,9 +795,9 @@ const UPG_IMG={};for(const[k,v]of Object.entries(UPG_ICON)){UPG_IMG[k]=new Image
 const STAT_IMG={};for(const k of["status_slow","status_curse","buff_speed","buff_power"]){STAT_IMG[k]=new Image();STAT_IMG[k].src=`ui/status/${k}.png`}
 const BADGE=new Image();BADGE.src="ui/badge_merge.png";
 // themed boards, one per 20 waves (all drawn from 3D at the game angle, same cells and path): 1~20 forest, cave, country, city, sea, snow, desert, volcano, dino, 181~200 Mars, 201~ space (endless). cy: entrance foot, in TS
-const THEMES=[{id:"map_meadow",name:"숲",d3:1,cx:1.0,cy:1.38},{id:"map_cave",name:"동굴",d3:1,cy:1.6},{id:"map_country",name:"시골",d3:1,cy:1.66},{id:"map_city",name:"도시",d3:1,cy:1.66},{id:"map_sea",name:"바다",d3:1},{id:"map_snow",name:"설원",d3:1,cy:1.5},{id:"map_desert",name:"사막",d3:1,cy:1.66},{id:"map_volcano",name:"화산",d3:1},{id:"map_dino",name:"공룡시대",d3:1,cy:1.66},{id:"map_mars",name:"화성",d3:1,cy:1.5},{id:"map_space",name:"우주",d3:1,cy:1.66}];
+const THEMES=[{id:"map_meadow",name:"숲",d3:1,cx:1.0,cy:1.38,goal:1},{id:"map_cave",name:"동굴",d3:1,cy:1.6},{id:"map_country",name:"시골",d3:1,cy:1.66},{id:"map_city",name:"도시",d3:1,cy:1.66},{id:"map_sea",name:"바다",d3:1},{id:"map_snow",name:"설원",d3:1,cy:1.5},{id:"map_desert",name:"사막",d3:1,cy:1.66},{id:"map_volcano",name:"화산",d3:1},{id:"map_dino",name:"공룡시대",d3:1,cy:1.66},{id:"map_mars",name:"화성",d3:1,cy:1.5},{id:"map_space",name:"우주",d3:1,cy:1.66}];
 function themeLoad(k){const th=THEMES[k];if(!th||th.img)return;th.img=new Image();th.img.onload=()=>{if(MAP_TEXTURE===th.img)mapLayer=null};th.img.src=th.d3?`ui/maps/${th.id}/floor.webp`:`ui/maps/${th.id}/board.jpg`;new Image().src=`ui/maps/${th.id}/${th.d3?"bg3d":"bg"}.jpg`;
-  if(th.d3){th.cave=new Image();th.cave.src=`ui/maps/${th.id}/cave.webp`}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
+  if(th.d3){th.cave=new Image();th.cave.src=`ui/maps/${th.id}/cave.webp`}if(th.goal){th.gim=new Image();th.gim.src=`ui/maps/${th.id}/goal.webp`;th.gglow=new Image();th.gglow.src=`ui/maps/${th.id}/goal_glow.webp`}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
 document.body.classList.add("d3");themeLoad(0);themeLoad(1); // later maps load a few waves before they are needed
 let MAP_TEXTURE=THEMES[0].img,themeI=0,oldLayer=null,fadeT=0;
 const themeOf=wi=>Math.min(10,Math.floor(wi/20));
@@ -922,15 +922,16 @@ function render0(){
 // the standing cave of a 3D map: monsters walk out from behind it
 function drawCave(c){} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
 function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*.5;
-  {const im=MAP_TEXTURE,u=im&&im.naturalWidth/COLS;if(u){const x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,w=x1-x0; // road stub above the start: cobbles cut from this map's own side road, up to the heart goal
+  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K;if(gi&&gi.naturalWidth){c.drawImage(gi,x0,y0,x1-x0,y1-y0);const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl&&th.gglow&&th.gglow.naturalWidth){c.save();c.globalAlpha=fl;c.globalCompositeOperation="lighter";c.drawImage(th.gglow,x0,y0,x1-x0,y1-y0);c.restore()}} // painted goal tile (300x208 art = 1.5 x 1.3 tiles, heart at (150,64))
+  else{const im=MAP_TEXTURE,u=im&&im.naturalWidth/COLS;if(u){const w=x1-x0; // road stub above the start: cobbles cut from this map's own side road, up to the heart goal
     c.save();c.beginPath();c.roundRect(x0+w*.06,y0,w*.88,y1-y0,[w*.35,w*.35,0,0]);c.clip();c.drawImage(im,u*.35,u*7,u*(PADX-.5),u*1.6,x0,y0,w,y1-y0);c.restore();
-    c.save();c.beginPath();c.roundRect(x0+w*.06,y0,w*.88,y1-y0+2,[w*.35,w*.35,0,0]);c.lineWidth=TS*.06;c.strokeStyle="rgba(120,90,50,.55)";c.stroke();c.restore()}}
+    c.save();c.beginPath();c.roundRect(x0+w*.06,y0,w*.88,y1-y0+2,[w*.35,w*.35,0,0]);c.lineWidth=TS*.06;c.strokeStyle="rgba(120,90,50,.55)";c.stroke();c.restore()}}}
   {const x=PATH[0][0]*K,y=PATH[0][1]*K;c.save();c.translate(x,y);c.lineCap="round";c.lineJoin="round"; // start: arrows along the road
     for(let i=0;i<2;i++){const ax=r*(.35+i*.62)+p*r*.18;c.globalAlpha=.9-i*.3;c.beginPath();c.moveTo(ax,-r*.42);c.lineTo(ax+r*.4,0);c.lineTo(ax,r*.42);c.lineWidth=TS*.13;c.strokeStyle="rgba(60,30,10,.45)";c.stroke();c.lineWidth=TS*.08;c.strokeStyle="#fff";c.stroke()}c.restore()}
   {const e=PATH[PATH.length-1],x=e[0]*K,y=e[1]*K,s=1+.06*p;c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=.95; // goal: a heart pad; a monster that reaches it costs one heart
-    c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath();
-    c.fillStyle="#ff4860";c.fill();c.lineWidth=TS*.07;c.strokeStyle="#fff";c.stroke();
-    c.font=`900 ${TS*.34}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.08;c.strokeStyle="#7a0f1e";c.strokeText("-1",0,-r*.08);c.fillStyle="#fff";c.fillText("-1",0,-r*.08);c.restore()}}
+    const art=THEMES[themeI].gim&&THEMES[themeI].gim.naturalWidth;if(!art){c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath();
+    c.fillStyle="#ff4860";c.fill();c.lineWidth=TS*.07;c.strokeStyle="#fff";c.stroke()}
+    c.font=`900 ${TS*.34}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.08;c.strokeStyle="#7a0f1e";c.strokeText("-1",0,-r*.08);c.fillStyle="#fff";c.fillText("-1",0,-r*.08);c.restore()}if(S&&S.goalFlash>0)S.goalFlash--}
 function drawCaveOld(c){const im=THEMES[themeI].cave;if(!im||!im.naturalWidth)return;const z=TS*2.9,x=TS*((THEMES[themeI].cx||1.04)-(1-PADX/2)),y=TS*((THEMES[themeI].cy||1.38)-(1-PADY/2)*TILT);bb(c,x,y,()=>c.drawImage(im,x-z*.5,y-z*.667,z,z))}
 function drawMon(c,m,time){bb(c,m.x*K,m.y*K,()=>drawMon1(c,m,time))}
 function drawMon1(c,m,time){
@@ -1102,7 +1103,7 @@ function clampPan(){
 function fitVp(){if(MQ.matches){const sp=document.querySelector(".speed.ctl"),hd=document.querySelector(".hud");if(sp&&hd&&sp.parentElement!==hd)hd.append(sp)}
   // whole board always fits the screen: no scrolling
   const top=(MQ.matches?document.querySelector(".stage"):vp).getBoundingClientRect().top+window.scrollY,nav=MQ.matches?(document.querySelector(".mnav").offsetHeight||58):16;
-  const availH=Math.max(240,window.innerHeight-top-nav-(MQ.matches?14:8)-CRATE_STRIP-(MQ.matches?SHOP_STRIP+28:0)),availW=document.querySelector(".board").clientWidth-2;
+  const availH=Math.max(240,window.innerHeight-top-nav-(MQ.matches?4:8)-CRATE_STRIP-(MQ.matches?SHOP_STRIP:0)),availW=document.querySelector(".board").clientWidth-2;
   // fixed 6x9-cell board, uniformly scaled to fit and centered
   const rw=ROWS*TILT+WALL,t=Math.min(availW/COLS,availH/rw);const w=Math.floor(t*COLS),h=Math.floor(t*rw);
   cv.style.width=w+"px";cv.style.height=h+"px";vp.style.width=w+"px";vp.style.height=h+"px";if(MQ.matches)vp.style.marginTop=SHOP_STRIP+"px";if(typeof shopPlace==="function")requestAnimationFrame(shopPlace);panX=panY=0;clampPan()}
