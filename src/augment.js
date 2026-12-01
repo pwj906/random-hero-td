@@ -329,6 +329,6 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){shopMsg(
       if(k){M.classList.add("won");fxPlay(M,k===5?`${P}fx_jackpot_8`:`${P}fx_win_8`,8,k===5?300:240,"cen");sfx(k>=4?"jackpot":"win");marq.textContent=k===5?`JACKPOT! +${v.toLocaleString()}`:`${unit} +${v.toLocaleString()}`}
       else{fxPlay(M,`${P}fx_miss_4`,4,160,"cen");sfx("miss");marq.textContent=`아쉽다! ${unit} +${v}`}
       log(`${name}: ${unit} +${v.toLocaleString()}`,k?"good":"");shopUsed(id);
-      setTimeout(()=>{spinB.disabled=false;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin.webp)`;if(!S.shops[id]){spinB.disabled=true;spinB.querySelector("span").textContent="문이 닫혔어요";spinB.classList.add("closed")}},600)}},700+i*450))};
+      setTimeout(()=>{spinB.style.backgroundImage=`url(${SUI}${P}btn_spin.webp)`;spinB.querySelector("span").textContent="오늘은 끝!";spinB.classList.add("closed")},600)}},700+i*450))};
   spinB.onclick=spin;lev.onclick=spin;
 }

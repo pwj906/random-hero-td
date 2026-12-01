@@ -8,7 +8,7 @@ const CRATE_STRIP=0,SHOP_STRIP=92; // SHOP_STRIP: room under the board (phones) 
 const GRID=[],RECTS=[],PATH=[],SEG=[],SLOTS=[];let PATHLEN=0,SPEED_K=1;
 function buildBoard(){
   GRID.length=0;RECTS.length=0;RECTS.push([PADX,PADY,COLS-PADX*2,ROWS-PADY*2]);
-  const ax=PADX/2,ay=PADY/2,rp=[[ax,ay],[COLS-ax,ay],[COLS-ax,ROWS-ay],[ax,ROWS-ay],[ax,ay+.5]];/* no exit gate: monsters walk back into the entrance cave */PATH.length=0;for(const p of rp)PATH.push([p[0]*WT,p[1]*WT]);
+  const ax=PADX/2,ay=PADY/2,rp=[[ax,ay],[COLS-ax,ay],[COLS-ax,ROWS-ay],[ax,ROWS-ay],[ax,-.55]];/* 12-01: the road ends one step past the start, on the heart goal above it *//* no exit gate: monsters walk back into the entrance cave */PATH.length=0;for(const p of rp)PATH.push([p[0]*WT,p[1]*WT]);
   SEG.length=0;PATHLEN=0;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);SEG.push({a,b,l,s:PATHLEN});PATHLEN+=l}
   SPEED_K=0.43; // tuned by bot simulation to match the original early-game difficulty
   SLOTS.length=0;for(const[x,y,w,h]of RECTS)for(let sy=y;sy<y+h;sy+=2)for(let sx=x;sx<x+w;sx+=2)SLOTS.push({x:(sx+1)*WT,y:(sy+1)*WT,tower:null});
@@ -916,11 +916,13 @@ function render0(){
 }
 // the standing cave of a 3D map: monsters walk out from behind it
 function drawCave(c){drawStart(c)} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
-function drawStart(c){const x=PATH[0][0]*K,y=PATH[0][1]*K,r=TS*.5,t=performance.now()/1000,p=.5+.5*Math.sin(t*3);c.save();c.translate(x,y);
-  c.globalAlpha=.9;c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath(); // heart pad: monsters come out here
-  c.fillStyle="rgba(255,72,96,.82)";c.fill();c.lineWidth=TS*.07;c.strokeStyle="rgba(255,255,255,.9)";c.stroke();
-  c.lineCap="round";c.lineJoin="round";for(let i=0;i<2;i++){const ax=r*(1.05+i*.62)+p*r*.18;c.globalAlpha=.9-i*.3;c.beginPath();c.moveTo(ax,-r*.42);c.lineTo(ax+r*.4,0);c.lineTo(ax,r*.42);c.lineWidth=TS*.13;c.strokeStyle="rgba(60,30,10,.45)";c.stroke();c.lineWidth=TS*.08;c.strokeStyle="#fff";c.stroke()} // arrows along the road
-  c.restore()}
+function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*.5;
+  {const x=PATH[0][0]*K,y=PATH[0][1]*K;c.save();c.translate(x,y);c.lineCap="round";c.lineJoin="round"; // start: arrows along the road
+    for(let i=0;i<2;i++){const ax=r*(.35+i*.62)+p*r*.18;c.globalAlpha=.9-i*.3;c.beginPath();c.moveTo(ax,-r*.42);c.lineTo(ax+r*.4,0);c.lineTo(ax,r*.42);c.lineWidth=TS*.13;c.strokeStyle="rgba(60,30,10,.45)";c.stroke();c.lineWidth=TS*.08;c.strokeStyle="#fff";c.stroke()}c.restore()}
+  {const e=PATH[PATH.length-1],x=e[0]*K,y=e[1]*K,s=1+.06*p;c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=.95; // goal: a heart pad; a monster that reaches it costs one heart
+    c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath();
+    c.fillStyle="#ff4860";c.fill();c.lineWidth=TS*.07;c.strokeStyle="#fff";c.stroke();
+    c.font=`900 ${TS*.34}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.08;c.strokeStyle="#7a0f1e";c.strokeText("-1",0,-r*.08);c.fillStyle="#fff";c.fillText("-1",0,-r*.08);c.restore()}}
 function drawCaveOld(c){const im=THEMES[themeI].cave;if(!im||!im.naturalWidth)return;const z=TS*2.9,x=TS*((THEMES[themeI].cx||1.04)-(1-PADX/2)),y=TS*((THEMES[themeI].cy||1.38)-(1-PADY/2)*TILT);bb(c,x,y,()=>c.drawImage(im,x-z*.5,y-z*.667,z,z))}
 function drawMon(c,m,time){bb(c,m.x*K,m.y*K,()=>drawMon1(c,m,time))}
 function drawMon1(c,m,time){
