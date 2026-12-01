@@ -266,7 +266,7 @@ function crateState(st,txt){cratePlace();const el=crateEl();el.className="crateB
 const SHOPS=[{id:"recruit",name:"인력사무소",p:.05},{id:"effect",name:"아이템상점",p:.05},{id:"forge",name:"영웅강화소",p:.05},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.03}];
 const RECRUIT_W=[70,20,7,2.4,.5,.08,.02]; // card level odds (%), LV1..LV7
 const FORGE_P=[.8,.6,.4,.2,.05,.01,.001]; // forge success by level LV1..LV7
-const CASINO=[[62,0],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
+const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
 let shopOpen=false;
 function shopEl(){let r=$("shopRow");if(r)return r;r=document.createElement("div");r.id="shopRow";r.className="shopRow";
   for(const s of SHOPS){const b=document.createElement("button");b.type="button";b.className="shop";b.dataset.id=s.id;b.innerHTML=`<i class="glow"></i><img class="bld" alt=""><i class="burst"></i><s class="pct">${Math.round(s.p*100)}%</s><span class="lbl"><b>${s.name}</b><i></i></span>`;b.onclick=()=>shopTap(s.id);r.append(b)}
@@ -278,34 +278,57 @@ function shopRoll(){S.shops=S.shops||{};const r=shopEl(),todo=[];for(const s of 
     const iv=setInterval(()=>{f^=1;tg.textContent=f?"OPEN":"CLOSED";b.classList.toggle("on",!!f);im.src=`ui/shops/${id}_${f?"open":"closed"}.webp`;sfx("tick")},80);
     setTimeout(()=>{clearInterval(iv);delete b.dataset.rolling;b.classList.remove("rolling");b.dataset.st="";shopRender();if(win){shopBurst(id);sfx("ding");log(`${SHOPS.find(s=>s.id===id).name}이(가) 열렸어요!`,"good")}else sfx("reel")},650+k*260)})}
 function shopBurst(id){const b=document.querySelector(`#shopRow .shop[data-id="${id}"] .burst`);if(!b)return;b.classList.remove("pop1");void b.offsetWidth;b.classList.add("pop1")}
-function shopUsed(id){S.shops[id]=Math.random()<SHOPS.find(s=>s.id===id).p;shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again
-function shopModal(title,html,cls){let ov=$("shopOv");if(!ov){ov=document.createElement("div");ov.id="shopOv";ov.className="shopOv";document.body.append(ov)}
-  ov.innerHTML=`<div class="shopBox ${cls||""}"><h3>${title}</h3><div class="shopBody">${html}</div><div class="shopBtns"><button type="button" class="later">나중에</button></div></div>`;ov.hidden=false;shopOpen=true;ov.querySelector(".later").onclick=shopClose;if(S.sel){S.sel=null;renderPanels()}return ov}
+const SHOP_TEST=true; // TEMP (12-01): every shop starts open and stays open, for the UI check — set false after
+function shopUsed(id){S.shops[id]=SHOP_TEST||Math.random()<SHOPS.find(s=>s.id===id).p;shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again
+const SUI="ui/shops/ui/";
+function fxPlay(host,img,frames,size,cls){const e=document.createElement("i");e.className="sfx "+(cls||"");e.style.cssText=`width:${size}px;height:${size}px;background-image:url(${SUI}${img}.webp);background-size:${frames*100}% 100%;--st:${frames-1};animation:sfxRun ${frames*.09}s steps(${frames-1}) 1 forwards`;host.append(e);setTimeout(()=>e.remove(),frames*90+120);return e}
+function shopModal(id,title,html,opts){opts=opts||{};let ov=$("shopOv");if(!ov){ov=document.createElement("div");ov.id="shopOv";ov.className="shopOv";document.body.append(ov)}
+  const btns=opts.ok?`<div class="sBtns"><button type="button" class="sBtn later">나중에</button><button type="button" class="sBtn ok" disabled>${opts.ok}</button></div>`:`<div class="sBtns one"><button type="button" class="sBtn later">나중에</button></div>`;
+  ov.innerHTML=`<div class="sPanel ${opts.cls||""}"><div class="sRib" style="background-image:url(${SUI}ribbon_${id}.webp)"><span>${title}</span></div><button type="button" class="sX" aria-label="닫기"></button><div class="sBody">${html}</div>${opts.noBtns?"":btns}</div>`;
+  ov.hidden=false;shopOpen=true;ov.querySelector(".sX").onclick=shopClose;const l=ov.querySelector(".later");if(l)l.onclick=shopClose;if(S.sel){S.sel=null;renderPanels()}return ov}
 function shopClose(){const ov=$("shopOv");if(ov)ov.hidden=true;shopOpen=false}
+function shopDone(ov,txt,cls){const b=ov.querySelector(".sBtns");if(b)b.innerHTML=`<button type="button" class="sBtn ok">닫기</button>`,b.classList.add("one"),b.querySelector(".ok").onclick=shopClose;const x=ov.querySelector(".sRes");if(x){x.textContent=txt;x.className="sRes "+(cls||"")}}
 const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[t.uid]]||"")+(t.area?" 범위":" 지정");
 const heroPic=t=>POSE[t.uid]?`<span class="pic" style="background-image:url(sprites/${POSE[t.uid].dir}/pose.webp)"></span>`:"";
 function freeSlot(t){return bestSlot(t)}
 function shopMsg(m){log(m,"warn")}
 function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){shopMsg("아직 닫혀 있어요. 웨이브가 끝날 때 열릴 수 있어요");return}
+  const name=SHOPS.find(s=>s.id===id).name;
   if(id==="recruit"){const card=()=>{let r=Math.random()*100,g=0;while(g<6&&r>=RECRUIT_W[g]){r-=RECRUIT_W[g];g++}const pool=byGrade(g);return pick(pool.length?pool:byGrade(0))};
-    const cs=[card(),card(),card()];const ov=shopModal("인력사무소 · 한 명 무료 영입",`<div class="shopCards">${cs.map((t,i)=>`<button type="button" class="shopCard${t.grade>=4?" rare":""}" data-i="${i}" style="border-color:${GCOL[t.grade]}">${heroPic(t)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span><small>${lineName(t)}</small></button>`).join("")}</div>`);
-    if(cs.some(t=>t.grade>=4))sfx("rare");
-    ov.querySelectorAll(".shopCard").forEach(b=>b.onclick=()=>{const t=cs[+b.dataset.i],sl=freeSlot(t);if(!sl){shopMsg("빈 칸이 없어요. 합성하거나 팔아 주세요");return}shopClose();addTower(sl,t.i);shopUsed("recruit");renderPanels()});return}
+    const cs=[card(),card(),card()];let sel=-1;
+    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span><small>${lineName(t)}</small></i></button>`).join("")}</div><div class="sRes"></div>`,{ok:"영입"});
+    const okb=ov.querySelector(".ok"),cards=[...ov.querySelectorAll(".rCard")];
+    cards.forEach((b,i)=>{setTimeout(()=>{b.classList.add("flip");sfx("flip");if(cs[i].grade>=4){b.classList.add("rare");setTimeout(()=>{fxPlay(b,"fx_recruit_rare_8",8,170,"cen");sfx("rare")},250)}},350+i*280);
+      b.onclick=()=>{if(!b.classList.contains("flip"))return;sel=i;cards.forEach(c=>c.classList.toggle("sel",c===b));okb.disabled=false}});
+    okb.onclick=()=>{if(sel<0)return;const t=cs[sel],sl=freeSlot(t);if(!sl){shopMsg("빈 칸이 없어요. 합성하거나 팔아 주세요");return}shopClose();addTower(sl,t.i);shopUsed("recruit");renderPanels()};return}
   if(id==="effect"){const r=Math.random(),tier=r<.45?0:r<.72?1:2; // bronze 45 · silver 27 · gold 18 · diamond 9 (no diamond augments yet → gold)
-    const ch=augRoll(3,[],tier);if(!ch.length){shopMsg("고를 특수효과가 없어요");return}S.augOffer={ch,tier,rerolled:false,spun:false};S.augPending=true;shopUsed("effect");return}
+    const ch=augRoll(3,[],tier);if(!ch.length){shopMsg("고를 아이템이 없어요");return}S.augOffer={ch,tier,rerolled:false,spun:false};S.augPending=true;shopUsed("effect");return}
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
     if(!list.length){shopMsg("강화할 영웅이 없어요");return}
-    const ov=shopModal("영웅강화소 · 한 명을 다음 레벨로",`<div class="shopList">${list.map((tw,i)=>{const t=TOWERS[tw.type],p=FORGE_P[t.grade]*100;return `<button type="button" data-i="${i}">${heroPic(t)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b> ${t.name}<em>${p<1?p.toFixed(1):Math.round(p)}%</em></button>`}).join("")}</div>`);
-    ov.querySelectorAll(".shopList button").forEach(b=>b.onclick=()=>{const tw=list[+b.dataset.i];if(!S.towers.includes(tw))return;const t=TOWERS[tw.type],ok=Math.random()<FORGE_P[t.grade];
-      if(ok){let pool=byGrade(t.grade+1).filter(o=>ROLE[o.uid]===ROLE[t.uid]&&!!o.area===!!t.area);if(!pool.length)pool=byGrade(t.grade+1);const sl=tw.slot;removeTower(tw);addTower(sl,pick(pool).i);sfx("jackpot");log(`강화 성공! ${t.name} → LV${t.grade+2}`,"good")}
-      else{sfx("miss");log(`강화 실패… ${t.name}은(는) 그대로`,"warn")}
-      shopUsed("forge");ov.querySelector(".shopBody").innerHTML=`<div class="shopRes ${ok?"win":"lose"}">${ok?"강화 성공!":"강화 실패…"}</div>`;ov.querySelector(".later").textContent="닫기";renderPanels()});return}
-  const gem=id==="diacasino",unit=gem?"다이아":"골드";
-  const ov=shopModal(`${unit}카지노`,`<div class="shopSlot"><div class="reels">? ? ?</div><p>${unit} 100을 넣고 돌려요. 최대 ${unit} 10,000!</p><button type="button" class="spin">돌리기 (${unit} 100)</button></div>`,gem?"dia":"gold");
-  ov.querySelector(".spin").onclick=()=>{if((gem?S.gas:S.ore)<100){shopMsg(`${unit}가 부족해요`);return}if(gem)S.gas-=100;else S.ore-=100;
-    let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}const v=CASINO[k][1],sym=["💀","🪙","💰","🧈","👑","7"][k];
-    const el=ov.querySelector(".reels"),btn=ov.querySelector(".spin");btn.disabled=true;let n=0;const spin=setInterval(()=>{el.textContent=["🪙","💰","💀","👑","7","🧈"].sort(()=>Math.random()-.5).slice(0,3).join(" ");sfx("reel");if(++n>=12){clearInterval(spin);
-      el.textContent=v?`${sym} ${sym} ${sym}`:"💀 🪙 7";if(gem)S.gas+=v;else S.ore+=v;sfx(k>=4?"jackpot":v?"win":"miss");
-      ov.querySelector("p").textContent=v?(k===5?`JACKPOT! ${unit} +${v.toLocaleString()}`:`${unit} +${v.toLocaleString()}`):"꽝…";log(`${unit} 카지노: ${v?unit+" +"+v:"꽝"}`,v?"good":"");
-      shopUsed(id);ov.querySelector(".later").textContent="닫기";renderPanels()}},70)};
+    let sel=0;const pct=t=>{const p=FORGE_P[t.grade]*100;return p<1?p.toFixed(1):Math.round(p)};
+    const ov=shopModal(id,name,`<div class="fStage"><i class="anvil"></i><span class="fHero"></span></div><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
+    const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;
+    const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t);ov.querySelector(".fRate span").innerHTML=`${t.name} <b style="color:${GCOL[t.grade]}">LV${t.grade+1}→${t.grade+2}</b> · 성공 ${pct(t)}%`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
+    ov.querySelectorAll(".fChip").forEach(c=>c.onclick=()=>{if(okb.disabled)return;sel=+c.dataset.i;show()});
+    okb.onclick=()=>{const tw=list[sel];if(!S.towers.includes(tw))return;okb.disabled=true;ov.querySelectorAll(".fChip").forEach(c=>c.disabled=true);const t=TOWERS[tw.type],ok=Math.random()<FORGE_P[t.grade];
+      let n=0;const hit=()=>{fxPlay(stage,"fx_forge_hit_6",6,150,"hit");sfx("spike");if(++n<3){setTimeout(hit,330);return}
+        setTimeout(()=>{if(ok){let pool=byGrade(t.grade+1).filter(o=>ROLE[o.uid]===ROLE[t.uid]&&!!o.area===!!t.area);if(!pool.length)pool=byGrade(t.grade+1);const nt=pick(pool),sl=tw.slot;removeTower(tw);addTower(sl,nt.i);ov.querySelector(".fHero").innerHTML=heroPic(nt);fxPlay(stage,"fx_forge_success_8",8,220,"cen");sfx("jackpot");log(`강화 성공! ${t.name} → LV${t.grade+2} ${nt.name}`,"good");shopDone(ov,`강화 성공! LV${t.grade+2} ${nt.name}`,"win")}
+          else{fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`강화 실패… ${t.name}은(는) 그대로`,"warn");shopDone(ov,"강화 실패… 그대로예요","lose")}
+          shopUsed("forge");renderPanels()},250)};hit()};return}
+  const gem=id==="diacasino",unit=gem?"다이아":"골드",P=gem?"dia_":"gold_";
+  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기 ${unit} 100</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
+  const spinB=ov.querySelector(".spinB"),lev=ov.querySelector(".lever"),M=ov.querySelector(".cMach"),reels=[...ov.querySelectorAll(".cReel")],marq=ov.querySelector(".marq"),sym=k=>`url(${SUI}${P}sym_${k}.webp)`;
+  const spin=()=>{if(spinB.disabled)return;if((gem?S.gas:S.ore)<100){shopMsg(`${unit}가 부족해요`);marq.textContent=`${unit}가 부족해요`;return}if(gem)S.gas-=100;else S.ore-=100;renderPanels();
+    spinB.disabled=true;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin_down.webp)`;lev.style.backgroundImage=`url(${SUI}${P}lever_down.webp)`;setTimeout(()=>lev.style.backgroundImage=`url(${SUI}${P}lever.webp)`,260);M.classList.remove("won");
+    let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}const v=CASINO[k][1];
+    const fin=k?[k,k,k]:(()=>{const a=[1+Math.floor(Math.random()*5),6,1+Math.floor(Math.random()*5)];return a.sort(()=>Math.random()-.5)})(); // prize k=1..5 → three sym_k (sym_5 = 7 = jackpot); miss → a mix with the bomb/broken crystal
+    marq.textContent="두근두근…";reels.forEach(e=>e.classList.add("cSpin"));
+    const iv=setInterval(()=>{reels.forEach(e=>{if(e.classList.contains("cSpin"))e.style.backgroundImage=sym(1+Math.floor(Math.random()*6))});sfx("reel")},70);
+    reels.forEach((e,i)=>setTimeout(()=>{e.classList.remove("cSpin");e.style.backgroundImage=sym(fin[i]);sfx("tick");if(i===2){clearInterval(iv);
+      if(gem)S.gas+=v;else S.ore+=v;renderPanels();
+      if(k){M.classList.add("won");fxPlay(M,k===5?`${P}fx_jackpot_8`:`${P}fx_win_8`,8,k===5?300:240,"cen");sfx(k>=4?"jackpot":"win");marq.textContent=k===5?`JACKPOT! +${v.toLocaleString()}`:`${unit} +${v.toLocaleString()}`}
+      else{fxPlay(M,`${P}fx_miss_4`,4,160,"cen");sfx("miss");marq.textContent=`아쉽다! ${unit} +${v}`}
+      log(`${name}: ${unit} +${v.toLocaleString()}`,k?"good":"");shopUsed(id);
+      setTimeout(()=>{spinB.disabled=false;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin.webp)`;if(!S.shops[id]){spinB.disabled=true;spinB.querySelector("span").textContent="문이 닫혔어요";spinB.classList.add("closed")}},600)}},700+i*450))};
+  spinB.onclick=spin;lev.onclick=spin;
 }

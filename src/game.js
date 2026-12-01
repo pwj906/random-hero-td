@@ -163,7 +163,7 @@ function fresh(diff){
   SLOTS.forEach(s=>s.tower=null);
   return {diff,ore:500,gas:0,gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
     upg:{...Object.fromEntries(UPGS.map(u=>[u[0],3])),Single:0,Area:0},towers:[],mons:[],fx:[],proj:[],picks:[],
-    tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:{},freeTix:0,allIn:1,props:null};
+    tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:SHOP_TEST?{recruit:true,effect:true,forge:true,goldcasino:true,diacasino:true}:{},freeTix:0,allIn:1,props:null};
 }
 let speed=1,paused=false,running=false;
 
@@ -915,11 +915,17 @@ function render0(){
   for(const f of S.fx)if(f.x2==null&&f.k!=="ring")bb(c,f.x*K,f.y*K,()=>drawFx(c,f));else drawFx(c,f);
 }
 // the standing cave of a 3D map: monsters walk out from behind it
-function drawCave(c){const im=THEMES[themeI].cave;if(!im||!im.naturalWidth)return;const z=TS*2.9,x=TS*((THEMES[themeI].cx||1.04)-(1-PADX/2)),y=TS*((THEMES[themeI].cy||1.38)-(1-PADY/2)*TILT);bb(c,x,y,()=>c.drawImage(im,x-z*.5,y-z*.667,z,z))}
+function drawCave(c){drawStart(c)} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
+function drawStart(c){const x=PATH[0][0]*K,y=PATH[0][1]*K,r=TS*.5,t=performance.now()/1000,p=.5+.5*Math.sin(t*3);c.save();c.translate(x,y);
+  c.globalAlpha=.9;c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath(); // heart pad: monsters come out here
+  c.fillStyle="rgba(255,72,96,.82)";c.fill();c.lineWidth=TS*.07;c.strokeStyle="rgba(255,255,255,.9)";c.stroke();
+  c.lineCap="round";c.lineJoin="round";for(let i=0;i<2;i++){const ax=r*(1.05+i*.62)+p*r*.18;c.globalAlpha=.9-i*.3;c.beginPath();c.moveTo(ax,-r*.42);c.lineTo(ax+r*.4,0);c.lineTo(ax,r*.42);c.lineWidth=TS*.13;c.strokeStyle="rgba(60,30,10,.45)";c.stroke();c.lineWidth=TS*.08;c.strokeStyle="#fff";c.stroke()} // arrows along the road
+  c.restore()}
+function drawCaveOld(c){const im=THEMES[themeI].cave;if(!im||!im.naturalWidth)return;const z=TS*2.9,x=TS*((THEMES[themeI].cx||1.04)-(1-PADX/2)),y=TS*((THEMES[themeI].cy||1.38)-(1-PADY/2)*TILT);bb(c,x,y,()=>c.drawImage(im,x-z*.5,y-z*.667,z,z))}
 function drawMon(c,m,time){bb(c,m.x*K,m.y*K,()=>drawMon1(c,m,time))}
 function drawMon1(c,m,time){
   if(TILT<1){const r=monR(m)*K*1.5*(m.def.boss?1.5:1);c.fillStyle="rgba(20,20,10,.26)";c.beginPath();c.ellipse(m.x*K,m.y*K+r*.35,r*.95,r*.5,0,0,7);c.fill()}
-  const fade=Math.min(1,(PATHLEN-m.d)/56);if(fade<1){c.save();c.globalAlpha=Math.max(0,fade);drawMon0(c,m,time);c.restore();return}drawMon0(c,m,time)}
+  const fade=Math.min(1,(PATHLEN-m.d)/56,.15+m.d/36);if(fade<1){c.save();c.globalAlpha=Math.max(0,fade);drawMon0(c,m,time);c.restore();return}drawMon0(c,m,time)}
 // monsters always stand upright like the heroes: they only face left or right, and keep the last side while walking up or down
 function monFace(m){const x=Math.cos(m.a);if(Math.abs(x)>.5)m.fx=x<0?-1:1;return m.fx||1}
 function drawMon0(c,m,time){

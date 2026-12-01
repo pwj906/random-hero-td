@@ -352,6 +352,67 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .shopSlot .spin:disabled{opacity:.5}
 .shopRes{font-size:26px;font-weight:900;padding:18px 0}.shopRes.win{color:#ffd34f}.shopRes.lose{color:#aab}
 </style>
+<style>
+/* shop windows (art: ui/shops/ui) */
+.sPanel{position:relative;width:min(92vw,400px);aspect-ratio:1024/1280;background:url(ui/shops/ui/panel_shop.webp) center/100% 100% no-repeat;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+.sRib{position:absolute;left:50%;top:5%;width:68%;aspect-ratio:720/160;transform:translateX(-50%);background:center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-top:2%}
+.sRib span{font:900 clamp(15px,4.6vw,20px)/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:4px #13204a;paint-order:stroke fill;letter-spacing:.5px}
+.sX{position:absolute;right:1.5%;top:5.5%;width:12%;aspect-ratio:1;border:0;padding:0;background:url(ui/shops/ui/btn_close.webp) center/contain no-repeat;cursor:pointer}
+.sBody{position:absolute;left:7%;right:7%;top:19%;bottom:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.sBtns{position:absolute;left:3%;right:3%;bottom:2.8%;display:flex;gap:4%}
+.sBtns.one{justify-content:center}.sBtns.one .sBtn{flex:0 0 48%}
+.sBtn{flex:1;aspect-ratio:480/140;border:0;padding:0 0 1%;background:url(ui/shops/ui/btn_ok.webp) center/100% 100% no-repeat;font:900 clamp(14px,4.2vw,18px)/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3.5px #0d2350;paint-order:stroke fill;cursor:pointer}
+.sBtn.later{background-image:url(ui/shops/ui/btn_later.webp);-webkit-text-stroke-color:#3c4560}
+.sBtn.ok:active{background-image:url(ui/shops/ui/btn_ok_down.webp)}
+.sBtn:disabled{filter:grayscale(.8) brightness(.8);cursor:default}
+.sHint{margin:0;font-size:13px;color:#cfd8ff}
+.sRes{min-height:22px;font:900 18px/1.2 system-ui,sans-serif}.sRes.win{color:#ffd34f}.sRes.lose{color:#aab3c8}
+.sfx{position:absolute;background-repeat:no-repeat;background-position:0 0;pointer-events:none;z-index:5}
+.sfx.cen{left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
+.sfx.hit{left:50%;top:52%;transform:translate(-50%,-50%)}
+@keyframes sfxRun{from{background-position:0 0}to{background-position:100% 0}}
+/* recruit */
+.rCards{display:flex;gap:3%;width:100%;justify-content:center}
+.rCard{position:relative;flex:0 0 31%;aspect-ratio:300/420;border:0;padding:0;background:none;cursor:pointer;perspective:600px}
+.rCard i.back,.rCard i.front{position:absolute;inset:0;background:center/100% 100% no-repeat;backface-visibility:hidden;transition:transform .45s;font-style:normal}
+.rCard i.back{background-image:url(ui/shops/ui/card_back.webp)}
+.rCard i.front{background-image:url(ui/shops/ui/card_recruit.webp);transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center}
+.rCard.flip i.back{transform:rotateY(-180deg)}.rCard.flip i.front{transform:rotateY(0)}
+.rCard .pic{width:62%;aspect-ratio:1;height:auto;margin-top:16%}
+.rCard b{margin-top:10%;font:900 12px/1 system-ui,sans-serif;-webkit-text-stroke:2.5px #10162e;paint-order:stroke fill}
+.rCard span{font:800 11px/1.15 system-ui,sans-serif;color:#fff;margin-top:3px;padding:0 6%}
+.rCard small{font:700 9.5px/1 system-ui,sans-serif;color:#aab6e6;margin-top:2px}
+.rCard.rare.flip i.front::after{content:"";position:absolute;inset:0;background:url(ui/shops/ui/card_recruit_glow.webp) center/100% 100% no-repeat;animation:shopGlow 1.2s ease-in-out infinite}
+.rCard.sel{transform:translateY(-6px) scale(1.05);filter:drop-shadow(0 0 8px #7cf3ff)}
+/* forge */
+.fStage{position:relative;width:60%;aspect-ratio:1;margin-top:-4%}
+.fStage .anvil{position:absolute;inset:0;background:url(ui/shops/ui/forge_anvil.webp) center/100% 100% no-repeat}
+.fStage .fHero{position:absolute;left:50%;top:9%;width:52%;aspect-ratio:1;transform:translateX(-50%)}
+.fStage .fHero .pic{width:100%;height:100%}
+.fRate{width:92%;aspect-ratio:600/120;background:url(ui/shops/ui/forge_rate.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;margin-top:-10%}
+.fRate span{font:800 12.5px/1.1 system-ui,sans-serif;color:#fff}
+.fList{display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:2px}
+.fChip{flex:none;display:flex;flex-direction:column;align-items:center;background:#22305f;border:2px solid #3d4e8f;border-radius:10px;padding:2px 3px;cursor:pointer}
+.fChip .pic{width:30px;height:30px}.fChip b{font:900 9.5px/1 system-ui,sans-serif}
+.fChip.sel{border-color:#ffd34f;box-shadow:0 0 8px #ffd34f}
+/* casino */
+.sPanel.casino{background:none;aspect-ratio:auto;padding-top:14%}
+.sPanel.casino .sRib{top:0;width:72%}.sPanel.casino .sX{top:1%}
+.sPanel.casino .sBody{position:relative;inset:auto;display:block}
+.cMach{position:relative;width:100%;aspect-ratio:1;background:center/100% 100% no-repeat}
+.cMach .sGlow{position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0}
+.cMach.won .sGlow{animation:shopGlow .5s ease-in-out infinite}
+.cMach .cReel{position:absolute;top:36%;width:17%;aspect-ratio:1;background:center/contain no-repeat;transform:translateX(-50%)}
+.cMach .cReel.r0{left:25.2%;margin-top:3%}.cMach .cReel.r1{left:49.9%;margin-top:3%}.cMach .cReel.r2{left:74.5%;margin-top:3%}
+.cMach .cReel.cSpin{filter:blur(1.5px) brightness(1.15);animation:reelJig .1s linear infinite}
+@keyframes reelJig{0%{transform:translate(-50%,-4px)}50%{transform:translate(-50%,4px)}100%{transform:translate(-50%,-4px)}}
+.cMach .marq{position:absolute;left:50%;top:20%;width:56%;transform:translate(-50%,-50%);font:900 clamp(13px,4vw,17px)/1.1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #3a0d0d;paint-order:stroke fill;white-space:nowrap}
+.casino.dia .cMach .marq{-webkit-text-stroke-color:#0a1a40}
+.cMach .spinB{position:absolute;left:28%;top:84%;width:44%;aspect-ratio:480/160;transform:translateY(-50%);border:0;padding:0 0 0 12%;background:center/100% 100% no-repeat;cursor:pointer;font:900 clamp(11px,3.2vw,14px)/1 system-ui,sans-serif;white-space:nowrap;color:#fff;-webkit-text-stroke:3px #5a2a00;paint-order:stroke fill}
+.casino.dia .cMach .spinB{-webkit-text-stroke-color:#063a4a}
+.cMach .spinB:disabled{cursor:default}.cMach .spinB.closed{filter:grayscale(.9)}
+.cMach .lever{position:absolute;left:91%;top:40%;width:12%;aspect-ratio:256/512;background:center/100% 100% no-repeat;cursor:pointer}
+</style>
 <style>.bubble .hint2{margin:-6px 0 8px;font-size:11.5px;color:#7a86b0}</style>
 <style>.skip{margin-left:6px;padding:3px 10px;border-radius:999px;border:0;background:var(--ore);color:#43310D;font:700 12px var(--body);box-shadow:0 2px 0 #BB8424;vertical-align:middle}.skip:active{transform:translateY(2px);box-shadow:none}</style>
 <style>/* casual toy garden art v3 */
@@ -758,7 +819,7 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
  .res.life.danger b{color:#ff8a8a}
 }</style>
 <style>@media (max-width:700px){ /* 12-01: pause·speed·sound up in the resource bar, smaller start button, shops above the board */
- .hud .speed.ctl{position:static;display:flex;gap:4px;margin-left:4px}
+ .hud .speed.ctl{position:static;display:flex;gap:4px;margin-left:auto;margin-right:6px}
  .hud .speed.ctl button,.hud .speed.ctl #spX,.hud .speed.ctl .sndBtn,.hud .speed.ctl #spP{width:32px;height:30px;padding:0 0 3px}
  .hud .speed.ctl #spX{font-size:13px;-webkit-text-stroke:3px #0d2350}
  .hud .speed.ctl #spP::before,.hud .speed.ctl .sndBtn::before{width:16px;height:16px}
