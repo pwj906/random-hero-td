@@ -295,7 +295,7 @@ const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[
 const heroPic=(t,zoom)=>POSE[t.uid]?`<span class="pic${zoom?" zoom":""}" style="background-image:url(sprites/${POSE[t.uid].dir}/pose.webp)"></span>`:""; // zoom: crop the idle frame to the body so it reads big in a small card
 function freeSlot(t){return bestSlot(t)}
 function shopMsg(m){log(m,"warn")}
-function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){if(id==="effect"){shopModal("effect","내 아이템",`<div class="myItems">${augDetail()}</div><p class="sHint">상점이 열리면 새 아이템을 고를 수 있어요</p>`,{noBtns:false}).querySelector(".later").textContent="닫기";return}shopMsg("아직 닫혀 있어요. 웨이브가 끝날 때 열릴 수 있어요");return} // closed item shop: show the items picked so far (the codex is gone)
+function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm=`상점이 열려야 이용 가능해요! 라운드 끝날때마다 ${Math.round(SHOPS.find(s=>s.id===id).p*100)}% 확률로 열려요`;if(id==="effect"){shopModal("effect","내 아이템",`<div class="myItems">${augDetail()}</div><p class="sHint">${cm}</p>`,{noBtns:false}).querySelector(".later").textContent="닫기";return}shopMsg(cm);return} // closed item shop: show the items picked so far (the codex is gone)
   const name=SHOPS.find(s=>s.id===id).name;
   if(id==="recruit"){const card=()=>{let r=Math.random()*100,g=0;while(g<6&&r>=RECRUIT_W[g]){r-=RECRUIT_W[g];g++}const pool=byGrade(g);return pick(pool.length?pool:byGrade(0))};
     const deal=()=>{const out=[];for(let n=0;out.length<3&&n<60;n++){const c=card();if(!out.includes(c))out.push(c)}while(out.length<3)out.push(card());return out}; // no two of the same hero
