@@ -12,7 +12,7 @@ document.querySelectorAll(".homeModal [data-close]").forEach(b=>b.onclick=()=>{c
 document.querySelectorAll(".homeModal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.querySelector("[data-close]").click()}));
 function showResult(){
   const wave=S.wi+1,prev=bestWave(),isNew=wave>prev;if(isNew)try{localStorage.setItem("rhd_best",wave)}catch(e){}
-  $("resBanner").src=`ui/result/banner_${isNew?"newrecord":"record"}.png`;$("resBanner").alt=isNew?"신기록!":"기록";
+  $("resBanner").src=`ui/result/banner_${isNew?"newrecord":"record"}.png`;$("resBanner").alt=isNew?"신기록!":"기록";$("resBT").textContent=isNew?"신기록!":"결과";
   $("resWave").textContent=wave;$("resBest").textContent=`최고 기록 ${Math.max(prev,wave)} 웨이브`;
   $("resAugs").innerHTML=S.aug.length?S.aug.map(id=>`<img alt="${AUG[id].name}" title="${AUG[id].name}" src="ui/aug/icons/${id}.png">`).join(""):`<small>고른 아이템 없음</small>`;
   const top=[...S.towers].sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade||(b.conc||0)-(a.conc||0))[0];

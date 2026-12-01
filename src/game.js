@@ -425,7 +425,7 @@ function merge(tw,quiet,noSel){
     const slot=tw.slot;if(!(has("recycle")&&Math.random()<.1))removeTower(partner);else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
     let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall=0}else if(has("double_up")&&t.grade+2<=LEGEND&&Math.random()<.06){g=t.grade+2;log("겹경사! 두 레벨 위","good")}
     let pool=byGrade(g);if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
-    const nt=addTower(slot,pick(pool).i);settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()};
+    const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   if(!quiet&&has("choose_line")&&t.grade<LEGEND&&!(S.godCall&&t.grade>=3)&&!window.AUG_AUTO)askLine(done);else done(null);
 }
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<LEGEND)(by[tw.type]=by[tw.type]||[]).push(tw)}
