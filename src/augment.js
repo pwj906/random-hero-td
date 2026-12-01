@@ -153,7 +153,7 @@ function augTake(id){
 }
 function ensureAugDom(){
   if($("augOv"))return;const ov=document.createElement("div");ov.id="augOv";ov.className="augOv";ov.hidden=true;
-  ov.innerHTML=`<img class="augBanner" alt="증강 선택" src="ui/aug/banner_augment.png"><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}</b></div>`).join("")}</div><p class="augOdds">브론즈 45% · 실버 27% · 골드 18% · 다이아 9%</p><div class="augCards" id="augCards"></div><button type="button" class="augReroll" id="augReroll" aria-label="다시 뽑기, 다이아 500"><img alt="" src="ui/aug/btn_reroll.png"></button><p class="augHint">하나를 골라요</p>`;
+  ov.innerHTML=`<div class="augBanner2"><span>아이템상점</span></div><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}</b></div>`).join("")}</div><p class="augOdds">브론즈 45% · 실버 27% · 골드 18% · 다이아 9%</p><div class="augCards" id="augCards"></div><button type="button" class="augReroll2" id="augReroll" aria-label="다시 뽑기, 다이아 500">다시 뽑기 <img alt="" src="ui/nav/ic_gem.webp">500</button><p class="augHint">하나를 골라요</p>`;
   document.querySelector(".stage").appendChild(ov);
   $("augReroll").onclick=()=>{const o=S.augOffer;if(!o||o.rerolled||S.gas<500)return;S.gas-=500;o.rerolled=true;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true)};
 }
@@ -175,7 +175,7 @@ function augSpin(o,done){
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
   if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
-  $("augCards").innerHTML=o.ch.map(cardHTML).join("");{const t=$("augTier"),tr=o.tier!=null?o.tier:(o.ch[0]&&o.ch[0].tier)||0;t.textContent=AUG_TNAME[tr]+" 증강";t.className="augTier t"+tr}
+  $("augCards").innerHTML=o.ch.map(cardHTML).join("");{const t=$("augTier"),tr=o.tier!=null?o.tier:(o.ch[0]&&o.ch[0].tier)||0;t.textContent=AUG_TNAME[tr]+" 아이템";t.className="augTier t"+tr}
   const rr=$("augReroll");rr.disabled=o.rerolled||S.gas<500;
   sfx("flip");$("augOv").hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$("augCards").classList.add("in")));
   if(again)$("augCards").classList.remove("in"),setTimeout(()=>$("augCards").classList.add("in"),30);
