@@ -28,7 +28,7 @@ const SELL=[50,100,200,400,800,1600,0,0];
 // upgrades: one line per role (사격·저격·범위·근접·마법), five characters each
 const UPG_ICON={Single:"one",Shot:"mid",Sniper:"far",Area:"many",Melee:"near",Magic:"magic"};
 const UPG_DESC={Shot:"공격력 올리기",Sniper:"공격력 올리기",Area:"공격력 올리기",Melee:"공격력 올리기",Magic:"공격력 + 특수효과(버프·저주·둔화) 5%씩"};
-const UPG_COL={Single:"#12A594",Shot:"#3D8BFF",Sniper:"#8B5CF6",Area:"#FF8A1E",Melee:"#FF5A5F",Magic:"#2BC48A"};
+const UPG_COL={Single:"#12A594",Shot:"#3D8BFF",Sniper:"#1FA855",Area:"#FF8A1E",Melee:"#FF5A5F",Magic:"#2BC48A"};
 const UPGS=[["Melee","근거리"],["Shot","중거리"],["Sniper","원거리"]];
 // second kind of upgrade, by attack type. each covers ~15 of the 30 characters (1.5x a line), so a level is weaker
 const UPGS_T=[["Single","지정"],["Area","범위"]];const UPG_LINE_K=.10,UPG_TYPE_K=.07;
@@ -93,7 +93,13 @@ TOWERS.forEach(t=>{t.off=!ROLE[t.uid]||!ROSTER.has(t.uid);
   if(t.uid===76)t.splash=[10,25,40];   // missiles
   if(t.uid===100)t.splash=[15,35,55]});// giant cannon
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const NEW_NAME={204:"검도 꼬마",61:"무술 소년",211:"독침 전갈",213:"늑대인간",104:"태엽 권투사",54:"번개 검객",51:"악마왕",305:"묵새김 이현"}; // redrawn characters
+const NEW_NAME={ /* 12-01: hero names, not descriptions */
+  204:"타오",61:"무진",211:"스콜라",213:"펜리크",104:"코그",54:"볼트렌",51:"바엘",305:"이현", /* 근거리 지정 */
+  401:"짚새",402:"두만",403:"하콘",404:"모스록",405:"유키바",406:"카게로",407:"그란트",408:"베르칸", /* 근거리 범위 */
+  421:"토토",422:"니코",423:"레드",424:"사요",425:"강무",426:"엘린",427:"카르타",428:"현오", /* 중거리 지정 */
+  411:"피피",412:"붐보",413:"지크",414:"버크",415:"루미",416:"이그나",417:"아케",418:"우르젬", /* 중거리 범위 */
+  441:"나루",442:"케스트",443:"브론",444:"시린",445:"카엘",446:"에코라",447:"손",448:"메리디안", /* 원거리 지정 */
+  431:"포포",432:"비츠",433:"브루노",434:"프로스카",435:"렉스",436:"아르콘",437:"모르비스",438:"세레스"}; /* 원거리 범위 */ // redrawn characters
 TOWERS.forEach((t,i)=>{t.i=i;t.head=HEAD[t.name]||"rifle";t.hue=(i*47+20)%360;t.name=NEW_NAME[t.uid]||(t.uid===79?"화염 군주":t.uid===44?"철갑탄 명사수":RENAME[t.uid]||t.name).replace("대검타워","대검 타워");t.short=t.name.replace(" 타워","").replace("타워","")});
 // ---------- range in whole cells (square, like the board) ----------
 // a character hits monsters inside the (2N+1)x(2N+1) cell square around it.
@@ -164,7 +170,7 @@ const UID=uid=>TOWERS.findIndex(t=>t.uid===uid);
 let S;
 function fresh(diff){
   SLOTS.forEach(s=>s.tower=null);
-  return {diff,ore:500,gas:0,gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
+  return {diff,ore:300,gas:0,gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
     upg:{...Object.fromEntries(UPGS.map(u=>[u[0],3])),Single:0,Area:0},towers:[],mons:[],fx:[],proj:[],picks:[],
     tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:SHOP_TEST?{recruit:true,effect:true,forge:true,goldcasino:true,diacasino:true}:{},freeTix:0,allIn:1,props:null};
 }
@@ -462,19 +468,23 @@ function lottoOddsHTML(){const pool=lottoPool(false).sort((a,b)=>ODDS_ORDER.inde
 function rollLotto(){
   const pool=lottoPool(false);const tot=pool.reduce((a,o)=>a+o.w,0);
   let r=Math.random()*tot;for(const o of pool){if((r-=o.w)<0)return o}return pool[0]}
+/* 12-01 lottery: 50 gold a ticket, worth 50 gold on average but anything from 0 to 1,000 (any whole number).
+   5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
+   30% of the prizes come as diamonds at the board's own gold↔diamond rate (econRate). */
+const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3;
+function lotDraw(){if(Math.random()<LOT_MISS)return 0;const[a,b]=Math.random()<LOT_TAIL?[120,1000]:[5,120];return Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a)))}
+function lotTop(v){if(v<=0)return 100;const h=1-LOT_MISS;return 100*h*(v<120?(1-LOT_TAIL)*Math.log(120/v)/Math.log(24)+LOT_TAIL:LOT_TAIL*Math.log(1000/v)/Math.log(1000/120))} // chance (%) of this much or more
+/* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),
+   1 diamond → the best upgrade's share of team damage per diamond (dearer and smaller as levels go up). measured 12-01: wave 5 ≈4, 10 ≈8, 20 ≈16, 30 ≈21, 40 ≈27 */
+function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(const tw of S.towers){const t=TOWERS[tw.type],b=DPS_BASE[t.grade]*upgMul(t);D+=b;G+=100*Math.pow(2,t.grade);for(const k of[t.upg,typeKey(t)])A[k]=(A[k]||0)+b}
+  let best=0;for(const k of Object.keys(A)){if(!liveKey(k))continue;const st=upgStep(k),lv=isType(k)?S.upg[k]:S.upg[k]-3,g=A[k]/D*(st/(1+st*lv))/upgCostOf(k);if(g>best)best=g}
+  return Math.max(2,Math.min(60,best*G))}
 function lotto(){
   if(lottoBusy)return;
   if(S.freeTix>0)S.freeTix--;
-  else{if(S.ore<100){log("골드가 부족해요 (복권 100)","warn");return}S.ore-=100}const o=rollLotto(),oTot=lottoPool(false).reduce((a,x)=>a+x.w,0);S.missRun=o.k==="miss"?(S.missRun||0)+1:0;
-  // decide the concrete prize now so the reels can show it
-  const pr={k:o.k,pct:o.w/oTot*100}; // shown with the prize: "what were the odds"
-  if(o.k==="gold")pr.gold=o.v;
-  else if(o.k==="gem")pr.gem=[60,80,100,120,160][Math.floor(Math.random()*5)];
-  else if(o.k==="big"){if(Math.random()<.5)pr.gold=400;else pr.gem=300}
-  else if(o.k==="char")pr.type=pick(byGrade(Math.random()<.7?0:1)).i;
-  else if(o.k==="elite")pr.type=pick(byGrade(2)).i;
-  else if(o.k==="hero")pr.type=pick(byGrade(3)).i;
-  else if(o.k==="legend"||o.k==="miracle")pr.type=pick(byGrade(4)).i;
+  else{if(S.ore<LOT_COST){log(`골드가 부족해요 (복권 ${LOT_COST})`,"warn");return}S.ore-=LOT_COST}
+  const v=lotDraw(),pr={k:"miss",pct:lotTop(v)};
+  if(v>0){if(Math.random()<LOT_GEM){pr.gem=Math.max(1,Math.round(v/econRate()));pr.k="gem"}else{pr.gold=v;pr.k="gold"}if(v>=300)pr.big=true}
   if(window.FAST_LOTTO){givePrize(pr);return}
   lottoShow(pr);
 }
@@ -492,7 +502,7 @@ function givePrize(pr){
   if(pr.k==="miracle"){for(const m of S.mons)if(!m.dead&&m.kind!=="mission"){if(m.def.boss){m.hp*=.5;continue}m.sh=0;m.hp=0;kill(m)}S.gas+=500} // bosses only lose half
   if(pr.type!=null)placePrize(pr.type);
   const t=pr.type!=null?TOWERS[pr.type]:null;
-  const msg={miss:"꽝!",gold:`골드 +${pr.gold}`,gem:`보석 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,
+  const msg={miss:"꽝!",gold:`${pr.big?"대박! ":""}골드 +${pr.gold}`,gem:`${pr.big?"대박! ":""}다이아 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,
     char:t&&`캐릭터 당첨! ${t.name}`,elite:t&&`초대박! LV3 ${t.name}`,hero:t&&`초대박! LV4 ${t.name}`,legend:t&&`기적! LV5 ${t.name}`,miracle:t&&`신의 기적! 적 전멸 + LV5 ${t.name} + 보석 500`}[pr.k];
   log(msg,pr.k==="miss"?"warn":"good");
   if(["legend","miracle","hero"].includes(pr.k))banner(pr.k==="miracle"?"신의 기적!":pr.k==="legend"?"기적!":"초대박!",pr.k==="hero"?GCOL[3]:GCOL[4]);
@@ -514,12 +524,12 @@ function randSym(){const k=REEL_KINDS[Math.floor(Math.random()*REEL_KINDS.length
 let lottoHide=0;
 function lottoShow(pr){
   let box=$("slotM");if(!box){box=document.createElement("div");box.id="slotM";box.className="slotm";document.body.appendChild(box)}
-  const rare=["elite","hero","legend","miracle","big"].includes(pr.k),t=pr.type!=null?TOWERS[pr.type]:null;
+  const rare=pr.big||["elite","hero","legend","miracle","big"].includes(pr.k),t=pr.type!=null?TOWERS[pr.type]:null;
   const face=pr.k==="miss"?null:symHTML(pr.k==="elite"?"char":pr.k,pr.type);
   const faces=face?[face,face,face]:[symHTML("gem"),symHTML("miss"),symHTML("gold")];
   box.innerHTML=`<div class="res"></div>${faces.map(f=>`<div class="reel hit">${f}</div>`).join("")}`;
-  const txt={miss:"꽝",gold:`골드 +${pr.gold}`,gem:`보석 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:t&&`신의 기적! ${t.name}`}[pr.k];
-  box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}% 확률`:"");box.className="slotm show "+(pr.k==="miss"?"lose":rare?"jackpot":"win");
+  const txt={miss:"꽝",gold:`${pr.big?"대박! ":""}골드 +${pr.gold}`,gem:`${pr.big?"대박! ":""}다이아 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:t&&`신의 기적! ${t.name}`}[pr.k];
+  box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:"");box.className="slotm show "+(pr.k==="miss"?"lose":rare?"jackpot":"win");
   sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
   if(pr.k==="legend"||pr.k==="miracle"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
   if(S)givePrize(pr);
@@ -542,7 +552,7 @@ function slotSpin(pr){
   setTimeout(()=>{clearInterval(iv);box.classList.remove("tension");
     const t=pr.type!=null?TOWERS[pr.type]:null;
     const txt={miss:box.dataset.tease?"아깝다! 꽝":"꽝",gold:`골드 +${pr.gold}`,gem:`보석 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:"신의 기적! 적 전멸"}[pr.k];
-    box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}% 확률`:"");box.classList.add(pr.k==="miss"?"lose":rare?"jackpot":"win");sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
+    box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:"");box.classList.add(pr.k==="miss"?"lose":rare?"jackpot":"win");sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
     if(pr.k==="legend"||pr.k==="miracle"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
     if(S)givePrize(pr);
     setTimeout(()=>{box.className="slotm";lottoBusy=false;if(S)hud()},rare?1500:650);
@@ -619,15 +629,18 @@ const POSE={
 {const F={204:1.1,61:1.12,211:1.042,213:1.0,104:0.94,54:0.967,51:0.915,305:0.907,401:1.105,402:1.005,403:1.05,404:0.993,405:0.98,406:0.993,407:0.925,408:1.011};for(const u in F)if(POSE[u])POSE[u].k=+(POSE[u].k*F[u]).toFixed(3)} // even out body sizes across melee heroes
 const POSE_FOOT=.3; // feet below the cell centre, in R
 // tags under each character: left = distance (sword 근거리, pistol 중거리, scope 원거리) + LV text, right = 지정 (one person) / 범위 (a group)
-const BADGE_COL={Melee:"#ee8488",Shot:"#78acf0",Sniper:"#a890ea",Single:"#5dbcab",Area:"#f2a75c"}; // softer than UPG_COL
+const BADGE_COL={Melee:"#ee8488",Shot:"#78acf0",Sniper:"#5cc985",Single:"#5dbcab",Area:"#f2a75c"}; // softer than UPG_COL
+const LINE_IMG={};for(const a of["near","mid","far"])for(const b of["one","many"]){const im=new Image();im.src=`ui/icons/line_${a}_${b}.webp`;LINE_IMG[a+"_"+b]=im} // 12-01: one mark = distance (red sword / blue gun / green scope) + single (round) or area (burst)
+const lineMark=t=>LINE_IMG[({Melee:"near",Shot:"mid",Sniper:"far"})[t.upg]+"_"+(t.area?"many":"one")];
+function mark(c,t,x,y,r){const im=lineMark(t);if(im&&im.naturalWidth){c.drawImage(im,x-r,y-r,r*2,r*2);return true}return false}
 function badge(c,key,x,y,r){const im=UPG_IMG[key];c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=BADGE_COL[key];c.fill();c.lineWidth=r*.2;c.strokeStyle="rgba(27,36,80,.75)";c.stroke();if(im&&im.naturalWidth)c.drawImage(im,x-r*.68,y-r*.68,r*1.36,r*1.36)}
 function lvText(c,tw){if(tdrag&&tdrag.active&&tdrag.tw===tw)return;const t=TOWERS[tw.type],r=TS*.17,y=tw.y*K+TS*(POSE[t.uid]?.47:.5),f=TS*.24,F=TS*.36,fam='"IBM Plex Sans KR",system-ui,sans-serif',n=String(t.grade+1);
   // order: LV + level number (big) · distance badge · single/area badge, centred under the hero
-  c.font=`700 ${f}px ${fam}`;const w1=c.measureText("LV").width;c.font=`700 ${F}px ${fam}`;const w2=c.measureText(n).width,g=TS*.05,W=w1+w2+g*3+r*4;let x=tw.x*K-W/2;
+  c.font=`700 ${f}px ${fam}`;const w1=c.measureText("LV").width;c.font=`700 ${F}px ${fam}`;const w2=c.measureText(n).width,g=TS*.05,M=r*1.6,W=w1+w2+g*2+M*2;let x=tw.x*K-W/2;
   c.textAlign="left";c.textBaseline="alphabetic";c.lineJoin="round";c.strokeStyle="rgba(27,36,80,.9)";c.fillStyle="#fff";const bl=y+F*.36;
   c.font=`700 ${f}px ${fam}`;c.lineWidth=f*.28;c.strokeText("LV",x,bl);c.fillText("LV",x,bl);x+=w1+TS*.01;
-  c.font=`700 ${F}px ${fam}`;c.lineWidth=F*.24;c.strokeText(n,x,bl);c.fillStyle="#ffd34f";c.fillText(n,x,bl);x+=w2+g*2+r;
-  badge(c,t.upg,x,y,r);x+=r*2+g;badge(c,typeKey(t),x,y,r)}
+  c.font=`700 ${F}px ${fam}`;c.lineWidth=F*.24;c.strokeText(n,x,bl);c.fillStyle="#ffd34f";c.fillText(n,x,bl);x+=w2+g*2+M;
+  if(!mark(c,t,x,y,M)){badge(c,t.upg,x-M+r,y,r);badge(c,typeKey(t),x+M-r+g,y,r)}}
 // world position of the weapon tip in the fire frame: every hit effect starts here
 function tipOf(tw,t){const P=POSE[t.uid],R0=TS*1.38/K,dd=tw.dg&&P.diag,u=R0*P.k/256*(dd&&P.dsz?P.dsz[tw.dg]||1:1),mz=dd?(P.doff&&P.doff[tw.dg]?[P.diag[tw.dg][0]+P.doff[tw.dg][0],P.diag[tw.dg][1]+P.doff[tw.dg][1]]:P.diag[tw.dg]):(P.foff?[P.mz[0]+P.foff[2][0],P.mz[1]+P.foff[2][1]]:P.mz);return[tw.x+faceOf(tw,tw.ang)*((mz[0]-128)*u+R0*(P.dx||0)),tw.y+(R0*(POSE_FOOT+(P.dy||0))+(mz[1]-232)*u)/TILT]}
 const faceOf=(tw,ang)=>{const x=Math.cos(ang);if(!tw)return x<-.05?-1:1;const m=tw.atk!=null&&tw.pend&&!tw.pend.dead?tw.pend:tw.target;if(m&&!m.dead&&Math.abs(m.x-tw.x)>6){tw.face=m.x<tw.x?-1:1;return tw.face}if((!m||m.dead)&&tw.atk==null&&!(tw.rec>0)){tw.face=-1;return -1}if(!tw.face)tw.face=tw.x<=96?-1:tw.x>=COLS*WT-96?1:x<0?-1:1;return tw.face}; // face the monster being hit (not the slowly turning aim), so a swing never lands on the hero next door; with nothing to hit, every hero waits facing left
@@ -789,7 +802,7 @@ const HEADS={
  crown(c,g,a){P(c,[[-.45,.35],[-.5,-.4],[-.2,-.1],[0,-.5],[.2,-.1],[.5,-.4],[.45,.35]],a,g,.05);for(const s of[-.25,.25])P(c,[[.3,s-.06],[.95,s*.6],[.3,s+.06]],LIGHT)},
 };
 const ICON={},ICON0={}; // ICON0: without badges, for tiny lists
-function makeIcons(){for(const t of TOWERS){const cv=document.createElement("canvas");cv.width=cv.height=96;const c=cv.getContext("2d");POSE[t.uid]?drawTower(c,t,48,66,38,-Math.PI/4,10,0):drawTower(c,t,48,46,42,-Math.PI/4,10,0);ICON0[t.i]=cv.toDataURL();badge(c,t.upg,13,84,10.5);badge(c,typeKey(t),83,84,10.5);ICON[t.i]=cv.toDataURL()}}
+function makeIcons(){for(const t of TOWERS){const cv=document.createElement("canvas");cv.width=cv.height=96;const c=cv.getContext("2d");POSE[t.uid]?drawTower(c,t,48,66,38,-Math.PI/4,10,0):drawTower(c,t,48,46,42,-Math.PI/4,10,0);ICON0[t.i]=cv.toDataURL();if(!mark(c,t,16,80,15)){badge(c,t.upg,13,84,10.5);badge(c,typeKey(t),83,84,10.5)}ICON[t.i]=cv.toDataURL()}}
 
 // ---------- rendering ----------
 const cv=$("cv"),ctx=cv.getContext("2d");
@@ -1079,7 +1092,7 @@ function renderPanels(){
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
   $("pMis").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mission(+b.dataset.m));
-  {const fr=S.freeTix>0,dis=(!fr&&S.ore<100)||lottoBusy;$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=fr?`무료 ${S.freeTix}장`:"골드 100";$("lottoBtn").querySelector("span").textContent=lb;$("navLotto").querySelector("small").textContent=fr?`${S.freeTix}장 남음`:lb;$("navFree").hidden=!fr;const sd=S.ore<100||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?"골드 100":"빈 칸 없음"}
+  {const fr=S.freeTix>0,dis=(!fr&&S.ore<LOT_COST)||lottoBusy;$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=fr?`무료 ${S.freeTix}장`:`골드 ${LOT_COST}`;$("lottoBtn").querySelector("span").textContent=lb;$("navLotto").querySelector("small").textContent=fr?`${S.freeTix}장 남음`:lb;$("navFree").hidden=!fr;const sd=S.ore<100||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?"골드 100":"빈 칸 없음"}
   {const n=mergeablePairs();$("mergeAll").disabled=!n||!running;$("mergeAllN").textContent=n;$("navMerge").disabled=!n||!running;$("navMergeN").textContent=n;$("navMergeN").hidden=!n}
   if(rail.dataset.view==="sel"&&!S.sel&&viewType==null)closeSheet();
   {const el=$("lottoOdds");if(el)el.innerHTML=lottoOddsHTML()}

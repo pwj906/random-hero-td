@@ -65,3 +65,6 @@ $("tipReset").onclick=()=>{tipSeen={};try{localStorage.removeItem("rhd_tips")}ca
 (function(){if(typeof BUILD==="undefined"||!/github\.io$/.test(location.hostname))return;
   fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();
     if(v&&v!==BUILD&&!location.search.includes("v="+v))location.replace(location.pathname+"?v="+v)}).catch(()=>{})})();
+
+// 12-01: pressing things should never start a drag, a text selection or the long-press menu
+for(const ev of["dragstart","selectstart","contextmenu"])document.addEventListener(ev,e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
