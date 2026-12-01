@@ -32,7 +32,7 @@ const UPG_COL={Single:"#12A594",Shot:"#3D8BFF",Sniper:"#1FA855",Area:"#FF8A1E",M
 const UPGS=[["Melee","근거리"],["Shot","중거리"],["Sniper","원거리"]];
 // second kind of upgrade, by attack type. each covers ~15 of the 30 characters (1.5x a line), so a level is weaker
 const UPGS_T=[["Single","지정"],["Area","범위"]];const UPG_LINE_K=.10,UPG_TYPE_K=.07;
-const UPG_K=1.5;const upgCost=lv=>Math.round(UPG_K*(7+lv));
+const UPG_K=15 /* 12-01: diamonds ×10 (income and prices), so 1 diamond ≈ 1.3 gold instead of 13 */;const upgCost=lv=>Math.round(UPG_K*(7+lv));
 // monster size no longer changes damage (the StarCraft concussive/explosive table was too hard to read)
 const MULT={Normal:[1,1,1,1],Ignore_Armor:[1,1,1,1],Concussive:[1,1,1,1],Explosive:[1,1,1,1],Independent:[1,1,1,1]};
 const MISSION_CD=7600; // 3800 trigger cycles
@@ -242,8 +242,8 @@ function endWave(){
   if(i===9){ore=450;cd=70}else if(i>=10&&i<=18)cd=40;else if(i===19){ore=450;cd=80}else if(i>=20&&i<=28)cd=45;else if(i===29)cd=100;else if(i>=30)cd=50;if(i>=40)cd=(i+1)%10===9?60:45;
   if(has("hunter"))ore=Math.round(ore*1.15);
   let extra="";if(has("interest")){const v=S.ore>=500?100:40;S.ore+=v;extra+=` · 이자 +${v}`}
-  if(has("gem_mine")){S.gas+=15;extra+=" · 보석 +15"}if(has("free_ticket")&&(i+1)%3===0){S.freeTix=(S.freeTix||0)+1;extra+=" · 무료 복권 +1"}
-  const gem=(i+1)%10===0?30:10;S.gas+=gem;extra=` · 보석 +${gem}`+extra;
+  if(has("gem_mine")){S.gas+=150;extra+=" · 다이아 +150"}if(has("free_ticket")&&(i+1)%3===0){S.freeTix=(S.freeTix||0)+1;extra+=" · 무료 복권 +1"}
+  const gem=(i+1)%10===0?300:100;S.gas+=gem;extra=` · 보석 +${gem}`+extra;
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초","good");
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
   monPreload(S.wi);shopRoll(); // chance shops replace the fixed augment waves (특수효과 상점 = augments)
@@ -479,7 +479,7 @@ function rollLotto(){
 /* 12-01 lottery: 50 gold a ticket, worth 50 gold on average but anything from 0 to 1,000 (any whole number).
    5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
    30% of the prizes come as diamonds at the fixed game-average rate GEM_GOLD. */
-const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3,GEM_GOLD=13; /* one diamond = 13 gold, fixed: econRate averaged over every wave of 16 bot games (12-01: mean 12.9) */
+const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3,GEM_GOLD=1.3; /* one diamond = 1.3 gold, fixed (econRate game average 12.9 before diamonds were multiplied ×10 on 12-01) */
 function lotDraw(){if(Math.random()<LOT_MISS)return 0;const[a,b]=Math.random()<LOT_TAIL?[120,1000]:[5,120];return Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a)))}
 function lotTop(v){if(v<=0)return 100;const h=1-LOT_MISS;return 100*h*(v<120?(1-LOT_TAIL)*Math.log(120/v)/Math.log(24)+LOT_TAIL:LOT_TAIL*Math.log(1000/v)/Math.log(1000/120))} // chance (%) of this much or more
 /* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),

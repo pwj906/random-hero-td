@@ -22,7 +22,7 @@ const AUGS=[
   {id:"time_warp",tier:2,name:"시간 왜곡",desc:"모든 적이 영구히 28% 느려짐"},
   {id:"interest",tier:2,name:"이자",desc:"웨이브 끝마다 골드 +40 (500 넘게 모아두면 +100)"},
   {id:"hunter",tier:2,name:"사냥꾼",desc:"웨이브 보상 골드 +15%"},
-  {id:"gem_mine",tier:2,name:"보석 광산",desc:"웨이브 끝마다 보석 +15"},
+  {id:"gem_mine",tier:2,name:"보석 광산",desc:"웨이브 끝마다 다이아 +150"},
   {id:"cash_now",tier:0,name:"즉시 현금",desc:"지금 바로 골드 +400"},
   {id:"cheap_upg",tier:2,name:"짠돌이",desc:"업그레이드 비용 -25%"},
   {id:"junk",tier:0,name:"고물상",desc:"캐릭터를 같은 레벨 다른 캐릭터로 교환 (LV1 50골드, 레벨마다 2배)"},
@@ -153,9 +153,9 @@ function augTake(id){
 }
 function ensureAugDom(){
   if($("augOv"))return;const ov=document.createElement("div");ov.id="augOv";ov.className="augOv";ov.hidden=true;
-  ov.innerHTML=`<img class="augBanner" alt="증강 선택" src="ui/aug/banner_augment.png"><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}</b></div>`).join("")}</div><p class="augOdds">브론즈 45% · 실버 27% · 골드 18% · 다이아 9%</p><div class="augCards" id="augCards"></div><button type="button" class="augReroll" id="augReroll" aria-label="다시 뽑기, 보석 50"><img alt="" src="ui/aug/btn_reroll.png"></button><p class="augHint">하나를 골라요</p>`;
+  ov.innerHTML=`<img class="augBanner" alt="증강 선택" src="ui/aug/banner_augment.png"><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}</b></div>`).join("")}</div><p class="augOdds">브론즈 45% · 실버 27% · 골드 18% · 다이아 9%</p><div class="augCards" id="augCards"></div><button type="button" class="augReroll" id="augReroll" aria-label="다시 뽑기, 다이아 500"><img alt="" src="ui/aug/btn_reroll.png"></button><p class="augHint">하나를 골라요</p>`;
   document.querySelector(".stage").appendChild(ov);
-  $("augReroll").onclick=()=>{const o=S.augOffer;if(!o||o.rerolled||S.gas<50)return;S.gas-=50;o.rerolled=true;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true)};
+  $("augReroll").onclick=()=>{const o=S.augOffer;if(!o||o.rerolled||S.gas<500)return;S.gas-=500;o.rerolled=true;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true)};
 }
 // the main number of an augment (+20%, 3배…) shown big in the card's lower box; the full text sits under the card
 const AUG_KEY={devil_deal:"LV5!",god_call:"LV +2",free_ticket:"무료",fate_dice:"LV↑",junk:"교환",all_in:"×3",time_warp:"-28%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
@@ -176,7 +176,7 @@ function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
   if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
   $("augCards").innerHTML=o.ch.map(cardHTML).join("");{const t=$("augTier"),tr=o.tier!=null?o.tier:(o.ch[0]&&o.ch[0].tier)||0;t.textContent=AUG_TNAME[tr]+" 증강";t.className="augTier t"+tr}
-  const rr=$("augReroll");rr.disabled=o.rerolled||S.gas<50;
+  const rr=$("augReroll");rr.disabled=o.rerolled||S.gas<500;
   sfx("flip");$("augOv").hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$("augCards").classList.add("in")));
   if(again)$("augCards").classList.remove("in"),setTimeout(()=>$("augCards").classList.add("in"),30);
   $("augCards").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(!$("augCards").classList.contains("in"))return;b.classList.add("chosen");setTimeout(()=>augTake(b.dataset.a),260)});
@@ -323,9 +323,9 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
           else{removeTower(tw);ov.querySelector(".fHero").innerHTML="";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`강화 실패… ${t.name}이(가) 사라졌어요`,"warn");ov.querySelectorAll(".fChip")[sel].style.visibility="hidden";shopDone(ov,"강화 실패… 영웅이 사라졌어요","lose")} /* 12-01: a failed forge destroys the hero */
           shopUsed("forge");renderPanels()},250)};hit()};return}
   const gem=id==="diacasino",unit=gem?"다이아":"골드",P=gem?"dia_":"gold_";
-  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기 ${unit} 100</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>${gem?`<button type="button" class="payG" style="background-image:url(${SUI}gold_btn_spin.webp)"><span>골드 ${(100*GEM_GOLD).toLocaleString()}로 돌리기</span></button>`:""}`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
+  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기 ${unit} 100</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>${gem?`<button type="button" class="payG" style="background-image:url(${SUI}gold_btn_spin.webp)"><span>골드 ${Math.round(100*GEM_GOLD).toLocaleString()}으로 돌리기</span></button>`:""}`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
   const spinB=ov.querySelector(".spinB"),lev=ov.querySelector(".lever"),M=ov.querySelector(".cMach"),reels=[...ov.querySelectorAll(".cReel")],marq=ov.querySelector(".marq"),sym=k=>`url(${SUI}${P}sym_${k}.webp)`;
-  const payG=ov.querySelector(".payG"),GC=100*GEM_GOLD; /* 12-01: the diamond casino also takes gold, at the fixed rate (100 diamonds = 1,300 gold); prizes stay in diamonds */
+  const payG=ov.querySelector(".payG"),GC=Math.round(100*GEM_GOLD); /* 12-01: the diamond casino also takes gold, at the fixed rate (100 diamonds = 130 gold); prizes stay in diamonds */
   const spin=byGold=>{if(spinB.disabled)return;if(byGold===true){if(S.ore<GC){shopMsg("골드가 부족해요");marq.textContent="골드가 부족해요";return}S.ore-=GC}else{if((gem?S.gas:S.ore)<100){shopMsg(`${unit}가 부족해요`);marq.textContent=`${unit}가 부족해요`;return}if(gem)S.gas-=100;else S.ore-=100}if(payG)payG.disabled=true;renderPanels();
     spinB.disabled=true;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin_down.webp)`;lev.style.backgroundImage=`url(${SUI}${P}lever_down.webp)`;setTimeout(()=>lev.style.backgroundImage=`url(${SUI}${P}lever.webp)`,260);M.classList.remove("won");
     let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}const v=CASINO[k][1];
