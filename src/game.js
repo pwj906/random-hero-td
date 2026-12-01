@@ -4,7 +4,7 @@
 // 5x7 board (2026-12-01): paths 1.5 tiles wide on the sides, 1.875 tiles (= the same width on screen after TILT) top and bottom
 const PADX=1.5,PADY=1.875,COLS=PADX*2+10, WT=32, CELL=64; let ROWS=PADY*2+14;
 const ART=window.ART||{},A=p=>ART[p]||p; // the claude.ai copy carries some images inline (file count limit)
-const CRATE_STRIP=0,SHOP_STRIP=114; // SHOP_STRIP: room under the board (phones) for the pause row (~46) and the five chance shops (~68) // (the supply crate is a corner button now, no extra room needed)
+const CRATE_STRIP=0,SHOP_STRIP=148; // SHOP_STRIP: room under the board (phones) for the pause row (~46) and the five chance shops with names (~92) // (the supply crate is a corner button now, no extra room needed)
 const GRID=[],RECTS=[],PATH=[],SEG=[],SLOTS=[];let PATHLEN=0,SPEED_K=1;
 function buildBoard(){
   GRID.length=0;RECTS.length=0;RECTS.push([PADX,PADY,COLS-PADX*2,ROWS-PADY*2]);

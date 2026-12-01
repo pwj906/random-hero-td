@@ -263,16 +263,16 @@ function crateState(st,txt){cratePlace();const el=crateEl();el.className="crateB
   const b=el.querySelector(".cb");b.textContent=txt||"";if(txt){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
 // supply crate removed from play (2026-10-28); code kept dormant
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
-const SHOPS=[{id:"recruit",name:"인력사무소",p:.05},{id:"effect",name:"특수효과 상점",p:.05},{id:"forge",name:"강화 상점",p:.05},{id:"goldcasino",name:"골드 카지노",p:.03},{id:"diacasino",name:"다이아 카지노",p:.03}];
+const SHOPS=[{id:"recruit",name:"인력사무소",short:"인력사무소",p:.05},{id:"effect",name:"특수효과 상점",short:"특수효과",p:.05},{id:"forge",name:"강화 상점",short:"강화소",p:.05},{id:"goldcasino",name:"골드 카지노",short:"골드카지노",p:.03},{id:"diacasino",name:"다이아 카지노",short:"다이아카지노",p:.03}];
 const RECRUIT_W=[70,20,7,2.4,.5,.08,.02]; // card level odds (%), LV1..LV7
 const FORGE_P=[.8,.6,.4,.2,.05,.01,.001]; // forge success by level LV1..LV7
 const CASINO=[[62,0],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
 let shopOpen=false;
 function shopEl(){let r=$("shopRow");if(r)return r;r=document.createElement("div");r.id="shopRow";r.className="shopRow";
-  for(const s of SHOPS){const b=document.createElement("button");b.type="button";b.className="shop";b.dataset.id=s.id;b.innerHTML='<i class="glow"></i><img class="bld" alt=""><i class="burst"></i><i class="bang"></i>';b.onclick=()=>shopTap(s.id);r.append(b)}
+  for(const s of SHOPS){const b=document.createElement("button");b.type="button";b.className="shop";b.dataset.id=s.id;b.innerHTML=`<i class="glow"></i><img class="bld" alt=""><i class="burst"></i><span class="lbl"><b>${s.short}</b><i></i><u>열림 확률 ${Math.round(s.p*100)}%</u></span>`;b.onclick=()=>shopTap(s.id);r.append(b)}
   $("vp").after(r);shopPlace();return r}
-function shopPlace(){const r=$("shopRow"),v=$("vp");if(!r||!v)return;r.style.width=v.offsetWidth+"px";r.style.left=v.offsetLeft+"px";r.style.top=(v.offsetTop+v.offsetHeight+2)+"px"} // the shop street sits right under the board
-function shopRender(){if(!S)return;const r=shopEl();for(const b of r.children){const id=b.dataset.id,o=!!(S.shops&&S.shops[id]),st=o?"open":"closed";if(b.dataset.st===st)continue;b.dataset.st=st;b.classList.toggle("on",o);b.querySelector(".bld").src=`ui/shops/${id}_${st}.webp`;b.setAttribute("aria-label",SHOPS.find(s=>s.id===id).name+(o?" 열림":" 닫힘"))}}
+function shopPlace(){const r=$("shopRow"),v=$("vp");if(!r||!v)return;r.style.width=v.offsetWidth+"px";r.style.left=v.offsetLeft+"px";const c=$("spP"),free=c&&c.offsetParent?c.getBoundingClientRect().top-v.getBoundingClientRect().bottom:0;r.style.top=(v.offsetTop+v.offsetHeight+Math.max(2,Math.min(40,(free-r.offsetHeight)/2)))+"px"} // the shops sit under the board, in the middle of the free lawn above the pause row
+function shopRender(){if(!S)return;const r=shopEl();for(const b of r.children){const id=b.dataset.id,o=!!(S.shops&&S.shops[id]),st=o?"open":"closed";if(b.dataset.st===st)continue;b.dataset.st=st;b.classList.toggle("on",o);b.querySelector(".bld").src=`ui/shops/${id}_${st}.webp`;b.querySelector(".lbl i").textContent=o?"OPEN":"CLOSED";b.setAttribute("aria-label",SHOPS.find(s=>s.id===id).name+(o?" 열림":" 닫힘"))}}
 function shopRoll(){S.shops=S.shops||{};let any=false;for(const s of SHOPS){if(S.shops[s.id])continue;if(Math.random()<s.p){S.shops[s.id]=true;any=true;shopRender();shopBurst(s.id)}}shopRender();if(any){sfx("ding");log("상점이 열렸어요!","good")}}
 function shopBurst(id){const b=document.querySelector(`#shopRow .shop[data-id="${id}"] .burst`);if(!b)return;b.classList.remove("go");void b.offsetWidth;b.classList.add("go")}
 function shopUsed(id){S.shops[id]=Math.random()<SHOPS.find(s=>s.id===id).p;shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again

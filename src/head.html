@@ -311,20 +311,27 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 </style><style>@media (max-width:700px){.stage{align-items:flex-start;justify-content:center}}</style><!-- board on top: the room below it is for the chance shops -->
 <style>
 /* chance shops under the board */
-.shopRow{display:flex;height:68px;position:absolute;z-index:3;background:url(ui/shops/street_forest.webp) center/100% 100% no-repeat;flex:none}
+.shopRow{display:flex;height:100px;position:absolute;z-index:3;flex:none}
 .shop{position:relative;flex:1;height:100%;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
-.shop .bld{position:absolute;left:50%;bottom:-2px;width:66px;height:66px;transform:translateX(-50%);filter:saturate(.7) brightness(.82);pointer-events:none}
+.shop .bld{position:absolute;left:50%;bottom:36px;width:62px;height:62px;transform:translateX(-50%);filter:saturate(.45) brightness(.62);pointer-events:none}
+.shop .lbl{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;font-family:system-ui,sans-serif;line-height:1}
+.shop .lbl b{font-size:10.5px;letter-spacing:-.3px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 0 3px #1b2550,0 1px 2px #1b2550,1px 0 2px #1b2550,-1px 0 2px #1b2550}
+.shop .lbl i{font-style:normal;font-size:9px;font-weight:900;padding:2px 5px;letter-spacing:-.2px;border-radius:8px;background:#4a5168;color:#c9cfdf;white-space:nowrap}
+.shop.on .lbl i{background:linear-gradient(#5ee87a,#21b04a);color:#fff;box-shadow:0 0 8px 2px rgba(120,255,140,.75);animation:shopTag .7s ease-in-out infinite alternate}
+.shop .lbl u{text-decoration:none;font-size:8.5px;font-weight:800;color:#f3f6ff;white-space:nowrap;text-shadow:0 0 3px #1b2550,0 1px 2px #1b2550}
+@media (max-width:380px){.shop .lbl b{font-size:9.5px}.shop .lbl i{font-size:8px;padding:2px 4px}.shop .lbl u{font-size:7.5px}}
+@keyframes shopTag{from{transform:scale(1)}to{transform:scale(1.08)}}
 .shop.on .bld{filter:none;animation:shopBob 1.3s ease-in-out infinite}
-.shop .glow{position:absolute;left:50%;bottom:-10px;width:96px;height:96px;transform:translateX(-50%);background:url(ui/shops/glow.webp) center/contain no-repeat;opacity:0;pointer-events:none}
+.shop .glow{position:absolute;left:50%;bottom:24px;width:96px;height:96px;transform:translateX(-50%);background:url(ui/shops/glow.webp) center/contain no-repeat;opacity:0;pointer-events:none}
 .shop.on .glow{animation:shopGlow 1.6s ease-in-out infinite}
-.shop .bang{position:absolute;left:58%;top:-12px;width:26px;height:26px;background:url(ui/shops/badge_new.webp) center/contain no-repeat;display:none;pointer-events:none}
+.shop .bang{position:absolute;left:50%;top:2px;transform:translateX(-50%);font:900 11px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.5px;color:#fff;padding:3px 7px;border-radius:9px;background:linear-gradient(#5ee87a,#1fa646);border:2px solid #fff;box-shadow:0 0 10px 3px rgba(120,255,140,.8),0 2px 0 #0d5a24;display:none;pointer-events:none;z-index:2}
 .shop.on .bang{display:block;animation:shopBang .7s ease-in-out infinite alternate}
-.shop .burst{position:absolute;left:50%;bottom:-16px;width:118px;height:118px;margin-left:-59px;background:url(ui/shops/burst.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
+.shop .burst{position:absolute;left:50%;bottom:18px;width:118px;height:118px;margin-left:-59px;background:url(ui/shops/burst.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
 .shop .burst.go{animation:shopBurst .9s steps(7) 1 forwards}
 @keyframes shopBurst{0%{opacity:1;background-position:0 0}99%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:100% 0}}
 @keyframes shopGlow{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes shopBob{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
-@keyframes shopBang{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes shopBang{from{transform:translate(-50%,0)}to{transform:translate(-50%,-6px)}}
 .shopOv{position:fixed;inset:0;z-index:80;background:rgba(10,16,40,.62);display:flex;align-items:center;justify-content:center;padding:12px}
 .shopOv[hidden]{display:none}
 .shopBox{width:min(94vw,390px);background:#1d2a55;border:3px solid #ffd34f;border-radius:18px;padding:14px 12px;color:#fff;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
