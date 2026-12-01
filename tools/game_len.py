@@ -21,6 +21,7 @@ window.GLEN=function(seed,cap){
     shops();
     let guard=0;while(S.ore>=100&&SLOTS.some(s=>!s.tower)&&guard++<60)summon();
     for(let k=0;k<4;k++){if(!mergeablePairs())break;mergeAll()}
+    for(const tw of [...S.towers])settle(tw); // a player drags heroes that cannot reach the road
     let g2=0;while(g2++<40){let best=null,bc=1e18;for(const k of["Melee","Shot","Sniper","Single","Area"]){const c=upgCostOf(k);if(c<bc){bc=c;best=k}}if(S.gas<bc)break;buyUpg(best)}
   };
   let n=0,prep=0,lastPrep=-1;

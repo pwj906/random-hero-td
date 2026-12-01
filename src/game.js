@@ -160,6 +160,8 @@ const MAX_HIT=[4,4,5,5,6,6,7,8];
 TOWERS.forEach(t=>{t.maxHit=t.area?MAX_HIT[t.grade]:1});{const w=TOWERS.find(t=>t.uid===406);if(w)w.maxHit=3;const sl=TOWERS.find(t=>t.uid===411);if(sl)sl.maxHit=3} // wind mage throws exactly three swords
 {const t=TOWERS.find(t=>t.uid===403);if(t){t.dmg=Math.round(t.dmg*.82);t.bonus=Math.round(t.bonus*.82)}} // axeman measured 1.62x its 지정 pair on normal waves (others ~1.3x)
 const MID_K=.7;for(const t of TOWERS)if(MID_UIDS.includes(t.uid)||MID1_UIDS.includes(t.uid)){t.dmg=Math.max(1,Math.round(t.dmg*MID_K));t.bonus=Math.round(t.bonus*MID_K)} // 중거리 can stand on many more cells than 근거리 (which must hug the road), so it hits a little lighter
+let FAM_K={401:.78,402:.78,403:.78,404:.78,405:.78,406:.78,407:.78,408:.78,421:1.35,422:1.2,423:1.2,424:1.2,425:1.2,426:1.2,427:1.2,428:1.2,411:1.4,412:1,413:1,414:1,415:1,416:1,417:1,418:1,441:.68,442:.68,443:.68,444:.68,445:.68,446:.68,447:.68,448:.68,431:.52,432:.52,433:.52,434:.52,435:.52,436:.52,437:.52,438:.52}; // 12-01 family balance from real damage dealt per hero-wave (40 bot games): 원거리 hit 1.4~2.2× 근거리 지정 because 4 cells cover the whole road, so it is cut most; 근거리 지정 = 1
+for(const t of TOWERS){const k=FAM_K[t.uid];if(k){t.dmg=Math.max(1,Math.round(t.dmg*k));t.bonus=Math.round(t.bonus*k)}}
 const BAL2={401:1.12,402:1.07,403:1.15,404:.865,405:.93,406:1.15,407:.87,411:1.2,415:.88,416:.81,417:.87,418:.93};TOWERS.forEach(t=>{const f=BAL2[t.uid];if(!f)return;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)}); // 11-30 bot pass: each family (근접 범위 / 중거리 범위) kept at the same ratio to its level's 지정 hero (normal waves ±8%)
 {const t=TOWERS.find(t=>t.uid===408);if(t){t.splash=[60,110,160];t.maxHit=12;const f=.6;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)}} // sun hammer: wider slam (about 5 monsters instead of 3), each hit 60% so the total stays the same
 const liveKey=k=>TOWERS.some(t=>!t.off&&(t.upg===k||typeKey(t)===k)); // a line / attack type that has at least one character
@@ -201,7 +203,7 @@ const SMOOTH=[[1,55],[5,620],[9,3200],[14,10500],[19,21000],[24,35000],[29,54000
 function smoothE(w){for(let k=1;k<SMOOTH.length;k++)if(w<=SMOOTH[k][0]){const[a,x]=SMOOTH[k-1],[b,y]=SMOOTH[k];return x*Math.pow(y/x,(w-a)/(b-a))}return SMOOTH[SMOOTH.length-1][1]}
 WAVES.forEach((w,i)=>{if(!w.boss)w.ar=i<20?0:Math.round((i-19)*5.5)});
 let HP_A=1.3,HP_G=1.04,HP_EARLY=5,HP_EARLY_W=1.5; /* HPW below already folds these in (it was measured on top of them) */ // 12-01 difficulty: slower, tougher monsters (more hits = more impact), getting steeper wave by wave
-let HPW=[0.737, 1.136, 1.524, 1.972, 1.645, 2.007, 1.899, 1.602, 1.496, 6.679, 1.762, 1.525, 1.237, 1.035, 0.987, 0.876, 0.983, 1.084, 1.082, 2.254, 1.15, 0.913, 0.992, 0.864, 0.886, 0.928, 0.856, 1.095, 1.379, 2.525, 0.847, 1.292, 1.183, 1.083, 0.992, 0.908, 0.835, 0.756, 0.728, 0.813, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.813, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.813]; /* 12-01: per-wave HP shaping, no J-curve: wave HP × this so (wave HP×speed) ÷ (median best-play board power) rises evenly — normal 75+1.6/wave, boss 4+0.8×wave. measured with the bot board power per wave (16 games) */
+let HPW=[0.902, 1.39, 1.865, 2.414, 2.013, 2.457, 2.324, 1.961, 1.831, 9.083, 2.022, 1.75, 1.419, 1.188, 0.839, 0.745, 0.836, 0.921, 0.92, 1.916, 0.977, 0.776, 0.843, 0.734, 0.753, 0.789, 0.728, 0.931, 1.172, 1.502, 0.72, 1.098, 1.006, 0.921, 0.843, 0.772, 0.71, 0.643, 0.619, 0.691, 0.674, 0.735, 0.801, 0.873, 0.952, 1.038, 1.131, 1.233, 1.344, 1.636, 1.597, 1.74, 1.897, 2.068, 2.254, 2.457, 2.678, 2.919, 3.182, 3.873]; /* 12-01: per-wave HP shaping, no J-curve: wave HP × this so (wave HP×speed) ÷ (median best-play board power) rises evenly — normal 75+1.6/wave, boss 4+0.8×wave; then 12-01 2nd pass on 40+20 bot games: waves 1-10 ×1.4~1.6 (were trivial), 11-14 ×1.35, boss 30 ×.7, after 40 +9%/wave, all ×.85 after the family cut. measured with the bot board power per wave (16 games) */
 function waveHP(i,def){const k=HP_A*Math.pow(HP_G,i)*(HPW.length?HPW[Math.min(i,HPW.length-1)]:1)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
 function monR(m){return [0,8,12,16][m.size]||10}
 
@@ -404,6 +406,11 @@ function build(slot){
   S.ore-=100;
   addTower(slot,drawType());renderPanels(); // a new character is not auto-selected
 }
+/* 12-01: a merge result is a random hero of any family; if it lands where it cannot reach the monster road
+   (a melee hero in the middle), move it to its best empty slot, or swap with a hero who can reach from here */
+function settle(tw){if(!tw||!tw.slot)return;const t=TOWERS[tw.type],N=rtOf(t);if(reachPath(tw.slot,N))return;
+  const e=bestSlot(t);if(e&&reachPath(e,N)){moveTower(tw,e);return}
+  for(const s of SLOTS){const o=s.tower;if(!o||o===tw)continue;if(reachPath(s,N)&&reachPath(tw.slot,rtOf(TOWERS[o.type]))){moveTower(tw,s);return}}}
 function merge(tw,quiet,noSel){
   const t=TOWERS[tw.type];
   const partner=S.towers.filter(o=>o!==tw&&o.type===tw.type).sort((a,b)=>(a.conc||0)-(b.conc||0)||a.born-b.born)[0];
@@ -416,7 +423,7 @@ function merge(tw,quiet,noSel){
     const slot=tw.slot;if(!(has("recycle")&&Math.random()<.1))removeTower(partner);else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
     let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall=0}else if(has("double_up")&&t.grade+2<=LEGEND&&Math.random()<.06){g=t.grade+2;log("겹경사! 두 레벨 위","good")}
     let pool=byGrade(g);if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
-    const nt=addTower(slot,pick(pool).i);S.sel=quiet||noSel?null:nt;renderPanels()};
+    const nt=addTower(slot,pick(pool).i);settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()};
   if(!quiet&&has("choose_line")&&t.grade<LEGEND&&!(S.godCall&&t.grade>=3)&&!window.AUG_AUTO)askLine(done);else done(null);
 }
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<LEGEND)(by[tw.type]=by[tw.type]||[]).push(tw)}
@@ -491,7 +498,7 @@ function lotto(){
 }
 function placePrize(type){
   const t=TOWERS[type],empty=SLOTS.filter(s=>!s.tower);
-  if(empty.length){addTower(empty[Math.floor(Math.random()*empty.length)],type);return}
+  if(empty.length){addTower(bestSlot(t)||empty[0],type);return} /* 12-01: best slot for its family, not a random one */
   // board full: a big prize replaces the weakest character, a small one waits for the next empty slot
   const weakest=[...S.towers].sort((a,b)=>TOWERS[a.type].grade-TOWERS[b.type].grade||a.born-b.born)[0];
   if(weakest&&TOWERS[weakest.type].grade<t.grade){const sl=weakest.slot;removeTower(weakest);addTower(sl,type);log(`${TOWERS[weakest.type].name} 자리에 ${t.name} 등장!`,"good")}
