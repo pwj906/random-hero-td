@@ -45,7 +45,7 @@ const AUG_NEED={shot_pow:"Shot",shot_spd:"Shot",snipe_pow:"Sniper",snipe_spd:"Sn
 const AUG_OFF=new Set(["trap_frost","trap_spike","totem_curse","ward_break","interest"]); /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
 const augLive=a=>AUG_OFF.has(a.id)?false:AUG_NEED[a.id]?liveKey(AUG_NEED[a.id]):a.id==="trinity"?["Melee","Shot","Sniper"].every(liveKey):a.id==="junk"||a.id==="fate_dice"?GRADE.every((_,g)=>byGrade(g).length>1):true;
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
-const AUG_TIER=["bronze","silver","gold"],AUG_TNAME=["브론즈","실버","골드"],AUG_TW=[.55,.33,.12];
+const AUG_TIER=["bronze","silver","gold","gold"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
 const has=id=>!!(S&&S.aug&&S.aug.includes(id));
 const AUG_IMG={};for(const a of AUGS){const im=new Image();im.src=`ui/aug/icons/${a.id}.png`;AUG_IMG[a.id]=im}
 // props art
@@ -136,8 +136,9 @@ function augOffer(){
   S.augOffer={ch,tier,rerolled:false,spun:false};
   if(window.AUG_AUTO){augTake(window.AUG_AUTO(ch).id);return}
   S.augPending=true}
-function augTake(id){
-  const a=AUG[id];S.aug.push(id);sfx("pick");S.augOffer=null;S.augPending=false;
+function augTake(id){S.aug.push(id);sfx("pick");S.augOffer=null;S.augPending=false;augEffect(id);if(!window.AUG_AUTO){closeAug();renderPanels()}}
+function augEffect(id){
+  const a=AUG[id];
   if(id==="cash_now")S.ore+=400;
   if(id==="iron_wall")S.life+=10;
   if(id==="god_call")S.godCall=1;
@@ -148,14 +149,13 @@ function augTake(id){
   if(id==="fate_dice"){const tws=[...S.towers];for(const tw of tws){const t=TOWERS[tw.type],opts=byGrade(t.grade).filter(o=>o.i!==t.i);if(opts.length){const sl=tw.slot,cc=tw.conc;removeTower(tw);const nw=addTower(sl,pick(opts).i,false);if(cc)nw.conc=cc}}
     for(let k=0;k<3;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;const tw=pick(up),g=TOWERS[tw.type].grade,sl=tw.slot;removeTower(tw);addTower(sl,pick(byGrade(g+1)).i)}}
   if(["trap_frost","trap_spike","ward_break","totem_curse","tower_bolt"].includes(id))placeProps(id);
-  log(`증강 획득 · ${a.name}`,"good");
-  if(!window.AUG_AUTO){closeAug();renderPanels()}
+  log(`아이템 획득 · ${a.name}`,"good");renderPanels();
 }
 function ensureAugDom(){
   if($("augOv"))return;const ov=document.createElement("div");ov.id="augOv";ov.className="augOv";ov.hidden=true;
-  ov.innerHTML=`<div class="augBanner2"><span>아이템상점</span></div><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}</b></div>`).join("")}</div><p class="augOdds">브론즈 45% · 실버 27% · 골드 18% · 다이아 9%</p><div class="augCards" id="augCards"></div><button type="button" class="augReroll2" id="augReroll" aria-label="다시 뽑기, 다이아 500">다시 뽑기 <img alt="" src="ui/nav/ic_gem.webp">500</button><p class="augHint">하나를 골라요</p>`;
+  ov.innerHTML=`<div class="augBanner2"><span>아이템상점</span></div><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(i===3?"ui/aug/aug_card_prism.png":`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}<small>${[45,27,18,9][i]}%</small></b></div>`).join("")}</div><p class="augDia" id="augDia" hidden>다이아 등급! 골드 아이템을 <b>2개</b> 골라요</p><div class="augCards" id="augCards"></div><button type="button" class="sReroll augAd" id="augReroll"><i></i>광고 보고 다시 뽑기</button><p class="augHint">하나를 골라요</p>`;
   document.querySelector(".stage").appendChild(ov);
-  $("augReroll").onclick=()=>{const o=S.augOffer;if(!o||o.rerolled||S.gas<500)return;S.gas-=500;o.rerolled=true;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true)};
+  $("augReroll").onclick=()=>{const o=S.augOffer;if(!o||o.rerolled)return;showRewardAd(()=>{o.rerolled=true;const t=Math.min(2,o.tier);o.ch=augRoll(3,o.ch.map(a=>a.id),t);if(!o.ch.length)o.ch=augRoll(3,[],t);showAug(true)})}; // 12-01: one re-roll per visit, by watching an ad
 }
 // the main number of an augment (+20%, 3배…) shown big in the card's lower box; the full text sits under the card
 const AUG_KEY={devil_deal:"LV5!",god_call:"LV +2",free_ticket:"무료",fate_dice:"LV↑",junk:"교환",all_in:"×3",time_warp:"-28%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
@@ -165,21 +165,23 @@ function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" 
 function augSpin(o,done){
   const ov=$("augOv"),sp=$("augSpin"),tps=[...sp.children];ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin";
   // step i lights plate i%3; last step lands on o.tier
-  const N=(()=>{let n=10+Math.floor(Math.random()*4);while(n%3!==o.tier)n++;return n})();let i=0;
-  const step=()=>{tps.forEach((p,k)=>p.classList.toggle("on",k===i%3));sfx("tick");
-    if(i>=N){sp.classList.add("done","t"+o.tier);sfx(o.tier===2?"jackpot":o.tier===1?"win":"pick");
-      if(o.tier===2){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
-      setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier===2?1100:800);return}
+  const N=(()=>{let n=12+Math.floor(Math.random()*4);while(n%4!==o.tier)n++;return n})();let i=0;
+  const step=()=>{tps.forEach((p,k)=>p.classList.toggle("on",k===i%4));sfx("tick");
+    if(i>=N){sp.classList.add("done","t"+o.tier);sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
+      if(o.tier>=2){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
+      setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1100:800);return}
     i++;const left=N-i;setTimeout(step,left>6?70:left>3?130:left>1?220:340)};
   step()}
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
   if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
   $("augCards").innerHTML=o.ch.map(cardHTML).join("");{const t=$("augTier"),tr=o.tier!=null?o.tier:(o.ch[0]&&o.ch[0].tier)||0;t.textContent=AUG_TNAME[tr]+" 아이템";t.className="augTier t"+tr}
-  const rr=$("augReroll");rr.disabled=o.rerolled||S.gas<500;
+  const rr=$("augReroll");rr.disabled=!!o.rerolled;rr.innerHTML=o.rerolled?"다시 뽑기 끝":"<i></i>광고 보고 다시 뽑기";$("augDia").hidden=o.tier!==3||!o.picks;
   sfx("flip");$("augOv").hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$("augCards").classList.add("in")));
   if(again)$("augCards").classList.remove("in"),setTimeout(()=>$("augCards").classList.add("in"),30);
-  $("augCards").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(!$("augCards").classList.contains("in"))return;b.classList.add("chosen");setTimeout(()=>augTake(b.dataset.a),260)});
+  $("augCards").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{if(!$("augCards").classList.contains("in")||b.classList.contains("chosen"))return;b.classList.add("chosen");
+    if(o.picks>1){o.picks--;const id=b.dataset.a;S.aug.push(id);augEffect(id);sfx("pick");$("augDia").innerHTML="하나 더 골라요!";return} // diamond: first of two picks
+    setTimeout(()=>augTake(b.dataset.a),260)});
 }
 function closeAug(){augOpen=false;if($("augOv")){$("augOv").hidden=true;$("augCards").classList.remove("in")}}
 function augLoopCheck(){if(S&&S.augPending&&!augOpen&&!rewardOpen&&!pickOpen&&running)showAug()}
@@ -294,28 +296,29 @@ function shopDone(ov,txt,cls){const b=ov.querySelector(".sBtns");if(b)b.innerHTM
 const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[t.uid]]||"")+(t.area?" 범위":" 지정");
 const heroPic=(t,zoom)=>POSE[t.uid]?`<span class="pic${zoom?" zoom":""}" style="background-image:url(sprites/${POSE[t.uid].dir}/pose.webp)"></span>`:""; // zoom: crop the idle frame to the body so it reads big in a small card
 function freeSlot(t){return bestSlot(t)}
+const markSrc=t=>`ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[t.upg]||"near"}_${t.area?"many":"one"}.webp`; // the class mark (distance + single/area)
 function shopMsg(m){log(m,"warn")}
 function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm=`상점이 열려야 이용 가능해요! 라운드 끝날때마다 ${Math.round(SHOPS.find(s=>s.id===id).p*100)}% 확률로 열려요`;if(id==="effect"){shopModal("effect","내 아이템",`<div class="myItems">${augDetail()}</div><p class="sHint">${cm}</p>`,{noBtns:false}).querySelector(".later").textContent="닫기";return}shopMsg(cm);return} // closed item shop: show the items picked so far (the codex is gone)
   const name=SHOPS.find(s=>s.id===id).name;
   if(id==="recruit"){const card=()=>{let r=Math.random()*100,g=0;while(g<6&&r>=RECRUIT_W[g]){r-=RECRUIT_W[g];g++}const pool=byGrade(g);return pick(pool.length?pool:byGrade(0))};
     const deal=()=>{const out=[];for(let n=0;out.length<3&&n<60;n++){const c=card();if(!out.includes(c))out.push(c)}while(out.length<3)out.push(card());return out}; // no two of the same hero
     let cs=deal(),sel=-1,ad=false;
-    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span><small>${lineName(t)}</small></i></button>`).join("")}</div><div class="sRes"></div>`,{ok:"영입"});
-    const okb=ov.querySelector(".ok"),wrap=ov.querySelector(".rCards"),cardHTML=(t,i)=>`<button type="button" class="rCard${t.grade>=4?" rare":""}" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span><small>${lineName(t)}</small></i></button>`;
+    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<img class="rMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span></i></button>`).join("")}</div><div class="sRes"></div>`,{ok:"영입"});
+    const okb=ov.querySelector(".ok"),wrap=ov.querySelector(".rCards"),cardHTML=(t,i)=>`<button type="button" class="rCard${t.grade>=4?" rare":""}" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<img class="rMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span></i></button>`;
     const showCards=()=>{wrap.innerHTML=cs.map(cardHTML).join("");sel=-1;okb.disabled=true;const cards=[...wrap.querySelectorAll(".rCard")];
       cards.forEach((b,i)=>{setTimeout(()=>{b.classList.add("flip");sfx("flip");if(cs[i].grade>=4){setTimeout(()=>{fxPlay(b,"fx_recruit_rare_8",8,170,"cen");sfx("rare")},250)}},350+i*280);
         b.onclick=()=>{if(!b.classList.contains("flip"))return;sel=i;cards.forEach(c=>c.classList.toggle("sel",c===b));okb.disabled=false}})};showCards();
     const rr=document.createElement("button");rr.type="button";rr.className="sReroll";rr.innerHTML="<i></i>광고 보고 다시 뽑기";ov.querySelector(".sBody").append(rr);
     rr.onclick=()=>{if(ad)return;showRewardAd(()=>{ad=true;rr.disabled=true;rr.innerHTML="다시 뽑기 끝";cs=deal();showCards()})}; // one ad re-roll per visit
     okb.onclick=()=>{if(sel<0)return;const t=cs[sel],sl=freeSlot(t);if(!sl){shopMsg("빈 칸이 없어요. 합성하거나 팔아 주세요");return}shopClose();addTower(sl,t.i);shopUsed("recruit");renderPanels()};return}
-  if(id==="effect"){const r=Math.random(),tier=r<.45?0:r<.72?1:2; // bronze 45 · silver 27 · gold 18 · diamond 9 (no diamond augments yet → gold)
-    const ch=augRoll(3,[],tier);if(!ch.length){shopMsg("고를 아이템이 없어요");return}S.augOffer={ch,tier,rerolled:false,spun:false};S.augPending=true;shopUsed("effect");return}
+  if(id==="effect"){const r=Math.random(),tier=r<.45?0:r<.72?1:r<.91?2:3; // bronze 45 · silver 27 · gold 18 · diamond 9 (no diamond augments yet → gold)
+    const ch=augRoll(3,[],Math.min(2,tier));if(!ch.length){shopMsg("고를 아이템이 없어요");return}S.augOffer={ch,tier,rerolled:false,spun:false,picks:tier===3?2:1};S.augPending=true;shopUsed("effect");return}
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
     if(!list.length){shopMsg("강화할 영웅이 없어요");return}
     let sel=0;const pct=t=>{const p=FORGE_P[t.grade]*100;return p<1?p.toFixed(1):Math.round(p)};
-    const ov=shopModal(id,name,`<div class="fStage"><i class="anvil"></i><span class="fHero"></span></div><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
+    const ov=shopModal(id,name,`<div class="fStage"><i class="fGlow"></i><span class="fHero"></span><span class="fTag"></span></div><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
     const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;
-    const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t);ov.querySelector(".fRate span").innerHTML=`${t.name} <b style="color:${GCOL[t.grade]}">LV${t.grade+1}→${t.grade+2}</b> · 성공 확률 ${pct(t)}% <small class="fWarn">실패하면 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
+    const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b>`;ov.querySelector(".fRate span").innerHTML=`<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b> → <b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b> · 성공 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
     ov.querySelectorAll(".fChip").forEach(c=>c.onclick=()=>{if(okb.disabled)return;sel=+c.dataset.i;show()});
     okb.onclick=()=>{const tw=list[sel];if(!S.towers.includes(tw))return;okb.disabled=true;ov.querySelectorAll(".fChip").forEach(c=>c.disabled=true);const t=TOWERS[tw.type],ok=Math.random()<FORGE_P[t.grade];
       let n=0;const hit=()=>{fxPlay(stage,"fx_forge_hit_6",6,150,"hit");sfx("spike");if(++n<3){setTimeout(hit,330);return}
@@ -323,10 +326,10 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
           else{removeTower(tw);ov.querySelector(".fHero").innerHTML="";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`강화 실패… ${t.name}이(가) 사라졌어요`,"warn");ov.querySelectorAll(".fChip")[sel].style.visibility="hidden";shopDone(ov,"강화 실패… 영웅이 사라졌어요","lose")} /* 12-01: a failed forge destroys the hero */
           shopUsed("forge");renderPanels()},250)};hit()};return}
   const gem=id==="diacasino",unit=gem?"다이아":"골드",P=gem?"dia_":"gold_";
-  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기 ${unit} 100</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>${gem?`<button type="button" class="payG" style="background-image:url(${SUI}gold_btn_spin.webp)"><span>골드 ${Math.round(100*GEM_GOLD).toLocaleString()}으로 돌리기</span></button>`:""}`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
+  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
   const spinB=ov.querySelector(".spinB"),lev=ov.querySelector(".lever"),M=ov.querySelector(".cMach"),reels=[...ov.querySelectorAll(".cReel")],marq=ov.querySelector(".marq"),sym=k=>`url(${SUI}${P}sym_${k}.webp)`;
   const payG=ov.querySelector(".payG"),GC=Math.round(100*GEM_GOLD); /* 12-01: the diamond casino also takes gold, at the fixed rate (100 diamonds = 130 gold); prizes stay in diamonds */
-  const spin=byGold=>{if(spinB.disabled)return;if(byGold===true){if(S.ore<GC){shopMsg("골드가 부족해요");marq.textContent="골드가 부족해요";return}S.ore-=GC}else{if((gem?S.gas:S.ore)<100){shopMsg(`${unit}가 부족해요`);marq.textContent=`${unit}가 부족해요`;return}if(gem)S.gas-=100;else S.ore-=100}if(payG)payG.disabled=true;renderPanels();
+  const spin=()=>{if(spinB.disabled)return; /* 12-01: a casino visit is one free spin (no stake) */
     spinB.disabled=true;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin_down.webp)`;lev.style.backgroundImage=`url(${SUI}${P}lever_down.webp)`;setTimeout(()=>lev.style.backgroundImage=`url(${SUI}${P}lever.webp)`,260);M.classList.remove("won");
     let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}const v=CASINO[k][1];
     const fin=k?[k,k,k]:(()=>{const a=[1+Math.floor(Math.random()*5),6,1+Math.floor(Math.random()*5)];return a.sort(()=>Math.random()-.5)})(); // prize k=1..5 → three sym_k (sym_5 = 7 = jackpot); miss → a mix with the bomb/broken crystal
@@ -347,5 +350,5 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
       else{fxPlay(M,`${P}fx_miss_4`,4,160,"cen");sfx("miss");marq.textContent=`아쉽다! ${unit} +${v}`}
       shopUsed(id);
       setTimeout(()=>{spinB.style.backgroundImage=`url(${SUI}${P}btn_spin.webp)`;spinB.querySelector("span").textContent="오늘은 끝!";spinB.classList.add("closed")},600)}},700+i*450))};
-  spinB.onclick=()=>spin(false);lev.onclick=()=>spin(false);if(payG)payG.onclick=()=>spin(true);
+  spinB.onclick=spin;lev.onclick=spin;
 }

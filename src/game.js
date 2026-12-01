@@ -238,7 +238,7 @@ function spawn(def,hp,kind){monLoad(def&&def.spr);
   augSpawn(S.mons[S.mons.length-1]);
 }
 const INTEREST_R=.1,INTEREST_MAX=200;const interestNow=()=>S?Math.min(INTEREST_MAX,Math.floor(S.ore*INTEREST_R)):0;
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast("이자: 웨이브가 끝날 때 가진 골드의 10%가 들어와요 (최대 200). 골드를 모아 두면 더 받아요!")}); // 12-01: tap the interest chip for the rule
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast("이자: 웨이브가 끝날 때 가진 골드의 10%가 들어와요 (최대 200)")}); // 12-01: tap the interest chip for the rule
 function endWave(){
   const i=S.wi;let ore=250,cd=35;
   if(i===9){ore=450;cd=70}else if(i>=10&&i<=18)cd=40;else if(i===19){ore=450;cd=80}else if(i>=20&&i<=28)cd=45;else if(i===29)cd=100;else if(i>=30)cd=50;if(i>=40)cd=(i+1)%10===9?60:45;
