@@ -10,7 +10,7 @@ function buildBoard(){
   GRID.length=0;RECTS.length=0;RECTS.push([PADX,PADY,COLS-PADX*2,ROWS-PADY*2]);
   const ax=PADX/2,ay=PADY/2,rp=[[ax,ay],[COLS-ax,ay],[COLS-ax,ROWS-ay],[ax,ROWS-ay],[ax,-.55]];/* 12-01: the road ends one step past the start, on the heart goal above it *//* no exit gate: monsters walk back into the entrance cave */PATH.length=0;for(const p of rp)PATH.push([p[0]*WT,p[1]*WT]);
   SEG.length=0;PATHLEN=0;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);SEG.push({a,b,l,s:PATHLEN});PATHLEN+=l}
-  SPEED_K=0.43; // tuned by bot simulation to match the original early-game difficulty
+  SPEED_K=0.32; // 12-01: slower monsters (was .43) — longer under fire, more hits land
   SLOTS.length=0;for(const[x,y,w,h]of RECTS)for(let sy=y;sy<y+h;sy+=2)for(let sx=x;sx<x+w;sx+=2)SLOTS.push({x:(sx+1)*WT,y:(sy+1)*WT,tower:null});
 }
 buildBoard();
@@ -187,14 +187,15 @@ function hitDmg(t){return (t.dmg+3*t.bonus)*upgMul(t)}
 // tuned with 16-seed bot runs to the target play time at x3 speed: usual run ~5 min, lucky/strong run ~15 min.
 // the 28-slot board can't grow as strong as the original's, so later waves are scaled down hard.
 var HPC=[[0,.6],[10,1.8],[16,1.5],[20,1],[30,.9],[39,1]];
-const PREP_K=0.8; // shorter breaks between waves (time only; combat unchanged)
+const PREP_K=0.4; // shorter breaks between waves (time only; combat unchanged)
 const ease=i=>{for(let k=1;k<HPC.length;k++)if(i<=HPC[k][0]){const[a,x]=HPC[k-1],[b,y]=HPC[k];return x+(y-x)*(i-a)/(b-a)}return HPC[HPC.length-1][1]};
 // smooth difficulty: each normal wave's effective HP (HP x speed) follows one curve, so no wave is a sudden wall.
 // faster monsters get less HP; armor creeps up from wave 21 instead of jumping at 31
 const SMOOTH=[[1,55],[5,620],[9,3200],[14,10500],[19,21000],[24,35000],[29,54000],[34,82000],[39,125000]];
 function smoothE(w){for(let k=1;k<SMOOTH.length;k++)if(w<=SMOOTH[k][0]){const[a,x]=SMOOTH[k-1],[b,y]=SMOOTH[k];return x*Math.pow(y/x,(w-a)/(b-a))}return SMOOTH[SMOOTH.length-1][1]}
 WAVES.forEach((w,i)=>{if(!w.boss)w.ar=i<20?0:Math.round((i-19)*5.5)});
-function waveHP(i,def){if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i))}
+let HP_A=1.3,HP_G=1.04,HP_EARLY=5,HP_EARLY_W=1.5; // 12-01 difficulty: slower, tougher monsters (more hits = more impact), getting steeper wave by wave
+function waveHP(i,def){const k=HP_A*Math.pow(HP_G,i)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
 function monR(m){return [0,8,12,16][m.size]||10}
 
 // ---------- waves ----------
