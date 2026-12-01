@@ -838,6 +838,22 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .augAd{width:min(64%,260px)!important;margin:6px auto 0!important;font-weight:900}
 .augOv.spinning .augAd{display:none}
 </style>
+<style>/* 12-01 item shop: dart + wheel instead of the tier plates */
+.augSpin.wheelMode{display:none;flex-direction:column;align-items:center}
+.augOv.spinning .augSpin.wheelMode{display:flex}
+.wWrap{position:relative;width:min(250px,64vw);aspect-ratio:1;margin:10px auto 0}
+.whl{position:absolute;inset:0;border-radius:50%;border:6px solid #14284E;box-shadow:0 6px 0 rgba(20,40,78,.35),inset 0 0 0 4px rgba(255,255,255,.35);overflow:hidden}
+.whl u{position:absolute;left:50%;top:0;width:3px;height:50%;margin-left:-1.5px;background:#14284E;transform-origin:50% 100%}
+.whl i{position:absolute;transform:translate(-50%,-50%);font:900 13px/1.05 var(--body);font-style:normal;color:#14284E;text-align:center;white-space:nowrap}
+.whl i small{display:block;font-size:11px;font-weight:800;opacity:.8}
+.wHub{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FFF7E3;border:5px solid #14284E}
+.dart{position:absolute;left:50%;top:115%;width:14%;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 3px 0 rgba(20,40,78,.35))}
+.dart.throw{animation:dartThrow .45s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes dartThrow{0%{top:115%;opacity:1;transform:translateX(-50%) scale(1.3)}80%{top:-2%;transform:translateX(-50%) scale(.95)}100%{top:1%;opacity:1;transform:translateX(-50%) scale(1)}}
+.wRes{margin:10px 0 0;font:900 26px/1 var(--body);color:#fff;-webkit-text-stroke:5px #14284E;paint-order:stroke fill;opacity:0}
+.augSpin.done .wRes{opacity:1;animation:tierPop .5s ease-out}
+.augSpin.done.t0 .wRes{color:#E9A066}.augSpin.done.t1 .wRes{color:#DFE9FF}.augSpin.done.t2 .wRes{color:#FFD45E}.augSpin.done.t3 .wRes{color:#7FF7EA}
+</style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>
 body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(20,28,66,.82);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);pointer-events:none}

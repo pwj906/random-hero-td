@@ -162,16 +162,19 @@ const AUG_KEY={devil_deal:"LV5!",god_call:"LV +2",free_ticket:"무료",fate_dice
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
 function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier===2?`<img class="glow" alt="" src="${A("ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${a.desc}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
-function augSpin(o,done){
-  const ov=$("augOv"),sp=$("augSpin"),tps=[...sp.children];ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin";
-  // step i lights plate i%3; last step lands on o.tier
-  const N=(()=>{let n=12+Math.floor(Math.random()*4);while(n%4!==o.tier)n++;return n})();let i=0;
-  const step=()=>{tps.forEach((p,k)=>p.classList.toggle("on",k===i%4));sfx("tick");
-    if(i>=N){sp.classList.add("done","t"+o.tier);sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
-      if(o.tier>=2){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
-      setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1100:800);return}
-    i++;const left=N-i;setTimeout(step,left>6?70:left>3?130:left>1?220:340)};
-  step()}
+function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sectors sized by the odds) and it stops on this offer's tier
+  const ov=$("augOv"),sp=$("augSpin");ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin wheelMode";
+  const P=[45,27,18,9],C=["#D08A55","#B9CCE0","#FFD45E","#7FE7F2"];let acc=0;const seg=P.map((p,k)=>{const a=acc;acc+=p*3.6;return [a,acc]});
+  const lab=seg.map(([a,b],k)=>{const m=(a+b)/2*Math.PI/180,r=k===3?.40:.36;return `<i style="left:${50+r*100*Math.sin(m)}%;top:${50-r*100*Math.cos(m)}%">${AUG_TNAME[k]}<small>${P[k]}%</small></i>`}).join("");
+  const grad=seg.map(([a,b],k)=>`${C[k]} ${a}deg ${b}deg`).join(",");
+  sp.innerHTML=`<div class="wWrap"><div class="whl" style="background:conic-gradient(${grad})">${seg.map(([a])=>`<u style="transform:rotate(${a}deg)"></u>`).join("")}${lab}</div><i class="wHub"></i><svg class="dart" viewBox="0 0 40 120"><path d="M20 2 L27 22 L22 22 L22 92 L18 92 L18 22 L13 22 Z" fill="#14284E"/><path d="M20 6 L24 20 L16 20 Z" fill="#c9d3e0"/><path d="M18 84 L6 112 L18 100 Z M22 84 L34 112 L22 100 Z" fill="#EE625E" stroke="#14284E" stroke-width="2.5"/></svg></div><p class="wRes"></p>`;
+  const w=sp.querySelector(".whl"),dt=sp.querySelector(".dart"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
+  w.style.transform="rotate(0deg)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform 2.8s cubic-bezier(.1,.65,.12,1)";w.style.transform=`rotate(${R}deg)`}));
+  let n=0;const tk=()=>{if(n>18)return;sfx("tick");n++;setTimeout(tk,60+n*n*2.2)};tk();
+  setTimeout(()=>{dt.classList.add("throw");sfx("spike")},250);
+  setTimeout(()=>{sp.classList.add("done","t"+o.tier);sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
+    if(o.tier>=2){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
+    setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1200:900)},2950)}
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
   if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
