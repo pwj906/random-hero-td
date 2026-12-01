@@ -320,6 +320,7 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .shop.on .lbl i{background:linear-gradient(#5ee87a,#21b04a);color:#fff;box-shadow:0 0 8px 2px rgba(120,255,140,.75);animation:shopTag .7s ease-in-out infinite alternate}
 .shop .lbl u{text-decoration:none;font-size:8.5px;font-weight:800;color:#f3f6ff;white-space:nowrap;text-shadow:0 0 3px #1b2550,0 1px 2px #1b2550}
 @media (max-width:380px){.shop .lbl b{font-size:9.5px}.shop .lbl i{font-size:8px;padding:2px 4px}.shop .lbl u{font-size:7.5px}}
+.shop.rolling .lbl i{transform:scale(1.12)}
 @keyframes shopTag{from{transform:scale(1)}to{transform:scale(1.08)}}
 .shop.on .bld{filter:none;animation:shopBob 1.3s ease-in-out infinite}
 .shop .glow{position:absolute;left:50%;bottom:24px;width:96px;height:96px;transform:translateX(-50%);background:url(ui/shops/glow.webp) center/contain no-repeat;opacity:0;pointer-events:none}
@@ -327,7 +328,7 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .shop .bang{position:absolute;left:50%;top:2px;transform:translateX(-50%);font:900 11px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.5px;color:#fff;padding:3px 7px;border-radius:9px;background:linear-gradient(#5ee87a,#1fa646);border:2px solid #fff;box-shadow:0 0 10px 3px rgba(120,255,140,.8),0 2px 0 #0d5a24;display:none;pointer-events:none;z-index:2}
 .shop.on .bang{display:block;animation:shopBang .7s ease-in-out infinite alternate}
 .shop .burst{position:absolute;left:50%;bottom:18px;width:118px;height:118px;margin-left:-59px;background:url(ui/shops/burst.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
-.shop .burst.go{animation:shopBurst .9s steps(7) 1 forwards}
+.shop .burst.pop1{animation:shopBurst .9s steps(7) 1 forwards}
 @keyframes shopBurst{0%{opacity:1;background-position:0 0}99%{opacity:1;background-position:100% 0}100%{opacity:0;background-position:100% 0}}
 @keyframes shopGlow{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes shopBob{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
@@ -371,7 +372,7 @@ body{background:radial-gradient(ellipse at 30% 0%,#A5D9E8 0%,#6CA9D5 42%,#527CB4
  .speed #spX{width:34px;font-size:13px}
 }
 </style>
-<style>@media (max-width:700px){body{margin:0;padding-left:6px;padding-right:6px}.vp{border:0}}</style>
+<style>@media (max-width:700px){body{margin:0;padding-left:0;padding-right:0}.vp{border:0}.hud{padding-left:8px}}</style>
 <style>/* lotto slot machine */
 .slotm{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;padding:10px 12px;background:linear-gradient(#3a5bb0,#2a438a);border:3px solid #FFC23A;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,70,.45);transform:translate(-50%,30px) scale(.9);opacity:0;pointer-events:none;transition:transform .18s,opacity .18s}
 @media (min-width:701px){.slotm{bottom:120px}}
@@ -748,3 +749,11 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
 }
 @media (max-width:700px) and (max-height:700px){:root{--navh:106px}}
 </style>
+<style>@media (max-width:700px){ /* 12-01: slim resource bar (no boxes) so the board can grow */
+ .hud{padding:2px 2px 0;gap:12px}
+ .res{height:28px;min-width:0;border:0;border-image:none;padding:0;gap:3px}
+ .res.life.danger{border-image:none}
+ .res img{width:24px;height:24px;margin:0}
+ .res b{font-size:17px;-webkit-text-stroke:3.5px #0d2350;margin:0}
+ .res.life.danger b{color:#ff8a8a}
+}</style>
