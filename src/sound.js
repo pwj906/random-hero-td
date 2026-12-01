@@ -40,6 +40,7 @@ const SFX={
   win(){notes(784,[0,4,7,12],.06,"square",.12,.08)},
   jackpot(){notes(523,[0,4,7,12,7,12,16,19,24],.07,"square",.2,.09);noise(1.2,.15,7000,.4,0,"highpass")},
   flip(){noise(.12,.18,2500,.8);tone("sine",500,900,.08,.05)},
+  ding(){notes(1319,[0,4,7,12,16],.06,"sine",.5,.12);tone("triangle",2637,2637,.4,.05,SND.ctx.currentTime+.3)}, // shop opened: "띠링"
   pick(){notes(660,[0,7,12],.06,"triangle",.22,.14)},
   frost(){notes(1760,[0,5,12],.035,"sine",.18,.06);noise(.2,.08,8000,1)},
   spike(){noise(.08,.3,1500,2);tone("square",300,120,.06,.08)},

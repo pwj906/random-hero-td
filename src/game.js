@@ -163,7 +163,7 @@ function fresh(diff){
   SLOTS.forEach(s=>s.tower=null);
   return {diff,ore:500,gas:0,gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
     upg:{...Object.fromEntries(UPGS.map(u=>[u[0],3])),Single:0,Area:0},towers:[],mons:[],fx:[],proj:[],picks:[],
-    tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,freeTix:0,allIn:1,props:null};
+    tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:{},freeTix:0,allIn:1,props:null};
 }
 let speed=1,paused=false,running=false;
 
@@ -233,7 +233,7 @@ function endWave(){
   const gem=(i+1)%10===0?30:10;S.gas+=gem;extra=` · 보석 +${gem}`+extra;
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초","good");
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
-  if(S.wi%10===5)augOffer(); // waves 5, 15, 25…
+  shopRoll(); // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
 function leak(m){
   m.dead=true;
@@ -326,6 +326,7 @@ function applyAuras(){
 }
 // 근거리: the enemy right in front (beside it, at the height of the weapon)
 function crowdMob(tw,t,m){const R=t.splash[1]||24;let best=m,bs=-1;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;let s=0;for(const q of S.mons)if(!q.dead&&Math.hypot(q.x-o.x,q.y-o.y)<=R)s++;if(o===m)s+=.5;if(s>bs){bs=s;best=o}}return best} // area shots land on the monster with the most others around it (the middle of the group)
+const REACH={};function reachPath(sl,N){const k=sl.x+","+sl.y+","+N;if(REACH[k]!=null)return REACH[k];let ok=false;for(const g of SEG){for(let d=0;d<=g.l&&!ok;d+=4){const f=d/g.l;if(inSquare(N,g.a[0]+(g.b[0]-g.a[0])*f-sl.x,g.a[1]+(g.b[1]-g.a[1])*f-sl.y,-CELL*.25))ok=true}if(ok)break}return REACH[k]=ok} // can a hero of range N on this slot hit anything on the monster path?
 function nearMob(tw,t){let m=null,bd=1e9;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;const q=Math.hypot(o.x-tw.x,o.y-tw.y);if(q<bd){bd=q;m=o}}return m} // targeting: the nearest monster in range
 function frontMob(tw,t){let m=null,bd=1e9;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;const q=Math.hypot(o.x-tw.x,o.y-tw.y)+((o.x-tw.x)*(tw.face||1)<-8?CELL*.15:0);if(q<bd){bd=q;m=o}}return m} // melee: hit the monster right next to it first (straight neighbour before the diagonal one)
 function tick(){
@@ -879,6 +880,9 @@ function render0(){
   // small upgrade-line badge under each character (sword = 근접, gun = 사격, cannon = 범위)
   for(const tw of S.towers){if(tw.conc)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.7,by=tw.y*K-TS*.72;c.font=`900 ${TS*.38}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.1;c.strokeStyle="#5a2a6e";c.strokeText("★"+(tw.conc+1),bx,by);c.fillStyle="#ffe45a";c.fillText("★"+(tw.conc+1),bx,by);c.textBaseline="alphabetic"})}
   for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>lvText(c,tw));
+  for(const tw of tws){const t=TOWERS[tw.type];if(t.aura||(tdrag&&tdrag.active&&tdrag.tw===tw)||reachPath(tw.slot,rtOf(t)))continue; // red "!" over a hero whose range never touches the path
+    bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.72,by=tw.y*K-TS*1.0+Math.sin(time*.2+tw.id)*TS*.04,br=TS*.24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ff3b3b";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a0d0d";c.stroke();
+      c.font=`900 ${TS*.36}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";c.fillText("!",bx,by+TS*.02);c.textBaseline="alphabetic"})}
   for(const tw of S.towers){if(tc[tw.type]>=2)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K+TS*.78,by=tw.y*K-TS*(POSE[TOWERS[tw.type].uid]?1.02:.78)+Math.sin(time*.15)*TS*.04,br=TS*.24;
     if(BADGE.complete&&BADGE.naturalWidth){c.drawImage(BADGE,bx-br*1.2,by-br*1.2,br*2.4,br*2.4);return}
     c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#2bd889";c.fill();c.lineWidth=TS*.05;c.strokeStyle="#0d3b26";c.stroke();
@@ -1081,7 +1085,7 @@ function fitVp(){
   const availH=Math.max(240,window.innerHeight-top-nav-(MQ.matches?14:8)-CRATE_STRIP-(MQ.matches?SHOP_STRIP:0)),availW=document.querySelector(".board").clientWidth-2;
   // fixed 6x9-cell board, uniformly scaled to fit and centered
   const rw=ROWS*TILT+WALL,t=Math.min(availW/COLS,availH/rw);const w=Math.floor(t*COLS),h=Math.floor(t*rw);
-  cv.style.width=w+"px";cv.style.height=h+"px";vp.style.width=w+"px";vp.style.height=h+"px";panX=panY=0;clampPan()}
+  cv.style.width=w+"px";cv.style.height=h+"px";vp.style.width=w+"px";vp.style.height=h+"px";if(typeof shopPlace==="function")requestAnimationFrame(shopPlace);panX=panY=0;clampPan()}
 // ---------- drag a character to another slot (move, or swap if occupied) ----------
 let tdrag=null;
 function moveTower(tw,to){
@@ -1174,9 +1178,9 @@ function drawPillar(c,f,a){const u=1-a,C=["96,200,255","255,176,92","255,70,60",
 function loop(now){
   const dt=Math.min(.25,(now-last)/1000);last=now;
   if(S&&S.sel)placeBubble();
-  augLoopCheck();
+  augLoopCheck();shopRender();
   const menuHold=S&&running&&(S.sel||(MQ.matches&&rail.classList.contains("open")));document.body.classList.toggle("menuHold",!!menuHold&&!paused);
-  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!menuHold&&!introHold){acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running){tick();acc-=1;n++}}
+  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold){acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running){tick();acc-=1;n++}}
   render();uiT+=dt;if(uiT>.25){uiT=0;hud();if(S&&tab)refreshLive()}
   requestAnimationFrame(loop);
 }
