@@ -203,7 +203,7 @@ const SMOOTH=[[1,55],[5,620],[9,3200],[14,10500],[19,21000],[24,35000],[29,54000
 function smoothE(w){for(let k=1;k<SMOOTH.length;k++)if(w<=SMOOTH[k][0]){const[a,x]=SMOOTH[k-1],[b,y]=SMOOTH[k];return x*Math.pow(y/x,(w-a)/(b-a))}return SMOOTH[SMOOTH.length-1][1]}
 WAVES.forEach((w,i)=>{if(!w.boss)w.ar=i<20?0:Math.round((i-19)*5.5)});
 let HP_A=1.3,HP_G=1.04,HP_EARLY=5,HP_EARLY_W=1.5; /* HPW below already folds these in (it was measured on top of them) */ // 12-01 difficulty: slower, tougher monsters (more hits = more impact), getting steeper wave by wave
-let HPW=[0.902, 1.39, 1.865, 2.414, 2.013, 2.457, 2.324, 1.961, 1.831, 9.083, 2.022, 1.75, 1.419, 1.188, 0.839, 0.745, 0.836, 0.921, 0.92, 1.916, 0.977, 0.776, 0.843, 0.734, 0.753, 0.789, 0.728, 0.931, 1.172, 1.502, 0.72, 1.098, 1.006, 0.921, 0.843, 0.772, 0.71, 0.643, 0.619, 0.691, 0.674, 0.735, 0.801, 0.873, 0.952, 1.038, 1.131, 1.233, 1.344, 1.636, 1.597, 1.74, 1.897, 2.068, 2.254, 2.457, 2.678, 2.919, 3.182, 3.873]; /* 12-01: per-wave HP shaping, no J-curve: wave HP × this so (wave HP×speed) ÷ (median best-play board power) rises evenly — normal 75+1.6/wave, boss 4+0.8×wave; then 12-01 2nd pass on 40+20 bot games: waves 1-10 ×1.4~1.6 (were trivial), 11-14 ×1.35, boss 30 ×.7, after 40 +9%/wave, all ×.85 after the family cut. measured with the bot board power per wave (16 games) */
+let HPW=[0.666, 1.303, 2.361, 2.293, 3.06, 2.186, 2.296, 1.745, 1.546, 5.322, 1.896, 1.314, 1.384, 1.67, 1.379, 0.848, 1.173, 0.786, 1.103, 2.517, 1.234, 1.006, 0.809, 1.085, 0.951, 1.15, 0.884, 0.931, 1.172, 1.502, 0.72, 1.098, 1.006, 0.921, 0.843, 0.772, 0.71, 0.643, 0.619, 0.691, 0.674, 0.735, 0.801, 0.873, 0.952, 1.038, 1.131, 1.233, 1.344, 1.636, 1.597, 1.74, 1.897, 2.068, 2.254, 2.457, 2.678, 2.919, 3.182, 3.873]; /* 12-01: per-wave HP shaping, no J-curve: wave HP × this so (wave HP×speed) ÷ (median best-play board power) rises evenly — normal 75+1.6/wave, boss 4+0.8×wave; then 12-01 2nd pass on 40+20 bot games: waves 1-10 ×1.4~1.6 (were trivial), 11-14 ×1.35, boss 30 ×.7, after 40 +9%/wave, all ×.85 after the family cut; 3rd pass (wave trials): each saved bot board replays the next wave alone and the largest HP with no life lost is found — wave 1 = the weakest three LV1 heroes (3× 원거리 범위) just clear it (×.82), wave 1 ×.74 overall, waves 2-15 = 10th-percentile board ×.74, 16-27 = 25th-percentile ×.7 (tighter made 12% of runs die before wave 10). measured with the bot board power per wave (16 games) */
 function waveHP(i,def){const k=HP_A*Math.pow(HP_G,i)*(HPW.length?HPW[Math.min(i,HPW.length-1)]:1)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
 function monR(m){return [0,8,12,16][m.size]||10}
 
@@ -237,11 +237,12 @@ function spawn(def,hp,kind){monLoad(def&&def.spr);
   S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});
   augSpawn(S.mons[S.mons.length-1]);
 }
+const INTEREST_R=.1,INTEREST_MAX=200;const interestNow=()=>S?Math.min(INTEREST_MAX,Math.floor(S.ore*INTEREST_R)):0;
 function endWave(){
   const i=S.wi;let ore=250,cd=35;
   if(i===9){ore=450;cd=70}else if(i>=10&&i<=18)cd=40;else if(i===19){ore=450;cd=80}else if(i>=20&&i<=28)cd=45;else if(i===29)cd=100;else if(i>=30)cd=50;if(i>=40)cd=(i+1)%10===9?60:45;
   if(has("hunter"))ore=Math.round(ore*1.15);
-  let extra="";if(has("interest")){const v=S.ore>=500?100:40;S.ore+=v;extra+=` · 이자 +${v}`}
+  let extra="";const it=interestNow();if(it>0){S.ore+=it;extra+=` · 이자 +${it}`;S.fx.push({k:"txt",t:`이자 +${it}`,x:COLS*WT/2,y:ROWS*WT*.42+WT*1.1,c:"#7dffa0",sc:"#0b3d1c",big:true,life:34,max:34});const ic=$("sInt");if(ic){ic.classList.remove("pop");void ic.offsetWidth;ic.classList.add("pop")}} /* 12-01 interest: 10% of the gold you hold at wave end, up to 200 */
   if(has("gem_mine")){S.gas+=150;extra+=" · 다이아 +150"}if(has("free_ticket")&&(i+1)%3===0){S.freeTix=(S.freeTix||0)+1;extra+=" · 무료 복권 +1"}
   const gem=(i+1)%10===0?300:100;S.gas+=gem;extra=` · 보석 +${gem}`+extra;
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초","good");
@@ -1112,7 +1113,7 @@ function renderPanels(){
 function hud(){
   if(!S)return;
   if(S.phase==="prep")$("sTimer").textContent=Math.ceil(S.cd/24)+"초";$("skipBtn").hidden=S.phase!=="prep"||!running;
-  $("sLife").textContent=S.life;$("sLife").parentNode.classList.toggle("danger",S.life<=5);const kf=n=>n>=10000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":String(n);$("sOre").textContent=kf(S.ore);$("sGas").textContent=kf(S.gas);$("sKill").textContent=S.kills;
+  $("sLife").textContent=S.life;$("sLife").parentNode.classList.toggle("danger",S.life<=5);const kf=n=>n>=10000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":String(n);$("sOre").textContent=kf(S.ore);{const ic=$("sInt"),v=interestNow();if(ic){ic.textContent=v>=INTEREST_MAX?`이자 +${v} MAX`:`이자 +${v}`;ic.classList.toggle("max",v>=INTEREST_MAX)}}$("sGas").textContent=kf(S.gas);$("sKill").textContent=S.kills;
 }
 
 // ---------- input ----------

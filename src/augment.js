@@ -42,7 +42,7 @@ const AUGS=[
 ];
 // cards for lines / attack types nobody has yet (and swaps that need a second character per level) are not offered
 const AUG_NEED={shot_pow:"Shot",shot_spd:"Shot",snipe_pow:"Sniper",snipe_spd:"Sniper",snipe_range:"Sniper",area_pow:"Area",area_spd:"Area",area_count:"Area",melee_pow:"Melee",melee_spd:"Melee",single_pow:"Single",single_spd:"Single"};
-const AUG_OFF=new Set(["trap_frost","trap_spike","totem_curse","ward_break"]); // 12-01: nothing gets planted on the monster road
+const AUG_OFF=new Set(["trap_frost","trap_spike","totem_curse","ward_break","interest"]); /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
 const augLive=a=>AUG_OFF.has(a.id)?false:AUG_NEED[a.id]?liveKey(AUG_NEED[a.id]):a.id==="trinity"?["Melee","Shot","Sniper"].every(liveKey):a.id==="junk"||a.id==="fate_dice"?GRADE.every((_,g)=>byGrade(g).length>1):true;
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold"],AUG_TNAME=["브론즈","실버","골드"],AUG_TW=[.55,.33,.12];
