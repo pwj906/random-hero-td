@@ -200,8 +200,9 @@ const ease=i=>{for(let k=1;k<HPC.length;k++)if(i<=HPC[k][0]){const[a,x]=HPC[k-1]
 const SMOOTH=[[1,55],[5,620],[9,3200],[14,10500],[19,21000],[24,35000],[29,54000],[34,82000],[39,125000]];
 function smoothE(w){for(let k=1;k<SMOOTH.length;k++)if(w<=SMOOTH[k][0]){const[a,x]=SMOOTH[k-1],[b,y]=SMOOTH[k];return x*Math.pow(y/x,(w-a)/(b-a))}return SMOOTH[SMOOTH.length-1][1]}
 WAVES.forEach((w,i)=>{if(!w.boss)w.ar=i<20?0:Math.round((i-19)*5.5)});
-let HP_A=1.3,HP_G=1.04,HP_EARLY=5,HP_EARLY_W=1.5; // 12-01 difficulty: slower, tougher monsters (more hits = more impact), getting steeper wave by wave
-function waveHP(i,def){const k=HP_A*Math.pow(HP_G,i)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
+let HP_A=1.3,HP_G=1.04,HP_EARLY=5,HP_EARLY_W=1.5; /* HPW below already folds these in (it was measured on top of them) */ // 12-01 difficulty: slower, tougher monsters (more hits = more impact), getting steeper wave by wave
+let HPW=[0.737, 1.136, 1.524, 1.972, 1.645, 2.007, 1.899, 1.602, 1.496, 6.679, 1.762, 1.525, 1.237, 1.035, 0.987, 0.876, 0.983, 1.084, 1.082, 2.254, 1.15, 0.913, 0.992, 0.864, 0.886, 0.928, 0.856, 1.095, 1.379, 2.525, 0.847, 1.292, 1.183, 1.083, 0.992, 0.908, 0.835, 0.756, 0.728, 0.813, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.813, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.728, 0.813]; /* 12-01: per-wave HP shaping, no J-curve: wave HP × this so (wave HP×speed) ÷ (median best-play board power) rises evenly — normal 75+1.6/wave, boss 4+0.8×wave. measured with the bot board power per wave (16 games) */
+function waveHP(i,def){const k=HP_A*Math.pow(HP_G,i)*(HPW.length?HPW[Math.min(i,HPW.length-1)]:1)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
 function monR(m){return [0,8,12,16][m.size]||10}
 
 // ---------- waves ----------
