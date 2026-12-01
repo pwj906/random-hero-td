@@ -470,8 +470,8 @@ function rollLotto(){
   let r=Math.random()*tot;for(const o of pool){if((r-=o.w)<0)return o}return pool[0]}
 /* 12-01 lottery: 50 gold a ticket, worth 50 gold on average but anything from 0 to 1,000 (any whole number).
    5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
-   30% of the prizes come as diamonds at the board's own gold↔diamond rate (econRate). */
-const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3;
+   30% of the prizes come as diamonds at the fixed game-average rate GEM_GOLD. */
+const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3,GEM_GOLD=13; /* one diamond = 13 gold, fixed: econRate averaged over every wave of 16 bot games (12-01: mean 12.9) */
 function lotDraw(){if(Math.random()<LOT_MISS)return 0;const[a,b]=Math.random()<LOT_TAIL?[120,1000]:[5,120];return Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a)))}
 function lotTop(v){if(v<=0)return 100;const h=1-LOT_MISS;return 100*h*(v<120?(1-LOT_TAIL)*Math.log(120/v)/Math.log(24)+LOT_TAIL:LOT_TAIL*Math.log(1000/v)/Math.log(1000/120))} // chance (%) of this much or more
 /* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),
@@ -484,7 +484,7 @@ function lotto(){
   if(S.freeTix>0)S.freeTix--;
   else{if(S.ore<LOT_COST){log(`골드가 부족해요 (복권 ${LOT_COST})`,"warn");return}S.ore-=LOT_COST}
   const v=lotDraw(),pr={k:"miss",pct:lotTop(v)};
-  if(v>0){if(Math.random()<LOT_GEM){pr.gem=Math.max(1,Math.round(v/econRate()));pr.k="gem"}else{pr.gold=v;pr.k="gold"}if(v>=300)pr.big=true}
+  if(v>0){if(Math.random()<LOT_GEM){pr.gem=Math.max(1,Math.round(v/GEM_GOLD));pr.k="gem"}else{pr.gold=v;pr.k="gold"}if(v>=300)pr.big=true}
   if(window.FAST_LOTTO){givePrize(pr);return}
   lottoShow(pr);
 }
