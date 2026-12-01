@@ -254,8 +254,7 @@ function leak(m){
   m.dead=true;
   let pen=1,msg="목숨이 하나 줄었습니다.";
   if(m.kind==="mission"){pen=10;msg="도전 미션 실패! 목숨 -10"}
-  else if(m.def.boss===2){pen=S.life;msg="보스전 실패! 목숨을 모두 잃었습니다."}
-  else if(m.def.boss){pen=15;msg="보스전 실패! 목숨 -15"}
+  else if(m.def.boss){pen=10;msg="보스를 놓쳤어요! 목숨 -10"} // 12-01: every boss that reaches the heart costs 10 lives (was 15, and all lives for the wave-40 boss)
   S.life=Math.max(0,S.life-pen);S.goalFlash=14;log(msg,"warn");sfx("hurt");
   if(S.life<=0)finish(false);
 }
