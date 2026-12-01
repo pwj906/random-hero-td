@@ -337,20 +337,20 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
           shopUsed("forge");renderPanels()},250)};hit()};return}
   /* 12-01 casino = a free 4-digit number draw: each digit 0~9, low digits likely (thousands rarest), you win the number shown */
   const gem=id==="diacasino",unit=gem?"다이아":"골드";
-  const ov=shopModal(id,name,`<p class="sHint">네 자리 숫자만큼 ${unit}를 받아요!</p><div class="dReels ${gem?"dia":"gold"}">${[0,1,2,3].map(i=>`<span class="dReel"><b>0</b></span>`).join("")}</div><p class="dOdds">숫자가 낮을수록 잘 나와요 · 최대 9,999</p><button type="button" class="sBtn ok dSpin">돌리기</button>`,{noBtns:true});
+  const ov=shopModal(id,name,`<p class="sHint">네 자리 숫자만큼 ${unit}를 받아요!</p><div class="dReels ${gem?"dia":"gold"}">${[0,1,2,3].map(i=>`<span class="dReel"><b>0</b></span>`).join("")}</div><button type="button" class="sBtn ok dSpin">돌리기</button>`,{noBtns:true});
   const spinB=ov.querySelector(".dSpin"),reels=[...ov.querySelectorAll(".dReel b")],body=ov.querySelector(".sBody");
   const spin=()=>{if(spinB.disabled)return;spinB.disabled=true;spinB.textContent="두근두근…";
-    const dg=[0,1,2,3].map(k=>casinoDigit(k)),v=dg[0]*1000+dg[1]*100+dg[2]*10+dg[3];
+    const dg=[0,1,2,3].map(k=>casinoDigit(k,gem)),v=dg[0]*1000+dg[1]*100+dg[2]*10+dg[3];
     const iv=setInterval(()=>{reels.forEach(e=>{if(!e.parentNode.classList.contains("stop"))e.textContent=Math.floor(Math.random()*10)});sfx("reel")},60);
     const order=[3,2,1,0]; // ones stop first, thousands last (the suspense)
     order.forEach((k,n)=>setTimeout(()=>{reels[k].textContent=dg[k];reels[k].parentNode.classList.add("stop");sfx(k===0&&dg[0]>0?"jackpot":"tick");if(n<3)return;clearInterval(iv);
-      shopUsed(id);spinB.remove();ov.querySelector(".dOdds").remove();
+      shopUsed(id);spinB.remove();
       let pot=v,pp=.5,busy=false;const pay=()=>{if(pot==null)return;if(gem)S.gas+=pot;else S.ore+=pot;log(`${name}: ${unit} +${pot.toLocaleString()}`,"good");pot=null;renderPanels()};
       ov.querySelector(".sX").onclick=()=>{if(busy)return;pay();shopClose()}; // closing pays out what is on the table
       const gam=document.createElement("div");gam.className="cGam in";body.append(gam);
       if(!v){gam.innerHTML=`<p class="lost">아쉽다! 0이 나왔어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose;sfx("miss");return}
       sfx(v>=1000?"jackpot":"win");
-      const offer=(msg)=>{gam.innerHTML=`<b class="cAmt"><img alt="" src="ui/nav/ic_${gem?"gem":"gold"}.webp">${pot.toLocaleString()}</b><p>${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 뽑기<small>${(pot*2).toLocaleString()} · 성공 ${pcTxt(pp)}</small></button></div>`;
+      const offer=(msg)=>{gam.innerHTML=`<b class="cAmt"><img alt="" src="ui/nav/ic_${gem?"gem":"gold"}.webp">${pot.toLocaleString()}</b><p>${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 뽑기<small>성공 확률 ${pcTxt(pp)}</small></button></div>`;
         gam.querySelector(".cTake").onclick=()=>{if(busy)return;const a=pot;pay();sfx("coin");gam.innerHTML=`<p class="won">${unit} +${a.toLocaleString()} 받았어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose};
         gam.querySelector(".cDbl").onclick=()=>{if(busy)return;busy=true;const win=Math.random()<pp,a=pot,b=a*2;let n=0;gam.classList.add("rolling");
           const t=setInterval(()=>{{const ca=gam.querySelector(".cAmt");if(ca)ca.lastChild.textContent=(n%2?b:0).toLocaleString()}sfx("tick");if(++n<14)return;clearInterval(t);gam.classList.remove("rolling");busy=false;
@@ -360,5 +360,5 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   spinB.onclick=spin;
 }
 // digit k (0 = thousands … 3 = ones): P(d) ∝ r^d, r grows to the right; thousands ≥1 about 15%, 9 thousand ~1 in 30 million
-const CASINO_R=[.15,.4,.6,.8];
-function casinoDigit(k){const r=CASINO_R[k];let w=[],t=0;for(let d=0;d<10;d++){w.push(Math.pow(r,d));t+=w[d]}let x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
+const CASINO_R=[.15,.4,.6,.8],CASINO_RD=[.07,.3,.5,.75]; // diamond casino: lower odds (mean ~130 vs ~260, 1000+ 7% vs 15%)
+function casinoDigit(k,gem){const r=(gem?CASINO_RD:CASINO_R)[k];let w=[],t=0;for(let d=0;d<10;d++){w.push(Math.pow(r,d));t+=w[d]}let x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
