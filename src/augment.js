@@ -7,10 +7,10 @@ const AUGS=[
   {id:"shot_spd",tier:1,name:"중거리 · 연타",desc:"중거리 공속 +25%"},
   {id:"snipe_pow",tier:1,name:"원거리 · 강타",desc:"원거리 공격력 +20%"},
   {id:"snipe_spd",tier:1,name:"원거리 · 연타",desc:"원거리 공속 +25%"},
-  {id:"single_pow",tier:0,name:"일점사",desc:"지정 캐릭터 공격력 +15%"},
-  {id:"single_spd",tier:1,name:"난사",desc:"지정 캐릭터 공속 +20%"},
-  {id:"area_pow",tier:0,name:"광역 폭격",desc:"범위 캐릭터 공격력 +15%"},
-  {id:"area_spd",tier:1,name:"연쇄 폭격",desc:"범위 캐릭터 공속 +20%"},
+  {id:"single_pow",tier:0,name:"일점사",desc:"지정 영웅 공격력 +15%"},
+  {id:"single_spd",tier:1,name:"난사",desc:"지정 영웅 공속 +20%"},
+  {id:"area_pow",tier:0,name:"광역 폭격",desc:"범위 영웅 공격력 +15%"},
+  {id:"area_spd",tier:1,name:"연쇄 폭격",desc:"범위 영웅 공속 +20%"},
   {id:"area_count",tier:1,name:"파편 탄",desc:"범위 공격 크기 +25%, 때리는 수 +2명"},
   {id:"snipe_range",tier:1,name:"매의 눈",desc:"원거리 치명타 확률 +20% (치명타 2.5배)"},
   {id:"pure",tier:0,name:"순수 혈통",desc:"한 계열이 판의 70% 이상이면 공격력·공속 +25%"},
@@ -25,10 +25,10 @@ const AUGS=[
   {id:"gem_mine",tier:2,name:"보석 광산",desc:"웨이브 끝마다 다이아 +150"},
   {id:"cash_now",tier:0,name:"즉시 현금",desc:"지금 바로 골드 +400"},
   {id:"cheap_upg",tier:2,name:"짠돌이",desc:"업그레이드 비용 -25%"},
-  {id:"junk",tier:0,name:"고물상",desc:"캐릭터를 같은 레벨 다른 캐릭터로 교환 (LV1 50골드, 레벨마다 2배)"},
+  {id:"junk",tier:0,name:"고물상",desc:"영웅을 같은 레벨 다른 영웅으로 교환 (LV1 50골드, 레벨마다 2배)"},
   {id:"jackpot",tier:0,name:"잭팟 체질",desc:"복권 큰 당첨(120~1,000) 확률 3배"},
   {id:"free_ticket",tier:2,name:"공짜 한 장",desc:"3웨이브마다 무료 복권 1장"},
-  {id:"summon_bless",tier:0,name:"소환 축복",desc:"캐릭터를 뽑을 때 10% 확률로 한 레벨 위"},
+  {id:"summon_bless",tier:0,name:"소환 축복",desc:"영웅을 뽑을 때 10% 확률로 한 레벨 위"},
   {id:"double_up",tier:1,name:"겹경사",desc:"합성할 때 6% 확률로 두 레벨 위"},
   {id:"recycle",tier:2,name:"재활용",desc:"합성할 때 10% 확률로 재료 1명이 남음"},
   {id:"god_call",tier:2,name:"신의 부름",desc:"다음 LV4 이상 합성 1회는 두 레벨 위로"},
@@ -38,7 +38,7 @@ const AUGS=[
   {id:"last_stand",tier:0,name:"마지막 저항",desc:"목숨 5 이하일 때 공속 +50%"},
   {id:"devil_deal",tier:2,name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV5 1명"},
   {id:"all_in",tier:1,name:"올인",desc:"가진 골드를 전부 걸고 50% 확률로 3배, 실패하면 0"},
-  {id:"fate_dice",tier:2,name:"운명의 주사위",desc:"판의 캐릭터를 모두 다른 캐릭터로, 3명은 한 레벨 위"},
+  {id:"fate_dice",tier:2,name:"운명의 주사위",desc:"판의 영웅을 모두 다른 영웅으로, 3명은 한 레벨 위"},
 ];
 // cards for lines / attack types nobody has yet (and swaps that need a second character per level) are not offered
 const AUG_NEED={shot_pow:"Shot",shot_spd:"Shot",snipe_pow:"Sniper",snipe_spd:"Sniper",snipe_range:"Sniper",area_pow:"Area",area_spd:"Area",area_count:"Area",melee_pow:"Melee",melee_spd:"Melee",single_pow:"Single",single_spd:"Single"};
@@ -205,7 +205,7 @@ function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 
 const CRATE_P=.03,CRATE_P_UP=.10;
 const CRATE=[ // weights per 100
   {k:"gold",w:30},{k:"gem",w:22},{k:"tix",w:12},{k:"elite",w:12},{k:"hero",w:8},{k:"frenzy",w:8},{k:"upg",w:5},{k:"legend",w:3}];
-const CRATE_NAME={gold:"골드 (200 + 웨이브×15)",gem:"보석 (100 + 웨이브×5)",tix:"무료 복권 3장",elite:"LV3 캐릭터",hero:"LV4 캐릭터",frenzy:"광폭: 20초간 모두 공격력·공속 1.5배",upg:"모든 업글 +1",legend:"LV5 캐릭터"};
+const CRATE_NAME={gold:"골드 (200 + 웨이브×15)",gem:"보석 (100 + 웨이브×5)",tix:"무료 복권 3장",elite:"LV3 영웅",hero:"LV4 영웅",frenzy:"광폭: 20초간 모두 공격력·공속 1.5배",upg:"모든 업글 +1",legend:"LV5 영웅"};
 const crateP=()=>has("supply_call")?CRATE_P_UP:CRATE_P;
 const CRATE_POS=()=>({x:COLS*WT-WT*.85,y:ROWS*WT-WT*.85}); // bottom-right corner of the map
 const C_TEASE=34,C_OPEN=40; // frames: rattle, then (on a win) glow + open

@@ -14,7 +14,7 @@ function showResult(){
   const wave=S.wi+1,prev=bestWave(),isNew=wave>prev;if(isNew)try{localStorage.setItem("rhd_best",wave)}catch(e){}
   $("resBanner").src=`ui/result/banner_${isNew?"newrecord":"record"}.png`;$("resBanner").alt=isNew?"신기록!":"기록";
   $("resWave").textContent=wave;$("resBest").textContent=`최고 기록 ${Math.max(prev,wave)} 웨이브`;
-  $("resAugs").innerHTML=S.aug.length?S.aug.map(id=>`<img alt="${AUG[id].name}" title="${AUG[id].name}" src="ui/aug/icons/${id}.png">`).join(""):`<small>고른 증강 없음</small>`;
+  $("resAugs").innerHTML=S.aug.length?S.aug.map(id=>`<img alt="${AUG[id].name}" title="${AUG[id].name}" src="ui/aug/icons/${id}.png">`).join(""):`<small>고른 아이템 없음</small>`;
   const top=[...S.towers].sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade||(b.conc||0)-(a.conc||0))[0];
   $("resHero").innerHTML=top?`<img alt="${TOWERS[top.type].name}" src="${ICON[top.type]}"><small>${TOWERS[top.type].name}${top.conc?" ★"+(top.conc+1):""}</small>`:"";
 }
@@ -23,9 +23,9 @@ showHome();
 // ---------- situational tips: each one shows once, the first time its situation comes up ----------
 const TIPS={
   summon:{t:"소환을 눌러 보세요!",d:"빈 칸을 눌러도 나와요",at:()=>MQ.matches?$("navSummon"):$("summonBtn"),when:()=>S.towers.length===0&&S.frame>10},
-  merge:{t:"같은 캐릭터 2명! 합성을 눌러 보세요",d:"캐릭터를 두 번 톡톡 눌러도 돼요",at:()=>MQ.matches?$("navMerge"):$("mergeAll"),when:()=>S.towers.some(tw=>TOWERS[tw.type].grade<GOD&&sameCount(tw)>=2)},
+  merge:{t:"같은 영웅 2명! 합성해 보세요",d:"영웅을 두 번 톡톡 눌러도 돼요",at:()=>MQ.matches?$("navMerge"):$("mergeAll"),when:()=>S.towers.some(tw=>TOWERS[tw.type].grade<GOD&&sameCount(tw)>=2)},
   aug:{t:"아이템 하나를 골라 보세요!",d:"골드 등급이 가장 세요",at:null,when:()=>augOpen&&$("augCards")&&$("augCards").classList.contains("in")},
-  upg:{t:"업글을 눌러 강화해 보세요!",d:"보석으로 공격력을 올려요",at:()=>MQ.matches?document.querySelector('[data-sheet="pUpg"]'):$("pUpg"),when:()=>S.wi>=6&&S.phase==="prep"},
+  upg:{t:"업글을 눌러 강화해 보세요!",d:"다이아로 공격력을 올려요",at:()=>MQ.matches?document.querySelector('[data-sheet="pUpg"]'):$("pUpg"),when:()=>S.wi>=6&&S.phase==="prep"},
   boss:{t:"받을까, 2배에 걸까?",d:"실패하면 0골드!",at:null,when:()=>rewardOpen&&$("rewardBox").classList.contains("bossP")},
 };
 let tipSeen={};try{tipSeen=JSON.parse(localStorage.getItem("rhd_tips")||"{}")}catch(e){}
@@ -47,7 +47,7 @@ function tipShow(id){
   clearTimeout(el._t);el._t=setTimeout(()=>{if(tipNow===id)tipClose()},14000)}
 setInterval(()=>{if(!S||window.AUG_AUTO)return;
   if(tipNow){let still=true;try{still=TIPS[tipNow].when()}catch(e){}if(!still)tipClose();return}if(!running&&!augOpen&&!rewardOpen)return;
-  for(const id in TIPS){if(tipSeen[id])continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
+  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
 $("tipReset").onclick=()=>{tipSeen={};try{localStorage.removeItem("rhd_tips")}catch(e){}$("tipReset").textContent="다음 판에 다시 보여 줄게요";$("tipReset").disabled=true};
 
 // no page zoom: pinch or double-tap anywhere (e.g. on the bottom tab bar) used to zoom the whole page

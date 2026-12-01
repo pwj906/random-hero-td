@@ -416,7 +416,7 @@ function settle(tw){if(!tw||!tw.slot)return;const t=TOWERS[tw.type],N=rtOf(t);if
 function merge(tw,quiet,noSel){
   const t=TOWERS[tw.type];
   const partner=S.towers.filter(o=>o!==tw&&o.type===tw.type).sort((a,b)=>(a.conc||0)-(b.conc||0)||a.born-b.born)[0];
-  if(!partner){log("같은 캐릭터가 하나 더 필요해요","warn");return}
+  if(!partner){log("같은 영웅이 하나 더 필요해요","warn");return}
   // gods concentrate instead: the two become one, keeping both powers. ★ shows how many gods are inside (★3 = 3 gods = attack x3)
   if(t.grade>=GOD){tw.conc=(tw.conc||0)+(partner.conc||0)+1;removeTower(partner);sfx("merge");
     S.fx.push({k:"pop",x:tw.x,y:tw.y,r:48,c:GCOL[GOD],life:16,max:16});banner(`농축 ★${tw.conc+1} · ${t.name}`,GCOL[GOD]);applyAuras();S.sel=quiet||noSel?null:tw;renderPanels();return}
@@ -470,7 +470,7 @@ let lottoBusy=false;
 function lottoPool(pity){let pool=pity?LOTTO.filter(o=>o.k!=="miss"):LOTTO;
   return pool.map(o=>["hero","legend","miracle"].includes(o.k)&&has("jackpot")?{...o,w:o.w*3}:o)}
 // odds table for the codex: what one ticket can give right now (augments included)
-const LOTTO_NAME={miss:"꽝",gold:"골드 +120",gem:"보석 60~160",char:"LV1·LV2 캐릭터",big:"대박 (골드 400 또는 보석 300)",elite:"LV3 캐릭터",hero:"LV4 캐릭터",legend:"LV5 캐릭터",miracle:"신의 기적 (적 전멸 + LV5 + 보석 500)"};
+const LOTTO_NAME={miss:"꽝",gold:"골드 +120",gem:"보석 60~160",char:"LV1·LV2 영웅",big:"대박 (골드 400 또는 보석 300)",elite:"LV3 영웅",hero:"LV4 영웅",legend:"LV5 영웅",miracle:"신의 기적 (적 전멸 + LV5 + 보석 500)"};
 const ODDS_ORDER=["miss","gold","gem","char","big","elite","hero","legend","miracle"];
 function lottoOddsHTML(){const pool=lottoPool(false).sort((a,b)=>ODDS_ORDER.indexOf(a.k)-ODDS_ORDER.indexOf(b.k)),tot=pool.reduce((a,o)=>a+o.w,0);
   const pc=w=>{const v=w/tot*100;return v>=1?v.toFixed(1)+"%":v.toFixed(2)+"%"};
@@ -513,7 +513,7 @@ function givePrize(pr){
   if(pr.type!=null)placePrize(pr.type);
   const t=pr.type!=null?TOWERS[pr.type]:null;
   const msg={miss:"꽝!",gold:`${pr.big?"대박! ":""}골드 +${pr.gold}`,gem:`${pr.big?"대박! ":""}다이아 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,
-    char:t&&`캐릭터 당첨! ${t.name}`,elite:t&&`초대박! LV3 ${t.name}`,hero:t&&`초대박! LV4 ${t.name}`,legend:t&&`기적! LV5 ${t.name}`,miracle:t&&`신의 기적! 적 전멸 + LV5 ${t.name} + 보석 500`}[pr.k];
+    char:t&&`영웅 당첨! ${t.name}`,elite:t&&`초대박! LV3 ${t.name}`,hero:t&&`초대박! LV4 ${t.name}`,legend:t&&`기적! LV5 ${t.name}`,miracle:t&&`신의 기적! 적 전멸 + LV5 ${t.name} + 보석 500`}[pr.k];
   log(msg,pr.k==="miss"?"warn":"good");
   if(["legend","miracle","hero"].includes(pr.k))banner(pr.k==="miracle"?"신의 기적!":pr.k==="legend"?"기적!":"초대박!",pr.k==="hero"?GCOL[3]:GCOL[4]);
   renderPanels();
@@ -609,7 +609,7 @@ function showReward(){
   if(S.sel){S.sel=null;renderBubble()}
   const ov=$("rewardOv"),bx=$("rewardBox"),tk=S.tok;
   if(tk.boss>0){if(S.bPot==null){S.bPot=BOSS_GOLD*Math.max(1,Math.floor((S.wi+1)/10));S.bP=.5}bossGambleHTML(bx)}
-  else if(tk.rare>0){bx.innerHTML=`<h2>${GRADE[2]} 고르기</h2><p>다음에 빈 칸을 누르면 이 캐릭터가 나와요.</p><div class="pick">${byGrade(2).map(t=>`<button type="button" data-t="${t.i}"><img alt="" src="${ICON[t.i]}">${t.short}</button>`).join("")}</div>`;
+  else if(tk.rare>0){bx.innerHTML=`<h2>${GRADE[2]} 고르기</h2><p>다음에 빈 칸을 누르면 이 영웅이 나와요.</p><div class="pick">${byGrade(2).map(t=>`<button type="button" data-t="${t.i}"><img alt="" src="${ICON[t.i]}">${t.short}</button>`).join("")}</div>`;
     bx.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>choose(2,+b.dataset.t))}
   else{ov.hidden=true;rewardOpen=false;return}
   ov.hidden=false;rewardOpen=true;
@@ -1079,7 +1079,7 @@ function placeBubble(){
 }
 function renderSel(){
   const b=$("selBody");const showT=viewType!=null?TOWERS[viewType]:null;
-  if(!showT){b.innerHTML=`<p class="hint">빈 칸을 누르면 골드 100으로 캐릭터를 뽑아요. 캐릭터를 누르면 합성하거나 팔 수 있어요.${S&&S.picks.length?`<br>다음에 나올 캐릭터: ${S.picks.map(i=>TOWERS[i].name).join(", ")}`:""}</p>`;return}
+  if(!showT){b.innerHTML=`<p class="hint">빈 칸을 누르면 골드 100으로 영웅을 뽑아요. 영웅을 누르면 합성하거나 팔 수 있어요.${S&&S.picks.length?`<br>다음에 나올 영웅: ${S.picks.map(i=>TOWERS[i].name).join(", ")}`:""}</p>`;return}
   const t=showT,L=S?lvl(t):3,dmg=hitDmg(t),own=S?S.towers.filter(o=>o.type===t.i).length:0;
   b.innerHTML=`<div class="sel"><img alt="" src="${ICON[t.i]}"><div><span class="gchip" style="background:${GCOL[t.grade]}">${GRADE[t.grade]}</span><div class="tname">${t.name}</div></div></div>
   <p class="desc">${desc(t)}</p>
@@ -1096,7 +1096,7 @@ function renderPanels(){
   {const el=$("augAll");if(!el.firstChild)el.innerHTML=augAllHTML()}
   const row=([k,n])=>{const lv=upgShown(k),cost=upgCostOf(k),st=Math.round(upgStep(k)*100),cur=Math.round(upgStep(k)*lv*100);
     const mine=TOWERS.filter(t=>(isType(k)?typeKey(t)===k:t.upg===k)&&ownTypes.has(t.i));
-    return `<div class="row up ${mine.length?"":"dim"}">${({Melee:1,Shot:1,Sniper:1})[k]?`<img class="gi" alt="" src="ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[k]}_one.webp">`:`<img class="gi" alt="" style="background:${UPG_COL[k]};border-radius:50%;padding:4px;box-sizing:border-box;border:2.5px solid #14284E" src="ui/icons/icon_${UPG_ICON[k]}.svg">`}<div><b class="un" style="color:${UPG_COL[k]}">${n}</b><small class="ud">공격력 +${cur}% → <b class="nx">+${cur+st}%</b></small><span class="ui">${mine.length?mine.slice(0,4).map(t=>`<img alt="${t.name}" src="${ICON0[t.i]}">`).join("")+(mine.length>4?`<small>+${mine.length-4}</small>`:""):`<small>보유 캐릭터 없음</small>`}</span></div><span class="lv">Lv${lv}</span><button class="btn gem" data-u="${k}" ${S.gas<cost?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${cost}</button></div>`};
+    return `<div class="row up ${mine.length?"":"dim"}">${({Melee:1,Shot:1,Sniper:1})[k]?`<img class="gi" alt="" src="ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[k]}_one.webp">`:`<img class="gi" alt="" style="background:${UPG_COL[k]};border-radius:50%;padding:4px;box-sizing:border-box;border:2.5px solid #14284E" src="ui/icons/icon_${UPG_ICON[k]}.svg">`}<div><b class="un" style="color:${UPG_COL[k]}">${n}</b><small class="ud">공격력 +${cur}% → <b class="nx">+${cur+st}%</b></small><span class="ui">${mine.length?mine.slice(0,4).map(t=>`<img alt="${t.name}" src="${ICON0[t.i]}">`).join("")+(mine.length>4?`<small>+${mine.length-4}</small>`:""):`<small>보유 영웅 없음</small>`}</span></div><span class="lv">Lv${lv}</span><button class="btn gem" data-u="${k}" ${S.gas<cost?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${cost}</button></div>`};
   $("pUpg").innerHTML=`<p class="upH">계열별 <small>레벨당 공격력 +${Math.round(UPG_LINE_K*100)}%</small></p><div class="rows">${order.map(row).join("")}</div><p class="upH">공격 방식별 <small>레벨당 공격력 +${Math.round(UPG_TYPE_K*100)}%</small></p><div class="rows">${UPGS_T.filter(u=>liveKey(u[0])).map(row).join("")}</div>`;
   $("pUpg").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.u));
   // missions
@@ -1162,7 +1162,7 @@ cv.addEventListener("click",e=>{if(!S)return;const s=slotAt(e);viewType=null;
     if(lastTap.tw===tw&&now-lastTap.t<380&&sameCount(tw)>=2){lastTap={};merge(tw,false,true);S.sel=null;if(rail.dataset.view==="sel")closeSheet();renderPanels();return}
     lastTap={tw,t:now};S.sel=S.sel===tw?null:tw}else{if(S.sel){S.sel=null}else build(s)}if(rail.dataset.view==="sel")closeSheet();renderPanels()});
 const rail=$("rail");
-const SHEET_TITLE={sel:"캐릭터 정보",pUpg:"업글",pMis:"도전 미션",codex:"도감"};
+const SHEET_TITLE={sel:"영웅 정보",pUpg:"업글",pMis:"도전 미션",codex:"도감"};
 function selectTab(pid){if(!MQ.matches)return;$("pUpg").hidden=pid!=="pUpg";$("pMis").hidden=pid!=="pMis"}
 function openSheet(v){
   if(!MQ.matches)return;
