@@ -4,7 +4,7 @@
 // 5x7 board (2026-12-01): paths 1.5 tiles wide on the sides, 1.875 tiles (= the same width on screen after TILT) top and bottom
 const PADX=1.5,PADY=1.875,COLS=PADX*2+10, WT=32, CELL=64; let ROWS=PADY*2+14;
 const ART=window.ART||{},A=p=>ART[p]||p; // the claude.ai copy carries some images inline (file count limit)
-const CRATE_STRIP=0,SHOP_STRIP=148; // SHOP_STRIP: room under the board (phones) for the pause row (~46) and the five chance shops with names (~92) // (the supply crate is a corner button now, no extra room needed)
+const CRATE_STRIP=0,SHOP_STRIP=92; // SHOP_STRIP: room under the board (phones) for the pause row (~46) and the five chance shops with names (~92) // (the supply crate is a corner button now, no extra room needed)
 const GRID=[],RECTS=[],PATH=[],SEG=[],SLOTS=[];let PATHLEN=0,SPEED_K=1;
 function buildBoard(){
   GRID.length=0;RECTS.length=0;RECTS.push([PADX,PADY,COLS-PADX*2,ROWS-PADY*2]);
@@ -370,8 +370,12 @@ function summon(){
   if(!S||!running)return;const empty=SLOTS.filter(s=>!s.tower);
   if(!empty.length){log("빈 칸이 없어요. 합성하거나 팔아 주세요","warn");return}
   if(S.ore<100){log("골드가 부족해요 (소환 100)","warn");return}
-  S.ore-=100;const type=drawType(),melee=ROLE[TOWERS[type].uid]==="Melee",fit=empty.filter(s=>edgeSlot(s)===melee);
-  addTower(pick(fit.length?fit:empty),type);renderPanels()}
+  S.ore-=100;const type=drawType();
+  addTower(bestSlot(TOWERS[type]),type);renderPanels()}
+// auto placement (12-01): 근거리 → the ring beside the road, 중거리 → the next ring in, 원거리 → the middle; inside a ring, fill in road order from the cave
+const SLOTINFO=new Map();function slotInfo(sl){let o=SLOTINFO.get(sl);if(o)return o;let ring=9,best=1e9;for(const g of SEG)for(let d=0;d<=g.l;d+=4){const f=d/g.l,px=g.a[0]+(g.b[0]-g.a[0])*f,py=g.a[1]+(g.b[1]-g.a[1])*f,c=Math.max(Math.abs(px-sl.x),Math.abs(py-sl.y))/CELL;ring=Math.min(ring,Math.round(c+.1));if(c<=1.3&&g.s+d<best)best=g.s+d}o={ring:Math.max(1,ring),at:best<1e9?best:PATHLEN};SLOTINFO.set(sl,o);return o}
+function bestSlot(t){const empty=SLOTS.filter(s=>!s.tower);if(!empty.length)return null;const want=ROLE[t.uid]==="Melee"?[1,2,3]:ROLE[t.uid]==="Shot"?[2,1,3]:[3,2,1];
+  for(const r of want){const c=empty.filter(s=>Math.min(3,slotInfo(s).ring)===r).sort((a,b)=>slotInfo(a).at-slotInfo(b).at);if(c.length)return c[0]}return empty[0]}
 // melee reach is 1 cell, so a melee character in the middle of the board hits nothing:
 // new melee characters step out to a slot beside the road (empty first, otherwise swap with a ranged one)
 const edgeSlot=sl=>sl.x<=96||sl.y<=96||sl.x>=COLS*WT-96||sl.y>=ROWS*WT-96;
@@ -1079,13 +1083,13 @@ function clampPan(){
   const r=cv.getBoundingClientRect(),w=r.width,h=r.height;
   panX=Math.max(0,Math.min(panX,w-vp.clientWidth));panY=Math.max(0,Math.min(panY,h-vp.clientHeight));
   cv.style.transform=`translate(${-panX}px,${-panY}px)`}
-function fitVp(){
+function fitVp(){if(MQ.matches){const sp=document.querySelector(".speed.ctl"),hd=document.querySelector(".hud");if(sp&&hd&&sp.parentElement!==hd)hd.append(sp)}
   // whole board always fits the screen: no scrolling
   const top=(MQ.matches?document.querySelector(".stage"):vp).getBoundingClientRect().top+window.scrollY,nav=MQ.matches?(document.querySelector(".mnav").offsetHeight||58):16;
-  const availH=Math.max(240,window.innerHeight-top-nav-(MQ.matches?14:8)-CRATE_STRIP-(MQ.matches?SHOP_STRIP:0)),availW=document.querySelector(".board").clientWidth-2;
+  const availH=Math.max(240,window.innerHeight-top-nav-(MQ.matches?14:8)-CRATE_STRIP-(MQ.matches?SHOP_STRIP+28:0)),availW=document.querySelector(".board").clientWidth-2;
   // fixed 6x9-cell board, uniformly scaled to fit and centered
   const rw=ROWS*TILT+WALL,t=Math.min(availW/COLS,availH/rw);const w=Math.floor(t*COLS),h=Math.floor(t*rw);
-  cv.style.width=w+"px";cv.style.height=h+"px";vp.style.width=w+"px";vp.style.height=h+"px";if(typeof shopPlace==="function")requestAnimationFrame(shopPlace);panX=panY=0;clampPan()}
+  cv.style.width=w+"px";cv.style.height=h+"px";vp.style.width=w+"px";vp.style.height=h+"px";if(MQ.matches)vp.style.marginTop=SHOP_STRIP+"px";if(typeof shopPlace==="function")requestAnimationFrame(shopPlace);panX=panY=0;clampPan()}
 // ---------- drag a character to another slot (move, or swap if occupied) ----------
 let tdrag=null;
 function moveTower(tw,to){

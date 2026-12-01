@@ -757,3 +757,19 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
  .res b{font-size:17px;-webkit-text-stroke:3.5px #0d2350;margin:0}
  .res.life.danger b{color:#ff8a8a}
 }</style>
+<style>@media (max-width:700px){ /* 12-01: pause·speed·sound up in the resource bar, smaller start button, shops above the board */
+ .hud .speed.ctl{position:static;display:flex;gap:4px;margin-left:4px}
+ .hud .speed.ctl button,.hud .speed.ctl #spX,.hud .speed.ctl .sndBtn,.hud .speed.ctl #spP{width:32px;height:30px;padding:0 0 3px}
+ .hud .speed.ctl #spX{font-size:13px;-webkit-text-stroke:3px #0d2350}
+ .hud .speed.ctl #spP::before,.hud .speed.ctl .sndBtn::before{width:16px;height:16px}
+ .hud .speed.ctl button:active{padding-top:4px}
+ .stage{padding-bottom:38px}
+ .stage>.skip{height:32px;min-width:104px;font-size:12.5px;border-width:0 14px;padding:0 0 3px}
+ .stage>.skip::after{width:13px;height:13px;margin-right:-6px}
+ .shopRow{height:86px}
+ .shop .bld{bottom:24px;width:58px;height:58px}
+ .shop .glow{bottom:10px;width:88px;height:88px}
+ .shop .burst{bottom:4px}
+ .shop .pct{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);text-decoration:none;font:900 15px/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #10162e;paint-order:stroke fill;pointer-events:none}
+ .shop.on .pct,.shop.rolling .pct{display:none}
+}</style>
