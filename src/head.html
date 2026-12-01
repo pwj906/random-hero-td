@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- 12-01: one font family (Pretendard) for the whole game, like the forest UI mockups -->
+<style>@font-face{font-family:"GmarketSans";src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff) format("woff");font-weight:100 900;font-display:swap}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><!-- 12-01: one font family (Pretendard) for the whole game, like the forest UI mockups -->
 <style>
 /* Layout: tactical console — map board left, command rail right; stacks on phones. Single deliberate dark look. */
 :root{
@@ -24,7 +24,7 @@
   --ore:#ffc23a; --gas:#4ef0b0; --life:#ff6b81; --hot:#ffc23a;
   --g0:#aab7c0; --g1:#428dff; --g2:#9b4dff; --g3:#ff573d; --g4:#ffd34f;
   --road:#141e24; --plate:#1d2c33;
-  --display:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:"GmarketSans","Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --body:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --mono:"Pretendard Variable",Pretendard,var(--body);
 }
@@ -877,6 +877,49 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .rz.hero small{position:absolute;top:104%;left:50%;transform:translateX(-50%);color:#14284E;font-size:12px!important}
 .imgBtn{position:relative}.imgBtn span{position:absolute;inset:0 0 8% 0;display:flex;align-items:center;justify-content:center;font:900 clamp(18px,5.5vw,26px)/1 var(--body);color:#14284E;pointer-events:none}
 .homeBtn span{font-size:clamp(14px,4.2vw,18px)}
+</style>
+<style>/* 12-01 polish 2: game font for titles/buttons/numbers, thinner outlines, recruit card, ribbon/X */
+.sRib span,.sBtn,.mnav .mbtn b,.augBanner2 span,.cGam .cAmt,.bossP .bgAmt,.bossP h2,.resBT,.imgBtn span,.rTag b,.fTag b,.wRes,.whl i,.banner span,.rz.wave b,.cGam button,.bossP .bgBtns button,.sReroll,.spinB,.marq,.augTier,.augDia,.tipBox b{font-family:var(--display)!important;font-weight:700!important;letter-spacing:0!important}
+.sRib span{-webkit-text-stroke:3px #14284E!important}
+.sBtn{-webkit-text-stroke:2.5px #0d2350!important}.sBtn.later{-webkit-text-stroke:0!important;color:#14284E!important}
+.sRib{padding-top:0!important;padding-bottom:3%!important}
+.sX{right:-3%!important;top:-2.5%!important;width:13%!important}
+.sPanel.casino .sX{top:-1%!important;right:-1%!important}
+.rCard .pic{left:8%!important;top:5%!important;width:84%!important;height:56%!important;object-fit:contain;object-position:50% 100%}
+.rCard .rTag{position:absolute;left:5%;right:5%;top:66%;height:22%;display:flex;align-items:center;justify-content:center;gap:5px}
+.rCard .rTag img{width:26px;height:26px}.rCard .rTag b{font-size:16px;-webkit-text-stroke:3px #14284E;paint-order:stroke fill}
+.fChip img.pic,.fHero img.pic{object-fit:contain;object-position:50% 100%}
+.fStage .fHero img.pic{width:78%!important;height:78%!important;margin:8% auto 0;display:block}
+.whl i{display:flex;flex-direction:column;align-items:center;gap:1px}.whl i img{width:30px;height:auto}
+.whl{border-width:7px!important}.whl u{width:4px!important;margin-left:-2px!important}
+</style>
+<style>/* 12-01 forge & recruit layout, exact */
+.fStage .fGlow{display:none!important}
+.fStage{width:40%!important;aspect-ratio:1;margin:0 auto!important}
+.fStage .fHero{position:absolute;inset:0!important;width:100%!important;height:100%!important;transform:none!important;left:0!important;top:0!important}
+.fStage .fHero img.pic{width:100%!important;height:100%!important;margin:0!important;object-fit:contain;object-position:50% 50%}
+.sBody>.fTag{position:static;display:inline-flex;align-items:center;gap:4px;background:#14284E;border-radius:999px;padding:4px 12px 4px 5px;white-space:nowrap}.sBody>.fTag img{width:22px;height:22px}.sBody>.fTag b{font:700 15px/1 var(--display);-webkit-text-stroke:2px #14284E;paint-order:stroke fill}.sBody>.fTag:empty{display:none}
+.sBody>.fTag i{font-style:normal;color:#fff;font-weight:900;margin:0 2px}
+.fWrap{display:flex;flex-direction:column;align-items:center}
+.fRate span{font-family:var(--display)!important;font-weight:700!important;color:#14284E!important}
+.fList{padding:10px 4px 4px!important}
+.rCard .pic{top:5%!important;height:48%!important;object-position:50% 50%!important}
+.rCard .rTag{top:57%!important;height:33.5%!important}
+.rCard .rTag b,.rCard .rTag img{position:static!important;margin:0!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important}
+.fStage{width:30%!important}
+.fList{padding:10px 4px 8px!important}
+.sBody:has(.fStage){gap:6px!important;top:20%!important}
+</style>
+<style>/* 12-01 casino: 4-digit number draw */
+.dReels{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}
+.dReel{width:min(64px,17vw);aspect-ratio:3/4;border-radius:12px;border:3px solid #14284E;background:linear-gradient(#fff,#FFF7E3);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 rgba(20,40,78,.12),0 4px 0 #14284E}
+.dReel b{font:700 clamp(34px,10vw,46px)/1 var(--display);color:#14284E}
+.dReels.gold .dReel.stop{background:linear-gradient(#FFF3C4,#FFD45E)}.dReels.dia .dReel.stop{background:linear-gradient(#E6FBFF,#7FE7F2)}
+.dReel.stop{animation:tierPop .35s ease-out}
+.dOdds{margin:2px 0 0;color:#5a6a8a;font-size:12px;font-weight:700}
+.dSpin{flex:none!important;width:62%;margin-top:6px}
+.cGam.in{background:none;border:0;box-shadow:none;padding:4px 0 0!important;width:100%!important;margin-top:2px}
+.cGam .cTake.one{width:60%;margin:0 auto}
 </style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>

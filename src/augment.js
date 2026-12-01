@@ -165,7 +165,7 @@ function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" 
 function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sectors sized by the odds) and it stops on this offer's tier
   const ov=$("augOv"),sp=$("augSpin");ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin wheelMode";
   const P=[45,27,18,9],C=["#D08A55","#B9CCE0","#FFD45E","#7FE7F2"];let acc=0;const seg=P.map((p,k)=>{const a=acc;acc+=p*3.6;return [a,acc]});
-  const lab=seg.map(([a,b],k)=>{const m=(a+b)/2*Math.PI/180,r=k===3?.40:.36;return `<i style="left:${50+r*100*Math.sin(m)}%;top:${50-r*100*Math.cos(m)}%">${AUG_TNAME[k]}<small>${P[k]}%</small></i>`}).join("");
+  const lab=seg.map(([a,b],k)=>{const m=(a+b)/2*Math.PI/180,r=k===3?.40:.36;return `<i style="left:${50+r*100*Math.sin(m)}%;top:${50-r*100*Math.cos(m)}%;transform:translate(-50%,-50%) rotate(${(a+b)/2}deg)"><img alt="" src="ui/aug/plate_${["bronze","silver","gold","diamond"][k]}.webp">${AUG_TNAME[k]}<small>${P[k]}%</small></i>`}).join("");
   const grad=seg.map(([a,b],k)=>`${C[k]} ${a}deg ${b}deg`).join(",");
   sp.innerHTML=`<div class="wWrap"><div class="whl" style="background:conic-gradient(${grad})">${seg.map(([a])=>`<u style="transform:rotate(${a}deg)"></u>`).join("")}${lab}</div><i class="wHub"></i><svg class="dart" viewBox="0 0 40 120"><path d="M20 2 L27 22 L22 22 L22 92 L18 92 L18 22 L13 22 Z" fill="#14284E"/><path d="M20 6 L24 20 L16 20 Z" fill="#c9d3e0"/><path d="M18 84 L6 112 L18 100 Z M22 84 L34 112 L22 100 Z" fill="#EE625E" stroke="#14284E" stroke-width="2.5"/></svg></div><p class="wRes"></p>`;
   const w=sp.querySelector(".whl"),dt=sp.querySelector(".dart"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
@@ -173,7 +173,6 @@ function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sector
   let n=0;const tk=()=>{if(n>18)return;sfx("tick");n++;setTimeout(tk,60+n*n*2.2)};tk();
   setTimeout(()=>{dt.classList.add("throw");sfx("spike")},250);
   setTimeout(()=>{sp.classList.add("done","t"+o.tier);sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
-    if(o.tier>=2){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
     setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1200:900)},2950)}
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
@@ -297,7 +296,12 @@ function showRewardAd(done){if(window.PLATFORM_AD&&typeof window.PLATFORM_AD.rew
 function shopClose(){const ov=$("shopOv");if(ov)ov.hidden=true;shopOpen=false}
 function shopDone(ov,txt,cls){const b=ov.querySelector(".sBtns");if(b)b.innerHTML=`<button type="button" class="sBtn ok">닫기</button>`,b.classList.add("one"),b.querySelector(".ok").onclick=shopClose;const x=ov.querySelector(".sRes");if(x){x.textContent=txt;x.className="sRes "+(cls||"")}}
 const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[t.uid]]||"")+(t.area?" 범위":" 지정");
-const heroPic=(t,zoom)=>POSE[t.uid]?`<span class="pic${zoom?" zoom":""}" style="background-image:url(sprites/${POSE[t.uid].dir}/pose.webp)"></span>`:""; // zoom: crop the idle frame to the body so it reads big in a small card
+const HCROP={};function heroCrop(uid){if(uid in HCROP)return HCROP[uid];const im=SPR[uid]&&SPR[uid].pose;if(!im||!im.naturalWidth)return null;
+  try{const fw=Math.round(im.naturalWidth/4),fh=im.naturalHeight,c=document.createElement("canvas");c.width=fw;c.height=fh;const g=c.getContext("2d");g.drawImage(im,0,0,fw,fh,0,0,fw,fh);
+    const d=g.getImageData(0,0,fw,fh).data;let x0=fw,y0=fh,x1=0,y1=0;for(let y=0;y<fh;y++)for(let x=0;x<fw;x++)if(d[(y*fw+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<=x0){return HCROP[uid]=null}const w=x1-x0+1,h=y1-y0+1,o=document.createElement("canvas");o.width=w;o.height=h;o.getContext("2d").drawImage(c,x0,y0,w,h,0,0,w,h);return HCROP[uid]=o.toDataURL()}catch(e){return HCROP[uid]=null}} // 12-01: same visual size for every hero in cards
+const heroPic=(t,zoom)=>{const u=zoom&&heroCrop(t.uid);return u?`<img class="pic hc" alt="" src="${u}">`:heroPic0(t,zoom)};
+const heroPic0=(t,zoom)=>POSE[t.uid]?`<span class="pic${zoom?" zoom":""}" style="background-image:url(sprites/${POSE[t.uid].dir}/pose.webp)"></span>`:""; // zoom: crop the idle frame to the body so it reads big in a small card
 function freeSlot(t){return bestSlot(t)}
 const markSrc=t=>`ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[t.upg]||"near"}_${t.area?"many":"one"}.webp`; // the class mark (distance + single/area)
 function shopMsg(m){log(m,"warn")}
@@ -306,8 +310,8 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   if(id==="recruit"){const card=()=>{let r=Math.random()*100,g=0;while(g<6&&r>=RECRUIT_W[g]){r-=RECRUIT_W[g];g++}const pool=byGrade(g);return pick(pool.length?pool:byGrade(0))};
     const deal=()=>{const out=[];for(let n=0;out.length<3&&n<60;n++){const c=card();if(!out.includes(c))out.push(c)}while(out.length<3)out.push(card());return out}; // no two of the same hero
     let cs=deal(),sel=-1,ad=false;
-    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<img class="rMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span></i></button>`).join("")}</div><div class="sRes"></div>`,{ok:"영입"});
-    const okb=ov.querySelector(".ok"),wrap=ov.querySelector(".rCards"),cardHTML=(t,i)=>`<button type="button" class="rCard${t.grade>=4?" rare":""}" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<img class="rMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><span>${t.name}</span></i></button>`;
+    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<span class="rTag"><img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></span></i></button>`).join("")}</div><div class="sRes"></div>`,{ok:"영입"});
+    const okb=ov.querySelector(".ok"),wrap=ov.querySelector(".rCards"),cardHTML=(t,i)=>`<button type="button" class="rCard${t.grade>=4?" rare":""}" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<span class="rTag"><img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></span></i></button>`;
     const showCards=()=>{wrap.innerHTML=cs.map(cardHTML).join("");sel=-1;okb.disabled=true;const cards=[...wrap.querySelectorAll(".rCard")];
       cards.forEach((b,i)=>{setTimeout(()=>{b.classList.add("flip");sfx("flip");if(cs[i].grade>=4){setTimeout(()=>{fxPlay(b,"fx_recruit_rare_8",8,170,"cen");sfx("rare")},250)}},350+i*280);
         b.onclick=()=>{if(!b.classList.contains("flip"))return;sel=i;cards.forEach(c=>c.classList.toggle("sel",c===b));okb.disabled=false}})};showCards();
@@ -319,9 +323,9 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
     if(!list.length){shopMsg("강화할 영웅이 없어요");return}
     let sel=0;const pct=t=>{const p=FORGE_P[t.grade]*100;return p<1?p.toFixed(1):Math.round(p)};
-    const ov=shopModal(id,name,`<div class="fStage"><i class="fGlow"></i><span class="fHero"></span><span class="fTag"></span></div><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
+    const ov=shopModal(id,name,`<div class="fStage"><span class="fHero"></span></div><span class="fTag"></span><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
     const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;
-    const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b>`;ov.querySelector(".fRate span").innerHTML=`<b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b> → <b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b> · 성공 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
+    const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t,1);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><i>→</i><b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b>`;ov.querySelector(".fRate span").innerHTML=`성공 확률 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
     ov.querySelectorAll(".fChip").forEach(c=>c.onclick=()=>{if(okb.disabled)return;sel=+c.dataset.i;show()});
     okb.onclick=()=>{const tw=list[sel];if(!S.towers.includes(tw))return;okb.disabled=true;ov.querySelectorAll(".fChip").forEach(c=>c.disabled=true);const t=TOWERS[tw.type],ok=Math.random()<FORGE_P[t.grade];
       let n=0;const hit=()=>{fxPlay(stage,"fx_forge_hit_6",6,150,"hit");sfx("spike");if(++n<3){setTimeout(hit,330);return}
@@ -331,30 +335,30 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
             else{show();okb.disabled=false;okb.textContent="계속 강화";ov.querySelectorAll(".fChip").forEach(c=>c.disabled=false);const l=ov.querySelector(".later");if(l)l.textContent="그만하기";const x=ov.querySelector(".sRes");x.textContent=`강화 성공! LV${nt.grade+1} — 한 번 더 할까요?`;x.className="sRes win"}} /* 12-01: keep forging until you stop or it fails */
           else{removeTower(tw);ov.querySelector(".fHero").innerHTML="";ov.querySelector(".fTag").innerHTML="";ov.querySelector(".fRate span").innerHTML="영웅이 사라졌어요";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`강화 실패… ${t.name}이(가) 사라졌어요`,"warn");ov.querySelectorAll(".fChip")[sel].style.visibility="hidden";shopDone(ov,"강화 실패… 영웅이 사라졌어요","lose")} /* 12-01: a failed forge destroys the hero */
           shopUsed("forge");renderPanels()},250)};hit()};return}
-  const gem=id==="diacasino",unit=gem?"다이아":"골드",P=gem?"dia_":"gold_";
-  const ov=shopModal(id,name,`<div class="cMach" style="background-image:url(${SUI}${P}slot_machine.webp)"><i class="sGlow" style="background-image:url(${SUI}${P}slot_window_glow.webp)"></i>${[0,1,2].map(i=>`<i class="cReel r${i}" style="background-image:url(${SUI}${P}sym_${[1,5,4][i]}.webp)"></i>`).join("")}<span class="marq">최대 ${unit} 10,000!</span><button type="button" class="spinB" style="background-image:url(${SUI}${P}btn_spin.webp)"><span>돌리기</span></button><i class="lever" style="background-image:url(${SUI}${P}lever.webp)"></i></div>`,{cls:"casino "+(gem?"dia":"gold"),noBtns:true});
-  const spinB=ov.querySelector(".spinB"),lev=ov.querySelector(".lever"),M=ov.querySelector(".cMach"),reels=[...ov.querySelectorAll(".cReel")],marq=ov.querySelector(".marq"),sym=k=>`url(${SUI}${P}sym_${k}.webp)`;
-  const payG=ov.querySelector(".payG"),GC=Math.round(100*GEM_GOLD); /* 12-01: the diamond casino also takes gold, at the fixed rate (100 diamonds = 130 gold); prizes stay in diamonds */
-  const spin=()=>{if(spinB.disabled)return; /* 12-01: a casino visit is one free spin (no stake) */
-    spinB.disabled=true;spinB.style.backgroundImage=`url(${SUI}${P}btn_spin_down.webp)`;lev.style.backgroundImage=`url(${SUI}${P}lever_down.webp)`;setTimeout(()=>lev.style.backgroundImage=`url(${SUI}${P}lever.webp)`,260);M.classList.remove("won");
-    let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}const v=CASINO[k][1];
-    const fin=k?[k,k,k]:(()=>{const a=[1+Math.floor(Math.random()*5),6,1+Math.floor(Math.random()*5)];return a.sort(()=>Math.random()-.5)})(); // prize k=1..5 → three sym_k (sym_5 = 7 = jackpot); miss → a mix with the bomb/broken crystal
-    marq.textContent="두근두근…";reels.forEach(e=>e.classList.add("cSpin"));
-    const iv=setInterval(()=>{reels.forEach(e=>{if(e.classList.contains("cSpin"))e.style.backgroundImage=sym(1+Math.floor(Math.random()*6))});sfx("reel")},70);
-    reels.forEach((e,i)=>setTimeout(()=>{e.classList.remove("cSpin");e.style.backgroundImage=sym(fin[i]);sfx("tick");if(i===2){clearInterval(iv);
+  /* 12-01 casino = a free 4-digit number draw: each digit 0~9, low digits likely (thousands rarest), you win the number shown */
+  const gem=id==="diacasino",unit=gem?"다이아":"골드";
+  const ov=shopModal(id,name,`<p class="sHint">네 자리 숫자만큼 ${unit}를 받아요!</p><div class="dReels ${gem?"dia":"gold"}">${[0,1,2,3].map(i=>`<span class="dReel"><b>0</b></span>`).join("")}</div><p class="dOdds">숫자가 낮을수록 잘 나와요 · 최대 9,999</p><button type="button" class="sBtn ok dSpin">돌리기</button>`,{noBtns:true});
+  const spinB=ov.querySelector(".dSpin"),reels=[...ov.querySelectorAll(".dReel b")],body=ov.querySelector(".sBody");
+  const spin=()=>{if(spinB.disabled)return;spinB.disabled=true;spinB.textContent="두근두근…";
+    const dg=[0,1,2,3].map(k=>casinoDigit(k)),v=dg[0]*1000+dg[1]*100+dg[2]*10+dg[3];
+    const iv=setInterval(()=>{reels.forEach(e=>{if(!e.parentNode.classList.contains("stop"))e.textContent=Math.floor(Math.random()*10)});sfx("reel")},60);
+    const order=[3,2,1,0]; // ones stop first, thousands last (the suspense)
+    order.forEach((k,n)=>setTimeout(()=>{reels[k].textContent=dg[k];reels[k].parentNode.classList.add("stop");sfx(k===0&&dg[0]>0?"jackpot":"tick");if(n<3)return;clearInterval(iv);
+      shopUsed(id);spinB.remove();ov.querySelector(".dOdds").remove();
       let pot=v,pp=.5,busy=false;const pay=()=>{if(pot==null)return;if(gem)S.gas+=pot;else S.ore+=pot;log(`${name}: ${unit} +${pot.toLocaleString()}`,"good");pot=null;renderPanels()};
-      const xb=ov.querySelector(".sX");xb.onclick=()=>{if(busy)return;pay();shopClose()}; // closing pays out what is on the table
-      const gam=document.createElement("div");gam.className="cGam";ov.querySelector(".sBody").append(gam);
+      ov.querySelector(".sX").onclick=()=>{if(busy)return;pay();shopClose()}; // closing pays out what is on the table
+      const gam=document.createElement("div");gam.className="cGam in";body.append(gam);
+      if(!v){gam.innerHTML=`<p class="lost">아쉽다! 0이 나왔어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose;sfx("miss");return}
+      sfx(v>=1000?"jackpot":"win");
       const offer=(msg)=>{gam.innerHTML=`<b class="cAmt"><img alt="" src="ui/nav/ic_${gem?"gem":"gold"}.webp">${pot.toLocaleString()}</b><p>${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 뽑기<small>${(pot*2).toLocaleString()} · 성공 ${pcTxt(pp)}</small></button></div>`;
-        gam.querySelector(".cTake").onclick=()=>{if(busy)return;const a=pot;pay();sfx("coin");gam.innerHTML=`<p class="won">${unit} +${a.toLocaleString()} 받았어요</p>`};
+        gam.querySelector(".cTake").onclick=()=>{if(busy)return;const a=pot;pay();sfx("coin");gam.innerHTML=`<p class="won">${unit} +${a.toLocaleString()} 받았어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose};
         gam.querySelector(".cDbl").onclick=()=>{if(busy)return;busy=true;const win=Math.random()<pp,a=pot,b=a*2;let n=0;gam.classList.add("rolling");
           const t=setInterval(()=>{{const ca=gam.querySelector(".cAmt");if(ca)ca.lastChild.textContent=(n%2?b:0).toLocaleString()}sfx("tick");if(++n<14)return;clearInterval(t);gam.classList.remove("rolling");busy=false;
-            if(win){pot=b;pp/=2;sfx("jackpot");M.classList.add("won");fxPlay(M,`${P}fx_win_8`,8,240,"cen");marq.textContent=`2배 성공! ${unit} ${b.toLocaleString()}`;offer(`성공! 다음 2배는 ${pcTxt(pp)}`)}
-            else{pot=null;sfx("miss");M.classList.remove("won");fxPlay(M,`${P}fx_miss_4`,4,160,"cen");marq.textContent=`꽝! ${unit} 0`;log(`${name} 2배 뽑기 실패 (${a.toLocaleString()} 잃음)`,"warn");gam.innerHTML=`<p class="lost">꽝! ${unit} ${a.toLocaleString()}이(가) 날아갔어요…</p>`}},70)}};
-      setTimeout(()=>offer(),700); /* 12-01: same double-or-nothing as the boss reward */
-      if(k){M.classList.add("won");fxPlay(M,k===5?`${P}fx_jackpot_8`:`${P}fx_win_8`,8,k===5?300:240,"cen");sfx(k>=4?"jackpot":"win");marq.textContent=k===5?`JACKPOT! +${v.toLocaleString()}`:`${unit} +${v.toLocaleString()}`}
-      else{fxPlay(M,`${P}fx_miss_4`,4,160,"cen");sfx("miss");marq.textContent=`${unit} +${v}`}
-      shopUsed(id);
-      setTimeout(()=>{spinB.style.backgroundImage=`url(${SUI}${P}btn_spin.webp)`;spinB.querySelector("span").textContent="오늘은 끝!";spinB.classList.add("closed")},600)}},700+i*450))};
-  spinB.onclick=spin;lev.onclick=spin;
+            if(win){pot=b;pp/=2;sfx("jackpot");offer(`성공! 다음 2배는 ${pcTxt(pp)}`)}
+            else{pot=null;sfx("miss");log(`${name} 2배 뽑기 실패 (${a.toLocaleString()} 잃음)`,"warn");gam.innerHTML=`<p class="lost">꽝! ${unit} ${a.toLocaleString()}이(가) 날아갔어요…</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose}},70)}};
+      offer()},900+n*450))};
+  spinB.onclick=spin;
 }
+// digit k (0 = thousands … 3 = ones): P(d) ∝ r^d, r grows to the right; thousands ≥1 about 15%, 9 thousand ~1 in 30 million
+const CASINO_R=[.15,.4,.6,.8];
+function casinoDigit(k){const r=CASINO_R[k];let w=[],t=0;for(let d=0;d<10;d++){w.push(Math.pow(r,d));t+=w[d]}let x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
