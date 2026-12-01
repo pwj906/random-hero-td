@@ -279,7 +279,7 @@ function shopRoll(){S.shops=S.shops||{};const r=shopEl(),todo=[];for(const s of 
     const iv=setInterval(()=>{f^=1;tg.textContent=f?"OPEN":"CLOSED";b.classList.toggle("on",!!f);im.src=`ui/shops/${id}_${f?"open":"closed"}.webp`;sfx("tick")},80);
     setTimeout(()=>{clearInterval(iv);delete b.dataset.rolling;b.classList.remove("rolling");b.dataset.st="";shopRender();if(win){shopBurst(id);sfx("ding");log(`${SHOPS.find(s=>s.id===id).name}이(가) 열렸어요!`,"good")}else sfx("reel")},650+k*260)})}
 function shopBurst(id){const b=document.querySelector(`#shopRow .shop[data-id="${id}"] .burst`);if(!b)return;b.classList.remove("pop1");void b.offsetWidth;b.classList.add("pop1")}
-const SHOP_TEST=false; // TEMP (12-01): every shop starts open and stays open, for the UI check — set false after
+const SHOP_TEST=true; // TEMP (12-01): every shop starts open and stays open, for the UI check — set false after
 function shopUsed(id){S.shops[id]=SHOP_TEST||Math.random()<SHOPS.find(s=>s.id===id).p;shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again
 const SUI="ui/shops/ui/";
 function fxPlay(host,img,frames,size,cls){const e=document.createElement("i");e.className="sfx "+(cls||"");e.style.cssText=`width:${size}px;height:${size}px;background-image:url(${SUI}${img}.webp);background-size:${frames*100}% 100%;--st:${frames-1};animation:sfxRun ${frames*.09}s steps(${frames-1}) 1 forwards`;host.append(e);setTimeout(()=>e.remove(),frames*90+120);return e}
