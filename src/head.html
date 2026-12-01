@@ -313,7 +313,7 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 /* chance shops under the board */
 .shopRow{display:flex;height:100px;position:absolute;z-index:3;flex:none}
 .shop{position:relative;flex:1;height:100%;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
-.shop .bld{position:absolute;left:50%;bottom:36px;width:62px;height:62px;transform:translateX(-50%);filter:saturate(.45) brightness(.62);pointer-events:none}
+.shop .bld{position:absolute;left:50%;bottom:36px;width:62px;height:62px;transform:translateX(-50%);pointer-events:none} /* closed art is already dark (forest stage 2) */
 .shop .lbl{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;font-family:system-ui,sans-serif;line-height:1}
 .shop .lbl b{font-size:10.5px;letter-spacing:-.3px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 0 3px #1b2550,0 1px 2px #1b2550,1px 0 2px #1b2550,-1px 0 2px #1b2550}
 .shop .lbl i{font-style:normal;font-size:9px;font-weight:900;padding:2px 5px;letter-spacing:-.2px;border-radius:8px;background:#4a5168;color:#c9cfdf;white-space:nowrap}
@@ -726,6 +726,7 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 <style>/* 12-01: wave banner in the exact middle of the screen */.banner,.banner.img{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:40}</style>
 <style>.casino .payG{display:block;margin:8px auto 0;width:58%;aspect-ratio:480/160;border:0;padding:0 0 0 10%;background:center/100% 100% no-repeat transparent;font:900 clamp(11px,3.2vw,14px)/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #5a3a00;paint-order:stroke fill;box-shadow:none}.casino .payG:disabled{filter:grayscale(.9);opacity:.7}</style>
 <style>.res.ore{position:relative}.intChip{cursor:pointer;pointer-events:auto;display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;background:#1f8f4e;color:#fff;font:800 10px/1.4 system-ui,sans-serif;font-style:normal;white-space:nowrap;border:1.5px solid #0b3d1c;vertical-align:middle}.intChip.max{background:#e0a100;border-color:#5a3a00}.intChip.pop{animation:intPop .6s ease-out}@keyframes intPop{0%{transform:scale(1)}30%{transform:scale(1.5)}100%{transform:scale(1)}}</style>
+<style>.mnav .sub b,.mnav .sub small{color:#14284E!important;-webkit-text-stroke:0!important;text-shadow:none!important}.mnav .sub:disabled b,.mnav .sub:disabled small{color:#7d8aa3!important}.mnav .sub[aria-pressed="true"] b,.mnav .sub:active b{color:#14284E!important}</style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>
 body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(20,28,66,.82);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
@@ -782,7 +783,7 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
  .mnav .mbtn.off>img,.mnav .mbtn:disabled>img{filter:grayscale(1);opacity:.5}
  .mnav .tagFree{position:absolute;right:-22px;top:-13px;height:24px;min-width:40px;display:flex;align-items:center;justify-content:center;padding-bottom:2px;border-style:solid;border-width:0 12px;border-image:url(ui/nav/tag_free.webp) 0 36 fill/0 12px stretch;font-style:normal;font-weight:800;font-size:13px;line-height:1;color:#4a2c00;white-space:nowrap}
  .mnav .tagFree[hidden]{display:none}
- .mnav .sub{height:var(--sh);margin-top:2px;padding-bottom:3px;flex-direction:row!important;gap:7px!important;font-size:15.5px!important;color:#e6eeff;border-style:solid;border-width:0 16px;border-image:url(ui/nav/btn_sub.webp) 0 48 fill/0 16px stretch}
+ .mnav .sub{height:var(--sh);margin-top:2px;padding-bottom:3px;flex-direction:row!important;gap:7px!important;font-size:15.5px!important;color:#14284E;border-style:solid;border-width:0 16px;border-image:url(ui/nav/btn_sub.webp) 0 48 fill/0 16px stretch}
  .mnav .sub[aria-pressed="true"],.mnav .sub:active:not(:disabled){border-image-source:url(ui/nav/btn_sub_on.webp);color:#fff}
  .mnav .sub>img{width:32px!important;height:32px!important}
  .mnav .sub{white-space:nowrap;padding-left:0;padding-right:0}
@@ -847,7 +848,7 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
  .stage>.skip{height:32px;min-width:104px;font-size:12.5px;border-width:0 14px;padding:0 0 3px}
  .stage>.skip::after{width:13px;height:13px;margin-right:-6px}
  .shopRow{height:86px}
- .shop .bld{bottom:24px;width:58px;height:58px}
+ .shop .bld{bottom:22px;width:74px;height:74px}
  .shop .glow{bottom:10px;width:88px;height:88px}
  .shop .burst{bottom:4px}
  .shop .pct{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);text-decoration:none;font:900 15px/1 system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #10162e;paint-order:stroke fill;pointer-events:none}
