@@ -584,7 +584,7 @@ const BOSS_GOLD=200;let bossSpin=false;
 const pcTxt=p=>{const v=p*100;return (v>=10?Math.round(v):v>=1?+v.toFixed(1):+v.toFixed(2))+"%"};
 function bossGambleHTML(bx,msg,fx){
   bx.classList.add("bossP");const st=Math.min(5,1+(S.bN||0));
-  bx.innerHTML=`<h2>보스 처치 보상</h2><div class="bgPot"><img alt="" src="${A(`ui/boss/gold_${st}.webp`)}"><i class="bgFx${fx?" "+fx:""}"></i></div><b class="bgAmt" id="bgAmt">${S.bPot.toLocaleString()}</b><p class="bgMsg">${msg||"보상을 받거나 2배에 도전하세요. 실패하면 받지 못해요"}</p>
+  bx.innerHTML=`<h2>보스 처치 보상</h2><div class="bgPot"><img alt="" src="${A(`ui/boss/gold_${st}.webp`)}"><i class="bgFx${fx?" "+fx:""}"></i></div><b class="bgAmt" id="bgAmt">${S.bPot.toLocaleString()}</b><p class="bgMsg">${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p>
   <div class="bgBtns"><button type="button" class="bgTake" id="bgTake">받기<small>골드 +${S.bPot.toLocaleString()}</small></button><button type="button" class="bgDbl" id="bgDbl">2배 뽑기<small>성공 확률 ${pcTxt(S.bP)}</small></button></div>`;
   $("bgTake").onclick=()=>{if(bossSpin)return;S.ore+=S.bPot;log(`보스 보상 골드 +${S.bPot}`,"good");sfx("coin");bossDone()};
   $("bgDbl").onclick=()=>{if(bossSpin)return;bossSpin=true;const win=Math.random()<S.bP,el=$("bgAmt"),a=S.bPot,b=a*2;let n=0;bx.classList.add("rolling");
