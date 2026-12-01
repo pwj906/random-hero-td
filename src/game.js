@@ -644,12 +644,12 @@ const LINE_IMG={};for(const a of["near","mid","far"])for(const b of["one","many"
 const lineMark=t=>LINE_IMG[({Melee:"near",Shot:"mid",Sniper:"far"})[t.upg]+"_"+(t.area?"many":"one")];
 function mark(c,t,x,y,r){const im=lineMark(t);if(im&&im.naturalWidth){if(t.area){const R=r*1.32;c.beginPath();for(let k=0;k<24;k++){const q=k%2?R*.74:R,a=k*Math.PI/12-Math.PI/2;k?c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)):c.moveTo(x+q*Math.cos(a),y+q*Math.sin(a))}c.closePath();c.fillStyle="#FFD640";c.fill();c.lineWidth=Math.max(1,r*.12);c.strokeStyle="#14284E";c.stroke()} /* 12-01: area = gold starburst halo behind the mark, readable on a phone */c.drawImage(im,x-r,y-r,r*2,r*2);return true}return false}
 function badge(c,key,x,y,r){const im=UPG_IMG[key];c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=BADGE_COL[key];c.fill();c.lineWidth=r*.2;c.strokeStyle="rgba(27,36,80,.75)";c.stroke();if(im&&im.naturalWidth)c.drawImage(im,x-r*.68,y-r*.68,r*1.36,r*1.36)}
-function lvText(c,tw){if(tdrag&&tdrag.active&&tdrag.tw===tw)return;const t=TOWERS[tw.type],r=TS*.17,y=tw.y*K+TS*(POSE[t.uid]?.47:.5),f=TS*.24,F=TS*.36,fam='"IBM Plex Sans KR",system-ui,sans-serif',n=String(t.grade+1);
+function lvText(c,tw){if(tdrag&&tdrag.active&&tdrag.tw===tw)return;const t=TOWERS[tw.type],r=TS*.17,y=tw.y*K+TS*(POSE[t.uid]?.47:.5),f=TS*.24,F=TS*.36,fam='"Pretendard Variable",Pretendard,sans-serif',n=String(t.grade+1);
   // order: LV + level number (big) · distance badge · single/area badge, centred under the hero
-  c.font=`700 ${f}px ${fam}`;const w1=c.measureText("LV").width;c.font=`700 ${F}px ${fam}`;const w2=c.measureText(n).width,g=TS*.05,M=r*1.6,W=w1+w2+g*2+M*2.3;let x=tw.x*K-W/2;
+  c.font=`900 ${f}px ${fam}`;const w1=c.measureText("LV").width;c.font=`900 ${F}px ${fam}`;const w2=c.measureText(n).width,g=TS*.05,M=r*1.6,W=w1+w2+g*2+M*2.3;let x=tw.x*K-W/2;
   c.textAlign="left";c.textBaseline="alphabetic";c.lineJoin="round";c.strokeStyle="rgba(27,36,80,.9)";c.fillStyle="#fff";const bl=y+F*.36;
-  c.font=`700 ${f}px ${fam}`;c.lineWidth=f*.28;c.strokeText("LV",x,bl);c.fillText("LV",x,bl);x+=w1+TS*.01;
-  c.font=`700 ${F}px ${fam}`;c.lineWidth=F*.24;c.strokeText(n,x,bl);c.fillStyle="#ffd34f";c.fillText(n,x,bl);x+=w2+g*2+M;
+  c.font=`900 ${f}px ${fam}`;c.lineWidth=f*.28;c.strokeText("LV",x,bl);c.fillText("LV",x,bl);x+=w1+TS*.01;
+  c.font=`900 ${F}px ${fam}`;c.lineWidth=F*.24;c.strokeText(n,x,bl);c.fillStyle="#ffd34f";c.fillText(n,x,bl);x+=w2+g*2+M;
   if(!mark(c,t,x,y,M)){badge(c,t.upg,x-M+r,y,r);badge(c,typeKey(t),x+M-r+g,y,r)}}
 // world position of the weapon tip in the fire frame: every hit effect starts here
 function tipOf(tw,t){const P=POSE[t.uid],R0=TS*1.38/K,dd=tw.dg&&P.diag,u=R0*P.k/256*(dd&&P.dsz?P.dsz[tw.dg]||1:1),mz=dd?(P.doff&&P.doff[tw.dg]?[P.diag[tw.dg][0]+P.doff[tw.dg][0],P.diag[tw.dg][1]+P.doff[tw.dg][1]]:P.diag[tw.dg]):(P.foff?[P.mz[0]+P.foff[2][0],P.mz[1]+P.foff[2][1]]:P.mz);return[tw.x+faceOf(tw,tw.ang)*((mz[0]-128)*u+R0*(P.dx||0)),tw.y+(R0*(POSE_FOOT+(P.dy||0))+(mz[1]-232)*u)/TILT]}
@@ -917,11 +917,11 @@ function render0(){
   if(tdrag&&tdrag.active){const o=tdrag.over;if(o&&o!==tdrag.tw.slot){c.fillStyle=o.tower?"rgba(255,194,58,.28)":"rgba(78,240,176,.28)";c.strokeStyle=o.tower?"#ffc23a":"#4ef0b0";c.lineWidth=3;c.fillRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6);c.strokeRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6)}
     c.globalAlpha=.9;bb(c,tdrag.cx,tdrag.cy/TILT,()=>drawTower(c,TOWERS[tdrag.tw.type],tdrag.cx,tdrag.cy/TILT-TS*.4,TS*1.38,tdrag.tw.ang,time,0,null));c.globalAlpha=1}
   // small upgrade-line badge under each character (sword = 근접, gun = 사격, cannon = 범위)
-  for(const tw of S.towers){if(tw.conc)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.7,by=tw.y*K-TS*.72;c.font=`900 ${TS*.38}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.1;c.strokeStyle="#5a2a6e";c.strokeText("★"+(tw.conc+1),bx,by);c.fillStyle="#ffe45a";c.fillText("★"+(tw.conc+1),bx,by);c.textBaseline="alphabetic"})}
+  for(const tw of S.towers){if(tw.conc)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.7,by=tw.y*K-TS*.72;c.font=`900 ${TS*.38}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.1;c.strokeStyle="#5a2a6e";c.strokeText("★"+(tw.conc+1),bx,by);c.fillStyle="#ffe45a";c.fillText("★"+(tw.conc+1),bx,by);c.textBaseline="alphabetic"})}
   for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>lvText(c,tw));
   for(const tw of tws){const t=TOWERS[tw.type];if(t.aura||(tdrag&&tdrag.active&&tdrag.tw===tw)||reachPath(tw.slot,rtOf(t)))continue; // red "!" over a hero whose range never touches the path
     bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.72,by=tw.y*K-TS*1.0+Math.sin(time*.2+tw.id)*TS*.04,br=TS*.24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ff3b3b";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a0d0d";c.stroke();
-      c.font=`900 ${TS*.36}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";c.fillText("!",bx,by+TS*.02);c.textBaseline="alphabetic"})}
+      c.font=`900 ${TS*.36}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";c.fillText("!",bx,by+TS*.02);c.textBaseline="alphabetic"})}
   for(const tw of S.towers){if(tc[tw.type]>=2)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K+TS*.78,by=tw.y*K-TS*(POSE[TOWERS[tw.type].uid]?1.02:.78)+Math.sin(time*.15)*TS*.04,br=TS*.24;
     if(BADGE.complete&&BADGE.naturalWidth){c.drawImage(BADGE,bx-br*1.2,by-br*1.2,br*2.4,br*2.4);return}
     c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#2bd889";c.fill();c.lineWidth=TS*.05;c.strokeStyle="#0d3b26";c.stroke();
@@ -961,7 +961,7 @@ function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*
   {const e=PATH[PATH.length-1],x=e[0]*K,y=e[1]*K,s=1+.06*p;c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=.95; // goal: a heart pad; a monster that reaches it costs one heart
     const art=THEMES[themeI].gim&&THEMES[themeI].gim.naturalWidth;if(!art){c.beginPath();c.moveTo(0,r*.62);c.bezierCurveTo(-r*1.25,-r*.15,-r*.62,-r*1.05,0,-r*.42);c.bezierCurveTo(r*.62,-r*1.05,r*1.25,-r*.15,0,r*.62);c.closePath();
     c.fillStyle="#ff4860";c.fill();c.lineWidth=TS*.07;c.strokeStyle="#fff";c.stroke()}
-    c.font=`900 ${TS*.34}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.08;c.strokeStyle="#7a0f1e";c.strokeText("-1",0,-r*.08);c.fillStyle="#fff";c.fillText("-1",0,-r*.08);c.restore()}if(S&&S.goalFlash>0)S.goalFlash--}
+    c.font=`900 ${TS*.34}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.08;c.strokeStyle="#7a0f1e";c.strokeText("-1",0,-r*.08);c.fillStyle="#fff";c.fillText("-1",0,-r*.08);c.restore()}if(S&&S.goalFlash>0)S.goalFlash--}
 function drawMon(c,m,time){bb(c,m.x*K,m.y*K,()=>drawMon1(c,m,time))}
 function drawMon1(c,m,time){
   if(TILT<1){const r=monR(m)*K*1.5*(m.def.boss?1.5:1);c.fillStyle="rgba(20,20,10,.26)";c.beginPath();c.ellipse(m.x*K,m.y*K+r*.35,r*.95,r*.5,0,0,7);c.fill()}
