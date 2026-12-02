@@ -294,7 +294,7 @@ function damage(m,raw,dt){
   if(m.curseT>0)v*=1+(m.curseV||.15); // venom witch curse (grows with magic upgrades)
   v=augDamage(m,v);
   if(Math.random()<CRIT_P+(S.src&&has("snipe_range")&&ROLE[S.src.uid]==="Sniper"?.2:0)){v*=CRIT_X;critFx(m,v);S.crit=1;S.hitC=1}
-  m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;m.hp-=v;if(m.hp<=0)kill(m);else augAfterHit(m);
+  m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;if(m.hp<=0)kill(m);else augAfterHit(m);
 }
 function splash(t,cx,cy,raw){
   const rk=(has("area_count")?1.25:1)*(S.splK||1),[si,sm,so]=t.splash.map(v=>v*rk);const hits=[];sfx("boom");
@@ -1112,7 +1112,7 @@ function renderPanels(){
   {const el=$("augAll");if(!el.firstChild)el.innerHTML=augAllHTML()}
   const row=([k,n])=>{const lv=upgShown(k),cost=upgCostOf(k),st=Math.round(upgStep(k)*100),cur=Math.round(upgStep(k)*lv*100);
     const mine=TOWERS.filter(t=>(isType(k)?typeKey(t)===k:t.upg===k)&&ownTypes.has(t.i));
-    return `<div class="row up ${mine.length?"":"dim"}">${({Melee:1,Shot:1,Sniper:1})[k]?`<img class="gi" alt="" src="ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[k]}_one.webp">`:`<img class="gi" alt="" src="ui/icons/type_${k==="Area"?"many":"one"}.webp">`}<div><b class="un" style="color:${UPG_COL[k]}">${n}</b><small class="ud">공격력 +${cur}% → <b class="nx">+${cur+st}%</b></small><span class="ui">${mine.length?mine.slice(0,4).map(t=>`<img alt="${t.name}" src="${ICON0[t.i]}">`).join("")+(mine.length>4?`<small>+${mine.length-4}</small>`:""):`<small>보유 영웅 없음</small>`}</span></div><span class="lv">Lv${lv}</span><button class="btn gem" data-u="${k}" ${S.gas<cost?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${cost}</button></div>`};
+    return `<div class="row up ${mine.length?"":"dim"}">${({Melee:1,Shot:1,Sniper:1})[k]?`<img class="gi" alt="" src="ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[k]}_one.webp">`:`<img class="gi" alt="" src="ui/icons/type_${k==="Area"?"many":"one"}.webp">`}<div><b class="un" style="color:${UPG_COL[k]}">${n}</b><small class="ud">공격력 +${cur}% → <b class="nx">+${cur+st}%</b></small><small class="udm" data-dk="${k}">${dmgTxt(k)}</small><span class="ui">${mine.length?mine.slice(0,4).map(t=>`<img alt="${t.name}" src="${ICON0[t.i]}">`).join("")+(mine.length>4?`<small>+${mine.length-4}</small>`:""):`<small>보유 영웅 없음</small>`}</span></div><span class="lv">Lv${lv}</span><button class="btn gem" data-u="${k}" ${S.gas<cost?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${cost}</button></div>`};
   $("pUpg").innerHTML=`<p class="upH">계열별 <small>레벨당 공격력 +${Math.round(UPG_LINE_K*100)}%</small></p><div class="rows">${order.map(row).join("")}</div><p class="upH">공격 방식별 <small>레벨당 공격력 +${Math.round(UPG_TYPE_K*100)}%</small></p><div class="rows">${UPGS_T.filter(u=>liveKey(u[0])).map(row).join("")}</div>`;
   $("pUpg").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.u));
   // missions
@@ -1286,3 +1286,7 @@ function lottoRun(pr){
     box.classList.add(pr.k==="miss"?"lose":pr.big?"jackpot":"win");sfx(pr.k==="miss"?"miss":pr.big?"jackpot":"win");
     if(S)givePrize(pr);lottoBusy=false;lottoHide=setTimeout(()=>{box.className="slotm"},pr.big?1500:1000)},ms)}
 }
+
+/* 12-02 upgrade sheet: damage dealt so far per family (근거리·중거리·원거리) and attack type (지정·범위), share within its group */
+function dmgTxt(k){const d=(S&&S.dmgBy)||{},grp=({Melee:1,Shot:1,Sniper:1})[k]?["Melee","Shot","Sniper"]:["Single","Area"],tot=grp.reduce((a,x)=>a+(d[x]||0),0),v=d[k]||0;return `넣은 딜 ${fmt(v)}${tot>0?` · ${Math.round(v/tot*100)}%`:""}`}
+setInterval(()=>{const el=$("pUpg");if(!el||!el.offsetParent)return;el.querySelectorAll("[data-dk]").forEach(e=>{const t=dmgTxt(e.dataset.dk);if(e.textContent!==t)e.textContent=t})},500);
