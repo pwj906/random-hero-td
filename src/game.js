@@ -255,6 +255,7 @@ function endWave(){
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
   monPreload(S.wi);shopRoll();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
+const LEAK_GOLD=100;
 function leak(m){
   m.dead=true;
   let pen=1,msg="목숨이 하나 줄었습니다.";
@@ -263,7 +264,8 @@ function leak(m){
   else if(S.leakTok>0){S.leakTok--;pen=0;msg="액땜! 목숨이 안 줄었어요"}else if(S.waveShield>0){S.waveShield--;pen=0;msg="수호 결계! 목숨이 안 줄었어요"} // 12-01: every boss that reaches the heart costs 10 lives (was 15, and all lives for the wave-40 boss)
   S.life=Math.max(0,S.life-pen);S.goalFlash=14;log(msg,"warn");sfx("hurt");
   if(S.life<=0&&S.revive>0){S.revive--;S.life=20;banner("부활!","var(--ore)");log("부활! 목숨 20으로 다시 일어났어요","good")}
-  if(S.life<=0)finish(false);
+  if(S.life<=0){finish(false);return}
+  if(pen>0){const g=LEAK_GOLD*pen;S.ore+=g;S.fx.push({k:"txt",t:`+${g}`,x:PADX*WT/2,y:WT*.9,c:"#ffd34f",sc:"#5a3a00",life:30,max:30});log(`하트 보상 +${g} 골드`,"good")} /* 12-02 (user): every heart lost pays 100 gold — a comeback boost after a close wave */
 }
 function kill(m){
   if(m.dead)return;m.dead=true;S.kills++;sfx("pop");
