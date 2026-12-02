@@ -1,0 +1,62 @@
+[
+ {
+  "uid": 54,
+  "name": "볼트렌",
+  "lv": 5,
+  "who": "번개 검객 (근거리 지정)",
+  "voice": "bolt",
+  "desc": "A young Korean male swordsman hero, confident and bright, energetic heroic anime game character voice, native Korean speaker, clear pronunciation",
+  "line": "번개처럼 베어 주마!",
+  "tts": "[excited] 번개처럼 베어 주마!"
+ },
+ {
+  "uid": 405,
+  "name": "유키바",
+  "lv": 5,
+  "who": "얼음 설인 (근거리 범위)",
+  "voice": "yeti",
+  "desc": "A huge friendly Korean yeti warrior, very deep booming gruff voice, playful and powerful, monster-like growl texture, native Korean speaker",
+  "line": "크아앙! 전부 얼려 버린다!",
+  "tts": "[shouting] 크아앙! 전부 얼려 버린다!"
+ },
+ {
+  "uid": 425,
+  "name": "강무",
+  "lv": 5,
+  "who": "장풍 격투가 (중거리 지정)",
+  "voice": "monk",
+  "desc": "A disciplined Korean male martial artist in his thirties, calm but intense, strong breath and focus, martial arts movie hero voice, native Korean speaker",
+  "line": "기를 모아… 하앗!",
+  "tts": "기를 모아… [shouting] 하앗!"
+ },
+ {
+  "uid": 415,
+  "name": "루미",
+  "lv": 5,
+  "who": "빛의 소녀 (중거리 범위)",
+  "voice": "lumi",
+  "desc": "A cheerful young adult Korean woman, a mage of light in a fantasy game, bright warm friendly voice, hopeful and kind, native Korean speaker",
+  "line": "빛이여, 우리를 지켜 줘!",
+  "tts": "[cheerful] 빛이여, 우리를 지켜 줘!"
+ },
+ {
+  "uid": 445,
+  "name": "카엘",
+  "lv": 5,
+  "who": "적정의 의식 사수 (원거리 지정)",
+  "voice": "kael",
+  "desc": "A cool Korean male archer in his twenties, low calm voice, confident and mysterious, few words, anime sniper character, native Korean speaker",
+  "line": "과녁은 이미 정해졌다.",
+  "tts": "[calm] 과녁은 이미 정해졌다."
+ },
+ {
+  "uid": 435,
+  "name": "렉스",
+  "lv": 5,
+  "who": "로켓 강습병 (원거리 범위)",
+  "voice": "rex",
+  "desc": "A rough energetic Korean male soldier with rockets, loud gritty voice, cocky and fun, action game trooper, native Korean speaker",
+  "line": "로켓 장전 완료! 발사!",
+  "tts": "[shouting] 로켓 장전 완료! 발사!"
+ }
+]

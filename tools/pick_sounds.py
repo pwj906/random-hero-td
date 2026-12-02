@@ -6,7 +6,7 @@ ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 ST=json.load(open(ROOT+'/tools/sound_stats.json',encoding='utf-8'))
 PICK={'merge':2,'atk_Sniper':6,'bgm_battle':1,'bgm_boss':2,'bgm_home':2}   # 사용자가 고른 것·내가 정한 것
 UI={'click','tick','reel','flip','crit','coin','pick'}
-TGT={'atk':.14,'hit':.12,'boom':.16,'ui':.10,'ev':.22,'bgm':.12}
+TGT={'atk':.11,'hit':.10,'boom':.14,'ui':.08,'ev':.20,'bgm':.14}
 def cat(i):
     if i.startswith('bgm'):return 'bgm'
     if i.startswith('atk'):return 'atk'

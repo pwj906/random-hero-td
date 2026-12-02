@@ -971,7 +971,7 @@ function render0(){
 // the standing cave of a 3D map: monsters walk out from behind it
 function drawCave(c){} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
 function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*.5;
-  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,FT=MAP_TEXTURE;if(gi&&gi.naturalWidth){c.drawImage(gi,x0,y0,x1-x0,y1-y0);const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl){c.save();c.globalAlpha=fl*.45;c.fillStyle="#ff4860";c.fillRect(x0,y0,x1-x0,y1-y0);c.restore()}} /* 12-02: forest ⑨-2 road piece (no heart art) */
+  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,FT=MAP_TEXTURE;if(gi&&gi.naturalWidth){const cr=.86,sh=gi.naturalHeight*cr,y2=y1;c.drawImage(gi,0,0,gi.naturalWidth,sh,x0,y0,x1-x0,y2-y0);const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl){c.save();c.globalAlpha=fl*.45;c.fillStyle="#ff4860";c.fillRect(x0,y0,x1-x0,y2-y0);c.restore()}} /* 12-02: forest ⑨-2 road piece; the bottom 14% of the art is a pale strip that floated over the road — cut it so the piece meets the road */
   else if(FT&&FT.naturalWidth&&FT.naturalWidth>=1200){ /* 12-01: the goal is just the same road bulging one cell up — cut from the floor's own top corners (left half: top-left corner, right half: top-right corner) */
     const fw=FT.naturalWidth,fh=FT.naturalHeight,rw=fw*PADX/COLS,sy=fh/(ROWS*WT*K),w=x1-x0,hu=-y0,sh=hu*sy;
     c.drawImage(FT,0,0,rw/2,sh,x0,y0,w/2+1,hu); // left half of the bump = the floor's top-left corner (top + left kerb)
