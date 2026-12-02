@@ -444,10 +444,10 @@ function merge(tw,quiet,noSel){
     const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   if(!quiet&&has("choose_line")&&t.grade<LEGEND&&!(S.godCall&&t.grade>=3)&&!window.AUG_AUTO)askLine(done);else done(null);
 }
-function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<LEGEND)(by[tw.type]=by[tw.type]||[]).push(tw)}
+function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
   return Object.values(by).reduce((n,a)=>n+Math.floor(a.length/2),0)}
 function mergeAll(){
-  if(!running)return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<LEGEND)(by[tw.type]=by[tw.type]||[]).push(tw)}
+  if(!running)return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
   let n=0;const keep=S.sel;for(const list of Object.values(by)){list.sort((a,b)=>a.born-b.born);for(let i=0;i+1<list.length;i+=2){if(!S.towers.includes(list[i])||!S.towers.includes(list[i+1]))continue;merge(list[i],true);n++}}
   S.sel=null;if(n)log(`합성 ${n}번`,"good");renderPanels()}
 const xCost=g=>50<<g; // 고물상: swap price doubles per grade (견습 50 ... 전설 3200)
@@ -1098,7 +1098,7 @@ function renderBubble(){
     bb.innerHTML=`<div class="ip"><div class="ipHead"><b class="ipLv" style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><b class="ipName">${t.name}${tw.conc?` <span class="conc">★${tw.conc+1}</span>`:""}</b></div><img class="ipMk" alt="" src="${typeof markSrc==="function"?markSrc(t):""}">
     <div class="ipStats"><div><small>공격력</small><b>${fmt(hitDmg(t)*t.factor*(tw.bPow||1))}</b></div><div><small>공격 속도</small><b>${(t.cd/24/(tw.bSpd||1)).toFixed(1)}초</b></div><div><small>사거리</small><b>${rtOf(t)}칸</b></div><div><small><img alt="" src="ui/icons/type_${t.area?"many":"one"}.webp">${t.area?"범위":"지정"}</small><b>${area}</b></div></div></div>
     ${traitTags(t).map(x=>`<span class="tag">${x}</span>`).join("")}
-    <div class="bb"><button type="button" class="btn ipSell" id="bbS" ${sv?"":"disabled"}>판매${sv?" +"+sv:""}</button>${has("junk")&&t.grade<GOD?`<button type="button" class="btn" id="bbX" ${S.ore<xCost(t.grade)?"disabled":""}>교환 -${xCost(t.grade)}</button>`:""}<button type="button" class="btn primary ipMerge" id="bbM" ${can?"":"disabled"}>${t.grade>=5?"농축":"합성"}</button></div>`;
+    <div class="bb"><button type="button" class="btn ipSell" id="bbS" ${sv?"":"disabled"}>판매${sv?" +"+sv:""}</button>${has("junk")&&t.grade<GOD?`<button type="button" class="btn" id="bbX" ${S.ore<xCost(t.grade)?"disabled":""}>교환 -${xCost(t.grade)}</button>`:""}<button type="button" class="btn primary ipMerge" id="bbM" ${can?"":"disabled"}>${t.grade>=GOD?"농축":"합성"}</button></div>`;
     $("bbM").onclick=()=>{merge(tw)};if($("bbX"))$("bbX").onclick=()=>{exchange(tw)};$("bbS").onclick=()=>{sell(tw)};
   }
   bb.hidden=false;placeBubble();
