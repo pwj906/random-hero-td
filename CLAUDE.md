@@ -149,3 +149,4 @@
 - 12-02 mid-lv10-full.zip 반영: 초신성 집행자·일식 여제 fire_up만 교체(팔·지팡이 손 수정, 나머지 자세는 동일), diag.up=contact/2. 함께 온 band_lv10/cut_lv10 → ui/intro/band_lv9·cut_lv9(LV9가 최고 등급). .heroIn.lvx 띠는 장식이 커서 border-image-width 가로 h*.5·outset h*.14.
 - 12-02 근접 지정 LV9 새 디자인(s9_new.zip) 흑성군주 단휘 = uid 901, sprites/s9_dark(찌르기라 cut 끔, kr 1.07=이현의 약 1.05배 키, mz=fire/2, diag=contact/2). 월식 검황(s9_moonblade) 폐기. 남은 LV9 요청: 근접 범위(a9_new)·원거리 지정(r9_new).
 - 12-02: 합성(모두 합성) 버튼이 LV7·LV8을 빼던 버그 수정(grade<GOD). 카드 버튼 '농축'은 LV9에만.
+- 12-02: 단휘(901) shot 404 제거("shot": null, 근접은 날아가는 탄 없음). 실서버 점검 스크립트로 LV7~9 합성·농축·카드·웨이브 에러 0 확인.
