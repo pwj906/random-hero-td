@@ -81,7 +81,7 @@ for(const[u,g,w,cd,sp]of[[78,2,"Energy_Gun",14,0],[46,2,"Gas",20,1],[8,2,"Bow",1
 const ROLE={441:"Sniper",442:"Sniper",443:"Sniper",444:"Sniper",445:"Sniper",446:"Sniper",447:"Sniper",448:"Sniper",431:"Sniper",432:"Sniper",433:"Sniper",434:"Sniper",435:"Sniper",436:"Sniper",437:"Sniper",438:"Sniper",421:"Shot",422:"Shot",423:"Shot",424:"Shot",425:"Shot",426:"Shot",427:"Shot",428:"Shot",411:"Shot",412:"Shot",413:"Shot",414:"Shot",415:"Shot",416:"Shot",417:"Shot",418:"Shot",401:"Melee",402:"Melee",403:"Melee",404:"Melee",405:"Melee",406:"Melee",407:"Melee",408:"Melee",211:"Melee",212:"Melee",213:"Melee",55:"Melee",78:"Shot",46:"Shot",38:"Shot",62:"Shot",8:"Sniper",2:"Sniper",53:"Sniper",81:"Sniper",305:"Melee",306:"Sniper",301:"Shot",302:"Sniper",303:"Shot",304:"Melee",204:"Melee",39:"Melee",61:"Melee",68:"Melee",104:"Melee",10:"Melee",54:"Melee",205:"Melee",51:"Melee",103:"Melee",
   70:"Shot",43:"Shot",202:"Shot",32:"Shot",3:"Shot",52:"Shot",20:"Shot",58:"Shot",19:"Shot",79:"Shot",
   0:"Sniper",66:"Sniper",1:"Sniper",30:"Sniper",21:"Sniper",71:"Sniper",44:"Sniper",76:"Sniper",99:"Sniper",100:"Sniper"};
-const TIER={441:5,442:5,443:5,444:5,445:5,446:5,447:5,448:5,431:5,432:5,433:5,434:5,435:5,436:5,437:5,438:5,401:1,402:1,403:1,404:1,405:1,406:1,407:1,408:1,211:1,212:1,213:1,55:1,8:4,2:4,53:4,81:4,305:1,306:4,301:3,302:4,303:3,304:1,204:1,39:1,61:1,68:1,104:1,10:1,54:1,205:1,51:1,103:1, 70:2,43:2,202:3,32:2,3:3,52:2,20:3,58:3,19:3,79:3,
+const TIER={441:4,442:4,443:4,444:4,445:4,446:4,447:4,448:4,431:4,432:4,433:4,434:4,435:4,436:4,437:4,438:4,401:1,402:1,403:1,404:1,405:1,406:1,407:1,408:1,211:1,212:1,213:1,55:1,8:4,2:4,53:4,81:4,305:1,306:4,301:3,302:4,303:3,304:1,204:1,39:1,61:1,68:1,104:1,10:1,54:1,205:1,51:1,103:1, 70:2,43:2,202:3,32:2,3:3,52:2,20:3,58:3,19:3,79:3,
   0:4,66:4,1:4,30:4,21:4,71:4,44:4,76:4,99:4,100:4};
 // roster: only redrawn (GPT) characters are in the game; add the uid here when new art arrives
 const ROSTER=new Set([204,61,211,213,104,54,51,305,...AREA_READY,...MID_UIDS,...MID1_UIDS,...LONG_UIDS,...SNIPE_UIDS]);
@@ -241,7 +241,7 @@ function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind!=="mission"&&typeof M=
   S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});{const ss=typeof M==="function"?M("start_slow"):0;if(ss&&S.frame-(S.waveF0||0)<72*ss){const mm=S.mons[S.mons.length-1];mm.slowT=72;mm.slowV=.3}}
   augSpawn(S.mons[S.mons.length-1]);
 }
-const INTEREST_R=.1,INTEREST_MAX=200;const intRate=()=>Math.min(.25,INTEREST_R+M("int_rate")),intMax=()=>INTEREST_MAX+M("int_cap");const interestNow=()=>S?Math.min(intMax(),Math.floor(S.ore*intRate())):0;
+const INTEREST_R=.05,INTEREST_MAX=200;const intRate=()=>Math.min(.25,INTEREST_R+M("int_rate")),intMax=()=>INTEREST_MAX+M("int_cap");const interestNow=()=>S?Math.min(intMax(),Math.floor(S.ore*intRate())):0;
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast(`이자: 웨이브가 끝날 때 가진 골드의 ${Math.round(intRate()*100)}%가 들어와요 (최대 ${intMax()})`)}); // 12-01: tap the interest chip for the rule
 function endWave(){
   const i=S.wi;let ore=250,cd=35;
@@ -489,10 +489,11 @@ function rollLotto(){
 /* 12-01 lottery: 50 gold a ticket, worth 50 gold on average but anything from 0 to 1,000 (any whole number).
    5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
    30% of the prizes come as diamonds at the fixed game-average rate GEM_GOLD. */
-const LOT_COST=50,LOT_MISS=.08,LOT_TAIL=.03,LOT_GEM=.23,GEM_GOLD=1.3,LOT_KIND=[["miss",.08],["gold",.62],["gem",.23],["hero",.07]]; /* 12-02 two-step lotto: kind first, then a 3-digit number (gold/diamond use the same number table) or an LV1 hero. EV ~50.7 gold */ /* one diamond = 1.3 gold, fixed (econRate game average 12.9 before diamonds were multiplied ×10 on 12-01) */
-function lotNum(){const[a,b]=Math.random()<LOT_TAIL*(has("jackpot")?3:1)?[120,1000]:[5,120];return Math.min(999,Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a))))}
+const LOT_COST=500,LOT_LO=150,LOT_HI=999,GEM_GOLD=1.3,LOT_KIND=[["miss",.2],["gold",.4],["gem",.2],["hero",.2]],LOT_HERO=[[2,.4],[3,.4],[4,.17],[5,.03]]; /* 12-02 lotto 500: 꽝 20 · 골드 40 · 다이아 20 · 영웅 20(LV3 40·LV4 40·LV5 17·LV6 3%). numbers log-even 150~999 (mean ~448). EV ~465 gold (93%), so buying many loses; it is the way to jump to an LV3~6 hero when in danger */
+const LOT_MISS=LOT_KIND[0][1];
+function lotNum(){return Math.min(LOT_HI,Math.round(Math.exp(Math.log(LOT_LO)+Math.random()*Math.log(LOT_HI/LOT_LO))))}
 function lotDraw(){if(Math.random()<LOT_MISS)return 0;return lotNum()}
-function lotTop(v){if(v<=0)return 100;const h=1-LOT_MISS;return 100*h*(v<120?(1-LOT_TAIL)*Math.log(120/v)/Math.log(24)+LOT_TAIL:LOT_TAIL*Math.log(1000/v)/Math.log(1000/120))} // chance (%) of this much or more
+function lotTop(v){if(v<=LOT_LO)return 100;return 100*Math.log(LOT_HI/v)/Math.log(LOT_HI/LOT_LO)} // chance (%) of this number or more, among number prizes
 /* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),
    1 diamond → the best upgrade's share of team damage per diamond (dearer and smaller as levels go up). measured 12-01: wave 5 ≈4, 10 ≈8, 20 ≈16, 30 ≈21, 40 ≈27 */
 function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(const tw of S.towers){const t=TOWERS[tw.type],b=DPS_BASE[t.grade]*upgMul(t);D+=b;G+=100*Math.pow(2,t.grade);for(const k of[t.upg,typeKey(t)])A[k]=(A[k]||0)+b}
@@ -504,8 +505,9 @@ function lotto(){
   else{if(S.ore<LOT_COST){log(`골드가 부족해요 (복권 ${LOT_COST})`,"warn");return}S.ore-=LOT_COST}
   let r=Math.random(),k="miss";for(const[n,p]of LOT_KIND){if(r<p){k=n;break}r-=p}
   const pr={k:k==="hero"?"char":k};
-  if(k==="gold"||k==="gem"){const v=lotNum();pr[k]=v;pr.num=v;pr.pct=lotTop(v)/(1-LOT_MISS);if(v>=300)pr.big=true}
-  if(k==="hero")pr.type=pick(byGrade(0)).i;
+  if(k==="gold"||k==="gem"){const v=lotNum();pr[k]=v;pr.num=v;pr.pct=lotTop(v);if(v>=700)pr.big=true}
+  if(k==="hero"){let x=Math.random(),g=LOT_HERO[0][0];for(const[gg,p]of LOT_HERO){if(x<p){g=gg;break}x-=p}pr.type=pick(byGrade(g)).i;if(g>=4)pr.big=true}
+  if(k==="miss"){const rf=M("lot_refund");if(rf){pr.k="gold";pr.gold=rf;pr.num=rf;pr.refund=true;pr.pct=101}} /* 12-02 item: a blank pays some back */
   if(window.FAST_LOTTO){givePrize(pr);return}
   lottoRun(pr);
 }
@@ -1279,7 +1281,7 @@ function lottoRun(pr){
   const T1=520;
   setTimeout(()=>{clearInterval(iv);R[1].innerHTML=KI[pr.k];R[1].classList.add("hit");sfx("reel");res.textContent=KN[pr.k]+(pr.k==="miss"?"…":"!");
     if(pr.k==="miss"){R[0].innerHTML=R[2].innerHTML="";return end(380)}
-    if(pr.k==="char"){const L=byGrade(0);let j=0;R[0].innerHTML=R[2].innerHTML=KI.char;R[1].classList.remove("hit");
+    if(pr.k==="char"){const L=byGrade(TOWERS[pr.type].grade);let j=0;R[0].innerHTML=R[2].innerHTML=KI.char;R[1].classList.remove("hit");
       const iv2=setInterval(()=>{R[1].innerHTML=`<span class="lkH">${heroPic(L[j++%L.length],1)}</span>`;sfx("tick")},70);
       setTimeout(()=>{clearInterval(iv2);R[1].innerHTML=`<span class="lkH">${heroPic(TOWERS[pr.type],1)}</span>`;R[1].classList.add("hit");sfx("reel");end(0)},560);return}
     const ds=String(pr.num).padStart(3,"0").split(""),stop=[0,0,0];R.forEach(r=>r.classList.remove("hit"));
@@ -1288,7 +1290,7 @@ function lottoRun(pr){
     [[2,180],[1,330],[0,pr.big?640:480]].forEach(([k,ms])=>setTimeout(()=>{stop[k]=1;const lead=k<3-String(pr.num).length;R[k].innerHTML=dg(ds[k],lead);R[k].classList.add("hit");sfx("reel");if(k===0){clearInterval(iv3);end(0)}},ms));
   },T1);
   function end(ms){setTimeout(()=>{const t=pr.type!=null?TOWERS[pr.type]:null;
-    res.textContent=pr.k==="miss"?"꽝! 다음엔 될 거야":pr.k==="char"?`영웅 당첨! ${t.name}`:`${pr.big?"대박! ":""}${KN[pr.k]} +${pr[pr.k]}${pr.pct<=30?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:""}`;
+    res.textContent=pr.k==="miss"?"꽝! 다음엔 될 거야":pr.k==="char"?`${pr.big?"대박! ":""}LV${t.grade+1} 영웅 당첨! ${t.name}`:`${pr.refund?"꽝 보험! ":pr.big?"대박! ":""}${KN[pr.k]} +${pr[pr.k]}${pr.pct<=30?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:""}`;
     box.classList.add(pr.k==="miss"?"lose":pr.big?"jackpot":"win");sfx(pr.k==="miss"?"miss":pr.big?"jackpot":"win");
     if(S)givePrize(pr);lottoBusy=false;lottoHide=setTimeout(()=>{box.className="slotm"},pr.big?1500:1000)},ms)}
 }

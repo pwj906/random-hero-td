@@ -2,7 +2,7 @@
   <header class="hud">
     <div class="brand"><img alt="랜덤 히어로 디펜스" src="ui/logo_horizontal.png"></div>
     <div class="res life" title="목숨"><img alt="" src="ui/nav/ic_life.webp"><b id="sLife">30</b><span class="sr">목숨</span></div>
-    <div class="res ore" title="골드"><img alt="" src="ui/nav/ic_gold.webp"><b id="sOre">0</b><i id="sInt" class="intChip" title="웨이브가 끝날 때 가진 골드의 10%(최대 200)가 이자로 들어와요">이자 +0</i><span class="sr">골드</span></div>
+    <div class="res ore" title="골드"><img alt="" src="ui/nav/ic_gold.webp"><b id="sOre">0</b><i id="sInt" class="intChip" title="웨이브가 끝날 때 가진 골드의 5%(최대 200)가 이자로 들어와요">이자 +0</i><span class="sr">골드</span></div>
     <div class="res gas" title="보석"><img alt="" src="ui/nav/ic_gem.webp"><b id="sGas">0</b><span class="sr">보석</span></div>
     <b id="sKill" hidden>0</b>
   </header>
@@ -20,7 +20,7 @@
     <div class="toast" id="toast" aria-live="polite"></div>
     <div class="bubble" id="bubble" hidden></div>
     <button type="button" class="lotto summonBtn" id="summonBtn" aria-label="소환, 골드 100"><b>소환</b><span>골드 100</span></button>
-    <button type="button" class="lotto" id="lottoBtn" aria-label="복권, 골드 50"><b>복권</b><span>골드 50</span></button>
+    <button type="button" class="lotto" id="lottoBtn" aria-label="복권, 골드 500"><b>복권</b><span>골드 500</span></button>
     <button type="button" class="mergeAll" id="mergeAll" disabled aria-label="합성"><b>합성</b><span id="mergeAllN">0</span></button>
     <div class="overlay" id="rewardOv" hidden><div class="box" id="rewardBox"></div></div>
     <div class="homeOv" id="startOv">
@@ -39,7 +39,7 @@
           <li><img alt="" src="ui/nav/ic_summon.webp">소환(골드 100)을 누르면 영웅이 알맞은 칸에 서요</li>
           <li><img alt="" src="ui/nav/ic_merge.webp">같은 영웅 2명을 합성하면 한 레벨 위 영웅</li>
           <li><img alt="" src="ui/shops/recruit_open.webp">웨이브가 끝날 때마다 상점이 확률로 열려요 (영입·아이템·강화·카지노)</li>
-          <li><img alt="" src="ui/nav/ic_gold.webp">가진 골드의 10%가 이자로 들어와요 (최대 200)</li>
+          <li><img alt="" src="ui/nav/ic_gold.webp">가진 골드의 5%가 이자로 들어와요 (최대 200)</li>
           <li><img alt="" src="ui/nav/ic_life.webp">몹이 하트에 닿으면 목숨 -1, 최대한 오래 버티기</li>
         </ol><button type="button" class="btn" id="tipReset">게임 중 도움말 다시 보기</button><button type="button" class="btn primary" data-close>닫기</button></div></div>
       <div class="homeModal" id="codexModal" hidden><div class="hm wide"><h2>도감</h2><div id="codexSlot"></div><button type="button" class="btn primary" data-close>닫기</button></div></div>
@@ -88,7 +88,7 @@
 <nav class="mnav" aria-label="메뉴">
   <div class="mains">
     <button type="button" class="mbtn summon" id="navSummon" aria-label="소환, 골드 100"><img alt="" src="ui/nav/ic_summon.webp"><span><b>소환</b><small>골드 100</small></span></button>
-    <button type="button" class="mbtn lottoM" id="navLotto" aria-label="복권, 골드 50"><img alt="" src="ui/nav/ic_lotto.webp"><span><b>복권</b><small>골드 50</small></span><i class="tagFree" id="navFree" hidden>무료</i></button>
+    <button type="button" class="mbtn lottoM" id="navLotto" aria-label="복권, 골드 500"><img alt="" src="ui/nav/ic_lotto.webp"><span><b>복권</b><small>골드 500</small></span><i class="tagFree" id="navFree" hidden>무료</i></button>
   </div>
   <button type="button" class="sub" data-sheet="pUpg" aria-pressed="false"><img alt="" src="ui/nav/ic_upg.webp">업글</button>
   <button type="button" class="sub" id="navMerge" aria-label="합성"><img alt="" src="ui/nav/ic_merge.webp">합성<span class="dot" id="navMergeN" hidden>0</span></button>
