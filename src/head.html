@@ -1,3 +1,14 @@
+<script>/* 12-02 wide screens (PC) show the phone layout in a centred frame instead of the old desktop layout */
+(function(){var top_=window.top===window.self,emb=/[?&]embed=1/.test(location.search),wide=innerWidth>700;window.__SHELL=top_&&wide&&!emb;
+if(top_&&!emb){var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){if((innerWidth>700)!==window.__SHELL)location.reload()},300)})}
+if(!window.__SHELL)return;document.documentElement.className+=" shell";
+addEventListener("DOMContentLoaded",function(){var f=document.createElement("iframe");f.id="shellFrame";f.title="랜덤 히어로 디펜스";f.allow="autoplay; fullscreen";f.src=location.pathname+(location.search?location.search+"&":"?")+"embed=1";document.body.appendChild(f);f.focus()})})();
+</script>
+<style>html.shell,html.shell body{margin:0;width:100%;height:100%;overflow:hidden;background:#0f1d33}
+html.shell body{background:linear-gradient(rgba(10,20,40,.55),rgba(10,20,40,.55)),url(ui/home/bg_home.jpg) center/cover no-repeat}
+html.shell body>*:not(#shellFrame){display:none!important}
+#shellFrame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,100vw);height:min(932px,100vh);border:0;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.6);background:#000}
+</style>
 <title>랜덤 히어로 디펜스</title>
 <meta name="description" content="뽑고, 합치고, 버티기. 랜덤 영웅을 뽑아 합성하며 몰려오는 적을 막는 디펜스 게임">
 <meta name="theme-color" content="#243D83">
@@ -1014,6 +1025,40 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .slotm .reel:nth-child(2){left:3.7%}.slotm .reel:nth-child(3){left:35.7%}.slotm .reel:nth-child(4){left:67.7%}
 .slotm .res{top:auto!important;bottom:103%!important;width:100%!important;aspect-ratio:600/80;padding:0 6%!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:url(ui/gacha/lotto_label.png) center/100% 100% no-repeat!important;border-radius:0!important;box-shadow:none!important;color:#14284E!important;font:700 clamp(12px,3.6vw,15px)/1 var(--display)!important}
 </style>
+<style>/* 12-02 odds window */
+.oddsP .sBody{justify-content:flex-start!important;gap:6px!important;top:17%!important;bottom:14%!important}
+.oTabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;flex:none}
+.oT{border:2px solid #14284E;border-radius:999px;background:#fff;color:#14284E;font:700 11px/1 var(--display);padding:5px 8px;cursor:pointer}
+.oT.on{background:#1686C5;color:#fff}
+.oBody{flex:1;min-height:0;width:100%;overflow-y:auto;color:#14284E;text-align:left}
+.oNote{margin:2px 2px 6px;font-size:12px;font-weight:700;color:#5a6a8a;line-height:1.35}
+.oTab{width:100%;border-collapse:collapse;font-size:13px}
+.oTab th,.oTab td{border-bottom:1.5px solid #d9e2ee;padding:6px 4px}
+.oTab th{text-align:left;font-weight:700;color:#14284E}
+.oTab td{text-align:right;font:700 13px/1 var(--display);color:#14284E!important;opacity:1!important}
+.oTab b{-webkit-text-stroke:2px #14284E;paint-order:stroke fill}
+.oMk{width:18px;height:18px;vertical-align:middle;margin-right:4px}
+.oDig th,.oDig td{font-size:12px!important;padding:5px 2px!important;text-align:center!important}
+</style>
+<style>/* 12-02 prize wheel (SVG) */
+.wWrap2{position:relative;width:min(260px,66vw);aspect-ratio:1;margin:18px auto 0;filter:drop-shadow(0 6px 0 rgba(20,40,78,.35))}
+.wSvg{width:100%;height:100%;display:block}
+.wNdl{position:absolute;left:40.6%;top:-12%;width:18.75%;height:23.4%;background:url(ui/aug/wheel_pointer.png) center/100% 100% no-repeat;transform-origin:50% 18%;z-index:3}
+.wSec{transition:filter .25s}
+.augSpin.done .wSec:not(.win){filter:brightness(.55) saturate(.6)}
+.augSpin.done .wSec.win{animation:wWin .5s ease-in-out 3 alternate}
+@keyframes wWin{to{filter:brightness(1.35)}}
+.wBulb{fill:#FFD45E;stroke:#14284E;stroke-width:1.2}
+.augSpin:not(.done) .wBulb:nth-child(odd){animation:wBl .5s steps(1) infinite}
+.augSpin:not(.done) .wBulb:nth-child(even){animation:wBl .5s steps(1) infinite .25s}
+@keyframes wBl{50%{fill:#FFF7E3}}
+.wLeg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:8px;max-width:min(330px,90vw)}
+.wLg{display:inline-flex;align-items:center;gap:4px;font:700 13px/1 var(--display);color:#fff;-webkit-text-stroke:3px #14284E;paint-order:stroke fill;white-space:nowrap}
+.wLg i{width:12px;height:12px;border-radius:3px;border:2px solid #14284E}
+.augSpin.done .wLg:not(.on){opacity:.45}
+.wLg.on{transform:scale(1.12)}
+.wRes{min-height:28px}
+</style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>
 body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(20,28,66,.82);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
@@ -1143,9 +1188,33 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
 }</style>
 <style>/* 12-01: no codex — the bottom bar keeps 업글·합성; owned items open from the closed item shop */
 .mnav .sub[data-sheet="codex"],#homeCodex{display:none!important}
-@media (max-width:700px){.mnav{grid-template-columns:1fr 1fr!important}}
+@media (max-width:700px){.mnav{grid-template-columns:1fr 1fr 1fr!important}}
 .myItems{width:100%;max-height:46vh;overflow:auto}.myItems .augDet{display:flex;flex-direction:column;gap:6px}
 .myItems .ad{display:flex;align-items:center;gap:8px;background:#2b3c78;border-radius:10px;padding:5px 8px;text-align:left}
 .myItems .ad img{width:36px;height:36px}.myItems .ad b{display:block;font-size:13px;color:#fff}.myItems .ad small{font-size:11px;color:#cfd8ff}
 .myItems .hint{color:#cfd8ff;font-size:13px;margin:20px 0}
+</style>
+<style>/* 12-02 forge: hero left, LV→LV + odds right, list fills the rest and scrolls (never pushes up into the ribbon) */
+.shopOv .sBody:has(.fTop){top:19%!important;bottom:15%!important;justify-content:flex-start!important;gap:8px!important;overflow:hidden!important}
+.fTop{display:flex;align-items:center;justify-content:center;gap:12px;width:94%;flex:none}
+.fTop .fStage{width:32%!important;max-width:120px;flex:none;margin:0!important;aspect-ratio:1}
+.fInfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.fInfo .fTag{position:static!important;transform:none!important;display:inline-flex;align-items:center;gap:4px;background:#14284E;border-radius:999px;padding:4px 12px 4px 5px;white-space:nowrap;max-width:100%}
+.fInfo .fTag:empty{display:none}
+.fInfo .fTag img{width:22px;height:22px;flex:none}.fInfo .fTag b{font:700 15px/1 var(--display);-webkit-text-stroke:2px #14284E;paint-order:stroke fill}.fInfo .fTag i{font-style:normal;color:#fff;font-weight:900;margin:0 2px}
+.fInfo .fRate{width:100%!important;aspect-ratio:auto!important;background:none!important;margin:0!important;min-height:0!important;display:block!important}
+.fInfo .fRate span{display:block!important;text-align:left!important;white-space:normal!important;font:700 17px/1.2 var(--display)!important;color:#14284E!important}
+.fInfo .fRate .fWarn{display:block!important;margin-top:4px;font:700 12px/1.25 var(--body)!important;color:#E0453A!important;white-space:normal!important}
+.shopOv .sBody:has(.fTop) .fList{flex:1 1 auto!important;max-height:none!important;min-height:0!important;align-content:start}
+.shopOv .sBody:has(.fTop) .sRes{flex:none}
+</style>
+<style>.wLeg{flex-wrap:nowrap!important;gap:8px!important}.wLg{font-size:12px!important}.wLg i{width:10px!important;height:10px!important}</style>
+<style>/* 12-02 odds button = third sub button next to 업글·합성 */
+#navOdds{display:none}
+@media (max-width:700px){#navOdds{display:flex}}
+.icOdds{width:24px;height:24px;flex:none;border-radius:50%;background:#FFD45E;border:2.5px solid #14284E;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--display);font-style:normal;color:#14284E;padding-top:1px}
+</style>
+<style>/* 12-02 Korean text never splits inside a word; tiny phones get a smaller wheel legend */
+body,button,p,span,b,small,i,h2,h3,h4,li,td,th{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:350px){.wLeg{flex-wrap:wrap!important;gap:3px 8px!important}.wLg{font-size:11px!important}}
 </style>

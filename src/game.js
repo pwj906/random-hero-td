@@ -1246,3 +1246,8 @@ function loop(now){
 let lastSig="";
 function refreshLive(){const sig=[S.ore,S.gas,S.mis.join(),S.wi,S.towers.length,S.sel&&S.sel.id,running].join("|");if(sig!==lastSig){lastSig=sig;renderPanels()}}
 requestAnimationFrame(loop);
+
+document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#navOdds")&&typeof showOdds==="function")showOdds()});
+/* 12-02 small phones: shrink the top row (resources + pause/speed/sound) to fit instead of pushing buttons off screen */
+let hudKey="";function fitHud(){const h=document.querySelector(".hud");if(!h)return;h.style.zoom="";if(!MQ.matches)return;const over=h.scrollWidth-h.clientWidth;if(over>1)h.style.zoom=Math.max(.6,h.clientWidth/h.scrollWidth-.005).toFixed(3)}
+setInterval(()=>{const k=["sLife","sOre","sInt","sGas"].map(i=>{const e=$(i);return e?e.textContent:""}).join("|")+innerWidth;if(k!==hudKey){hudKey=k;fitHud()}},400);addEventListener("resize",()=>{hudKey=""});

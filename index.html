@@ -1,4 +1,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script>/* 12-02 wide screens (PC) show the phone layout in a centred frame instead of the old desktop layout */
+(function(){var top_=window.top===window.self,emb=/[?&]embed=1/.test(location.search),wide=innerWidth>700;window.__SHELL=top_&&wide&&!emb;
+if(top_&&!emb){var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){if((innerWidth>700)!==window.__SHELL)location.reload()},300)})}
+if(!window.__SHELL)return;document.documentElement.className+=" shell";
+addEventListener("DOMContentLoaded",function(){var f=document.createElement("iframe");f.id="shellFrame";f.title="랜덤 히어로 디펜스";f.allow="autoplay; fullscreen";f.src=location.pathname+(location.search?location.search+"&":"?")+"embed=1";document.body.appendChild(f);f.focus()})})();
+</script>
+<style>html.shell,html.shell body{margin:0;width:100%;height:100%;overflow:hidden;background:#0f1d33}
+html.shell body{background:linear-gradient(rgba(10,20,40,.55),rgba(10,20,40,.55)),url(ui/home/bg_home.jpg) center/cover no-repeat}
+html.shell body>*:not(#shellFrame){display:none!important}
+#shellFrame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,100vw);height:min(932px,100vh);border:0;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.6);background:#000}
+</style>
 <title>랜덤 히어로 디펜스</title>
 <meta name="description" content="뽑고, 합치고, 버티기. 랜덤 영웅을 뽑아 합성하며 몰려오는 적을 막는 디펜스 게임">
 <meta name="theme-color" content="#243D83">
@@ -1015,6 +1026,40 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .slotm .reel:nth-child(2){left:3.7%}.slotm .reel:nth-child(3){left:35.7%}.slotm .reel:nth-child(4){left:67.7%}
 .slotm .res{top:auto!important;bottom:103%!important;width:100%!important;aspect-ratio:600/80;padding:0 6%!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:url(ui/gacha/lotto_label.png) center/100% 100% no-repeat!important;border-radius:0!important;box-shadow:none!important;color:#14284E!important;font:700 clamp(12px,3.6vw,15px)/1 var(--display)!important}
 </style>
+<style>/* 12-02 odds window */
+.oddsP .sBody{justify-content:flex-start!important;gap:6px!important;top:17%!important;bottom:14%!important}
+.oTabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;flex:none}
+.oT{border:2px solid #14284E;border-radius:999px;background:#fff;color:#14284E;font:700 11px/1 var(--display);padding:5px 8px;cursor:pointer}
+.oT.on{background:#1686C5;color:#fff}
+.oBody{flex:1;min-height:0;width:100%;overflow-y:auto;color:#14284E;text-align:left}
+.oNote{margin:2px 2px 6px;font-size:12px;font-weight:700;color:#5a6a8a;line-height:1.35}
+.oTab{width:100%;border-collapse:collapse;font-size:13px}
+.oTab th,.oTab td{border-bottom:1.5px solid #d9e2ee;padding:6px 4px}
+.oTab th{text-align:left;font-weight:700;color:#14284E}
+.oTab td{text-align:right;font:700 13px/1 var(--display);color:#14284E!important;opacity:1!important}
+.oTab b{-webkit-text-stroke:2px #14284E;paint-order:stroke fill}
+.oMk{width:18px;height:18px;vertical-align:middle;margin-right:4px}
+.oDig th,.oDig td{font-size:12px!important;padding:5px 2px!important;text-align:center!important}
+</style>
+<style>/* 12-02 prize wheel (SVG) */
+.wWrap2{position:relative;width:min(260px,66vw);aspect-ratio:1;margin:18px auto 0;filter:drop-shadow(0 6px 0 rgba(20,40,78,.35))}
+.wSvg{width:100%;height:100%;display:block}
+.wNdl{position:absolute;left:40.6%;top:-12%;width:18.75%;height:23.4%;background:url(ui/aug/wheel_pointer.png) center/100% 100% no-repeat;transform-origin:50% 18%;z-index:3}
+.wSec{transition:filter .25s}
+.augSpin.done .wSec:not(.win){filter:brightness(.55) saturate(.6)}
+.augSpin.done .wSec.win{animation:wWin .5s ease-in-out 3 alternate}
+@keyframes wWin{to{filter:brightness(1.35)}}
+.wBulb{fill:#FFD45E;stroke:#14284E;stroke-width:1.2}
+.augSpin:not(.done) .wBulb:nth-child(odd){animation:wBl .5s steps(1) infinite}
+.augSpin:not(.done) .wBulb:nth-child(even){animation:wBl .5s steps(1) infinite .25s}
+@keyframes wBl{50%{fill:#FFF7E3}}
+.wLeg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:8px;max-width:min(330px,90vw)}
+.wLg{display:inline-flex;align-items:center;gap:4px;font:700 13px/1 var(--display);color:#fff;-webkit-text-stroke:3px #14284E;paint-order:stroke fill;white-space:nowrap}
+.wLg i{width:12px;height:12px;border-radius:3px;border:2px solid #14284E}
+.augSpin.done .wLg:not(.on){opacity:.45}
+.wLg.on{transform:scale(1.12)}
+.wRes{min-height:28px}
+</style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>
 body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(20,28,66,.82);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
@@ -1144,11 +1189,35 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
 }</style>
 <style>/* 12-01: no codex — the bottom bar keeps 업글·합성; owned items open from the closed item shop */
 .mnav .sub[data-sheet="codex"],#homeCodex{display:none!important}
-@media (max-width:700px){.mnav{grid-template-columns:1fr 1fr!important}}
+@media (max-width:700px){.mnav{grid-template-columns:1fr 1fr 1fr!important}}
 .myItems{width:100%;max-height:46vh;overflow:auto}.myItems .augDet{display:flex;flex-direction:column;gap:6px}
 .myItems .ad{display:flex;align-items:center;gap:8px;background:#2b3c78;border-radius:10px;padding:5px 8px;text-align:left}
 .myItems .ad img{width:36px;height:36px}.myItems .ad b{display:block;font-size:13px;color:#fff}.myItems .ad small{font-size:11px;color:#cfd8ff}
 .myItems .hint{color:#cfd8ff;font-size:13px;margin:20px 0}
+</style>
+<style>/* 12-02 forge: hero left, LV→LV + odds right, list fills the rest and scrolls (never pushes up into the ribbon) */
+.shopOv .sBody:has(.fTop){top:19%!important;bottom:15%!important;justify-content:flex-start!important;gap:8px!important;overflow:hidden!important}
+.fTop{display:flex;align-items:center;justify-content:center;gap:12px;width:94%;flex:none}
+.fTop .fStage{width:32%!important;max-width:120px;flex:none;margin:0!important;aspect-ratio:1}
+.fInfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.fInfo .fTag{position:static!important;transform:none!important;display:inline-flex;align-items:center;gap:4px;background:#14284E;border-radius:999px;padding:4px 12px 4px 5px;white-space:nowrap;max-width:100%}
+.fInfo .fTag:empty{display:none}
+.fInfo .fTag img{width:22px;height:22px;flex:none}.fInfo .fTag b{font:700 15px/1 var(--display);-webkit-text-stroke:2px #14284E;paint-order:stroke fill}.fInfo .fTag i{font-style:normal;color:#fff;font-weight:900;margin:0 2px}
+.fInfo .fRate{width:100%!important;aspect-ratio:auto!important;background:none!important;margin:0!important;min-height:0!important;display:block!important}
+.fInfo .fRate span{display:block!important;text-align:left!important;white-space:normal!important;font:700 17px/1.2 var(--display)!important;color:#14284E!important}
+.fInfo .fRate .fWarn{display:block!important;margin-top:4px;font:700 12px/1.25 var(--body)!important;color:#E0453A!important;white-space:normal!important}
+.shopOv .sBody:has(.fTop) .fList{flex:1 1 auto!important;max-height:none!important;min-height:0!important;align-content:start}
+.shopOv .sBody:has(.fTop) .sRes{flex:none}
+</style>
+<style>.wLeg{flex-wrap:nowrap!important;gap:8px!important}.wLg{font-size:12px!important}.wLg i{width:10px!important;height:10px!important}</style>
+<style>/* 12-02 odds button = third sub button next to 업글·합성 */
+#navOdds{display:none}
+@media (max-width:700px){#navOdds{display:flex}}
+.icOdds{width:24px;height:24px;flex:none;border-radius:50%;background:#FFD45E;border:2.5px solid #14284E;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--display);font-style:normal;color:#14284E;padding-top:1px}
+</style>
+<style>/* 12-02 Korean text never splits inside a word; tiny phones get a smaller wheel legend */
+body,button,p,span,b,small,i,h2,h3,h4,li,td,th{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:350px){.wLeg{flex-wrap:wrap!important;gap:3px 8px!important}.wLg{font-size:11px!important}}
 </style>
 <div class="app">
   <header class="hud">
@@ -1243,9 +1312,11 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
   </div>
   <button type="button" class="sub" data-sheet="pUpg" aria-pressed="false"><img alt="" src="ui/nav/ic_upg.webp">업글</button>
   <button type="button" class="sub" id="navMerge" aria-label="합성"><img alt="" src="ui/nav/ic_merge.webp">합성<span class="dot" id="navMergeN" hidden>0</span></button>
+  <button type="button" class="sub" id="navOdds" aria-label="확률 보기"><i class="icOdds" aria-hidden="true">%</i>확률</button>
   <button type="button" class="sub" data-sheet="codex" aria-pressed="false"><img alt="" src="ui/nav/ic_codex.webp">도감</button>
 </nav>
-<script>const BUILD="1796172162";
+<script>const BUILD="1796174518";
+if(window.__SHELL)throw "shell";
 const TOWERS=[{"uid": 39, "unit": "Zerg Ultralisk", "name": "대검타워", "grade": 0, "weapon": "Kaiser_Blades", "dmg": 46, "bonus": 8, "cd": 15, "range": 96, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 38, "unit": "Zerg Hydralisk", "name": "독침 타워", "grade": 0, "weapon": "Needle_Spines", "dmg": 34, "bonus": 5, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMissile"}, {"uid": 8, "unit": "Terran Wraith", "name": "레이저 타워", "grade": 0, "weapon": "Burst_Lasers", "dmg": 35, "bonus": 5, "cd": 30, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 2, "unit": "Terran Vulture", "name": "바이클 타워", "grade": 0, "weapon": "Fragmentation_Grenade", "dmg": 50, "bonus": 8, "cd": 30, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Concussive", "factor": 1, "upg": "TVeh"}, {"uid": 70, "unit": "Protoss Scout", "name": "스카웃 타워", "grade": 0, "weapon": "Dual_Photon_Blasters", "dmg": 30, "bonus": 7, "cd": 10, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PAir"}, {"uid": 66, "unit": "Protoss Dragoon", "name": "캐논 타워", "grade": 0, "weapon": "Phase_Disruptor", "dmg": 34, "bonus": 9, "cd": 30, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PGround"}, {"uid": 43, "unit": "Zerg Mutalisk", "name": "표창 타워", "grade": 0, "weapon": "Glave_Wurm", "dmg": 63, "bonus": 16, "cd": 30, "range": 96, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 0, "unit": "Terran Marine", "name": "피스톨 타워", "grade": 0, "weapon": "Gauss_Rifle", "dmg": 27, "bonus": 4, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 16, "unit": "Sarah Kerrigan (Ghost)", "name": "EMP 타워", "grade": 1, "weapon": "EMP_Shockwave", "dmg": 49, "bonus": 7, "cd": 30, "range": 224, "splash": [64, 64, 64], "exp": "Radial_Splash", "dtype": "Concussive", "factor": 1, "upg": "TShip"}, {"uid": 30, "unit": "Terran Siege Tank (Siege Mode)", "name": "대포 타워", "grade": 1, "weapon": "Arclite_Shock_Cannon", "dmg": 50, "bonus": 11, "cd": 30, "range": 160, "splash": [10, 25, 40], "exp": "Radial_Splash", "dtype": "Explosive", "factor": 1, "upg": "TVeh"}, {"uid": 61, "unit": "Protoss Dark Templar", "name": "블레이드 타워", "grade": 1, "weapon": "Warp_Blades", "dmg": 100, "bonus": 11, "cd": 15, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 88, "unit": "Artanis (Scout)", "name": "빔 타워", "grade": 1, "weapon": "Neutron_Flare", "dmg": 28, "bonus": 4, "cd": 8, "range": 160, "splash": [5, 50, 100], "exp": "Air_Splash", "dtype": "Explosive", "factor": 1, "upg": "PAir"}, {"uid": 68, "unit": "Protoss Archon", "name": "쇼크 타워", "grade": 1, "weapon": "Psionic_Shockwave", "dmg": 160, "bonus": 25, "cd": 20, "range": 64, "splash": [3, 15, 30], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 1, "unit": "Terran Ghost", "name": "스나이퍼 타워", "grade": 1, "weapon": "C_10_Canister_Rifle", "dmg": 120, "bonus": 9, "cd": 22, "range": 224, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Concussive", "factor": 1, "upg": "TInf"}, {"uid": 46, "unit": "Zerg Defiler", "name": "포이즌 타워", "grade": 1, "weapon": "", "dmg": 70, "bonus": 10, "cd": 22, "range": 160, "splash": [10, 20, 30], "exp": "Radial_Splash", "dtype": "Concussive", "factor": 1, "upg": "ZMissile"}, {"uid": 32, "unit": "Terran Firebat", "name": "폭발 타워", "grade": 1, "weapon": "Arclite_Shock_Cannon", "dmg": 50, "bonus": 11, "cd": 30, "range": 160, "splash": [10, 25, 40], "exp": "Radial_Splash", "dtype": "Explosive", "factor": 1, "upg": "TVeh"}, {"uid": 3, "unit": "Terran Goliath", "name": "고철 타워", "grade": 2, "weapon": "Twin_Autocannons", "dmg": 50, "bonus": 3, "cd": 10, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TVeh"}, {"uid": 71, "unit": "Protoss Arbiter", "name": "광폭 타워", "grade": 2, "weapon": "Phase_Disruptor_Cannon", "dmg": 280, "bonus": 46, "cd": 45, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PAir"}, {"uid": 62, "unit": "Zerg Devourer", "name": "맹독 타워", "grade": 2, "weapon": "Corrosive_Acid", "dmg": 150, "bonus": 14, "cd": 22, "range": 192, "splash": [0, 0, 0], "exp": "Corrosive_Acid", "dtype": "Explosive", "factor": 1, "upg": "ZFlyer"}, {"uid": 52, "unit": "Unclean One (Defiler)", "name": "블러드 타워", "grade": 2, "weapon": "Plague", "dmg": 63, "bonus": 9, "cd": 15, "range": 128, "splash": [52, 52, 52], "exp": "Radial_Splash", "dtype": "Normal", "factor": 1, "upg": "ZMissile"}, {"uid": 21, "unit": "Tom Kazansky (Wraith)", "name": "빔소드 타워", "grade": 2, "weapon": "ATS_Laser_Battery", "dmg": 224, "bonus": 32, "cd": 30, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 104, "unit": "Infested Duran", "name": "촉수 타워", "grade": 2, "weapon": "Subterranean_Tentacle", "dmg": 105, "bonus": 15, "cd": 15, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMelee"}, {"uid": 78, "unit": "Fenix (Dragoon)", "name": "포토캐논 타워", "grade": 2, "weapon": "Phase_Disruptor_Fenix", "dmg": 200, "bonus": 17, "cd": 22, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PGround"}, {"uid": 10, "unit": "Gui Montag (Firebat)", "name": "플레임 타워", "grade": 2, "weapon": "Flame_Thrower_Gui_Montag", "dmg": 130, "bonus": 9, "cd": 15, "range": 160, "splash": [15, 20, 25], "exp": "Enemy_Splash", "dtype": "Concussive", "factor": 1, "upg": "TInf"}, {"uid": 54, "unit": "Devouring One (Zergling)", "name": "학살 타워", "grade": 3, "weapon": "Claws_Devouring_One", "dmg": 140, "bonus": 35, "cd": 8, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 44, "unit": "Zerg Guardian", "name": "저격 타워", "grade": 3, "weapon": "Acid_Spore", "dmg": 500, "bonus": 68, "cd": 30, "range": 256, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 20, "unit": "Jim Raynor (Marine)", "name": "불릿 타워", "grade": 3, "weapon": "Gauss_Rifle_Jim_Raynor", "dmg": 250, "bonus": 42, "cd": 9, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 58, "unit": "Terran Valkyrie", "name": "폭격 타워", "grade": 3, "weapon": "Halo_Rockets", "dmg": 108, "bonus": 19, "cd": 8, "range": 192, "splash": [5, 50, 100], "exp": "Air_Splash", "dtype": "Explosive", "factor": 2, "upg": "TShip"}, {"uid": 76, "unit": "Tassadar/Zeratul (Archon)", "name": "미사일 타워", "grade": 3, "weapon": "Gemini_Missiles_Tom_Kazansky", "dmg": 120, "bonus": 69, "cd": 22, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "TShip"}, {"uid": 53, "unit": "Hunter Killer (Hydralisk)", "name": "니들 타워", "grade": 3, "weapon": "Needle_Spines_Hunter_Killer", "dmg": 380, "bonus": 55, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMissile"}, {"uid": 81, "unit": "Warbringer (Reaver)", "name": "복 주머니", "grade": 3, "weapon": "Scarab", "dmg": 200, "bonus": 200, "cd": 60, "range": 256, "splash": [20, 40, 60], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "Scarab"}, {"uid": 67, "unit": "Protoss High Templar", "name": "폭풍 타워", "grade": 3, "weapon": "Psionic_Storm", "dmg": 112, "bonus": 16, "cd": 30, "range": 128, "splash": [48, 48, 48], "exp": "Radial_Splash", "dtype": "Ignore_Armor", "factor": 1, "upg": "PGround"}, {"uid": 82, "unit": "Gantrithor (Carrier)", "name": "거인 타워", "grade": 4, "weapon": "Pulse_Cannon", "dmg": 31, "bonus": 5, "cd": 30, "range": 256, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PAir", "shots": 8}, {"uid": 19, "unit": "Jim Raynor (Vulture)", "name": "래피드 타워", "grade": 4, "weapon": "Fragmentation_Grenade_Jim_Raynor", "dmg": 500, "bonus": 68, "cd": 6, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TVeh"}, {"uid": 79, "unit": "Tassadar (Templar)", "name": "핵 타워", "grade": 4, "weapon": "Psi_Assault", "dmg": 1500, "bonus": 168, "cd": 15, "range": 128, "splash": [64, 64, 64], "exp": "Radial_Splash", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 55, "unit": "Kukulza (Mutalisk)", "name": "수리검 타워", "grade": 4, "weapon": "Glave_Wurm_Kukulza", "dmg": 350, "bonus": 26, "cd": 30, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 100, "unit": "Alexei Stukov (Ghost)", "name": "야마토 타워", "grade": 4, "weapon": "Yamato_Gun", "dmg": 448, "bonus": 64, "cd": 15, "range": 320, "splash": [0, 0, 0], "exp": "Yamato_Gun", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 51, "unit": "Infested Kerrigan", "name": "여왕 타워", "grade": 4, "weapon": "Claws_Infested_Kerrigan", "dmg": 818, "bonus": 180, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 99, "unit": "Samir Duran (Ghost)", "name": "유령 타워", "grade": 4, "weapon": "C_10_Canister_Rifle_Samir_Duran", "dmg": 200, "bonus": 29, "cd": 15, "range": 224, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 103, "unit": "Zerg Lurker", "name": "지옥불 타워", "grade": 4, "weapon": "Subterranean_Spines", "dmg": 700, "bonus": 220, "cd": 37, "range": 192, "splash": [20, 20, 20], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "ZMissile"}];
 const WAVES=[{"u": 90, "name": "벵갈라스", "hp": 100.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 34, "name": "메딕", "hp": 290.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 50, "name": "감염된 테란", "hp": 300.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.82}, {"u": 48, "name": "토라스크", "hp": 380.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.12}, {"u": 37, "name": "저글링", "hp": 680.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.49}, {"u": 23, "name": "에드먼드 듀크", "hp": 800.0, "sh": 0, "ar": 0, "size": 3, "spd": 4.0}, {"u": 64, "name": "프로브", "hp": 777.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 74, "name": "다크 템플러", "hp": 1400.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 40, "name": "브루들링", "hp": 1200.0, "sh": 0, "ar": 0, "size": 1, "spd": 6.0}, {"u": 57, "name": "이그드라실", "hp": 14000.0, "sh": 0, "ar": 0, "size": 3, "spd": 0.83, "boss": 1}, {"u": 11, "name": "드랍쉽", "hp": 2800.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.47}, {"u": 96, "name": "우르사돈", "hp": 3880.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 86, "name": "다니모스", "hp": 5300.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.0}, {"u": 45, "name": "퀸", "hp": 3900.0, "sh": 0, "ar": 0, "size": 2, "spd": 6.67}, {"u": 41, "name": "드론", "hp": 7000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 56, "name": "쿠쿨자", "hp": 13900.0, "sh": 0, "ar": 0, "size": 3, "spd": 2.5}, {"u": 75, "name": "제라툴", "hp": 9200.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 84, "name": "옵저버", "hp": 11500.0, "sh": 0, "ar": 0, "size": 1, "spd": 3.33}, {"u": 47, "name": "스커지", "hp": 10000.0, "sh": 0, "ar": 0, "size": 1, "spd": 6.67}, {"u": 12, "name": "배틀크루저", "hp": 120000.0, "sh": 0, "ar": 70, "size": 3, "spd": 2.5, "boss": 1}, {"u": 9, "name": "사이언스 베슬", "hp": 19000.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.0}, {"u": 69, "name": "셔틀", "hp": 19500.0, "sh": 0, "ar": 10, "size": 3, "spd": 4.43}, {"u": 89, "name": "라이나돈", "hp": 24500.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 22, "name": "마젤란", "hp": 24000.0, "sh": 0, "ar": 20, "size": 3, "spd": 5.0}, {"u": 93, "name": "스캔티드", "hp": 27000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 49, "name": "마트리아크", "hp": 27000.0, "sh": 0, "ar": 0, "size": 2, "spd": 6.67}, {"u": 94, "name": "카카루", "hp": 30500.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.0}, {"u": 77, "name": "페닉스", "hp": 31000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 80, "name": "모조", "hp": 37500.0, "sh": 0, "ar": 10, "size": 3, "spd": 5.0}, {"u": 83, "name": "리버", "hp": 705555.0, "sh": 1, "ar": 55, "size": 3, "spd": 1.78, "boss": 1}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 72, "name": "캐리어", "hp": 4988888.0, "sh": 50000, "ar": 200, "size": 3, "spd": 1.66, "boss": 2}];
 const MISSIONS=[{"u": 95, "name": "라그나사우르", "hp": 3300.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0, "reward": 100}, {"u": 65, "name": "질럿", "hp": 61000.0, "sh": 0, "ar": 20, "size": 1, "spd": 4.0, "reward": 200}, {"u": 42, "name": "오버로드", "hp": 500000.0, "sh": 0, "ar": 0, "size": 3, "spd": 2.33, "reward": 500}];
@@ -2498,6 +2569,11 @@ let lastSig="";
 function refreshLive(){const sig=[S.ore,S.gas,S.mis.join(),S.wi,S.towers.length,S.sel&&S.sel.id,running].join("|");if(sig!==lastSig){lastSig=sig;renderPanels()}}
 requestAnimationFrame(loop);
 
+document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#navOdds")&&typeof showOdds==="function")showOdds()});
+/* 12-02 small phones: shrink the top row (resources + pause/speed/sound) to fit instead of pushing buttons off screen */
+let hudKey="";function fitHud(){const h=document.querySelector(".hud");if(!h)return;h.style.zoom="";if(!MQ.matches)return;const over=h.scrollWidth-h.clientWidth;if(over>1)h.style.zoom=Math.max(.6,h.clientWidth/h.scrollWidth-.005).toFixed(3)}
+setInterval(()=>{const k=["sLife","sOre","sInt","sGas"].map(i=>{const e=$(i);return e?e.textContent:""}).join("|")+innerWidth;if(k!==hudKey){hudKey=k;fitHud()}},400);addEventListener("resize",()=>{hudKey=""});
+
 // ---------- augments: every 5 cleared waves, pick 1 of 3 (silver 60% / gold 32% / prism 8%) ----------
 const AUGS=[
   // tier 0 = bronze, 1 = silver, 2 = gold (by measured strength). one tier is rolled per offer, all 3 cards share it
@@ -2662,18 +2738,29 @@ const AUG_KEY={devil_deal:"LV5!",god_call:"LV +2",free_ticket:"무료",fate_dice
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
 function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier===2?`<img class="glow" alt="" src="${A("ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${a.desc}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
-function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sectors sized by the odds) and it stops on this offer's tier
+function augSpin(o,done){ // 12-02: prize wheel like other games - SVG sectors with equal divider lines, rim bulbs the needle flicks over, ease-out with a small settle, odds in a legend below
   const ov=$("augOv"),sp=$("augSpin");ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin wheelMode";
-  const P=[45,27,18,9],C=["#D08A55","#B9CCE0","#FFD45E","#7FE7F2"];let acc=0;const seg=P.map((p,k)=>{const a=acc;acc+=p*3.6;return [a,acc]});
-  const BC=[[417,231],[173,396],[104,196],[201,103]]; // badge centres in wheel.png (512)
-  const lab=BC.map(([x,y],k)=>`<i style="left:${x/5.12}%;top:${(y+46)/5.12}%">${AUG_TNAME[k]} ${P[k]}%</i>`).join("");
-  sp.innerHTML=`<div class="wWrap"><div class="whl">${lab}</div><i class="wHub"></i><i class="wPtr"></i></div><p class="wRes"></p>`;
-  const w=sp.querySelector(".whl"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
-  w.style.transform="rotate(0deg)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform 2.8s cubic-bezier(.1,.65,.12,1)";w.style.transform=`rotate(${R}deg)`}));
-  let n=0;const tk=()=>{if(n>18)return;sfx("tick");n++;setTimeout(tk,60+n*n*2.2)};tk();
-  
-  setTimeout(()=>{sp.classList.add("done","t"+o.tier);sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
-    setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1200:900)},2950)}
+  const P=[45,27,18,9],C=["#CC9870","#C6DCEA","#FFDF78","#88E6EE"],ICON=["ui/aug/wbadge0.png","ui/aug/wbadge1.png","ui/aug/wbadge2.png","ui/nav/ic_gem.webp"];
+  const pt=(a,r)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+  let acc=0;const seg=P.map(p=>{const a=acc;acc+=p*3.6;return[a,acc]});const RS=82;
+  const sec=seg.map(([a,b],k)=>{const[x0,y0]=pt(a,RS),[x1,y1]=pt(b,RS);return `<path class="wSec s${k}" d="M100 100L${x0} ${y0}A${RS} ${RS} 0 ${b-a>180?1:0} 1 ${x1} ${y1}Z" fill="${C[k]}"/>`}).join("");
+  const lines=seg.map(([a])=>{const[x,y]=pt(a,RS);return `<line x1="100" y1="100" x2="${x}" y2="${y}"/>`}).join("");
+  const badges=seg.map(([a,b],k)=>{const m=(a+b)/2,[x,y]=pt(m,k===3?60:52),s=k===3?26:Math.min(40,(b-a)*.62+12);return `<image href="${ICON[k]}" x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}"/>`}).join("");
+  const NB=16,bulbs=[...Array(NB)].map((_,k)=>{const[x,y]=pt(k*360/NB,90.5);return `<circle class="wBulb" cx="${x}" cy="${y}" r="3.2"/>`}).join("");
+  const svg=`<svg class="wSvg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#14284E"/><circle cx="100" cy="100" r="94" fill="#FFF7E3"/><circle cx="100" cy="100" r="86" fill="#14284E"/><g class="wRot">${sec}<g stroke="#14284E" stroke-width="3" stroke-linecap="round">${lines}</g>${badges}<circle cx="100" cy="100" r="${RS}" fill="none" stroke="#14284E" stroke-width="3"/></g><g class="wBulbs">${bulbs}</g><circle cx="100" cy="100" r="15" fill="#FFF7E3" stroke="#14284E" stroke-width="4"/><circle cx="96" cy="96" r="4" fill="#fff"/></svg>`;
+  const leg=P.map((p,k)=>`<span class="wLg t${k}"><i style="background:${C[k]}"></i>${AUG_TNAME[k]} ${p}%</span>`).join("");
+  sp.innerHTML=`<div class="wWrap2">${svg}<i class="wNdl"></i></div><p class="wRes"></p><div class="wLeg">${leg}</div>`;
+  const g=sp.querySelector(".wRot"),nd=sp.querySelector(".wNdl"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.2+.6*Math.random()),R=360*6+(360-th),T=3600,OV=Math.min(6,(a1-th)*.6);
+  const t0=performance.now();let lastPeg=0,kick=0,lastTk=0;
+  const ang=t=>{if(t<T){const u=t/T;return (R+OV)*(1-Math.pow(1-u,4))}const u=Math.min(1,(t-T)/350);return R+OV-OV*(1-Math.pow(1-u,2))};
+  const step=now=>{const t=now-t0,a=ang(t);g.setAttribute("transform",`rotate(${a.toFixed(2)} 100 100)`);
+    const peg=Math.floor(a/(360/NB));if(peg!==lastPeg){lastPeg=peg;kick=1;if(now-lastTk>45){sfx("tick");lastTk=now}}
+    kick*=.82;nd.style.transform=`rotate(${(-22*kick).toFixed(1)}deg)`;
+    if(t<T+350)requestAnimationFrame(step);else{nd.style.transform="";fin()}};
+  requestAnimationFrame(step);
+  function fin(){sp.classList.add("done","t"+o.tier);sp.querySelector(".wSec.s"+o.tier).classList.add("win");sp.querySelector(".wLg.t"+o.tier).classList.add("on");
+    sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
+    setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1300:1000)}}
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
   if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
@@ -2826,7 +2913,7 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
     if(!list.length){shopMsg("강화할 영웅이 없어요");return}
     let sel=0;const pct=t=>{const p=FORGE_P[t.grade]*100;return p<1?p.toFixed(1):Math.round(p)};
-    const ov=shopModal(id,name,`<div class="fStage"><span class="fHero"></span></div><span class="fTag"></span><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
+    const ov=shopModal(id,name,`<div class="fTop"><div class="fStage"><span class="fHero"></span></div><div class="fInfo"><span class="fTag"></span><div class="fRate"><span></span></div></div></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
     const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;
     const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t,1);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><i>→</i><b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b>`;ov.querySelector(".fRate span").innerHTML=`성공 확률 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
     ov.querySelectorAll(".fChip").forEach(c=>c.onclick=()=>{if(okb.disabled)return;sel=+c.dataset.i;show()});
@@ -2868,6 +2955,29 @@ const CASINO_TH={gold:[970,20,6,2.5,1,.3,.1,.05,.03,.02],dia:[985,10,3,1,.5,.2,.
 function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
   if(k===0)w=CASINO_TH[key];else if(k===1)w=[gem?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]; /* hundreds 0 kept rare: under 100 total ~8% (gold) / ~9% (dia) */else w=[1,1,1,1,1,1,1,1,1,1];
   let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
+
+// 12-02 "확률" window: every random table in the game, read from the live constants
+const ODDS_TABS=[["summon","소환"],["recruit","인력사무소"],["forge","영웅강화소"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","복권"],["shops","상점 열림"]];
+const pctS=v=>{v*=100;return (v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2)).replace(/\.?0+$/,"")+"%"};
+function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((c,i)=>`<${i?"td":"th"}>${c}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table>`}
+function oddsBody(tab){
+  const lvB=g=>`<b style="color:${GCOL[g]}">LV${g+1}</b>`;
+  if(tab==="summon"){const b=S&&has("summon_bless"),p1=b?.9:1,L1=byGrade(0),L2=byGrade(1);
+    return `<p class="oNote">소환하면 LV1 영웅 ${L1.length}명 중 하나가 같은 확률로 나와요.${b?" (소환 축복: 10%로 LV2)":""}</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(p1/L1.length)]).concat(b?L2.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name} ${lvB(1)}`,pctS(.1/L2.length)]):[]))}
+  if(tab==="recruit"){const T=RECRUIT_W.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 3장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RECRUIT_W.map((w,g)=>[lvB(g),pctS(w/T)]))}
+  if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라져요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(p)]));
+  if(tab==="effect")return `<p class="oNote">원판으로 등급을 정하고 그 등급 아이템 3장 중 1장을 골라요.</p>`+oddsRows([["브론즈",pctS(.45)],["실버",pctS(.27)],["골드",pctS(.18)],["다이아 (골드 아이템 2개 고르기)",pctS(.09)]]);
+  if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key]:k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]:[1,1,1,1,1,1,1,1,1,1];
+    const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;
+    for(let d=0;d<10;d++)h+=`<tr><th>${d}</th>${P.map(r=>`<td>${pctS(r[d])}</td>`).join("")}</tr>`;return h+`</table>`}
+  if(tab==="lotto"){const h=1-LOT_MISS,LOT_TAIL0=LOT_TAIL*(S&&has("jackpot")?3:1);return `<p class="oNote">골드 ${LOT_COST}으로 사요. 당첨의 ${Math.round(LOT_GEM*100)}%는 다이아로 받아요(다이아 1 = 골드 ${GEM_GOLD}).</p>`+oddsRows([["꽝",pctS(LOT_MISS)],["5 ~ 119",pctS(h*(1-LOT_TAIL0))],["120 ~ 1,000",pctS(h*LOT_TAIL0)],["300 이상(대박)",pctS(h*LOT_TAIL0*Math.log(1000/300)/Math.log(1000/120))]])}
+  if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(o.p)]));
+  if(tab==="boss")return `<p class="oNote">보스 보상·카지노 당첨 뒤 2배 뽑기. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 받지 못해요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 2배`,pctS(Math.pow(.5,n))]));
+  return ""}
+function showOdds(tab){tab=tab||"summon";
+  const ov=shopModal("recruit","확률",`<div class="oTabs">${ODDS_TABS.map(([k,n])=>`<button type="button" class="oT${k===tab?" on":""}" data-k="${k}">${n}</button>`).join("")}</div><div class="oBody">${oddsBody(tab)}</div>`,{cls:"oddsP"});
+  const l=ov.querySelector(".later");if(l)l.textContent="닫기";
+  ov.querySelectorAll(".oT").forEach(b=>b.onclick=()=>{ov.querySelectorAll(".oT").forEach(x=>x.classList.toggle("on",x===b));ov.querySelector(".oBody").innerHTML=oddsBody(b.dataset.k)})}
 
 // ---------- sound: every effect and the music are synthesized with Web Audio (no audio files) ----------
 const SND={ctx:null,master:null,sfx:null,music:null,on:true,last:{},recent:[],bgm:null};
@@ -3002,7 +3112,7 @@ function tipShow(id){
   clearTimeout(el._t);el._t=setTimeout(()=>{if(tipNow===id)tipClose()},14000)}
 setInterval(()=>{if(!S||window.AUG_AUTO)return;
   if(tipNow){let still=true;try{still=TIPS[tipNow].when()}catch(e){}if(!still)tipClose();return}if(!running&&!augOpen&&!rewardOpen)return;
-  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen)||(id!=="boss"&&typeof rewardOpen!=="undefined"&&rewardOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
+  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen)||(typeof augOpen!=="undefined"&&augOpen)||(id!=="boss"&&typeof rewardOpen!=="undefined"&&rewardOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
 $("tipReset").onclick=()=>{tipSeen={};try{localStorage.removeItem("rhd_tips")}catch(e){}$("tipReset").textContent="다음 판에 다시 보여 줄게요";$("tipReset").disabled=true};
 
 // no page zoom: pinch or double-tap anywhere (e.g. on the bottom tab bar) used to zoom the whole page

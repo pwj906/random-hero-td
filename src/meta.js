@@ -47,7 +47,7 @@ function tipShow(id){
   clearTimeout(el._t);el._t=setTimeout(()=>{if(tipNow===id)tipClose()},14000)}
 setInterval(()=>{if(!S||window.AUG_AUTO)return;
   if(tipNow){let still=true;try{still=TIPS[tipNow].when()}catch(e){}if(!still)tipClose();return}if(!running&&!augOpen&&!rewardOpen)return;
-  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen)||(id!=="boss"&&typeof rewardOpen!=="undefined"&&rewardOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
+  for(const id in TIPS){if(tipSeen[id]||(typeof shopOpen!=="undefined"&&shopOpen)||(typeof augOpen!=="undefined"&&augOpen)||(id!=="boss"&&typeof rewardOpen!=="undefined"&&rewardOpen))continue;let ok=false;try{ok=TIPS[id].when()}catch(e){}if(ok){tipShow(id);break}}},400);
 $("tipReset").onclick=()=>{tipSeen={};try{localStorage.removeItem("rhd_tips")}catch(e){}$("tipReset").textContent="다음 판에 다시 보여 줄게요";$("tipReset").disabled=true};
 
 // no page zoom: pinch or double-tap anywhere (e.g. on the bottom tab bar) used to zoom the whole page

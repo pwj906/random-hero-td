@@ -162,18 +162,29 @@ const AUG_KEY={devil_deal:"LV5!",god_call:"LV +2",free_ticket:"무료",fate_dice
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
 function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier===2?`<img class="glow" alt="" src="${A("ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${a.desc}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
-function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sectors sized by the odds) and it stops on this offer's tier
+function augSpin(o,done){ // 12-02: prize wheel like other games - SVG sectors with equal divider lines, rim bulbs the needle flicks over, ease-out with a small settle, odds in a legend below
   const ov=$("augOv"),sp=$("augSpin");ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin wheelMode";
-  const P=[45,27,18,9],C=["#D08A55","#B9CCE0","#FFD45E","#7FE7F2"];let acc=0;const seg=P.map((p,k)=>{const a=acc;acc+=p*3.6;return [a,acc]});
-  const BC=[[417,231],[173,396],[104,196],[201,103]]; // badge centres in wheel.png (512)
-  const lab=BC.map(([x,y],k)=>`<i style="left:${x/5.12}%;top:${(y+46)/5.12}%">${AUG_TNAME[k]} ${P[k]}%</i>`).join("");
-  sp.innerHTML=`<div class="wWrap"><div class="whl">${lab}</div><i class="wHub"></i><i class="wPtr"></i></div><p class="wRes"></p>`;
-  const w=sp.querySelector(".whl"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
-  w.style.transform="rotate(0deg)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform 2.8s cubic-bezier(.1,.65,.12,1)";w.style.transform=`rotate(${R}deg)`}));
-  let n=0;const tk=()=>{if(n>18)return;sfx("tick");n++;setTimeout(tk,60+n*n*2.2)};tk();
-  
-  setTimeout(()=>{sp.classList.add("done","t"+o.tier);sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
-    setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1200:900)},2950)}
+  const P=[45,27,18,9],C=["#CC9870","#C6DCEA","#FFDF78","#88E6EE"],ICON=["ui/aug/wbadge0.png","ui/aug/wbadge1.png","ui/aug/wbadge2.png","ui/nav/ic_gem.webp"];
+  const pt=(a,r)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+  let acc=0;const seg=P.map(p=>{const a=acc;acc+=p*3.6;return[a,acc]});const RS=82;
+  const sec=seg.map(([a,b],k)=>{const[x0,y0]=pt(a,RS),[x1,y1]=pt(b,RS);return `<path class="wSec s${k}" d="M100 100L${x0} ${y0}A${RS} ${RS} 0 ${b-a>180?1:0} 1 ${x1} ${y1}Z" fill="${C[k]}"/>`}).join("");
+  const lines=seg.map(([a])=>{const[x,y]=pt(a,RS);return `<line x1="100" y1="100" x2="${x}" y2="${y}"/>`}).join("");
+  const badges=seg.map(([a,b],k)=>{const m=(a+b)/2,[x,y]=pt(m,k===3?60:52),s=k===3?26:Math.min(40,(b-a)*.62+12);return `<image href="${ICON[k]}" x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}"/>`}).join("");
+  const NB=16,bulbs=[...Array(NB)].map((_,k)=>{const[x,y]=pt(k*360/NB,90.5);return `<circle class="wBulb" cx="${x}" cy="${y}" r="3.2"/>`}).join("");
+  const svg=`<svg class="wSvg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#14284E"/><circle cx="100" cy="100" r="94" fill="#FFF7E3"/><circle cx="100" cy="100" r="86" fill="#14284E"/><g class="wRot">${sec}<g stroke="#14284E" stroke-width="3" stroke-linecap="round">${lines}</g>${badges}<circle cx="100" cy="100" r="${RS}" fill="none" stroke="#14284E" stroke-width="3"/></g><g class="wBulbs">${bulbs}</g><circle cx="100" cy="100" r="15" fill="#FFF7E3" stroke="#14284E" stroke-width="4"/><circle cx="96" cy="96" r="4" fill="#fff"/></svg>`;
+  const leg=P.map((p,k)=>`<span class="wLg t${k}"><i style="background:${C[k]}"></i>${AUG_TNAME[k]} ${p}%</span>`).join("");
+  sp.innerHTML=`<div class="wWrap2">${svg}<i class="wNdl"></i></div><p class="wRes"></p><div class="wLeg">${leg}</div>`;
+  const g=sp.querySelector(".wRot"),nd=sp.querySelector(".wNdl"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.2+.6*Math.random()),R=360*6+(360-th),T=3600,OV=Math.min(6,(a1-th)*.6);
+  const t0=performance.now();let lastPeg=0,kick=0,lastTk=0;
+  const ang=t=>{if(t<T){const u=t/T;return (R+OV)*(1-Math.pow(1-u,4))}const u=Math.min(1,(t-T)/350);return R+OV-OV*(1-Math.pow(1-u,2))};
+  const step=now=>{const t=now-t0,a=ang(t);g.setAttribute("transform",`rotate(${a.toFixed(2)} 100 100)`);
+    const peg=Math.floor(a/(360/NB));if(peg!==lastPeg){lastPeg=peg;kick=1;if(now-lastTk>45){sfx("tick");lastTk=now}}
+    kick*=.82;nd.style.transform=`rotate(${(-22*kick).toFixed(1)}deg)`;
+    if(t<T+350)requestAnimationFrame(step);else{nd.style.transform="";fin()}};
+  requestAnimationFrame(step);
+  function fin(){sp.classList.add("done","t"+o.tier);sp.querySelector(".wSec.s"+o.tier).classList.add("win");sp.querySelector(".wLg.t"+o.tier).classList.add("on");
+    sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
+    setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1300:1000)}}
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
   if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
@@ -326,7 +337,7 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
     if(!list.length){shopMsg("강화할 영웅이 없어요");return}
     let sel=0;const pct=t=>{const p=FORGE_P[t.grade]*100;return p<1?p.toFixed(1):Math.round(p)};
-    const ov=shopModal(id,name,`<div class="fStage"><span class="fHero"></span></div><span class="fTag"></span><div class="fRate"><span></span></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
+    const ov=shopModal(id,name,`<div class="fTop"><div class="fStage"><span class="fHero"></span></div><div class="fInfo"><span class="fTag"></span><div class="fRate"><span></span></div></div></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
     const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;
     const show=()=>{const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t,1);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><i>→</i><b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b>`;ov.querySelector(".fRate span").innerHTML=`성공 확률 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("sel",i===sel))};show();
     ov.querySelectorAll(".fChip").forEach(c=>c.onclick=()=>{if(okb.disabled)return;sel=+c.dataset.i;show()});
@@ -368,3 +379,26 @@ const CASINO_TH={gold:[970,20,6,2.5,1,.3,.1,.05,.03,.02],dia:[985,10,3,1,.5,.2,.
 function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
   if(k===0)w=CASINO_TH[key];else if(k===1)w=[gem?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]; /* hundreds 0 kept rare: under 100 total ~8% (gold) / ~9% (dia) */else w=[1,1,1,1,1,1,1,1,1,1];
   let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
+
+// 12-02 "확률" window: every random table in the game, read from the live constants
+const ODDS_TABS=[["summon","소환"],["recruit","인력사무소"],["forge","영웅강화소"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","복권"],["shops","상점 열림"]];
+const pctS=v=>{v*=100;return (v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2)).replace(/\.?0+$/,"")+"%"};
+function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((c,i)=>`<${i?"td":"th"}>${c}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table>`}
+function oddsBody(tab){
+  const lvB=g=>`<b style="color:${GCOL[g]}">LV${g+1}</b>`;
+  if(tab==="summon"){const b=S&&has("summon_bless"),p1=b?.9:1,L1=byGrade(0),L2=byGrade(1);
+    return `<p class="oNote">소환하면 LV1 영웅 ${L1.length}명 중 하나가 같은 확률로 나와요.${b?" (소환 축복: 10%로 LV2)":""}</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(p1/L1.length)]).concat(b?L2.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name} ${lvB(1)}`,pctS(.1/L2.length)]):[]))}
+  if(tab==="recruit"){const T=RECRUIT_W.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 3장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RECRUIT_W.map((w,g)=>[lvB(g),pctS(w/T)]))}
+  if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라져요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(p)]));
+  if(tab==="effect")return `<p class="oNote">원판으로 등급을 정하고 그 등급 아이템 3장 중 1장을 골라요.</p>`+oddsRows([["브론즈",pctS(.45)],["실버",pctS(.27)],["골드",pctS(.18)],["다이아 (골드 아이템 2개 고르기)",pctS(.09)]]);
+  if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key]:k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]:[1,1,1,1,1,1,1,1,1,1];
+    const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;
+    for(let d=0;d<10;d++)h+=`<tr><th>${d}</th>${P.map(r=>`<td>${pctS(r[d])}</td>`).join("")}</tr>`;return h+`</table>`}
+  if(tab==="lotto"){const h=1-LOT_MISS,LOT_TAIL0=LOT_TAIL*(S&&has("jackpot")?3:1);return `<p class="oNote">골드 ${LOT_COST}으로 사요. 당첨의 ${Math.round(LOT_GEM*100)}%는 다이아로 받아요(다이아 1 = 골드 ${GEM_GOLD}).</p>`+oddsRows([["꽝",pctS(LOT_MISS)],["5 ~ 119",pctS(h*(1-LOT_TAIL0))],["120 ~ 1,000",pctS(h*LOT_TAIL0)],["300 이상(대박)",pctS(h*LOT_TAIL0*Math.log(1000/300)/Math.log(1000/120))]])}
+  if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(o.p)]));
+  if(tab==="boss")return `<p class="oNote">보스 보상·카지노 당첨 뒤 2배 뽑기. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 받지 못해요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 2배`,pctS(Math.pow(.5,n))]));
+  return ""}
+function showOdds(tab){tab=tab||"summon";
+  const ov=shopModal("recruit","확률",`<div class="oTabs">${ODDS_TABS.map(([k,n])=>`<button type="button" class="oT${k===tab?" on":""}" data-k="${k}">${n}</button>`).join("")}</div><div class="oBody">${oddsBody(tab)}</div>`,{cls:"oddsP"});
+  const l=ov.querySelector(".later");if(l)l.textContent="닫기";
+  ov.querySelectorAll(".oT").forEach(b=>b.onclick=()=>{ov.querySelectorAll(".oT").forEach(x=>x.classList.toggle("on",x===b));ov.querySelector(".oBody").innerHTML=oddsBody(b.dataset.k)})}
