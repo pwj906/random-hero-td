@@ -399,10 +399,14 @@ function summon(){
   const cost=sumCost();if(S.ore<cost){log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
   S.ore-=cost;if(!cost)S.freeSum--;const type=drawType();
   const nw=addTower(bestSlot(TOWERS[type]),type);nw.paid=cost;renderPanels()}
-// auto placement (12-01): 근거리 → the ring beside the road, 중거리 → the next ring in, 원거리 → the middle; inside a ring, fill in road order from the cave
 const SLOTINFO=new Map();function slotInfo(sl){let o=SLOTINFO.get(sl);if(o)return o;let ring=9,best=1e9;for(const g of SEG)for(let d=0;d<=g.l;d+=4){const f=d/g.l,px=g.a[0]+(g.b[0]-g.a[0])*f,py=g.a[1]+(g.b[1]-g.a[1])*f,c=Math.max(Math.abs(px-sl.x),Math.abs(py-sl.y))/CELL;ring=Math.min(ring,Math.round(c+.1));if(c<=1.3&&g.s+d<best)best=g.s+d}o={ring:Math.max(1,ring),at:best<1e9?best:PATHLEN};SLOTINFO.set(sl,o);return o}
-function bestSlot(t){const empty=SLOTS.filter(s=>!s.tower);if(!empty.length)return null;const want=ROLE[t.uid]==="Melee"?[1,2,3]:ROLE[t.uid]==="Shot"?[2,1,3]:[3,2,1];
-  for(const r of want){const c=empty.filter(s=>Math.min(3,slotInfo(s).ring)===r).sort((a,b)=>slotInfo(a).at-slotInfo(b).at);if(c.length)return c[0]}return empty[0]}
+/* 12-02 (user): a new hero goes straight to its best empty slot by the 배치 rule — no damage loss (cover ≥ 97% of the best empty slot), then the
+   earliest hit on the road. Ranged heroes leave road-side slots for melee when an off-road slot is just as good. */
+function bestSlot(t){const empty=SLOTS.filter(s=>!s.tower);if(!empty.length)return null;const N=rtOf(t),m=ROLE[t.uid]==="Melee",road=sl=>slotInfo(sl).ring===1;
+  const top=c=>Math.max(...c.map(sl=>coverOf(sl,N)));let cand=empty;
+  if(!m){const off=empty.filter(sl=>!road(sl));if(off.length&&top(off)>=top(empty)*.97)cand=off}
+  const best=top(cand),cv=cand.map(sl=>coverOf(sl,N)).sort((x,y)=>x-y),med=cv[Math.floor(cv.length/2)],thr=m?Math.min(best*.97,med*.9):best*.97;
+  return cand.filter(sl=>coverOf(sl,N)>=thr).sort((x,y)=>firstHitOf(x,N)-firstHitOf(y,N)||coverOf(y,N)-coverOf(x,N))[0]||empty[0]}
 // melee reach is 1 cell, so a melee character in the middle of the board hits nothing:
 // new melee characters step out to a slot beside the road (empty first, otherwise swap with a ranged one)
 const edgeSlot=sl=>sl.x<=96||sl.y<=96||sl.x>=COLS*WT-96||sl.y>=ROWS*WT-96;
@@ -971,7 +975,7 @@ function render0(){
 // the standing cave of a 3D map: monsters walk out from behind it
 function drawCave(c){} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
 function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*.5;
-  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,FT=MAP_TEXTURE;if(gi&&gi.naturalWidth){const cr=.86,sh=gi.naturalHeight*cr,y2=y1;c.drawImage(gi,0,0,gi.naturalWidth,sh,x0,y0,x1-x0,y2-y0);const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl){c.save();c.globalAlpha=fl*.45;c.fillStyle="#ff4860";c.fillRect(x0,y0,x1-x0,y2-y0);c.restore()}} /* 12-02: forest ⑨-2 road piece; the bottom 14% of the art is a pale strip that floated over the road — cut it so the piece meets the road */
+  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,FT=MAP_TEXTURE;if(gi&&gi.naturalWidth){const y2=y1;c.drawImage(gi,x0,y0,x1-x0,y2-y0);const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl){c.save();c.globalAlpha=fl*.45;c.fillStyle="#ff4860";c.fillRect(x0,y0,x1-x0,y2-y0);c.restore()}} /* 12-02 (user): the goal is a piece of the same road — tools/make_goal.py cuts it from the map floor (corner kerb on top, the straight left road below, right half mirrored) */
   else if(FT&&FT.naturalWidth&&FT.naturalWidth>=1200){ /* 12-01: the goal is just the same road bulging one cell up — cut from the floor's own top corners (left half: top-left corner, right half: top-right corner) */
     const fw=FT.naturalWidth,fh=FT.naturalHeight,rw=fw*PADX/COLS,sy=fh/(ROWS*WT*K),w=x1-x0,hu=-y0,sh=hu*sy;
     c.drawImage(FT,0,0,rw/2,sh,x0,y0,w/2+1,hu); // left half of the bump = the floor's top-left corner (top + left kerb)
@@ -1244,7 +1248,7 @@ function heroIn(t,slot){
   const el=document.createElement("div");el.className="heroIn lv"+Math.min(lv,8)+(lv>8?" lvx":""); /* LV9·10 reuse the LV8 band and cut until their own art arrives */el.style.setProperty("--n",Math.max(4,t.name.length));
   const n=lv>=10?34:lv===9?28:lv===8?22:lv===7?14:0,sp=n?'<i class="sparks">'+Array.from({length:n},(_,k)=>`<u style="--x:${(k*37+11)%100}%;--d:${(k*.13%1.2).toFixed(2)}s;--s:${5+k%4*3}px;--f:${k%4}"></u>`).join("")+"</i>":"";
   el.innerHTML=`<i class="dim"></i><i class="orb"></i><i class="rays"></i><div class="band"><i class="line a"></i><i class="line b"></i><i class="streak"></i><span class="cut"><img alt="" src="ui/intro/cut_lv${Math.min(lv,8)}.webp"></span><div class="tx"><small>LV${lv}</small><b>${t.name}</b></div></div>${sp}`;
-  document.body.appendChild(el);introEl=el;introLv=lv;introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+Math.min(lv,8));
+  document.body.appendChild(el);introEl=el;introLv=lv;if(typeof voice==="function")voice(t.uid);introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+Math.min(lv,8));
   el.onclick=introEnd;introEnd.t=setTimeout(introEnd,INTRO_MS[lv]);introEnd.h=setTimeout(()=>introHold=false,lv>=8?2300:lv===7?1200:0)}
 function introEnd(){if(introEl)introEl.remove();introEl=null;introLv=0;introHold=false;cv.classList.remove("quake7","quake8");clearTimeout(introEnd.t);clearTimeout(introEnd.h)}
 function drawPillar(c,f,a){const u=1-a,C=["96,200,255","255,176,92","255,70,60","190,130,255","120,250,255","255,250,235"][Math.max(0,Math.min(5,f.lv-5))],w=TS*(.7+.12*(f.lv-5))*(u<.2?u/.2:1-.5*u),h=TS*(5+f.lv),X=f.x*K,Y=f.y*K+TS*.4;
@@ -1330,8 +1334,8 @@ const add=(uid,from,name,grade,dir,pose)=>{
   if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
 };
 /* 발사점·대각선 접점은 전달본 v2 contact.json(512칸)을 256칸으로. kr = 같은 계열 LV8 대비 크기(보이는 키 기준, 레벨당 +2%). 효과 설정은 같은 계열 LV8을 본뜸 */
-add(901,305,"월식 검황",8,"s9_moonblade",{"diag": {"up": [207.0, 57.5], "down": [212.5, 225.5]}, "mz": [214.0, 193.5], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 1});
-add(902,305,"천벌 무제",9,"s10_asura",{"diag": {"up": [215.0, 75.5], "down": [217.0, 178.0]}, "mz": [220.5, 124.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
+add(901,305,"월식 검황",8,"s9_moonblade",{"diag": {"up": [210.5, 68.0], "down": [216.5, 227.5]}, "mz": [220.0, 146.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 1});
+add(902,305,"천벌 무제",9,"s10_asura",{"diag": {"up": [206.0, 76.5], "down": [206.5, 193.5]}, "mz": [206.0, 139.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
 add(903,408,"빙하 파쇄왕",8,"a9_glacier",{"diag": {"up": [231.15, 31.5], "down": [190.85, 202.1]}, "mz": [176.6, 232.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 0});
 add(904,408,"진동 패왕",9,"a10_quake",{"diag": {"up": [202.9, 41.55], "down": [225.3, 216.9]}, "mz": [209.85, 232.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 0});
 add(905,428,"흑야 집행관",8,"t9_nighthunt",{"diag": {"up": [202.5, 75.5], "down": [202.5, 172.5]}, "mz": [211.5, 106.0], "kr": 1.06});

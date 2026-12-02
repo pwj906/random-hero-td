@@ -69,6 +69,12 @@ function sfx(name,pri){
     SND.pf=1+(Math.random()-.5)*.16;SND.vk=1/(1+.22*q.length+.06*SND.recent.length)}
   SND.last[name]=now;try{const B=SND.buf[name];if(B&&B.length)sfxBuf(B[Math.floor(Math.random()*B.length)],name);else SFX[name]()}catch(e){}SND.pf=1;SND.vk=1;
 }
+/* LV5+ hero entrance lines (ElevenLabs, sounds/voice/<uid>_<1|2>.mp3): fetched on first use, loudness evened by RMS, one at a time, music dips while it talks */
+const VOX={b:{},src:null};
+function voice(uid){if(!SND.ctx||!SND.on)return;const k=uid+"_"+(1+Math.floor(Math.random()*2)),go=x=>{if(!x)return;try{if(VOX.src)VOX.src.stop()}catch(e){}const c=SND.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=x.b;g.gain.value=x.g;s.connect(g);g.connect(SND.sfx);s.start();VOX.src=s;
+    const m=SND.music.gain,t=c.currentTime;m.cancelScheduledValues(t);m.setTargetAtTime(.22,t,.08);m.setTargetAtTime(.5,t+x.b.duration,.4);s.onended=()=>{if(VOX.src===s)VOX.src=null}};
+  if(k in VOX.b){go(VOX.b[k]);return}VOX.b[k]=null;
+  fetch("sounds/voice/"+k+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{const d=b.getChannelData(0);let q=0,n=0;for(let i=0;i<d.length;i+=4){if(Math.abs(d[i])>.02){q+=d[i]*d[i];n++}}const r=Math.sqrt(q/Math.max(1,n));VOX.b[k]={b,g:Math.max(.3,Math.min(4,.32/Math.max(r,1e-3)))};go(VOX.b[k])}).catch(()=>{})}
 // ---------- music: a small looping chiptune; calm for normal waves, faster minor key for bosses ----------
 const SONGS={
   calm:{bpm:112,chords:[[0,4,7],[-5,-1,2],[-3,0,4],[-7,-3,0]],root:261.63,lead:[12,11,7,4, 9,7,4,2, 4,7,9,12, 11,7,14,12]},

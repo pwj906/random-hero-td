@@ -1,6 +1,6 @@
 # 영웅 등장 대사: 설명으로 목소리를 만들고(Voice Design) 그 목소리로 대사를 읽힌다. 키는 ~/.elevenlabs_key.
 #   py -X utf8 tools/make_voice.py <out폴더> <uid,uid…|all>
-# 목소리는 한 번 만들면 tools/voice_ids.json 에 저장해서 다시 쓴다(계정 목소리 슬롯을 아끼려고).
+# 목소리는 한 번 만들면 tools/voice_ids.json 에 저장해서 다시 쓴다. tmp:true 인 줄은 읽힌 뒤 목소리를 지운다(계정 슬롯 10개 제한).
 import sys,os,json,base64,requests
 ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 K=open(os.path.expanduser('~/.elevenlabs_key'),encoding='utf-8').read().strip();H={'xi-api-key':K,'Content-Type':'application/json'}
@@ -27,3 +27,5 @@ for L in LINES:
             json={'text':L['tts'],'model_id':'eleven_v3','voice_settings':{'stability':0.5}},timeout=120)
         if r.status_code==200:open(f,'wb').write(r.content);print('ok',L['uid'],L['name'],n)
         else:print('tts fail',L['uid'],r.status_code,r.text[:200])
+    if L.get('tmp') and all(os.path.exists(f"{out}/{L['uid']}_{n}.mp3") for n in (1,2)):
+        requests.delete(f"https://api.elevenlabs.io/v1/voices/{V[key]}",headers=H,timeout=60);V.pop(key);json.dump(V,open(VP,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
