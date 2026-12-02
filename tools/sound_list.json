@@ -27,7 +27,7 @@
    "ko": "중거리 마법 발사",
    "pri": 1,
    "dur": 0.6,
-   "p": "magic orb launched, bright sparkly whoosh"
+   "p": "magic orb launched: soft round whoosh with a warm glowing hum, gentle and smooth, not sharp, no high-pitched hiss"
   },
   {
    "id": "atk_Sniper",
@@ -47,8 +47,8 @@
    "id": "hit",
    "ko": "몹 맞음",
    "pri": 1,
-   "dur": 0.3,
-   "p": "soft cartoon impact on a small creature, light thwack"
+   "dur": 0.4,
+   "p": "punchy cartoon hit landing on a monster's body: short meaty thud with a little squish, satisfying impact feel"
   },
   {
    "id": "pop",
@@ -61,36 +61,36 @@
    "id": "boom",
    "ko": "범위 폭발",
    "pri": 1,
-   "dur": 0.8,
-   "p": "small fantasy explosion burst, punchy, not too loud"
+   "dur": 1.0,
+   "p": "fantasy explosion: deep heavy boom with a punchy low-end thump and a short rumble, chunky and satisfying, not harsh or hissy"
   },
   {
    "id": "build",
    "ko": "소환",
    "pri": 2,
-   "dur": 1.0,
-   "p": "magical summon of a hero, card flip into a bright shimmer chime"
+   "dur": 1.2,
+   "p": "mysterious magical hero summon: shimmering mystical chime swell with soft rising sparkles ending in a clear bright bell ping, clearly audible"
   },
   {
    "id": "merge",
    "ko": "합성",
    "pri": 2,
    "dur": 1.0,
-   "p": "two magical energies fusing together, rising sparkle whoosh ending in a bright ding"
+   "p": "two magical energies gently fusing: soft rising sparkle whoosh ending in a warm gentle chime, smooth, soft and pleasant"
   },
   {
    "id": "wave",
    "ko": "웨이브 시작",
    "pri": 2,
-   "dur": 1.2,
-   "p": "round start cue for a cute fantasy tower defense game: two quick deep war drum hits followed by one short bright heroic brass horn note, clean, no reverb tail"
+   "dur": 2.2,
+   "p": "epic fantasy army war horn signaling the start of battle: one deep long cinematic brass horn blast with a distant war drum hit, like a medieval fantasy movie battle scene"
   },
   {
    "id": "clear",
    "ko": "웨이브 클리어",
    "pri": 2,
    "dur": 1.5,
-   "p": "cheerful short victory jingle with bells, round cleared"
+   "p": "cheerful bright victory chime 'ti-ri-ring': short ascending bell arpeggio resolving on a happy final note, complete and satisfying, round cleared"
   },
   {
    "id": "boss",
@@ -104,7 +104,7 @@
    "ko": "LV5~7 등장",
    "pri": 3,
    "dur": 1.5,
-   "p": "rare hero reveal, sparkling rising chime with magical shimmer"
+   "p": "bright lively sparkling reveal: quick ascending glockenspiel and chime arpeggio with shimmering twinkles, joyful and light, no drums, no snare, no noise"
   },
   {
    "id": "god",
@@ -131,8 +131,8 @@
    "id": "win",
    "ko": "당첨",
    "pri": 3,
-   "dur": 1.2,
-   "p": "small win jingle with coins sparkle"
+   "dur": 1.6,
+   "p": "generous prize win: cheerful jingle with cascading coins pouring and bright bells, rewarding and happy"
   },
   {
    "id": "jackpot",
@@ -152,8 +152,8 @@
    "id": "forge_ok",
    "ko": "진급 성공",
    "pri": 3,
-   "dur": 1.5,
-   "p": "hero promotion success: one bright metallic anvil clang immediately followed by a loud triumphant rising magical chime with sparkles, celebratory and clearly audible to the end"
+   "dur": 1.6,
+   "p": "hero level up success: bright triumphant rising magical fanfare chime with sparkles and a soft power-up whoosh, celebratory, no metal clank"
   },
   {
    "id": "forge_fail",
@@ -174,7 +174,7 @@
    "ko": "목숨 잃음",
    "pri": 4,
    "dur": 0.8,
-   "p": "heart damage warning, short low thump with a crack"
+   "p": "player loses a life: short dull heart thump with a soft glassy crack and a low warning tone, mobile game ui, not too harsh"
   },
   {
    "id": "over",
@@ -208,8 +208,8 @@
    "id": "click",
    "ko": "버튼 누름",
    "pri": 4,
-   "dur": 0.2,
-   "p": "soft UI button tap, bubbly click"
+   "dur": 0.5,
+   "p": "soft UI button tap: short clean rounded pop click, gentle and pleasant, mobile game"
   },
   {
    "id": "flip",

@@ -7,7 +7,7 @@ PRI={1:'1순위 · 계속 들리는 소리',2:'2순위 · 자주 누르는 행�
 rows=[]
 def cands(i):
     out=[]
-    for n in range(1,6):
+    for n in range(1,40):
         if os.path.exists(f"{ROOT}/sounds/cand/{i}_{n}.mp3"):out.append(n)
     return out
 items=[dict(x,kind='sfx') for x in L['sfx']]+[dict(x,kind='music',pri=0,dur=x['sec']) for x in L['music']]

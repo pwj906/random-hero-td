@@ -138,3 +138,4 @@
 - 12-02 근접 범위 LV9(glacier-lv9-six.zip)·LV10(melee-area-lv9-10.zip의 a10만) 반영: 완성 자세 PNG(무기 포함), swing 켬(384칸 효과를 방향별 접점에 맞춰 512틀로 옮김), hit는 땅 갈라짐 타원 중심을 그림 가운데로 다시 잡음(ground 효과가 가운데 기준), diag=contact/2, mz=fire/2.
 - 12-02 숲 바닥+나가는 길 = GPT ⑬ floor_exit.png(1300x1580) 한 장을 나눔: floor.webp=아래 1500줄, goal.webp=위 80줄+겹침 10(가로 0~150), drawStart에서 y0~+.118WT에 그림. tools/make_goal.py는 다른 맵용 임시 방식.
 - 12-02 POSE swb:1 = 휘두르기 궤적을 영웅 뒤에 그림(근접 지정 LV9·10: 예전 큰 궤적이 얼굴을 덮음).
+- 12-02 소리 고르기 결과 반영(tools/pick_sounds.py PICK). '다시' 12개는 새 후보(NEWFROM 번호부터) 중 자동 선택 — 사용자 재선택 대기. 배경음 전투·보스 = 4곡씩(sounds/bgm_battle_1~4·bgm_boss_1~4) 차례로 재생, 홈은 1곡 반복. 소리 페이지는 후보 39번까지 보여 줌.
