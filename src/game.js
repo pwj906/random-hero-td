@@ -1263,7 +1263,7 @@ function loop(now){
   if(S&&S.sel)placeBubble();
   augLoopCheck();shopRender();
   const menuHold=S&&running&&(S.sel||(MQ.matches&&rail.classList.contains("open")));document.body.classList.toggle("menuHold",!!menuHold&&!paused);
-  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold){acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running){tick();acc-=1;n++}}
+  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold&&!lottoBusy){ /* 12-02: the field stops while the lotto spins */acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running){tick();acc-=1;n++}}
   render();uiT+=dt;if(uiT>.25){uiT=0;hud();if(S&&tab)refreshLive()}
   requestAnimationFrame(loop);
 }
