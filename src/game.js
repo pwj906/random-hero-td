@@ -138,7 +138,7 @@ TOWERS.forEach(t=>{const f=TUNE2[t.uid];if(!f)return;t.dmg=Math.round(t.dmg*f);t
 // ---------- damage rule: DPS (damage x attack speed) is set by grade x role. closer = stronger ----------
 // singles: 근접 1.0, 사격 0.8, 저격 0.62 / area: 근접 0.7, 사격 0.55, 저격 0.45 (area hits several, so lower per hit)
 // grade base = 근접 지정 DPS at upgrade level 3; each grade ~2.4x the one below, god ~3x legend
-const DPS_BASE=[100,440,1930,8500,37500,165000,725000,3190000]; // x4.4 per level: one merged hero beats FOUR of the level below
+const LV_R=4.6,LV_A=1,DPS_BASE=Array.from({length:8},(_,g)=>Math.round(100*Math.pow(4.4,LV_A)*Math.pow(LV_R,g-LV_A))); // xLV_R per level: one merged hero beats FOUR of the level below
 const DPS_ROLE={Melee:[1,.84],Shot:[.8,.55],Sniper:[.62,.45]};
 const AREA_SPLASH={Melee:[40,72,104],Shot:[32,60,88],Sniper:[32,60,88]};
 const AREA_HIT={Melee:2.1,Shot:1.73,Sniper:1.73}; // the wider blast hits ~2x more monsters, so each hit is lighter (area total ~10% up) // wide enough that a blast usually catches several monsters
