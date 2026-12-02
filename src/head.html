@@ -395,7 +395,7 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .rCard span{font:800 11px/1.15 var(--body);color:#fff;margin-top:3px;padding:0 6%}
 .rCard small{font:700 9.5px/1 var(--body);color:#aab6e6;margin-top:2px}
 .rCard.rare.flip i.front::after{content:"";position:absolute;inset:0;background:url(ui/shops/ui/card_recruit_glow.webp) center/100% 100% no-repeat;animation:shopGlow 1.2s ease-in-out infinite}
-.rCard.sel{transform:translateY(-6px) scale(1.05);filter:drop-shadow(0 0 8px #7cf3ff)}
+.rCard.pk1{transform:translateY(-6px) scale(1.05);filter:drop-shadow(0 0 8px #7cf3ff)}
 /* forge */
 .fStage{position:relative;width:60%;aspect-ratio:1;margin-top:-4%}
 .fStage .anvil{position:absolute;inset:0;background:url(ui/shops/ui/forge_anvil.webp) center/100% 100% no-repeat}
@@ -406,7 +406,7 @@ body:not(.atHome) .ci img{opacity:.45}body:not(.atHome) .ci.own img{opacity:1}
 .fList{display:flex;gap:5px;overflow-x:auto;max-width:100%;padding:2px}
 .fChip{flex:none;display:flex;flex-direction:column;align-items:center;background:#22305f;border:2px solid #3d4e8f;border-radius:10px;padding:2px 3px;cursor:pointer}
 .fChip .pic{width:30px;height:30px}.fChip b{font:900 9.5px/1 var(--body)}
-.fChip.sel{border-color:#ffd34f;box-shadow:0 0 8px #ffd34f}
+.fChip.pk1{border-color:#ffd34f;box-shadow:0 0 8px #ffd34f}
 /* casino */
 .sPanel.casino{background:none;aspect-ratio:auto;padding-top:14%}
 .sPanel.casino .sRib{top:0;width:72%}.sPanel.casino .sX{top:1%}
@@ -833,7 +833,7 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .fChip{position:relative;background:#fff!important;border:2.5px solid #14284E!important;min-width:48px;min-height:58px}.fList{min-height:66px;padding:6px 4px!important;align-items:center}
 .fChip .fMk{position:absolute;right:-5px;top:-5px;width:18px;height:18px}
 .fChip b{font:900 11px/1 var(--body)!important;-webkit-text-stroke:2px #14284E;paint-order:stroke fill;margin-top:1px}
-.fChip.sel{border-color:#1686C5!important;box-shadow:0 0 0 2px #FFD45E!important}
+.fChip.pk1{border-color:#1686C5!important;box-shadow:0 0 0 2px #FFD45E!important}
 .cMach .marq{font-size:clamp(10px,3vw,13px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cMach .spinB span{display:block;width:100%;text-align:center}
 .cGam p{color:#14284E!important;text-shadow:none!important}.cGam p.won{color:#1F7A3E!important}.cGam p.lost{color:#C0392B!important}
@@ -918,7 +918,7 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .rCard .rTag{top:57%!important;height:33.5%!important}
 .rCard .rTag b,.rCard .rTag img{position:static!important;margin:0!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important}
 .fStage{width:30%!important}
-.fList{padding:12px 8px 10px!important;min-height:0!important;height:auto!important;align-items:flex-start!important;box-sizing:content-box}.fChip,.fChip.sel{transform:none!important;box-sizing:border-box!important;height:64px!important;min-height:0!important;width:52px!important;justify-content:flex-end;padding:2px 2px 4px!important}.fChip .pic{width:42px!important;height:42px!important}
+.fList{padding:12px 8px 10px!important;min-height:0!important;height:auto!important;align-items:flex-start!important;box-sizing:content-box}.fChip,.fChip.pk1{transform:none!important;box-sizing:border-box!important;height:64px!important;min-height:0!important;width:52px!important;justify-content:flex-end;padding:2px 2px 4px!important}.fChip .pic{width:42px!important;height:42px!important}
 .sBody:has(.fStage){gap:6px!important;top:20%!important}
 </style>
 <style>/* 12-01 casino: 4-digit number draw */
