@@ -1310,7 +1310,7 @@ function autoArrange(){if(!S||!running||!S.towers.length)return;applyAuras();
   const T=[...S.towers].sort((a,b)=>heroPower(b)-heroPower(a)||(isM(b)-isM(a)));const free=new Set(SLOTS),plan=new Map();let meleeLeft=T.filter(isM).length;
   for(const tw of T){const t=TOWERS[tw.type],N=rtOf(t)+(tw.rB||0),m=isM(tw);if(m)meleeLeft--;
     let cand=[...free];if(!m){const spareRoad=cand.filter(road).length-meleeLeft;if(spareRoad<=0){const off=cand.filter(sl=>!road(sl));if(off.length)cand=off}}
-    const best=Math.max(...cand.map(sl=>coverOf(sl,N)));const ok=cand.filter(sl=>coverOf(sl,N)>=best*.97);
+    const best=Math.max(...cand.map(sl=>coverOf(sl,N)));const cv=cand.map(sl=>coverOf(sl,N)).sort((a,b)=>a-b),med=cv[Math.floor(cv.length/2)],thr=m?Math.min(best*.97,med*.9):best*.97,ok=cand.filter(sl=>coverOf(sl,N)>=thr); /* melee (user rule 12-02): any road-side cell already hits its 3 cells all wave long, so corners do not outrank the entrance side — fill from the entrance */
     ok.sort((a,b)=>firstHitOf(a,N)-firstHitOf(b,N)||coverOf(b,N)-coverOf(a,N));const sl=ok[0];free.delete(sl);plan.set(tw,sl)}
   let moved=0;for(const s of SLOTS)s.tower=null;
   for(const[tw,sl]of plan){const mv=tw.slot!==sl;if(mv)moved++;tw.slot=sl;tw.x=sl.x;tw.y=sl.y;sl.tower=tw;if(mv)S.fx.push({k:"pop",x:sl.x,y:sl.y,r:36,c:GCOL[TOWERS[tw.type].grade],life:10,max:10})}
