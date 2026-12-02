@@ -29,7 +29,7 @@ const AUGS=[
   {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 8% 확률로 LV2",fx:{sum_lv2:.08},ic:"summon_bless"},
   {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 15% 확률로 LV2",fx:{sum_lv2:.15},ic:"summon_bless"},
   {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 20% 확률로 LV2",fx:{sum_lv2:.2},ic:"summon_bless"},
-  ...[["recruit","인력사무소"],["effect","아이템상점"],["forge","영웅강화소"],["goldcasino","골드카지노"],["diacasino","다이아카지노"]].map(([k,n])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +4%p`,fx:{[`shop_${k}`]:.04},ic:"lucky_coin"})),
+  ...[["recruit","인력사무소"],["effect","아이템상점"],["forge","영웅진급실"],["goldcasino","골드카지노"],["diacasino","다이아카지노"]].map(([k,n])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +4%p`,fx:{[`shop_${k}`]:.04},ic:"lucky_coin"})),
   {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +2%p",fx:{shop_all:.02},ic:"lucky_coin"},
   {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 2개가 열림",fx:{shop_boss:2},ic:"lucky_coin"},
   {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"3웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/3},ic:"lucky_coin"},
@@ -37,10 +37,10 @@ const AUGS=[
   {id:"r_card",tier:1,cat:"rec",name:"면접 확대",desc:"인력사무소 카드 +1장",fx:{rec_cards:1},ic:"supply_call"},
   {id:"r_one",tier:2,cat:"rec",name:"특급 인재",desc:"인력사무소 카드 1장은 LV3 이상",fx:{rec_hi:1},ic:"supply_vip"},
   {id:"r_all",tier:3,cat:"rec",name:"드림팀",desc:"인력사무소 카드가 모두 LV3 이상",fx:{rec_hi:9},ic:"supply_vip"},
-  {id:"k_p1",tier:0,cat:"forge",name:"숙련공",desc:"영웅강화소 성공 확률 +10%p",fx:{forge_p:.1},ic:"god_call"},
-  {id:"k_save",tier:1,cat:"forge",name:"보험 증서",desc:"강화에 실패해도 1번은 영웅이 남음",fx:{},now:{forgeTok:1},ic:"god_call"},
-  {id:"k_p2",tier:2,cat:"forge",name:"명장",desc:"영웅강화소 성공 확률 +20%p",fx:{forge_p:.2},ic:"god_call"},
-  {id:"k_safe",tier:3,cat:"forge",name:"불멸의 망치",desc:"강화에 실패해도 영웅이 사라지지 않음",fx:{forge_safe:1},ic:"god_call"},
+  {id:"k_p1",tier:0,cat:"forge",name:"숙련공",desc:"영웅진급실 성공 확률 +10%p",fx:{forge_p:.1},ic:"god_call"},
+  {id:"k_save",tier:1,cat:"forge",name:"보험 증서",desc:"진급에 실패해도 1번은 영웅이 남음",fx:{},now:{forgeTok:1},ic:"god_call"},
+  {id:"k_p2",tier:2,cat:"forge",name:"명장",desc:"영웅진급실 성공 확률 +20%p",fx:{forge_p:.2},ic:"god_call"},
+  {id:"k_safe",tier:3,cat:"forge",name:"불멸의 망치",desc:"진급에 실패해도 영웅이 사라지지 않음",fx:{forge_safe:1},ic:"god_call"},
   {id:"i_luck1",tier:0,cat:"ish",name:"행운 부적",desc:"아이템상점 실버 이상 확률 +15%p",fx:{ish_luck:.15},ic:"lucky_coin"},
   {id:"i_luck2",tier:1,cat:"ish",name:"황금 부적",desc:"아이템상점 골드 이상 확률 +15%p",fx:{ish_gold:.15},ic:"lucky_coin"},
   {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"아이템상점 무료 다시 뽑기 +1회",fx:{ish_roll:1},ic:"fate_dice"},
@@ -351,9 +351,9 @@ function crateState(st,txt){cratePlace();const el=crateEl();el.className="crateB
   const b=el.querySelector(".cb");b.textContent=txt||"";if(txt){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
 // supply crate removed from play (2026-10-28); code kept dormant
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
-const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"아이템상점",p:.06},{id:"forge",name:"영웅강화소",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·강화소 ~0) */
+const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"아이템상점",p:.06},{id:"forge",name:"영웅진급실",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·진급실 ~0) */
 const RECRUIT_W=[70,20,7,2.4,.5,.08,.02]; // card level odds (%), LV1..LV7
-const FORGE_P=[.8,.6,.4,.2,.05,.01,.001]; // forge success by level LV1..LV7
+const FORGE_P=[.85,.7,.5,.3,.15,.08,.04,.02,.01]; // 진급 success LV1→2 … LV9→10 (12-02: every step has a real chance; high steps are a big gamble)
 const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
 let shopOpen=false;
 function shopEl(){let r=$("shopRow");if(r)return r;r=document.createElement("div");r.id="shopRow";r.className="shopRow";
@@ -407,20 +407,20 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   if(id==="effect"){const tier=itemTierRoll(); // bronze 45 · silver 27 · gold 18 · diamond 9 (no diamond augments yet → gold)
     const ch=augRoll(3,[],tier);if(!ch.length){shopMsg("고를 아이템이 없어요");return}S.augOffer={ch,tier,rerolled:false,spun:false,picks:1,free:M("ish_roll")};S.augPending=true;shopUsed("effect");return}
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
-    if(!list.length){shopMsg("강화할 영웅이 없어요");return}
+    if(!list.length){shopMsg("진급할 영웅이 없어요");return}
     let sel=0,busy=false,nF=0;const FMAX=3; /* 12-02: at most 3 forges per visit; a failure ends the visit */const pct=t=>{const p=forgeP(t.grade)*100;return p<1?p.toFixed(1):Math.round(p)};
-    const ov=shopModal(id,name,`<div class="fTop"><div class="fStage"><span class="fHero"></span></div><div class="fInfo"><span class="fTag"></span><div class="fRate"><span></span></div></div></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"강화"});
-    const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;okb.textContent=`강화 1/${FMAX}`;
-    const show=()=>{if(sel<0){ov.querySelector(".fHero").innerHTML="";ov.querySelector(".fTag").innerHTML="";ov.querySelector(".fRate span").innerHTML="강화할 영웅을 골라요<small class=\"fWarn\">최대 3번 · 실패하면 영웅이 사라지고 끝나요</small>";return} /* 12-02: nothing picked at first */const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t,1);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><i>→</i><b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b>`;ov.querySelector(".fRate span").innerHTML=`성공 확률 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("pk1",i===sel))};show();
+    const ov=shopModal(id,name,`<div class="fTop"><div class="fStage"><span class="fHero"></span></div><div class="fInfo"><span class="fTag"></span><div class="fRate"><span></span></div></div></div><div class="fList">${list.map((tw,i)=>{const t=TOWERS[tw.type];return `<button type="button" class="fChip" data-i="${i}">${heroPic(t,1)}<img class="fMk" alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></button>`}).join("")}</div><div class="sRes"></div>`,{ok:"진급"});
+    const okb=ov.querySelector(".ok"),stage=ov.querySelector(".fStage");okb.disabled=false;okb.textContent=`진급 1/${FMAX}`;
+    const show=()=>{if(sel<0){ov.querySelector(".fHero").innerHTML="";ov.querySelector(".fTag").innerHTML="";ov.querySelector(".fRate span").innerHTML="진급할 영웅을 골라요<small class=\"fWarn\">최대 3번 · 실패하면 영웅이 사라지고 끝나요</small>";return} /* 12-02: nothing picked at first */const t=TOWERS[list[sel].type];ov.querySelector(".fHero").innerHTML=heroPic(t,1);ov.querySelector(".fTag").innerHTML=`<img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><i>→</i><b style="color:${GCOL[t.grade+1]}">LV${t.grade+2}</b>`;ov.querySelector(".fRate span").innerHTML=`성공 확률 ${pct(t)}%<small class="fWarn">실패하면 영웅이 사라져요</small>`;ov.querySelectorAll(".fChip").forEach((c,i)=>c.classList.toggle("pk1",i===sel))};show();
     ov.querySelectorAll(".fChip").forEach(c=>c.onclick=()=>{if(busy)return;sel=+c.dataset.i;okb.disabled=false;show()});
     okb.onclick=()=>{if(sel<0)return;const tw=list[sel];if(!S.towers.includes(tw))return;okb.disabled=true;busy=true;ov.querySelectorAll(".fChip").forEach(c=>c.disabled=true);const t=TOWERS[tw.type],ok=Math.random()<forgeP(t.grade);
       let n=0;const hit=()=>{fxPlay(stage,"fx_forge_hit_6",6,150,"hit");sfx("spike");if(++n<3){setTimeout(hit,330);return}
-        setTimeout(()=>{if(ok){let pool=byGrade(t.grade+1).filter(o=>ROLE[o.uid]===ROLE[t.uid]&&!!o.area===!!t.area);if(!pool.length)pool=byGrade(t.grade+1);const nt=pick(pool),sl=tw.slot;removeTower(tw);const ntw=addTower(sl,nt.i);ntw.paid=tw.paid;list[sel]=ntw;fxPlay(stage,"fx_forge_success_8",8,220,"cen");sfx("jackpot");log(`강화 성공! ${t.name} → LV${t.grade+2} ${nt.name}`,"good");
+        setTimeout(()=>{if(ok){let pool=byGrade(t.grade+1).filter(o=>ROLE[o.uid]===ROLE[t.uid]&&!!o.area===!!t.area);if(!pool.length)pool=byGrade(t.grade+1);const nt=pick(pool),sl=tw.slot;removeTower(tw);const ntw=addTower(sl,nt.i);ntw.paid=tw.paid;list[sel]=ntw;fxPlay(stage,"fx_forge_success_8",8,220,"cen");sfx("jackpot");log(`진급 성공! ${t.name} → LV${t.grade+2} ${nt.name}`,"good");
             const ch=ov.querySelectorAll(".fChip")[sel];ch.innerHTML=`${heroPic(nt,1)}<img class="fMk" alt="" src="${markSrc(nt)}"><b style="color:${GCOL[nt.grade]}">LV${nt.grade+1}</b>`;
-            nF++;if(FORGE_P[nt.grade]==null||nt.grade>=GOD){show();shopDone(ov,`강화 성공! LV${nt.grade+1} 최고 레벨이에요`,"win")}else if(nF>=FMAX){show();shopDone(ov,`강화 성공! LV${nt.grade+1} · 이번엔 ${FMAX}번 모두 썼어요`,"win")}
-            else{show();okb.disabled=false;busy=false;okb.textContent=`강화 ${nF+1}/${FMAX}`;ov.querySelectorAll(".fChip").forEach(c=>c.disabled=false);const l=ov.querySelector(".later");if(l)l.textContent="그만";const x=ov.querySelector(".sRes");x.textContent=`성공! LV${nt.grade+1} · 한 번 더? 실패하면 바로 끝나요`;x.className="sRes win"}} /* 12-01: keep forging until you stop or it fails */
-          else if(M("forge_safe")||S.forgeTok>0){if(!M("forge_safe"))S.forgeTok--;ov.querySelector(".fRate span").innerHTML="실패! 하지만 영웅은 남았어요";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");shopDone(ov,"강화 실패… 영웅은 무사해요","lose")} /* 12-02 items: insurance */
-          else{removeTower(tw);ov.querySelector(".fHero").innerHTML="";ov.querySelector(".fTag").innerHTML="";ov.querySelector(".fRate span").innerHTML="영웅이 사라졌어요";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`강화 실패… ${t.name}이(가) 사라졌어요`,"warn");ov.querySelectorAll(".fChip")[sel].style.visibility="hidden";shopDone(ov,"강화 실패… 영웅이 사라졌어요","lose")} /* 12-01: a failed forge destroys the hero */
+            nF++;if(FORGE_P[nt.grade]==null||nt.grade>=GOD){show();shopDone(ov,`진급 성공! LV${nt.grade+1} 최고 레벨이에요`,"win")}else if(nF>=FMAX){show();shopDone(ov,`진급 성공! LV${nt.grade+1} · 이번엔 ${FMAX}번 모두 썼어요`,"win")}
+            else{show();okb.disabled=false;busy=false;okb.textContent=`진급 ${nF+1}/${FMAX}`;ov.querySelectorAll(".fChip").forEach(c=>c.disabled=false);const l=ov.querySelector(".later");if(l)l.textContent="그만";const x=ov.querySelector(".sRes");x.textContent=`성공! LV${nt.grade+1} · 한 번 더? 실패하면 바로 끝나요`;x.className="sRes win"}} /* 12-01: keep forging until you stop or it fails */
+          else if(M("forge_safe")||S.forgeTok>0){if(!M("forge_safe"))S.forgeTok--;ov.querySelector(".fRate span").innerHTML="실패! 하지만 영웅은 남았어요";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");shopDone(ov,"진급 실패… 영웅은 무사해요","lose")} /* 12-02 items: insurance */
+          else{removeTower(tw);ov.querySelector(".fHero").innerHTML="";ov.querySelector(".fTag").innerHTML="";ov.querySelector(".fRate span").innerHTML="영웅이 사라졌어요";fxPlay(stage,"fx_forge_fail_6",6,200,"cen");sfx("miss");log(`진급 실패… ${t.name}이(가) 사라졌어요`,"warn");ov.querySelectorAll(".fChip")[sel].style.visibility="hidden";shopDone(ov,"진급 실패… 영웅이 사라졌어요","lose")} /* 12-01: a failed forge destroys the hero */
           shopUsed("forge");renderPanels()},250)};hit()};return}
   /* 12-01 casino = a free 4-digit number draw: each digit 0~9, low digits likely (thousands rarest), you win the number shown */
   const gem=id==="diacasino",unit=gem?"다이아":"골드";
@@ -454,7 +454,7 @@ function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
   let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
 
 // 12-02 "확률" window: every random table in the game, read from the live constants
-const ODDS_TABS=[["summon","소환"],["recruit","인력사무소"],["forge","영웅강화소"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","복권"],["shops","상점 열림"]];
+const ODDS_TABS=[["summon","소환"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","복권"],["shops","상점 열림"]];
 const pctS=v=>{v*=100;return (v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2)).replace(/\.?0+$/,"")+"%"};
 function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((c,i)=>`<${i?"td":"th"}>${c}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table>`}
 function oddsBody(tab){
@@ -462,7 +462,7 @@ function oddsBody(tab){
   if(tab==="summon"){const lv2=M("sum_lv2"),b=lv2>0,p1=1-lv2,L1=byGrade(0),L2=byGrade(1);
     return `<p class="oNote">소환하면 LV1 영웅 ${L1.length}명 중 하나가 같은 확률로 나와요.${b?` (아이템: ${Math.round(lv2*100)}%로 LV2)`:""}</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(p1/L1.length)]).concat(b?L2.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name} ${lvB(1)}`,pctS(lv2/L2.length)]):[]))}
   if(tab==="recruit"){const RW=RECRUIT_W.map((w,g)=>g>=2?w*Math.pow(2,M("rec_luck")):w),T=RW.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 ${3+M("rec_cards")}장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RW.map((w,g)=>[lvB(g),pctS(w/T)]))}
-  if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라지고 바로 끝나요. 한 번 열릴 때 최대 3번까지 강화할 수 있어요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(forgeP(g))]));
+  if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라지고 바로 끝나요. 한 번 열릴 때 최대 3번까지 진급할 수 있어요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(forgeP(g))]));
   if(tab==="effect")return `<p class="oNote">원판으로 등급을 정하고 그 등급 아이템 3장 중 1장을 골라요.</p>`+(()=>{const w=itemTierW(),T=w.reduce((a,b)=>a+b,0);return oddsRows(["브론즈","실버","골드","다이아"].map((n,k)=>[n,pctS(w[k]/T)]))})();
   if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key]:k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]:[1,1,1,1,1,1,1,1,1,1];
     const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;

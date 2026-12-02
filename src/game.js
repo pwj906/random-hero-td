@@ -22,9 +22,9 @@ const WAVE_SPR=["f1_rat", "f7_mushroom", "f3_hare", "f2_hedgehog", "f5_wolf", "f
 const MON_TITLE={"fb1_elder_tree":"고목 거인","fb2_spider_queen":"숲의 여왕거미","f6_loggolem":"통나무 골렘","f7_mushroom":"버섯 꼬마","f8_goblin":"덩굴 도깨비","f9_wasp":"말벌","f10_bear":"흑곰","f1_rat":"도토리 숲쥐","f2_hedgehog":"가시 고슴도치","f3_hare":"들토끼","f4_boar":"멧돼지","f5_wolf":"회색 늑대","m_bird": "산호새", "m_wagon": "장갑 수레", "m_bug": "벌레", "m_rat": "들쥐", "q_steel_knight": "강철 기사", "m_airship": "비행선", "b_balloon": "거대 풍선벌레", "m_assassin": "그림자 암살자", "b_battleship": "거대 전함", "m_queen": "여왕벌", "b_hell_carrier": "지옥 모함", "m_knight": "황금 기사", "b_driller": "거대 굴착기", "m_zombie": "좀비", "b_endless": "혼돈의 황제", "m_hound": "사냥개", "m_fighter": "지옥 전투기", "m_bull": "뿔소", "q_dino": "공룡", "q_flyer": "거대 비행체", "m_beetle": "딱정벌레", "m_robot": "고철 로봇", "m_yeti": "털북숭이", "m_ice_wolf": "얼음 늑대", "m_sandworm": "모래 벌레", "m_imp": "임프", "m_hellhound": "지옥견", "m_skeleton_knight": "해골 기사", "m_demon_mage": "악마 마법사", "m_shadow_bat": "그림자 박쥐", "m_mummy": "미라", "m_cactus": "선인장 괴물", "m_snow_golem": "눈사람 골렘", "m_lava_golem": "용암 골렘", "m_frost_bat": "서리 박쥐", "m_fire_spirit": "불 정령", "m_scorpion": "전갈", "m_snow_bunny": "눈토끼 떼", "m_sky_ship": "구름 해적선", "b_ice_titan": "얼음 거인", "m_griffin": "그리핀", "m_frogman": "개구리 전사", "b_mushroom_king": "버섯 왕", "m_harpy": "하피", "m_angel_knight": "타락 천사 기사", "b_storm_dragon": "폭풍 용", "m_mammoth": "매머드", "m_penguin_raider": "폭주 펭귄", "m_ice_crab": "빙하 게", "m_slime": "늪 슬라임", "m_frost_wraith": "서리 망령", "m_mushroom": "독버섯 돌이", "m_cloud_sprite": "구름 요정", "m_swamp_troll": "늪 트롤", "m_void_eye": "눈알 박쥐", "m_mech_walker": "보행 기계", "m_tank": "미니 전차", "m_drone": "공장 드론", "m_chaos_hound": "혼돈견", "b_chaos_lord": "혼돈의 군주", "m_crab_knight": "게 기사", "m_star_jelly": "별빛 해파리", "b_mega_factory": "거대 공장 로봇", "m_sea_serpent": "바다뱀", "b_kraken": "크라켄", "m_jellyfish": "해파리", "m_spider_bot": "거미 로봇", "m_rift_knight": "차원 기사", "m_piranha": "피라냐 떼", "m_void_titan": "공허 거인"};
 const MON_SIZE={"fb1_elder_tree":3,"fb2_spider_queen":3,"f6_loggolem":2,"f7_mushroom":1,"f8_goblin":1,"f9_wasp":1,"f10_bear":2,"f1_rat":1,"f2_hedgehog":1,"f3_hare":1,"f4_boar":2,"f5_wolf":1,"m_bird": 1, "m_wagon": 3, "m_bug": 1, "m_rat": 1, "q_steel_knight": 1, "m_airship": 3, "b_balloon": 3, "m_assassin": 1, "b_battleship": 3, "m_queen": 2, "b_hell_carrier": 3, "m_knight": 1, "b_driller": 3, "m_zombie": 1, "b_endless": 3, "m_hound": 1, "m_fighter": 2, "m_bull": 3, "q_dino": 1, "q_flyer": 3, "m_beetle": 3, "m_robot": 1, "m_yeti": 1, "m_ice_wolf": 1, "m_sandworm": 3, "m_imp": 1, "m_hellhound": 2, "m_skeleton_knight": 1, "m_demon_mage": 2, "m_shadow_bat": 1, "m_mummy": 1, "m_cactus": 2, "m_snow_golem": 3, "m_lava_golem": 3, "m_frost_bat": 1, "m_fire_spirit": 1, "m_scorpion": 2, "m_snow_bunny": 1, "m_sky_ship": 3, "b_ice_titan": 3, "m_griffin": 2, "m_frogman": 2, "b_mushroom_king": 3, "m_harpy": 1, "m_angel_knight": 1, "b_storm_dragon": 3, "m_mammoth": 3, "m_penguin_raider": 1, "m_ice_crab": 2, "m_slime": 1, "m_frost_wraith": 1, "m_mushroom": 1, "m_cloud_sprite": 1, "m_swamp_troll": 3, "m_void_eye": 1, "m_mech_walker": 3, "m_tank": 2, "m_drone": 1, "m_chaos_hound": 2, "b_chaos_lord": 3, "m_crab_knight": 2, "m_star_jelly": 1, "b_mega_factory": 3, "m_sea_serpent": 3, "b_kraken": 3, "m_jellyfish": 1, "m_spider_bot": 1, "m_rift_knight": 2, "m_piranha": 1, "m_void_titan": 3};
 WAVES.forEach((w,i)=>{w.spr=WAVE_SPR[i];w.name=MON_TITLE[w.spr];if(!w.boss)w.size=MON_SIZE[w.spr]||w.size});["공룡","강철 기사","거대 비행체"].forEach((n,i)=>MISSIONS[i].name=n);["q_dino","q_steel_knight","q_flyer"].forEach((k,i)=>MISSIONS[i].spr=k);
-const GRADE=["LV1","LV2","LV3","LV4","LV5","LV6","LV7","LV8"],LEGEND=6,GOD=7; // each grade = two of the one below
-const GCOL=["#e6e9f2","#8fe27a","#6bb8ff","#ffd34f","#ff9d4a","#ff6d6d","#e58bff","#fff07a"]; // LV text colours: white, green, blue, gold, orange, red, violet, bright yellow
-const SELL=[50,100,200,400,800,1600,0,0];
+const GRADE=["LV1","LV2","LV3","LV4","LV5","LV6","LV7","LV8","LV9","LV10"],LEGEND=6,GOD=9; /* 12-02: LV9·LV10 added; LV8+LV8→LV9, LV9+LV9→LV10, only LV10 concentrates */ // each grade = two of the one below
+const GCOL=["#e6e9f2","#8fe27a","#6bb8ff","#ffd34f","#ff9d4a","#ff6d6d","#e58bff","#fff07a","#7ff7ff","#ffffff"]; // LV text colours: white, green, blue, gold, orange, red, violet, bright yellow
+const SELL=[50,100,200,400,800,1600,0,0,0,0];
 // upgrades: one line per role (사격·저격·범위·근접·마법), five characters each
 const UPG_ICON={Single:"one",Shot:"mid",Sniper:"far",Area:"many",Melee:"near",Magic:"magic"};
 const UPG_DESC={Shot:"공격력 올리기",Sniper:"공격력 올리기",Area:"공격력 올리기",Melee:"공격력 올리기",Magic:"공격력 + 특수효과(버프·저주·둔화) 5%씩"};
@@ -138,7 +138,7 @@ TOWERS.forEach(t=>{const f=TUNE2[t.uid];if(!f)return;t.dmg=Math.round(t.dmg*f);t
 // ---------- damage rule: DPS (damage x attack speed) is set by grade x role. closer = stronger ----------
 // singles: 근접 1.0, 사격 0.8, 저격 0.62 / area: 근접 0.7, 사격 0.55, 저격 0.45 (area hits several, so lower per hit)
 // grade base = 근접 지정 DPS at upgrade level 3; each grade ~2.4x the one below, god ~3x legend
-const LV_R=4.6,LV_A=1,DPS_BASE=Array.from({length:8},(_,g)=>Math.round(100*Math.pow(4.4,LV_A)*Math.pow(LV_R,g-LV_A))); // xLV_R per level: one merged hero beats FOUR of the level below
+const LV_R=4.6,LV_A=1,DPS_BASE=Array.from({length:10},(_,g)=>Math.round(100*Math.pow(4.4,LV_A)*Math.pow(LV_R,g-LV_A))); // xLV_R per level: one merged hero beats FOUR of the level below
 const DPS_ROLE={Melee:[1,.84],Shot:[.8,.55],Sniper:[.62,.45]};
 const AREA_SPLASH={Melee:[40,72,104],Shot:[32,60,88],Sniper:[32,60,88]};
 const AREA_HIT={Melee:2.1,Shot:1.73,Sniper:1.73};
@@ -388,7 +388,7 @@ function addTower(slot,type,msg){
   if(msg!==false)log(`[${GRADE[t.grade]}] ${t.name} 건설`,t.grade>=4?"hi":"");
   if(t.grade>=4)heroIn(t,slot);
   S.fx.push({k:"pop",x:slot.x,y:slot.y,r:40,c:GCOL[t.grade],life:14,max:14});
-  sfx(t.grade>=GOD?"god":t.grade>=4?"rare":"build");
+  sfx(t.grade>=7?"god":t.grade>=4?"rare":"build");
   return tw;
 }
 // the 소환 button: same draw as tapping a cell, the game picks the cell (melee beside the road, the rest inside first)
@@ -1236,15 +1236,15 @@ buildCodex();loadSprites(buildCodex);
 let last=performance.now(),acc=0,uiT=0;
 // ---------- LV5~LV8 entrance: a band sweeps across the screen, longer and bigger every level ----------
 let introHold=false,introEl=null,introLv=0;
-const INTRO_MS=[0,0,0,0,0,1100,1500,2000,3000];
+const INTRO_MS=[0,0,0,0,0,1100,1500,2000,3000,3300,3600];
 function heroIn(t,slot){
   const lv=t.grade+1,P=POSE[t.uid];S.fx.push({k:"pillar",x:slot.x,y:slot.y,lv,life:20+lv*4,max:20+lv*4});
   if(!P||window.FAST_LOTTO||introEl&&introLv>=lv)return;introEnd();
-  const el=document.createElement("div");el.className="heroIn lv"+lv;el.style.setProperty("--n",Math.max(4,t.name.length));
-  const n=lv===8?22:lv===7?14:0,sp=n?'<i class="sparks">'+Array.from({length:n},(_,k)=>`<u style="--x:${(k*37+11)%100}%;--d:${(k*.13%1.2).toFixed(2)}s;--s:${5+k%4*3}px;--f:${k%4}"></u>`).join("")+"</i>":"";
-  el.innerHTML=`<i class="dim"></i><i class="orb"></i><i class="rays"></i><div class="band"><i class="line a"></i><i class="line b"></i><i class="streak"></i><span class="cut"><img alt="" src="ui/intro/cut_lv${lv}.webp"></span><div class="tx"><small>LV${lv}</small><b>${t.name}</b></div></div>${sp}`;
-  document.body.appendChild(el);introEl=el;introLv=lv;introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+lv);
-  el.onclick=introEnd;introEnd.t=setTimeout(introEnd,INTRO_MS[lv]);introEnd.h=setTimeout(()=>introHold=false,lv===8?2300:lv===7?1200:0)}
+  const el=document.createElement("div");el.className="heroIn lv"+Math.min(lv,8)+(lv>8?" lvx":""); /* LV9·10 reuse the LV8 band and cut until their own art arrives */el.style.setProperty("--n",Math.max(4,t.name.length));
+  const n=lv>=10?34:lv===9?28:lv===8?22:lv===7?14:0,sp=n?'<i class="sparks">'+Array.from({length:n},(_,k)=>`<u style="--x:${(k*37+11)%100}%;--d:${(k*.13%1.2).toFixed(2)}s;--s:${5+k%4*3}px;--f:${k%4}"></u>`).join("")+"</i>":"";
+  el.innerHTML=`<i class="dim"></i><i class="orb"></i><i class="rays"></i><div class="band"><i class="line a"></i><i class="line b"></i><i class="streak"></i><span class="cut"><img alt="" src="ui/intro/cut_lv${Math.min(lv,8)}.webp"></span><div class="tx"><small>LV${lv}</small><b>${t.name}</b></div></div>${sp}`;
+  document.body.appendChild(el);introEl=el;introLv=lv;introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+Math.min(lv,8));
+  el.onclick=introEnd;introEnd.t=setTimeout(introEnd,INTRO_MS[lv]);introEnd.h=setTimeout(()=>introHold=false,lv>=8?2300:lv===7?1200:0)}
 function introEnd(){if(introEl)introEl.remove();introEl=null;introLv=0;introHold=false;cv.classList.remove("quake7","quake8");clearTimeout(introEnd.t);clearTimeout(introEnd.h)}
 function drawPillar(c,f,a){const u=1-a,C=["96,200,255","255,176,92","255,70,60","190,130,255","120,250,255","255,250,235"][Math.max(0,Math.min(5,f.lv-5))],w=TS*(.7+.12*(f.lv-5))*(u<.2?u/.2:1-.5*u),h=TS*(5+f.lv),X=f.x*K,Y=f.y*K+TS*.4;
   c.globalAlpha=Math.min(1,a*1.5);const g=c.createLinearGradient(0,Y,0,Y-h);g.addColorStop(0,`rgba(${C},.95)`);g.addColorStop(.5,`rgba(${C},.45)`);g.addColorStop(1,`rgba(${C},0)`);c.fillStyle=g;c.fillRect(X-w,Y-h,w*2,h);
@@ -1316,3 +1316,29 @@ function autoArrange(){if(!S||!running||!S.towers.length)return;applyAuras();
   for(const[tw,sl]of plan){const mv=tw.slot!==sl;if(mv)moved++;tw.slot=sl;tw.x=sl.x;tw.y=sl.y;sl.tower=tw;if(mv)S.fx.push({k:"pop",x:sl.x,y:sl.y,r:36,c:GCOL[TOWERS[tw.type].grade],life:10,max:10})}
   S.sel=null;applyAuras();renderPanels();sfx(moved?"build":"tick");log(moved?`최적 배치 완료 (${moved}명 이동)`:"이미 최적 배치예요","good");if(typeof toast==="function")toast(moved?`최적 배치! ${moved}명 이동`:"이미 최적 배치예요")}
 document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#navArrange"))autoArrange()});
+
+/* 12-02 LV9·LV10 heroes (lv9-10-developer v2, uid 901~912): each copies its family LV8 (effects, mode, range) and scales damage by LV_R per level;
+   area heroes widen with level. Contacts = contact.json/2, size kr vs LV8 (capped 1.12). GPT fixes pending for a9/a10 swing, r10 fire_down, r9 aura. */
+(()=>{
+const add=(uid,from,name,grade,dir,pose)=>{
+  const base=TOWERS.find(t=>t.uid===from);if(!base||TOWERS.some(t=>t.uid===uid))return;
+  const m=Math.pow(LV_R,grade-base.grade),t={...base,uid,name,grade,i:TOWERS.length,dmg:Math.round(base.dmg*m),bonus:Math.round(base.bonus*m)};
+  if(base.area&&base.splash[2]>0){const r=(1+SPL_K*grade)/(1+SPL_K*base.grade),h=(1+HIT_K*grade)/(1+HIT_K*base.grade);t.splash=base.splash.map(v=>Math.round(v*r));t.dmg=Math.max(1,Math.round(t.dmg/h));t.bonus=Math.round(t.bonus/h);t.maxHit=MAX_HIT[grade]||base.maxHit} /* 범위는 레벨마다 넓게, 한 대는 가볍게 */
+  TOWERS.push(t);ROLE[uid]=ROLE[from];TIER[uid]=TIER[from];MODE[uid]=MODE[from];HERO_CD[uid]=HERO_CD[from];ROSTER.add(uid);
+  POSE[uid]={...POSE[from],dir,...pose,k:POSE[from].k*pose.kr};delete POSE[uid].kr;for(const k in POSE[uid])if(POSE[uid][k]===null)delete POSE[uid][k];
+  if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
+};
+/* 발사점·대각선 접점은 전달본 v2 contact.json(512칸)을 256칸으로. kr = 같은 계열 LV8 대비 크기(보이는 키 기준, 레벨당 +2%). 효과 설정은 같은 계열 LV8을 본뜸 */
+add(901,305,"월식 검황",8,"s9_moonblade",{"diag": {"up": [207.0, 57.5], "down": [212.5, 225.5]}, "mz": [214.0, 193.5], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 1});
+add(902,305,"천벌 무제",9,"s10_asura",{"diag": {"up": [215.0, 75.5], "down": [217.0, 178.0]}, "mz": [220.5, 124.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
+add(903,408,"빙하 파쇄왕",8,"a9_glacier",{"diag": {"up": [231.15, 31.5], "down": [190.85, 202.1]}, "mz": [176.6, 232.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 0});
+add(904,408,"진동 패왕",9,"a10_quake",{"diag": {"up": [202.9, 41.55], "down": [225.3, 216.9]}, "mz": [209.85, 232.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 0});
+add(905,428,"흑야 집행관",8,"t9_nighthunt",{"diag": {"up": [202.5, 75.5], "down": [202.5, 172.5]}, "mz": [211.5, 106.0], "kr": 1.06});
+add(906,428,"초신성 집행자",9,"t10_supernova",{"diag": {"up": [220.5, 82.5], "down": [210.5, 178.5]}, "mz": [212.5, 117.5], "kr": 1.103});
+add(907,418,"허공 대현자",8,"m9_voidsage",{"diag": {"up": [184.0, 79.0], "down": [191.0, 157.0]}, "mz": [199.0, 109.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}});
+add(908,418,"일식 여제",9,"m10_eclipse",{"diag": {"up": [191.0, 79.0], "down": [184.5, 150.5]}, "mz": [174.0, 96.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}});
+add(909,448,"성흔 명사수",8,"r9_stigma",{"diag": {"up": [212.0, 70.0], "down": [213.0, 210.0]}, "mz": [220.0, 133.0], "kr": 1.107});
+add(910,448,"운명 관측자",9,"r10_fate",{"diag": {"up": [200.5, 124.0], "down": [187.0, 194.5]}, "mz": [182.0, 149.0], "kr": 1.079});
+add(911,438,"황혼 함포제독",8,"b9_admiral",{"diag": {"up": [176.0, 73.5], "down": [209.0, 162.0]}, "mz": [195.5, 103.5], "kr": 1.063});
+add(912,438,"성계 지배자",9,"b10_starrealm",{"diag": {"up": [193.5, 89.0], "down": [180.0, 166.5]}, "mz": [192.0, 116.0], "kr": 1.12});
+})();
