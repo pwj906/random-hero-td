@@ -26,8 +26,8 @@
   "who": "장풍 격투가 (중거리 지정)",
   "voice": "monk",
   "desc": "A disciplined Korean male martial artist in his thirties, calm but intense, strong breath and focus, martial arts movie hero voice, native Korean speaker",
-  "line": "기를 모아… 하앗!",
-  "tts": "기를 모아… [shouting] 하앗!"
+  "line": "이 주먹을 받아라!",
+  "tts": "[shouting] 이 주먹을 받아라!"
  },
  {
   "uid": 415,
@@ -46,8 +46,8 @@
   "who": "적정의 의식 사수 (원거리 지정)",
   "voice": "kael",
   "desc": "A cool Korean male archer in his twenties, low calm voice, confident and mysterious, few words, anime sniper character, native Korean speaker",
-  "line": "과녁은 이미 정해졌다.",
-  "tts": "[calm] 과녁은 이미 정해졌다."
+  "line": "목표 확인. 한 발이면 끝난다.",
+  "tts": "[calm] 목표 확인. 한 발이면 끝난다."
  },
  {
   "uid": 435,
@@ -67,8 +67,8 @@
   "voice": "v104",
   "tmp": true,
   "desc": "A small clockwork robot boxer, metallic robotic voice with a slight mechanical buzz, eager and bouncy, cheerful, native Korean speaker, clear pronunciation, game character voice",
-  "line": "태엽 감기 완료! 한 방 간다!",
-  "tts": "[excited] 태엽 감기 완료! 한 방 간다!"
+  "line": "철컥! 준비 완료! 한 방 간다!",
+  "tts": "[excited] 철컥! 준비 완료! 한 방 간다!"
  },
  {
   "uid": 51,
@@ -155,8 +155,8 @@
   "voice": "v903",
   "tmp": true,
   "desc": "An old mighty bearded ice king with a crystal hammer, deep booming regal male voice, cold and heavy, native Korean speaker, clear pronunciation, game character voice",
-  "line": "빙하째로 짓밟아 주마!",
-  "tts": "[shouting] 빙하째로 짓밟아 주마!"
+  "line": "모두 얼려서 부숴 주마!",
+  "tts": "[shouting] 모두 얼려서 부숴 주마!"
  },
  {
   "uid": 904,
@@ -177,8 +177,8 @@
   "voice": "v426",
   "tmp": true,
   "desc": "A young adult male crossbowman, bright confident energetic voice, sharp and cocky, native Korean speaker, clear pronunciation, game character voice",
-  "line": "조준 끝! 놓치지 않아!",
-  "tts": "[excited] 조준 끝! 놓치지 않아!"
+  "line": "조준 완료! 놓치지 않아!",
+  "tts": "[excited] 조준 완료! 놓치지 않아!"
  },
  {
   "uid": 427,
@@ -199,8 +199,8 @@
   "voice": "v428",
   "tmp": true,
   "desc": "An elderly serene bearded monk, warm slow wise old male voice, gentle chuckle, native Korean speaker, clear pronunciation, game character voice",
-  "line": "구슬이 길을 비추리라… 허허.",
-  "tts": "구슬이 길을 비추리라… [chuckles] 허허."
+  "line": "깨달음의 빛이 함께하리라.",
+  "tts": "[calm] 깨달음의 빛이 함께하리라."
  },
  {
   "uid": 905,
