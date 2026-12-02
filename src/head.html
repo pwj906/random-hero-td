@@ -1218,3 +1218,22 @@ body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;t
 body,button,p,span,b,small,i,h2,h3,h4,li,td,th{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:350px){.wLeg{flex-wrap:wrap!important;gap:3px 8px!important}.wLg{font-size:11px!important}}
 </style>
+<style>/* 12-02 GPT review: wave line, bigger touch targets, no sideways scroll */
+html,body{overflow-x:clip}
+.waveChip{display:none}
+@media (max-width:700px){
+ .waveChip{display:flex;position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px) + 4px);z-index:7;height:32px;align-items:center;gap:7px;padding:0 12px 2px;border-radius:999px;background:rgba(13,35,80,.82);border:2px solid #14284E;pointer-events:none;white-space:nowrap}
+ .waveChip b{font:700 14px/1 var(--display);color:#fff}
+ .waveChip span{font:700 12px/1 var(--body);color:#FFD45E}
+ .waveChip.boss{background:rgba(150,30,30,.88)}.waveChip.boss span{color:#fff}
+ body.atHome .waveChip{visibility:hidden}
+ .hud .speed.ctl button{position:relative;inset:auto!important}
+ .hud .speed.ctl button::after{content:"";position:absolute;left:-2px;right:-2px;top:-8px;bottom:-8px}
+}
+</style>
+<style>/* 12-02 item card descriptions: cream box, dark text, key numbers bold and bigger */
+.augCard .dsx{top:calc(100% + 6px)!important;left:-4px!important;right:-4px!important;padding:6px 5px 7px;background:#FFF7E3;border:2px solid #14284E;border-radius:10px;color:#14284E!important;font:600 12.5px/1.35 var(--body)!important;box-shadow:0 3px 0 rgba(13,35,80,.35)}
+.augCard .dsx b{font:700 14px/1 var(--display);color:#C0392B}
+.augCard.chosen .dsx{background:#FFE9A8}
+</style>
+<style>@media (max-width:700px){.hud>*,.hud .speed.ctl>*{flex-shrink:0!important}}</style>

@@ -278,7 +278,7 @@ function finish(win){
 function inRange(t,tw,m){return inSquare(rtOf(t),m.x-tw.x,m.y-tw.y,-CELL*.25)} // N칸 = N번째 칸의 3/4 지점까지(몹 중심 기준). 예전엔 칸 바깥 끝+몹 몸 반쪽까지라 한 칸 더 멀리 쳤다
 const DNUM=["#ffffff","#ffffff","#ffffff","#e8eef7","#7fe3ff","#ffb35c","#ff6a6a","#ffe066"],BOOM=[null,null,null,null,"#8fe8ff","#ffb35c","#ff5a5a","#ffe9a0"];
 const SPLASH_NUM="#d9a8ff"; // splash damage on the monsters around the main target
-function dmgNum(x,y,d,g,spl){if(typeof DM!=="undefined"&&DM&&DM.nums===false)return;S.fx.push({k:"txt",t:fmt(d),x:x+(Math.random()-.5)*14,y:y-10,vx:(Math.random()-.5)*.4,c:spl?SPLASH_NUM:DNUM[g],sm:spl?1:0,sc:g>=4?"#2a0c00":"#1d1430",lv:g,life:16+g,max:16+g})} // damage number per strike; bigger and warmer at higher levels
+function dmgNum(x,y,d,g,spl){if(typeof DM!=="undefined"&&DM&&DM.nums===false)return;for(const f of S.fx)if(f.k==="txt"&&f.v!=null&&f.max-f.life<10&&Math.hypot(f.ox-x,f.oy-y)<10){f.v+=d;f.t=fmt(f.v);f.lv=Math.max(f.lv,g);return} /* 12-02: one number per monster per moment, not a pile */S.fx.push({k:"txt",t:fmt(d),v:d,ox:x,oy:y,x:x+(Math.random()-.5)*14,y:y-10,vx:(Math.random()-.5)*.4,c:spl?SPLASH_NUM:DNUM[g],sm:spl?1:0,sc:g>=4?"#2a0c00":"#1d1430",lv:g,life:16+g,max:16+g})} // damage number per strike; bigger and warmer at higher levels
 function hitBoom(x,y,g){if(BOOM[g])S.fx.push({k:"boom",x,y,g,c:BOOM[g],life:8+g,max:8+g});if(g>=6)S.shk=Math.max(S.shk||0,g===7?7:4)} // LV5+ shock ring, LV7-8 screen shake
 function damage(m,raw,dt){
   if(m.dead||raw<=0)return;
@@ -934,7 +934,6 @@ function render0(){
   for(const m of TILT<1?near:S.mons)drawMon(c,m,time);
   drawPropsTop(c,time);
   drawCrate(c,time);
-  for(const m of S.mons)if(!m.dead&&m._r)bb(c,m.x*K,m.y*K,()=>drawMonBars(c,m,m.x*K,m.y*K,m._r)); // HP bars last: never under a hero or off the top
   // status icons: slowed (storm) and cursed monsters, buffed characters
   const si=(k,x,y,z)=>{const im=STAT_IMG[k];if(im&&im.complete&&im.naturalWidth)c.drawImage(im,x-z/2,y-z/2,z,z)};
   for(const m of S.mons){let n=0;if(!(m.slowT>0||m.curseT>0))continue;bb(c,m.x*K,m.y*K,()=>{const z=TS*.5,y=m.y*K-monR(m)*K-TS*.55;if(m.slowT>0)si("status_slow",m.x*K-z*.55+n++*z*1.1,y,z);if(m.curseT>0)si("status_curse",m.x*K-z*.55+n++*z*1.1,y,z)})}
@@ -950,6 +949,7 @@ function render0(){
     if(p.fly){const im=SPR[p.t.uid]&&(SPR[p.t.uid].shot||(!POSE[p.t.uid].ground&&SPR[p.t.uid].hit));if(im){const z=TS*(SPR[p.t.uid].shot?1.95:.85+.15*p.age),q=p.n0?Math.min(1,p.age/p.n0):0,H=(p.arc||0)*TS*1.4;c.save();c.translate(p.x*K,p.y*K-Math.sin(Math.PI*q)*H);c.scale(1,1/TILT);c.rotate(H?Math.atan2(Math.sin(p.a)*p.D*K*TILT-Math.PI*Math.cos(Math.PI*q)*H*TILT,Math.cos(p.a)*p.D*K):p.a);c.globalAlpha=.95;c.drawImage(im,SPR[p.t.uid].shot?-z*320/384:-z/2,-z/2,z,z);c.restore()}continue}const im=SPR[p.t.uid]&&SPR[p.t.uid].proj;if(!im)continue;
     const z=TS*(p.bee?.6:p.t.uid===55?1:.7);c.save();c.translate(p.x*K,p.y*K);c.scale(1,1/TILT);c.rotate(p.t.weapon.startsWith("Glave")?p.age*.6:p.a);cell(c,im,Math.floor(p.age/2)%2,2,-z/2,-z/2,z,z);c.restore()}
   for(const f of S.fx)if(f.x2==null&&f.k!=="ring")bb(c,f.x*K,f.y*K,()=>drawFx(c,f));else drawFx(c,f);
+  for(const m of S.mons)if(!m.dead&&m._r)bb(c,m.x*K,m.y*K,()=>drawMonBars(c,m,m.x*K,m.y*K,m._r)); /* 12-02: HP bars above every effect and damage number */ // HP bars last: never under a hero or off the top
 }
 // the standing cave of a 3D map: monsters walk out from behind it
 function drawCave(c){} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
@@ -1033,9 +1033,9 @@ function drawFx(c,f,under){
   else if(f.k==="pebble"){const u=1-a;c.globalAlpha=a;c.fillStyle="rgba(230,215,180,.55)";c.beginPath();c.ellipse(f.x*K,f.y*K,TS*(.12+.22*u),TS*(.07+.12*u),0,0,7);c.fill();c.fillStyle="#8a7558";for(let i=0;i<5;i++){const an=i*1.26+.4,d=TS*(.08+.3*u);c.fillRect(f.x*K+Math.cos(an)*d-2,f.y*K+Math.sin(an)*d*.6-2-TS*.12*Math.sin(u*Math.PI),4,4)}} // pebble: a puff of dust and flying grit
   else if(f.k==="mflash"){const u=1-a;c.translate(f.x*K,f.y*K);c.scale(1,1/TILT);c.rotate(f.a);c.globalCompositeOperation="lighter";const L=TS*(.5+.5*u)*f.s,g=c.createRadialGradient(L*.25,0,0,L*.25,0,L*.6);g.addColorStop(0,`rgba(255,250,220,${a})`);g.addColorStop(.4,`rgba(255,190,80,${.8*a})`);g.addColorStop(1,'rgba(255,120,30,0)');c.fillStyle=g;c.beginPath();c.ellipse(L*.25,0,L*.6,L*.32,0,0,7);c.fill();c.globalAlpha=a;c.fillStyle="#fff7d6";c.beginPath();c.moveTo(0,-TS*.08*f.s);c.lineTo(L*.95,0);c.lineTo(0,TS*.08*f.s);c.fill()} // gun muzzle flash pointing at the target
   else if(f.k==="blast"){ // 중거리 범위 폭발: 서 있는 그림, 바닥(그림 아래 15%)이 떨어진 자리
-    const z=f.r*2*K*1.25*(.9+.15*(1-a));c.globalAlpha=under?Math.min(1,a*2.2):.5*Math.max(0,(a-.4)/.6)**1.5;if(c.globalAlpha<=0){c.restore();return}c.drawImage(f.im,f.x*K-z/2,(f.y+7)*K-z*f.hy,z,z)} // over the monsters only a faint first flash
+    const z=f.r*2*K*1.25*(.9+.15*(1-a));c.globalAlpha=under?Math.min(.8,a*2.2):.22*Math.max(0,(a-.4)/.6)**1.5;if(c.globalAlpha<=0){c.restore();return}c.drawImage(f.im,f.x*K-z/2,(f.y+7)*K-z*f.hy,z,z)} // over the monsters only a faint first flash
   else if(f.k==="ground"){ // 범위 땅 충격: 그림 속 타원(384칸 중 가로 340)이 실제 범위 원과 같은 크기
-    const z=f.r*2*K*384/340*(1.06-.06*a);c.globalAlpha=under?Math.min(1,a*2):.45*Math.max(0,(a-.4)/.6)**1.5;if(c.globalAlpha<=0){c.restore();return}c.translate(f.x*K,f.y*K);c.scale(1,1/TILT);c.drawImage(f.im,-z/2,-z*.65,z,z*1.3)}
+    const z=f.r*2*K*384/340*(1.06-.06*a);c.globalAlpha=under?Math.min(.8,a*2):.2*Math.max(0,(a-.4)/.6)**1.5;if(c.globalAlpha<=0){c.restore();return}c.translate(f.x*K,f.y*K);c.scale(1,1/TILT);c.drawImage(f.im,-z/2,-z*.65,z,z*1.3)}
   else if(f.k==="hit1"){ // single-image hit spark: the trail in the art points 15deg up, turn it along the shot
     const z=TS*(1.7+(1-a)*.5)*(f.s||1);c.globalAlpha=Math.min(1,a*1.6);c.translate(f.x*K,f.y*K);c.rotate(f.ang+.26);c.drawImage(f.im,-z/2,-z/2,z,z)}
   else if(f.k==="spike"){const el=f.max-f.life;if(el<f.del*.6||!f.im){c.restore();return}c.globalAlpha=Math.min(1,f.life/5);const z=TS*.95;cell(c,f.im,f.v,2,f.x*K-z/2,f.y*K-z*.75,z,z)}
@@ -1251,3 +1251,5 @@ document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.cl
 /* 12-02 small phones: shrink the top row (resources + pause/speed/sound) to fit instead of pushing buttons off screen */
 let hudKey="";function fitHud(){const h=document.querySelector(".hud");if(!h)return;h.style.zoom="";if(!MQ.matches)return;const over=h.scrollWidth-h.clientWidth;if(over>1)h.style.zoom=Math.max(.6,h.clientWidth/h.scrollWidth-.005).toFixed(3)}
 setInterval(()=>{const k=["sLife","sOre","sInt","sGas"].map(i=>{const e=$(i);return e?e.textContent:""}).join("|")+innerWidth;if(k!==hudKey){hudKey=k;fitHud()}},400);addEventListener("resize",()=>{hudKey=""});
+/* 12-02 always-visible wave line under the board: current wave + waves left until the boss */
+setInterval(()=>{const e=$("waveChip");if(!e||typeof S==="undefined"||!S||S.wi==null)return;const w=S.wi+1,toB=Math.ceil(w/10)*10-w,h=`<b>WAVE ${w}</b><span>${toB?`보스까지 ${toB}`:"보스 웨이브!"}</span>`;if(e.innerHTML!==h)e.innerHTML=h;e.classList.toggle("boss",!toB)},300);
