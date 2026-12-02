@@ -1262,7 +1262,7 @@ function lottoRun(pr){
   lottoBusy=true;let box=$("slotM");if(!box){box=document.createElement("div");box.id="slotM";box.className="slotm";document.body.appendChild(box)}
   clearTimeout(lottoHide);box.className="slotm show lk";box.innerHTML=`<div class="res"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div>`;
   const R=[...box.querySelectorAll(".reel")],res=box.querySelector(".res");
-  const KI={miss:`<span class="lkI lkMiss">꽝</span>`,gold:`<img class="lkI" alt="" src="ui/nav/ic_gold.webp">`,gem:`<img class="lkI" alt="" src="ui/nav/ic_gem.webp">`,char:`<img class="lkI" alt="" src="ui/nav/ic_summon.webp">`};
+  const KI={miss:`<img class="lkI" alt="" src="ui/gacha/lotto_miss_icon.webp">`,gold:`<img class="lkI" alt="" src="ui/nav/ic_gold.webp">`,gem:`<img class="lkI" alt="" src="ui/nav/ic_gem.webp">`,char:`<img class="lkI" alt="" src="ui/nav/ic_summon.webp">`};
   const KN={miss:"꽝",gold:"골드",gem:"다이아",char:"영웅"},ks=Object.keys(KI);
   R[0].innerHTML=R[2].innerHTML=`<span class="lkQ">?</span>`;res.textContent="뭐가 나올까?";
   let i=0;const iv=setInterval(()=>{R[1].innerHTML=KI[ks[i++%4]];sfx("tick")},55);
