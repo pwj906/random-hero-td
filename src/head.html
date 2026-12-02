@@ -1251,3 +1251,17 @@ html,body{overflow-x:clip}
 <style>.oSub{margin:10px 2px 2px;font:700 13px/1.2 var(--display);color:#1686C5}
 .oNum td,.oNum th{font-size:12px!important;padding:5px 3px!important}.oNum tr:first-child td{font:700 11px/1.2 var(--body)!important;color:#5a6a8a!important}</style>
 <style>.slotm.lk .reel.hit .lkD.z{color:#c3cbe0}</style>
+<style>/* 12-02 diamond item cards: gold frame tinted cyan until the diamond frame art arrives */.augCard.t3 .frame,.augCard.t3 .glow{filter:hue-rotate(155deg) saturate(1.4) brightness(1.08)}</style>
+<style>/* 12-02 forge: chips centred per row (grid left-filled a short last row), top block centred as one group */
+.shopOv .sBody .fList{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:flex-start!important;gap:6px!important;width:min(100%,276px)!important;margin:0 auto!important;grid-template-columns:none!important}
+.shopOv .sBody .fList .fChip{flex:none!important}
+.fTop{width:auto!important;max-width:94%}.fTop .fInfo{flex:none!important;max-width:60%}
+</style>
+<style>/* 12-02 recruit with 4-5 cards (items): cards share the width */
+.rCards{gap:2%!important}.rCards .rCard{flex:1 1 0!important;min-width:0!important;max-width:31%!important}
+.rCards .rCard .rTag b{font-size:clamp(9px,3vw,14px)!important}
+/* forge info: one line each, no squeeze */
+.fTop{width:94%!important;max-width:none}.fTop .fInfo{flex:0 1 auto!important;max-width:none!important;min-width:0}
+.fInfo .fRate span{white-space:nowrap!important}.fInfo .fRate .fWarn{white-space:nowrap!important;font-size:11.5px!important}
+</style>
+<style>.rCards .rCard .rTag{gap:2px!important;justify-content:center!important;overflow:hidden}.rCards .rCard .rTag img{height:78%!important;width:auto!important;flex:none}.rCards .rCard .rTag b{white-space:nowrap}</style>

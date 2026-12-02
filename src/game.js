@@ -229,39 +229,43 @@ function waveDef(i){
 function startWave(){
   const def=waveDef(S.wi);S.phase="wave";themeLoad(themeOf(S.wi+5));if(themeOf(S.wi)!==themeI)setTheme(themeOf(S.wi),true);sfx(def.boss?"boss":"wave");bgmMode(def.boss?"boss":"calm");
   S.spawnLeft=def.boss?1:30;S.spawnT=0;
+  S.waveF0=S.frame;S.waveShield=M("leak_wave");S.freeSum=M("sum_free"); /* 12-02 items: per-wave counters */
   banner((def.boss===2?"HELL BOSS · ":def.boss?"BOSS · ":S.wi>=30&&S.wi<40?"HELL MODE · ":"")+"WAVE "+(S.wi+1),def.boss?"var(--life)":"var(--fg)");
   log("Wave "+(S.wi+1)+" · "+def.name+" (HP "+fmt(waveHP(S.wi,def))+(def.ar?", 방어 "+def.ar:"")+")","hi");
 }
-function spawn(def,hp,kind){monLoad(def&&def.spr);
+function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind!=="mission"&&typeof M==="function"){hp*=(1-M("hp_all"))*(def&&def.boss?1-M("hp_boss"):1)} /* 12-02 items */
   const p=pathAt(0);
-  S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});
+  S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});{const ss=typeof M==="function"?M("start_slow"):0;if(ss&&S.frame-(S.waveF0||0)<72*ss){const mm=S.mons[S.mons.length-1];mm.slowT=72;mm.slowV=.3}}
   augSpawn(S.mons[S.mons.length-1]);
 }
-const INTEREST_R=.1,INTEREST_MAX=200;const interestNow=()=>S?Math.min(INTEREST_MAX,Math.floor(S.ore*INTEREST_R)):0;
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast("이자: 웨이브가 끝날 때 가진 골드의 10%가 들어와요 (최대 200)")}); // 12-01: tap the interest chip for the rule
+const INTEREST_R=.1,INTEREST_MAX=200;const intRate=()=>Math.min(.25,INTEREST_R+M("int_rate")),intMax=()=>INTEREST_MAX+M("int_cap");const interestNow=()=>S?Math.min(intMax(),Math.floor(S.ore*intRate())):0;
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast(`이자: 웨이브가 끝날 때 가진 골드의 ${Math.round(intRate()*100)}%가 들어와요 (최대 ${intMax()})`)}); // 12-01: tap the interest chip for the rule
 function endWave(){
   const i=S.wi;let ore=250,cd=35;
   if(i===9){ore=450;cd=70}else if(i>=10&&i<=18)cd=40;else if(i===19){ore=450;cd=80}else if(i>=20&&i<=28)cd=45;else if(i===29)cd=100;else if(i>=30)cd=50;if(i>=40)cd=(i+1)%10===9?60:45;
-  if(has("hunter"))ore=Math.round(ore*1.15);
+  ore=Math.round(ore*(1+M("wave_gold_pct")))+M("wave_gold"); /* 12-02 items */
   let extra="";const it=interestNow();if(it>0){S.ore+=it;extra+=` · 이자 +${it}`;S.fx.push({k:"txt",t:`이자 +${it}`,x:COLS*WT/2,y:ROWS*WT*.42+WT*1.1,c:"#7dffa0",sc:"#0b3d1c",big:true,life:34,max:34});const ic=$("sInt");if(ic){ic.classList.remove("pop");void ic.offsetWidth;ic.classList.add("pop")}} /* 12-01 interest: 10% of the gold you hold at wave end, up to 200 */
-  if(has("gem_mine")){S.gas+=150;extra+=" · 다이아 +150"}if(has("free_ticket")&&(i+1)%3===0){S.freeTix=(S.freeTix||0)+1;extra+=" · 무료 복권 +1"}
+  {const wd=M("wave_dia");if(wd){S.gas+=wd;extra+=` · 다이아 +${wd}`}S.tixAcc=(S.tixAcc||0)+M("lot_free");const nt=Math.floor(S.tixAcc+1e-9);if(nt>0){S.tixAcc-=nt;S.freeTix=(S.freeTix||0)+nt;extra+=` · 무료 복권 +${nt}`}}
   const gem=(i+1)%10===0?300:100;S.gas+=gem;extra=` · 보석 +${gem}`+extra;
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초"); /* 12-01: no toast at wave end (the +gold / +interest float on the board already) */
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
-  monPreload(S.wi);shopRoll(); // chance shops replace the fixed augment waves (특수효과 상점 = augments)
+  monPreload(S.wi);shopRoll();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
 function leak(m){
   m.dead=true;
   let pen=1,msg="목숨이 하나 줄었습니다.";
   if(m.kind==="mission"){pen=10;msg="도전 미션 실패! 목숨 -10"}
-  else if(m.def.boss){pen=10;msg="보스를 놓쳤어요! 목숨 -10"} // 12-01: every boss that reaches the heart costs 10 lives (was 15, and all lives for the wave-40 boss)
+  else if(m.def.boss){pen=Math.max(3,10-M("boss_leak"));msg=`보스를 놓쳤어요! 목숨 -${pen}`;if(S.bossTok>0){S.bossTok--;pen=0;msg="보스 방패! 목숨이 안 줄었어요"}} /* 12-02 items */
+  else if(S.leakTok>0){S.leakTok--;pen=0;msg="액땜! 목숨이 안 줄었어요"}else if(S.waveShield>0){S.waveShield--;pen=0;msg="수호 결계! 목숨이 안 줄었어요"} // 12-01: every boss that reaches the heart costs 10 lives (was 15, and all lives for the wave-40 boss)
   S.life=Math.max(0,S.life-pen);S.goalFlash=14;log(msg,"warn");sfx("hurt");
+  if(S.life<=0&&S.revive>0){S.revive--;S.life=20;banner("부활!","var(--ore)");log("부활! 목숨 20으로 다시 일어났어요","good")}
   if(S.life<=0)finish(false);
 }
 function kill(m){
   if(m.dead)return;m.dead=true;S.kills++;sfx("pop");
   if(m.def.spr&&MSPR[m.def.spr]&&MSPR[m.def.spr].death)S.fx.push({k:"mdie",spr:m.def.spr,x:m.x,y:m.y,fx:monFace(m),z:monR(m)*1.45*(MQ.matches?1.1:1)*(m.def.boss?1.6:1)*(m.kind==="mission"?1.4:1)*2.9*(m.def.boss?.78:1),life:8,max:8});
   else S.fx.push({k:"pop",x:m.x,y:m.y,r:monR(m)*1.6,c:`hsl(${m.hue} 80% 60%)`,life:12,max:12});
+  if(m.kind!=="mission"){const kg=M("kill_gold");if(kg){S.kgAcc=(S.kgAcc||0)+kg;const w=Math.floor(S.kgAcc+1e-9);if(w){S.ore+=w;S.kgAcc-=w}}if(m.def.boss){const bd=M("boss_dia");if(bd)S.gas+=bd;S.ore+=M("boss_gold");for(let k=0;k<M("shop_boss");k++)openRandomShop()}} /* 12-02 items */
   if(m.kind==="mission"){S.ore+=m.def.reward;log("도전 미션 클리어! 골드 +"+m.def.reward,"good");return}
   if(m.def.boss===1){S.tok.boss++;const r=(m.def.idx!=null?m.def.idx:WAVES.indexOf(m.def))+1;S.bossRound=r;if(r===ENDLESS_WAVE)banner("무한 모드 시작!","var(--ore)");if(r===ENDLESS_WAVE)log("200웨이브 클리어! 이제부터 끝없는 웨이브가 몰려와요","good");showReward()}
   if(m.def.boss===2){S.tok.boss++;S.bossRound=40;showReward()} // 12-01: the round-clear banner is now the title of the boss reward window (one UI, not two)
@@ -275,7 +279,7 @@ function finish(win){
 }
 
 // ---------- combat ----------
-function inRange(t,tw,m){return inSquare(rtOf(t),m.x-tw.x,m.y-tw.y,-CELL*.25)} // N칸 = N번째 칸의 3/4 지점까지(몹 중심 기준). 예전엔 칸 바깥 끝+몹 몸 반쪽까지라 한 칸 더 멀리 쳤다
+function inRange(t,tw,m){return inSquare(rtOf(t)+(tw&&tw.rB||0),m.x-tw.x,m.y-tw.y,-CELL*.25)} // N칸 = N번째 칸의 3/4 지점까지(몹 중심 기준). 예전엔 칸 바깥 끝+몹 몸 반쪽까지라 한 칸 더 멀리 쳤다
 const DNUM=["#ffffff","#ffffff","#ffffff","#e8eef7","#7fe3ff","#ffb35c","#ff6a6a","#ffe066"],BOOM=[null,null,null,null,"#8fe8ff","#ffb35c","#ff5a5a","#ffe9a0"];
 const SPLASH_NUM="#d9a8ff"; // splash damage on the monsters around the main target
 function dmgNum(x,y,d,g,spl){if(typeof DM!=="undefined"&&DM&&DM.nums===false)return;for(const f of S.fx)if(f.k==="txt"&&f.v!=null&&f.max-f.life<10&&Math.hypot(f.ox-x,f.oy-y)<10){f.v+=d;f.t=fmt(f.v);f.lv=Math.max(f.lv,g);return} /* 12-02: one number per monster per moment, not a pile */S.fx.push({k:"txt",t:fmt(d),v:d,ox:x,oy:y,x:x+(Math.random()-.5)*14,y:y-10,vx:(Math.random()-.5)*.4,c:spl?SPLASH_NUM:DNUM[g],sm:spl?1:0,sc:g>=4?"#2a0c00":"#1d1430",lv:g,life:16+g,max:16+g})} // damage number per strike; bigger and warmer at higher levels
@@ -352,7 +356,7 @@ function tick(){
     if(S.spawnLeft>0){if(--S.spawnT<=0){const def=waveDef(S.wi);spawn(def,waveHP(S.wi,def),"wave");S.spawnLeft--;S.spawnT=24}}
     else if(S.mons.length===0)endWave();
   }
-  for(const m of S.mons){if(m.dead)continue;if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.72:1);if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
+  for(const m of S.mons){if(m.dead)continue;if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1);if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
     if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
   if(S.frame%6===0)applyAuras();
   crateTick();
@@ -386,9 +390,9 @@ function addTower(slot,type,msg){
 function summon(){
   if(!S||!running)return;const empty=SLOTS.filter(s=>!s.tower);
   if(!empty.length){log("빈 칸이 없어요. 합성하거나 팔아 주세요","warn");return}
-  if(S.ore<100){log("골드가 부족해요 (소환 100)","warn");return}
-  S.ore-=100;const type=drawType();
-  addTower(bestSlot(TOWERS[type]),type);renderPanels()}
+  const cost=sumCost();if(S.ore<cost){log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
+  S.ore-=cost;if(!cost)S.freeSum--;const type=drawType();
+  const nw=addTower(bestSlot(TOWERS[type]),type);nw.paid=cost;renderPanels()}
 // auto placement (12-01): 근거리 → the ring beside the road, 중거리 → the next ring in, 원거리 → the middle; inside a ring, fill in road order from the cave
 const SLOTINFO=new Map();function slotInfo(sl){let o=SLOTINFO.get(sl);if(o)return o;let ring=9,best=1e9;for(const g of SEG)for(let d=0;d<=g.l;d+=4){const f=d/g.l,px=g.a[0]+(g.b[0]-g.a[0])*f,py=g.a[1]+(g.b[1]-g.a[1])*f,c=Math.max(Math.abs(px-sl.x),Math.abs(py-sl.y))/CELL;ring=Math.min(ring,Math.round(c+.1));if(c<=1.3&&g.s+d<best)best=g.s+d}o={ring:Math.max(1,ring),at:best<1e9?best:PATHLEN};SLOTINFO.set(sl,o);return o}
 function bestSlot(t){const empty=SLOTS.filter(s=>!s.tower);if(!empty.length)return null;const want=ROLE[t.uid]==="Melee"?[1,2,3]:ROLE[t.uid]==="Shot"?[2,1,3]:[3,2,1];
@@ -401,12 +405,12 @@ function meleeToEdge(tw){
   const to=edges.find(sl=>!sl.tower)||edges.find(sl=>sl.tower&&ROLE[TOWERS[sl.tower.type].uid]!=="Melee");
   if(to)moveTower(tw,to)}
 function removeTower(tw){tw.slot.tower=null;S.towers=S.towers.filter(o=>o!==tw);if(S.sel===tw)S.sel=null}
-const drawType=()=>S.picks.length?S.picks.shift():pick(byGrade(has("summon_bless")&&Math.random()<.1?1:0)).i;
+const drawType=()=>S.picks.length?S.picks.shift():pick(byGrade(Math.random()<M("sum_lv2")?1:0)).i;
 function build(slot){
   if(!running||slot.tower)return;
-  if(S.ore<100){log("골드가 부족합니다 (건설 100).","warn");return}
-  S.ore-=100;
-  addTower(slot,drawType());renderPanels(); // a new character is not auto-selected
+  const cost=sumCost();if(S.ore<cost){log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
+  S.ore-=cost;if(!cost)S.freeSum--;
+  addTower(slot,drawType()).paid=cost;renderPanels(); // a new character is not auto-selected
 }
 /* 12-01: a merge result is a random hero of any family; if it lands where it cannot reach the monster road
    (a melee hero in the middle), move it to its best empty slot, or swap with a hero who can reach from here */
@@ -422,10 +426,10 @@ function merge(tw,quiet,noSel){
     S.fx.push({k:"pop",x:tw.x,y:tw.y,r:48,c:GCOL[GOD],life:16,max:16});banner(`농축 ★${tw.conc+1} · ${t.name}`,GCOL[GOD]);applyAuras();S.sel=quiet||noSel?null:tw;renderPanels();return}
   sfx("merge");
   const done=line=>{
-    const slot=tw.slot;if(!(has("recycle")&&Math.random()<.1))removeTower(partner);else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
+    const slot=tw.slot,bs=SELL[t.grade]*2;let pd=(tw.paid!=null?tw.paid:bs);if(!(has("recycle")&&Math.random()<.1)){pd+=partner.paid!=null?partner.paid:bs;removeTower(partner)}else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
     let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall=0}else if(has("double_up")&&t.grade+2<=LEGEND&&Math.random()<.06){g=t.grade+2;log("겹경사! 두 레벨 위","good")}
     let pool=byGrade(g);if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
-    const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
+    const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   if(!quiet&&has("choose_line")&&t.grade<LEGEND&&!(S.godCall&&t.grade>=3)&&!window.AUG_AUTO)askLine(done);else done(null);
 }
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<LEGEND)(by[tw.type]=by[tw.type]||[]).push(tw)}
@@ -440,7 +444,7 @@ function exchange(tw){ // 고물상 augment: swap for a different character of t
   const opts=byGrade(t.grade).filter(o=>o.i!==t.i);if(!opts.length)return;S.ore-=c;const sl=tw.slot;removeTower(tw);S.sel=addTower(sl,pick(opts).i,false);sfx("coin");renderPanels()}
 function sell(tw){
   const t=TOWERS[tw.type];if(t.grade>=LEGEND){log("LV7부터는 팔 수 없어요","warn");return}
-  const v=t.uid===81?1000:SELL[t.grade];removeTower(tw);S.ore+=v;
+  const v=t.uid===81?1000:sellVal(tw);removeTower(tw);S.ore+=v;
   log(`${t.name}을(를) 팔고 ${v}원을 얻었습니다.`);sfx("coin");renderPanels();
 }
 const isType=k=>k==="Single"||k==="Area";
@@ -1072,7 +1076,7 @@ function renderBubble(){
   const bb=$("bubble"),tw=S&&S.sel;if(!tw){bb.hidden=true;bb.dataset.id="";return}
   const t=TOWERS[tw.type],key=[tw.id,sameCount(tw),lvl(t),tw.bSpd,tw.bPow,tw.conc||0,S.ore>=xCost(t.grade)].join(":");
   if(bb.dataset.id!==key){
-    bb.dataset.id=key;const can=sameCount(tw)>=2,sv=t.uid===81?1000:SELL[t.grade];
+    bb.dataset.id=key;const can=sameCount(tw)>=2,sv=t.uid===81?1000:sellVal(tw);
     const area=`${mh(t)}명`;
     bb.innerHTML=`<div class="ip"><div class="ipHead"><b class="ipLv" style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><b class="ipName">${t.name}${tw.conc?` <span class="conc">★${tw.conc+1}</span>`:""}</b></div><img class="ipMk" alt="" src="${typeof markSrc==="function"?markSrc(t):""}">
     <div class="ipStats"><div><small>공격력</small><b>${fmt(hitDmg(t)*t.factor*(tw.bPow||1))}</b></div><div><small>공격 속도</small><b>${(t.cd/24/(tw.bSpd||1)).toFixed(1)}초</b></div><div><small>사거리</small><b>${rtOf(t)}칸</b></div><div><small><img alt="" src="ui/icons/type_${t.area?"many":"one"}.webp">${t.area?"범위":"지정"}</small><b>${area}</b></div></div></div>
@@ -1114,7 +1118,7 @@ function renderPanels(){
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
   $("pMis").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mission(+b.dataset.m));
-  {const fr=S.freeTix>0,dis=(!fr&&S.ore<LOT_COST)||lottoBusy;$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=fr?`무료 ${S.freeTix}장`:`골드 ${LOT_COST}`;$("lottoBtn").querySelector("span").textContent=lb;$("navLotto").querySelector("small").textContent=fr?`${S.freeTix}장 남음`:lb;$("navFree").hidden=!fr;const sd=S.ore<100||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?"골드 100":"빈 칸 없음"}
+  {const fr=S.freeTix>0,dis=(!fr&&S.ore<LOT_COST)||lottoBusy;$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=fr?`무료 ${S.freeTix}장`:`골드 ${LOT_COST}`;$("lottoBtn").querySelector("span").textContent=lb;$("navLotto").querySelector("small").textContent=fr?`${S.freeTix}장 남음`:lb;$("navFree").hidden=!fr;const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료"):"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=sc?`골드 ${sc}`:"무료"}}
   {const n=mergeablePairs();$("mergeAll").disabled=!n||!running;$("mergeAllN").textContent=n;$("navMerge").disabled=!n||!running;$("navMergeN").textContent=n;$("navMergeN").hidden=!n}
   if(rail.dataset.view==="sel"&&!S.sel&&viewType==null)closeSheet();
   {const el=$("lottoOdds");if(el)el.innerHTML=lottoOddsHTML()}
