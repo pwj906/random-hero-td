@@ -1298,3 +1298,19 @@ function lottoRun(pr){
 /* 12-02 upgrade sheet: damage dealt so far per family (근거리·중거리·원거리) and attack type (지정·범위), share within its group */
 function dmgTxt(k){const d=(S&&S.dmgBy)||{},grp=({Melee:1,Shot:1,Sniper:1})[k]?["Melee","Shot","Sniper"]:["Single","Area"],tot=grp.reduce((a,x)=>a+(d[x]||0),0),v=d[k]||0;return `넣은 딜 ${fmt(v)}${tot>0?` · ${Math.round(v/tot*100)}%`:""}`}
 setInterval(()=>{const el=$("pUpg");if(!el||!el.offsetParent)return;el.querySelectorAll("[data-dk]").forEach(e=>{const t=dmgTxt(e.dataset.dk);if(e.textContent!==t)e.textContent=t})},500);
+/* 12-02 최적 배치: every hero gets a slot so that sum(power × road time in range) is the largest. Power grows x4.4 per level,
+   so the strongest hero always gets the slot that covers the most road for its range (no damage loss for the carry). Hungarian assignment. */
+const COVER={};function coverOf(sl,N){const k=SLOTS.indexOf(sl)+"/"+N;if(k in COVER)return COVER[k];let n=0;for(let d=0;d<=PATHLEN;d+=6){const p=pathAt(d);if(inSquare(N,p[0]-sl.x,p[1]-sl.y,-CELL*.25))n++}return COVER[k]=n}
+function hungarianMax(V){const n=V.length,m=V[0].length,INF=1e18,u=new Array(n+1).fill(0),v=new Array(m+1).fill(0),p=new Array(m+1).fill(0),way=new Array(m+1).fill(0);
+  for(let i=1;i<=n;i++){p[0]=i;let j0=0;const minv=new Array(m+1).fill(INF),used=new Array(m+1).fill(false);
+    do{used[j0]=true;const i0=p[j0];let delta=INF,j1=0;for(let j=1;j<=m;j++)if(!used[j]){const cur=-V[i0-1][j-1]-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0}if(minv[j]<delta){delta=minv[j];j1=j}}
+      for(let j=0;j<=m;j++){if(used[j]){u[p[j]]+=delta;v[j]-=delta}else minv[j]-=delta}j0=j1}while(p[j0]!==0);
+    do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0)}
+  const res=new Array(n);for(let j=1;j<=m;j++)if(p[j])res[p[j]-1]=j-1;return res}
+function heroPower(tw){const t=TOWERS[tw.type];return DPS_BASE[Math.min(t.grade,DPS_BASE.length-1)]*(1+(tw.conc||0))*(tw.bPow||1)*(tw.bSpd||1)}
+function autoArrange(){if(!S||!running||!S.towers.length)return;applyAuras();
+  const T=[...S.towers],maxP=Math.max(...T.map(heroPower)),V=T.map(tw=>{const t=TOWERS[tw.type],N=rtOf(t)+(tw.rB||0),pw=heroPower(tw)/maxP;return SLOTS.map(sl=>pw*coverOf(sl,N))});
+  const a=hungarianMax(V);let moved=0;for(const s of SLOTS)s.tower=null;
+  T.forEach((tw,i)=>{const sl=SLOTS[a[i]];if(tw.slot!==sl)moved++;tw.slot=sl;tw.x=sl.x;tw.y=sl.y;sl.tower=tw;S.fx.push({k:"pop",x:sl.x,y:sl.y,r:36,c:GCOL[TOWERS[tw.type].grade],life:10,max:10})});
+  S.sel=null;applyAuras();renderPanels();sfx(moved?"build":"tick");log(moved?`최적 배치 완료 (${moved}명 이동)`:"이미 최적 배치예요","good");if(typeof toast==="function")toast(moved?`최적 배치! ${moved}명 이동`:"이미 최적 배치예요")}
+document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#navArrange"))autoArrange()});
