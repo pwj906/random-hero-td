@@ -275,7 +275,7 @@ function kill(m){
   if(m.def.boss===2){S.tok.boss++;S.bossRound=40;showReward()} // 12-01: the round-clear banner is now the title of the boss reward window (one UI, not two)
 }
 function finish(win){
-  if(S.over)return;S.over=true;running=false;sfx("over");S.sel=null;renderBubble();
+  if(S.over)return;S.over=true;running=false;sfx(win?"victory":"over");S.sel=null;renderBubble();
   showResult();
   $("endTitle").textContent=win?"승리":"패배";$("endOv").style.backgroundImage=`url(ui/screens/bg_${win?"victory":"defeat"}.jpg)`;
   $("endText").textContent=win?`40라운드 클리어. ${S.kills}킬, 남은 목숨 ${S.life}.`:`Wave ${S.wi+1}에서 목숨을 모두 잃었습니다. ${S.kills}킬.`;
@@ -299,6 +299,7 @@ function damage(m,raw,dt){
   v=augDamage(m,v);
   if(S.src){const bossy=m.def.boss||m.kind==="mission";if(S.src.area){if(!bossy)v*=AREA_MOB_K}else if(bossy)v*=SINGLE_BOSS_K} /* 12-02: 범위 = 일반 몹에 소폭 우위, 지정 = 보스에 소폭 우위 */
   if(Math.random()<CRIT_P+(S.src&&has("snipe_range")&&ROLE[S.src.uid]==="Sniper"?.2:0)){v*=CRIT_X;critFx(m,v);S.crit=1;S.hitC=1}
+  sfx(S.hitC?"crit":(m.def.boss||m.kind==="mission")?"bosshit":"hit"); /* 12-02 hit sounds */
   m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;if(m.hp<=0)kill(m);else augAfterHit(m);
 }
 function splash(t,cx,cy,raw){
@@ -372,7 +373,7 @@ function tick(){
     if(m){const want=Math.atan2(m.y-tw.y,m.x-tw.x);let da=((want-tw.ang+Math.PI*3)%(Math.PI*2))-Math.PI;tw.ang+=Math.max(-.35,Math.min(.35,da))}
     if(tw.atk!=null){tw.atk++;if(!tw.fired&&tw.atk>=tw.relAt){tw.fired=true;ANIM.release(tw,t)}if(tw.atk>=tw.atkDur){tw.atk=null;tw.rec=4}}else if(tw.rec>0)tw.rec--;
     if(tw.cool>0){tw.cool--;continue}
-    if(m){sfx("atk_"+(ROLE[t.uid]||"Shot"),t.grade);if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1);tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1);tw.kick=4}}
+    if(m){sfx("atk_"+(ROLE[t.uid]||"Shot")+(t.area?"A":""),t.grade);if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1);tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1);tw.kick=4}}
   }
   augTick();ANIM.stepProj();
   if(S.mons.some(m=>m.dead))S.mons=S.mons.filter(m=>!m.dead);

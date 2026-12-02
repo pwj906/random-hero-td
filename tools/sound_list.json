@@ -1,43 +1,256 @@
 {
-  "style": "cute stylized fantasy mobile game sound effect, crisp, punchy, clean, no music, no voice",
-  "sfx": [
-    {"id":"atk_Melee","ko":"근거리 베기","pri":1,"dur":0.5,"p":"quick sword slash whoosh with a light metallic swish"},
-    {"id":"atk_MeleeA","ko":"근거리 내려찍기(범위)","pri":1,"dur":0.7,"p":"heavy hammer slam into the ground, deep thud with small rock debris"},
-    {"id":"atk_Shot","ko":"중거리 총","pri":1,"dur":0.4,"p":"small cartoon pistol shot, short pop with a tiny snap"},
-    {"id":"atk_ShotA","ko":"중거리 마법 발사","pri":1,"dur":0.6,"p":"magic orb launched, bright sparkly whoosh"},
-    {"id":"atk_Sniper","ko":"원거리 활·저격","pri":1,"dur":0.5,"p":"bow string twang and arrow whoosh flying away"},
-    {"id":"atk_SniperA","ko":"원거리 포격","pri":1,"dur":0.8,"p":"distant cannon fire, muffled boom with a whistle"},
-    {"id":"hit","ko":"몹 맞음","pri":1,"dur":0.3,"p":"soft cartoon impact on a small creature, light thwack"},
-    {"id":"pop","ko":"몹 죽음","pri":1,"dur":0.5,"p":"small cute monster defeated, poof puff with a tiny sparkle"},
-    {"id":"boom","ko":"범위 폭발","pri":1,"dur":0.8,"p":"small fantasy explosion burst, punchy, not too loud"},
-    {"id":"build","ko":"소환","pri":2,"dur":1.0,"p":"magical summon of a hero, card flip into a bright shimmer chime"},
-    {"id":"merge","ko":"합성","pri":2,"dur":1.0,"p":"two magical energies fusing together, rising sparkle whoosh ending in a bright ding"},
-    {"id":"wave","ko":"웨이브 시작","pri":2,"dur":1.5,"p":"short fantasy war horn call signaling enemies approaching"},
-    {"id":"clear","ko":"웨이브 클리어","pri":2,"dur":1.5,"p":"cheerful short victory jingle with bells, round cleared"},
-    {"id":"boss","ko":"보스 등장","pri":2,"dur":2.5,"p":"ominous boss arrival, deep drum hit and low roar rumble"},
-    {"id":"rare","ko":"LV5~7 등장","pri":3,"dur":1.5,"p":"rare hero reveal, sparkling rising chime with magical shimmer"},
-    {"id":"god","ko":"LV8~10 등장","pri":3,"dur":2.5,"p":"legendary hero reveal, epic heavenly choir burst with golden shimmer and impact"},
-    {"id":"reel","ko":"숫자·릴 멈춤","pri":3,"dur":0.4,"p":"slot reel stopping, mechanical click thunk"},
-    {"id":"tick","ko":"룰렛·릴 돌아가는 틱","pri":3,"dur":0.2,"p":"single short wooden tick click of a spinning prize wheel"},
-    {"id":"win","ko":"당첨","pri":3,"dur":1.2,"p":"small win jingle with coins sparkle"},
-    {"id":"jackpot","ko":"대박","pri":3,"dur":2.5,"p":"big jackpot win, fanfare with cascading coins and sparkles"},
-    {"id":"miss","ko":"꽝","pri":3,"dur":1.0,"p":"cartoon fail sound, sad descending trombone wah"},
-    {"id":"forge_ok","ko":"진급 성공","pri":3,"dur":1.5,"p":"hero promotion success, anvil clang then triumphant rising chime"},
-    {"id":"forge_fail","ko":"진급 실패","pri":3,"dur":1.2,"p":"magic shatter, glass crystal breaking with a sad low tone"},
-    {"id":"ding","ko":"상점 열림","pri":3,"dur":1.0,"p":"shop door bell ding, bright and welcoming"},
-    {"id":"hurt","ko":"목숨 잃음","pri":4,"dur":0.8,"p":"heart damage warning, short low thump with a crack"},
-    {"id":"over","ko":"게임 오버","pri":4,"dur":2.5,"p":"game over, slow sad descending melody, gentle"},
-    {"id":"victory","ko":"승리","pri":4,"dur":2.5,"p":"victory fanfare, short triumphant brass and bells"},
-    {"id":"crit","ko":"치명타","pri":4,"dur":0.5,"p":"critical hit, sharp impact with a bright sparkle sting"},
-    {"id":"bosshit","ko":"보스 맞음","pri":4,"dur":0.6,"p":"heavy impact on a giant monster, deep meaty thud"},
-    {"id":"click","ko":"버튼 누름","pri":4,"dur":0.2,"p":"soft UI button tap, bubbly click"},
-    {"id":"flip","ko":"카드 뒤집기","pri":4,"dur":0.5,"p":"playing card flip whoosh"},
-    {"id":"coin","ko":"동전 획득","pri":4,"dur":0.5,"p":"collect gold coins, bright coin clink"},
-    {"id":"pick","ko":"아이템 고르기","pri":4,"dur":0.6,"p":"select item, magical pickup chime"}
-  ],
-  "music": [
-    {"id":"bgm_battle","ko":"전투(평소)","sec":60,"p":"cheerful upbeat fantasy adventure loop for a cute mobile tower defense game, light orchestra with pizzicato strings, flute and soft percussion, steady energy, seamless loop, instrumental"},
-    {"id":"bgm_boss","ko":"보스전","sec":60,"p":"intense epic fantasy boss battle loop for a cute mobile game, fast drums, brass stabs, strings ostinato, exciting but not scary, seamless loop, instrumental"},
-    {"id":"bgm_home","ko":"홈 화면","sec":60,"p":"warm welcoming fantasy village theme for a cute mobile game title screen, gentle orchestra, harp and woodwinds, hopeful mood, seamless loop, instrumental"}
-  ]
+ "style": "cute stylized fantasy mobile game sound effect, crisp, punchy, clean, no music, no voice",
+ "sfx": [
+  {
+   "id": "atk_Melee",
+   "ko": "근거리 베기",
+   "pri": 1,
+   "dur": 0.5,
+   "p": "quick sword slash whoosh with a light metallic swish"
+  },
+  {
+   "id": "atk_MeleeA",
+   "ko": "근거리 내려찍기(범위)",
+   "pri": 1,
+   "dur": 0.7,
+   "p": "heavy hammer slam into the ground, deep thud with small rock debris"
+  },
+  {
+   "id": "atk_Shot",
+   "ko": "중거리 총",
+   "pri": 1,
+   "dur": 0.4,
+   "p": "small cartoon pistol shot, short pop with a tiny snap"
+  },
+  {
+   "id": "atk_ShotA",
+   "ko": "중거리 마법 발사",
+   "pri": 1,
+   "dur": 0.6,
+   "p": "magic orb launched, bright sparkly whoosh"
+  },
+  {
+   "id": "atk_Sniper",
+   "ko": "원거리 활·저격",
+   "pri": 1,
+   "dur": 0.5,
+   "p": "wooden recurve bow shot: sharp bowstring twang release followed by a quick arrow swoosh, no gun, no explosion"
+  },
+  {
+   "id": "atk_SniperA",
+   "ko": "원거리 포격",
+   "pri": 1,
+   "dur": 0.8,
+   "p": "distant cannon fire, muffled boom with a whistle"
+  },
+  {
+   "id": "hit",
+   "ko": "몹 맞음",
+   "pri": 1,
+   "dur": 0.3,
+   "p": "soft cartoon impact on a small creature, light thwack"
+  },
+  {
+   "id": "pop",
+   "ko": "몹 죽음",
+   "pri": 1,
+   "dur": 0.5,
+   "p": "small cute monster defeated, poof puff with a tiny sparkle"
+  },
+  {
+   "id": "boom",
+   "ko": "범위 폭발",
+   "pri": 1,
+   "dur": 0.8,
+   "p": "small fantasy explosion burst, punchy, not too loud"
+  },
+  {
+   "id": "build",
+   "ko": "소환",
+   "pri": 2,
+   "dur": 1.0,
+   "p": "magical summon of a hero, card flip into a bright shimmer chime"
+  },
+  {
+   "id": "merge",
+   "ko": "합성",
+   "pri": 2,
+   "dur": 1.0,
+   "p": "two magical energies fusing together, rising sparkle whoosh ending in a bright ding"
+  },
+  {
+   "id": "wave",
+   "ko": "웨이브 시작",
+   "pri": 2,
+   "dur": 1.5,
+   "p": "short fantasy war horn call signaling enemies approaching"
+  },
+  {
+   "id": "clear",
+   "ko": "웨이브 클리어",
+   "pri": 2,
+   "dur": 1.5,
+   "p": "cheerful short victory jingle with bells, round cleared"
+  },
+  {
+   "id": "boss",
+   "ko": "보스 등장",
+   "pri": 2,
+   "dur": 2.5,
+   "p": "ominous boss arrival, deep drum hit and low roar rumble"
+  },
+  {
+   "id": "rare",
+   "ko": "LV5~7 등장",
+   "pri": 3,
+   "dur": 1.5,
+   "p": "rare hero reveal, sparkling rising chime with magical shimmer"
+  },
+  {
+   "id": "god",
+   "ko": "LV8~10 등장",
+   "pri": 3,
+   "dur": 2.5,
+   "p": "legendary hero reveal, epic heavenly choir burst with golden shimmer and impact"
+  },
+  {
+   "id": "reel",
+   "ko": "숫자·릴 멈춤",
+   "pri": 3,
+   "dur": 0.4,
+   "p": "slot reel stopping, mechanical click thunk"
+  },
+  {
+   "id": "tick",
+   "ko": "룰렛·릴 돌아가는 틱",
+   "pri": 3,
+   "dur": 0.2,
+   "p": "single short wooden tick click of a spinning prize wheel"
+  },
+  {
+   "id": "win",
+   "ko": "당첨",
+   "pri": 3,
+   "dur": 1.2,
+   "p": "small win jingle with coins sparkle"
+  },
+  {
+   "id": "jackpot",
+   "ko": "대박",
+   "pri": 3,
+   "dur": 2.5,
+   "p": "big jackpot win, fanfare with cascading coins and sparkles"
+  },
+  {
+   "id": "miss",
+   "ko": "꽝",
+   "pri": 3,
+   "dur": 1.0,
+   "p": "cartoon fail sound, sad descending trombone wah"
+  },
+  {
+   "id": "forge_ok",
+   "ko": "진급 성공",
+   "pri": 3,
+   "dur": 1.5,
+   "p": "hero promotion success, anvil clang then triumphant rising chime"
+  },
+  {
+   "id": "forge_fail",
+   "ko": "진급 실패",
+   "pri": 3,
+   "dur": 1.2,
+   "p": "magic shatter, glass crystal breaking with a sad low tone"
+  },
+  {
+   "id": "ding",
+   "ko": "상점 열림",
+   "pri": 3,
+   "dur": 1.0,
+   "p": "shop door bell ding, bright and welcoming"
+  },
+  {
+   "id": "hurt",
+   "ko": "목숨 잃음",
+   "pri": 4,
+   "dur": 0.8,
+   "p": "heart damage warning, short low thump with a crack"
+  },
+  {
+   "id": "over",
+   "ko": "게임 오버",
+   "pri": 4,
+   "dur": 2.5,
+   "p": "game over, slow sad descending melody, gentle"
+  },
+  {
+   "id": "victory",
+   "ko": "승리",
+   "pri": 4,
+   "dur": 2.5,
+   "p": "victory fanfare, short triumphant brass and bells"
+  },
+  {
+   "id": "crit",
+   "ko": "치명타",
+   "pri": 4,
+   "dur": 0.5,
+   "p": "critical hit, sharp impact with a bright sparkle sting"
+  },
+  {
+   "id": "bosshit",
+   "ko": "보스 맞음",
+   "pri": 4,
+   "dur": 0.6,
+   "p": "heavy impact on a giant monster, deep meaty thud"
+  },
+  {
+   "id": "click",
+   "ko": "버튼 누름",
+   "pri": 4,
+   "dur": 0.2,
+   "p": "soft UI button tap, bubbly click"
+  },
+  {
+   "id": "flip",
+   "ko": "카드 뒤집기",
+   "pri": 4,
+   "dur": 0.5,
+   "p": "playing card flip whoosh"
+  },
+  {
+   "id": "coin",
+   "ko": "동전 획득",
+   "pri": 4,
+   "dur": 0.5,
+   "p": "collect gold coins, bright coin clink"
+  },
+  {
+   "id": "pick",
+   "ko": "아이템 고르기",
+   "pri": 4,
+   "dur": 0.6,
+   "p": "select item, magical pickup chime"
+  }
+ ],
+ "music": [
+  {
+   "id": "bgm_battle",
+   "ko": "전투(평소)",
+   "sec": 60,
+   "p": "cheerful upbeat fantasy adventure loop for a cute mobile tower defense game, light orchestra with pizzicato strings, flute and soft percussion, steady energy, seamless loop, instrumental"
+  },
+  {
+   "id": "bgm_boss",
+   "ko": "보스전",
+   "sec": 60,
+   "p": "intense epic fantasy boss battle loop for a cute mobile game, fast drums, brass stabs, strings ostinato, exciting but not scary, seamless loop, instrumental"
+  },
+  {
+   "id": "bgm_home",
+   "ko": "홈 화면",
+   "sec": 60,
+   "p": "warm welcoming fantasy village theme for a cute mobile game title screen, gentle orchestra, harp and woodwinds, hopeful mood, seamless loop, instrumental"
+  }
+ ]
 }
