@@ -339,11 +339,12 @@ function applyAuras(){
   augAuras();
 }
 // 근거리: the enemy right in front (beside it, at the height of the weapon)
-function crowdMob(tw,t,m){const R=t.splash[1]||24;let best=m,bs=-1;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;let s=0;for(const q of S.mons)if(!q.dead&&Math.hypot(q.x-o.x,q.y-o.y)<=R)s++;if(o===m)s+=.5;if(s>bs){bs=s;best=o}}return best} // area shots land on the monster with the most others around it (the middle of the group)
+function crowdMob(tw,t,m){return leadMob(tw,t)||m;const R=t.splash[1]||24;let best=m,bs=-1;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;let s=0;for(const q of S.mons)if(!q.dead&&Math.hypot(q.x-o.x,q.y-o.y)<=R)s++;if(o===m)s+=.5;if(s>bs){bs=s;best=o}}return best} // area shots land on the monster with the most others around it (the middle of the group)
 const REACH={};function reachPath(sl,N){const k=sl.x+","+sl.y+","+N;if(REACH[k]!=null)return REACH[k];let ok=false;for(const g of SEG){for(let d=0;d<=g.l&&!ok;d+=4){const f=d/g.l;if(inSquare(N,g.a[0]+(g.b[0]-g.a[0])*f-sl.x,g.a[1]+(g.b[1]-g.a[1])*f-sl.y,-CELL*.25))ok=true}if(ok)break}return REACH[k]=ok} // can a hero of range N on this slot hit anything on the monster path?
 const DG_A=.45;function dgOf(tw,m){const a=Math.atan2((m.y-tw.y)*TILT,Math.abs(m.x-tw.x)+1);return a<-DG_A?"up":a>DG_A?"down":null} // 12-01 one rule for every hero: the on-screen angle to the target; more than ~26° above/below the side line → the 45° up/down pose (1 right·1 down = down, 2 right·1 down = side)
-function nearMob(tw,t){let m=null,bd=1e9;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;const q=Math.hypot(o.x-tw.x,o.y-tw.y);if(q<bd){bd=q;m=o}}return m} // targeting: the nearest monster in range
-function frontMob(tw,t){let m=null,bd=1e9;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;const q=Math.hypot(o.x-tw.x,o.y-tw.y)+((o.x-tw.x)*(tw.face||1)<-8?CELL*.15:0);if(q<bd){bd=q;m=o}}return m} // melee: hit the monster right next to it first (straight neighbour before the diagonal one)
+function leadMob(tw,t){let m=null,bd=-1;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;if(o.d>bd){bd=o.d;m=o}}return m} // 12-02 targeting for every hero: in range, the monster closest to the goal (furthest along the road)
+function nearMob(tw,t){return leadMob(tw,t)}
+function frontMob(tw,t){return leadMob(tw,t);let m=null,bd=1e9;for(const o of S.mons){if(o.dead||!inRange(t,tw,o))continue;const q=Math.hypot(o.x-tw.x,o.y-tw.y)+((o.x-tw.x)*(tw.face||1)<-8?CELL*.15:0);if(q<bd){bd=q;m=o}}return m} // melee: hit the monster right next to it first (straight neighbour before the diagonal one)
 function tick(){
   S.frame++;
   if(S.phase==="prep"){if(--S.cd<=0)startWave()}
@@ -358,7 +359,7 @@ function tick(){
   for(const tw of S.towers){const t=TOWERS[tw.type];
     if(t.aura&&(tw.acool=(tw.acool||1)-1)<=0){tw.acool=72;ANIM.impact(t,tw.x,tw.y,t.aura.r>9?7:(t.aura.r*2+1)*2/1.5)} // buff ring every 3s; magic also attacks
     let m=tw.target;if(t.upg==="Melee"&&tw.cool<=0)tw.target=m=frontMob(tw,t);
-    else if(!m||m.dead||!inRange(t,tw,m)){tw.target=m=nearMob(tw,t)} // keep the target while it is alive and in range; when it is lost, take the nearest one
+    else if(!m||m.dead||!inRange(t,tw,m)||tw.cool<=0){tw.target=m=leadMob(tw,t)} // 12-02: re-pick before every attack: the one closest to the goal
     if(m){const want=Math.atan2(m.y-tw.y,m.x-tw.x);let da=((want-tw.ang+Math.PI*3)%(Math.PI*2))-Math.PI;tw.ang+=Math.max(-.35,Math.min(.35,da))}
     if(tw.atk!=null){tw.atk++;if(!tw.fired&&tw.atk>=tw.relAt){tw.fired=true;ANIM.release(tw,t)}if(tw.atk>=tw.atkDur){tw.atk=null;tw.rec=4}}else if(tw.rec>0)tw.rec--;
     if(tw.cool>0){tw.cool--;continue}
