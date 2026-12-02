@@ -356,7 +356,7 @@ const FORGE_P=[.8,.6,.4,.2,.05,.01,.001]; // forge success by level LV1..LV7
 const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
 let shopOpen=false;
 function shopEl(){let r=$("shopRow");if(r)return r;r=document.createElement("div");r.id="shopRow";r.className="shopRow";
-  for(const s of SHOPS){const b=document.createElement("button");b.type="button";b.className="shop";b.dataset.id=s.id;b.innerHTML=`<i class="glow"></i><img class="bld" alt=""><i class="burst"></i><s class="pct">${Math.round(s.p*100)}%</s><span class="lbl"><b>${s.name}</b><i></i></span>`;b.onclick=()=>shopTap(s.id);r.append(b)}
+  for(const s of SHOPS){const b=document.createElement("button");b.type="button";b.className="shop";b.dataset.id=s.id;b.innerHTML=`<i class="glow"></i><img class="bld" alt=""><i class="burst"></i><s class="pct">${Math.round(shopP(s.id)*100)}%</s><span class="lbl"><b>${s.name}</b><i></i></span>`;b.onclick=()=>shopTap(s.id);r.append(b)}
   $("vp").before(r);shopPlace();for(const s of SHOPS)for(const st of ["open","closed"])new Image().src=`ui/shops/${s.id}_${st}.webp`;return r}
 function shopPlace(){const r=$("shopRow"),v=$("vp");if(!r||!v)return;if(MQ.matches&&v.style.marginTop!==SHOP_STRIP+"px")v.style.marginTop=SHOP_STRIP+"px";r.style.width=v.offsetWidth+"px";r.style.left=v.offsetLeft+"px";const c=$("spP"),free=c&&c.offsetParent?c.getBoundingClientRect().top-v.getBoundingClientRect().bottom:0;r.style.top=Math.max(0,v.offsetTop-r.offsetHeight-4)+"px"} // the shops stand in a row above the board (fitVp leaves SHOP_STRIP of room there)
 function shopRender(){if(!S)return;const r=shopEl();for(const b of r.children){if(b.dataset.rolling)continue;const id=b.dataset.id,o=!!(S.shops&&S.shops[id]),st=o?"open":"closed";if(b.dataset.st===st)continue;b.dataset.st=st;b.classList.toggle("on",o);b.querySelector(".bld").src=`ui/shops/${id}_${st}.webp`;b.querySelector(".lbl i").textContent=o?"OPEN":"CLOSED";b.setAttribute("aria-label",SHOPS.find(s=>s.id===id).name+(o?" 열림":" 닫힘"))}}
@@ -365,7 +365,7 @@ function shopRoll(){S.shops=S.shops||{};const r=shopEl(),todo=[];for(const s of 
     const iv=setInterval(()=>{f^=1;tg.textContent=f?"OPEN":"CLOSED";b.classList.toggle("on",!!f);im.src=`ui/shops/${id}_${f?"open":"closed"}.webp`;sfx("tick")},80);
     setTimeout(()=>{clearInterval(iv);delete b.dataset.rolling;b.classList.remove("rolling");b.dataset.st="";shopRender();if(win){shopBurst(id);sfx("ding");log(`${SHOPS.find(s=>s.id===id).name}이(가) 열렸어요!`,"good")}else sfx("reel")},650+k*260)})}
 function shopBurst(id){const b=document.querySelector(`#shopRow .shop[data-id="${id}"] .burst`);if(!b)return;b.classList.remove("pop1");void b.offsetWidth;b.classList.add("pop1")}
-const SHOP_TEST=true; // TEMP (12-01): every shop starts open and stays open, for the UI check — set false after
+const SHOP_TEST=false; // true = every shop starts open and stays open (UI check only). Off since 12-02
 function shopUsed(id){S.shops[id]=SHOP_TEST||Math.random()<shopP(id);shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again
 const SUI="ui/shops/ui/";
 function fxPlay(host,img,frames,size,cls){const e=document.createElement("i");e.className="sfx "+(cls||"");e.style.cssText=`width:${size}px;height:${size}px;background-image:url(${SUI}${img}.webp);background-size:${frames*100}% 100%;--st:${frames-1};animation:sfxRun ${frames*.09}s steps(${frames-1}) 1 forwards`;host.append(e);setTimeout(()=>e.remove(),frames*90+120);return e}
