@@ -481,8 +481,9 @@ function rollLotto(){
 /* 12-01 lottery: 50 gold a ticket, worth 50 gold on average but anything from 0 to 1,000 (any whole number).
    5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
    30% of the prizes come as diamonds at the fixed game-average rate GEM_GOLD. */
-const LOT_COST=50,LOT_MISS=.05,LOT_TAIL=.0435,LOT_GEM=.3,GEM_GOLD=1.3; /* one diamond = 1.3 gold, fixed (econRate game average 12.9 before diamonds were multiplied ×10 on 12-01) */
-function lotDraw(){if(Math.random()<LOT_MISS)return 0;const[a,b]=Math.random()<LOT_TAIL*(has("jackpot")?3:1)?[120,1000]:[5,120];return Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a)))}
+const LOT_COST=50,LOT_MISS=.08,LOT_TAIL=.03,LOT_GEM=.23,GEM_GOLD=1.3,LOT_KIND=[["miss",.08],["gold",.62],["gem",.23],["hero",.07]]; /* 12-02 two-step lotto: kind first, then a 3-digit number (gold/diamond use the same number table) or an LV1 hero. EV ~50.7 gold */ /* one diamond = 1.3 gold, fixed (econRate game average 12.9 before diamonds were multiplied ×10 on 12-01) */
+function lotNum(){const[a,b]=Math.random()<LOT_TAIL*(has("jackpot")?3:1)?[120,1000]:[5,120];return Math.min(999,Math.round(Math.exp(Math.log(a)+Math.random()*Math.log(b/a))))}
+function lotDraw(){if(Math.random()<LOT_MISS)return 0;return lotNum()}
 function lotTop(v){if(v<=0)return 100;const h=1-LOT_MISS;return 100*h*(v<120?(1-LOT_TAIL)*Math.log(120/v)/Math.log(24)+LOT_TAIL:LOT_TAIL*Math.log(1000/v)/Math.log(1000/120))} // chance (%) of this much or more
 /* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),
    1 diamond → the best upgrade's share of team damage per diamond (dearer and smaller as levels go up). measured 12-01: wave 5 ≈4, 10 ≈8, 20 ≈16, 30 ≈21, 40 ≈27 */
@@ -493,10 +494,12 @@ function lotto(){
   if(lottoBusy)return;
   if(S.freeTix>0)S.freeTix--;
   else{if(S.ore<LOT_COST){log(`골드가 부족해요 (복권 ${LOT_COST})`,"warn");return}S.ore-=LOT_COST}
-  const v=lotDraw(),pr={k:"miss",pct:lotTop(v)};
-  if(v>0){if(Math.random()<LOT_GEM){pr.gem=Math.max(1,Math.round(v/GEM_GOLD));pr.k="gem"}else{pr.gold=v;pr.k="gold"}if(v>=300)pr.big=true}
+  let r=Math.random(),k="miss";for(const[n,p]of LOT_KIND){if(r<p){k=n;break}r-=p}
+  const pr={k:k==="hero"?"char":k};
+  if(k==="gold"||k==="gem"){const v=lotNum();pr[k]=v;pr.num=v;pr.pct=lotTop(v)/(1-LOT_MISS);if(v>=300)pr.big=true}
+  if(k==="hero")pr.type=pick(byGrade(0)).i;
   if(window.FAST_LOTTO){givePrize(pr);return}
-  lottoShow(pr);
+  lottoRun(pr);
 }
 function placePrize(type){
   const t=TOWERS[type],empty=SLOTS.filter(s=>!s.tower);
@@ -1253,3 +1256,29 @@ let hudKey="";function fitHud(){const h=document.querySelector(".hud");if(!h)ret
 setInterval(()=>{const k=["sLife","sOre","sInt","sGas"].map(i=>{const e=$(i);return e?e.textContent:""}).join("|")+innerWidth;if(k!==hudKey){hudKey=k;fitHud()}},400);addEventListener("resize",()=>{hudKey=""});
 /* 12-02 always-visible wave line under the board: current wave + waves left until the boss */
 setInterval(()=>{const e=$("waveChip");if(!e||typeof S==="undefined"||!S||S.wi==null)return;const w=S.wi+1,toB=Math.ceil(w/10)*10-w,h=`<b>WAVE ${w}</b><span>${toB?`보스까지 ${toB}`:"보스 웨이브!"}</span>`;if(e.innerHTML!==h)e.innerHTML=h;e.classList.toggle("boss",!toB)},300);
+
+/* 12-02 lotto animation: the middle box spins the kind (꽝·골드·다이아·영웅) and stops, then three boxes spin digits (stop 일→십→백) or the middle box spins heroes. ~1.3s */
+function lottoRun(pr){
+  lottoBusy=true;let box=$("slotM");if(!box){box=document.createElement("div");box.id="slotM";box.className="slotm";document.body.appendChild(box)}
+  clearTimeout(lottoHide);box.className="slotm show lk";box.innerHTML=`<div class="res"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div>`;
+  const R=[...box.querySelectorAll(".reel")],res=box.querySelector(".res");
+  const KI={miss:`<span class="lkI lkMiss">꽝</span>`,gold:`<img class="lkI" alt="" src="ui/nav/ic_gold.webp">`,gem:`<img class="lkI" alt="" src="ui/nav/ic_gem.webp">`,char:`<img class="lkI" alt="" src="ui/nav/ic_summon.webp">`};
+  const KN={miss:"꽝",gold:"골드",gem:"다이아",char:"영웅"},ks=Object.keys(KI);
+  R[0].innerHTML=R[2].innerHTML=`<span class="lkQ">?</span>`;res.textContent="뭐가 나올까?";
+  let i=0;const iv=setInterval(()=>{R[1].innerHTML=KI[ks[i++%4]];sfx("tick")},55);
+  const T1=520;
+  setTimeout(()=>{clearInterval(iv);R[1].innerHTML=KI[pr.k];R[1].classList.add("hit");sfx("reel");res.textContent=KN[pr.k]+(pr.k==="miss"?"…":"!");
+    if(pr.k==="miss"){R[0].innerHTML=R[2].innerHTML="";return end(380)}
+    if(pr.k==="char"){const L=byGrade(0);let j=0;R[0].innerHTML=R[2].innerHTML=KI.char;R[1].classList.remove("hit");
+      const iv2=setInterval(()=>{R[1].innerHTML=`<span class="lkH">${heroPic(L[j++%L.length],1)}</span>`;sfx("tick")},70);
+      setTimeout(()=>{clearInterval(iv2);R[1].innerHTML=`<span class="lkH">${heroPic(TOWERS[pr.type],1)}</span>`;R[1].classList.add("hit");sfx("reel");end(0)},560);return}
+    const ds=String(pr.num).padStart(3,"0").split(""),stop=[0,0,0];R.forEach(r=>r.classList.remove("hit"));
+    const dg=(d,lead)=>`<b class="lkD${lead?" z":""}">${d}</b>`;
+    const iv3=setInterval(()=>{R.forEach((r,k)=>{if(!stop[k])r.innerHTML=dg(Math.floor(Math.random()*10))});sfx("tick")},50);
+    [[2,180],[1,330],[0,pr.big?640:480]].forEach(([k,ms])=>setTimeout(()=>{stop[k]=1;const lead=k<3-String(pr.num).length;R[k].innerHTML=dg(ds[k],lead);R[k].classList.add("hit");sfx("reel");if(k===0){clearInterval(iv3);end(0)}},ms));
+  },T1);
+  function end(ms){setTimeout(()=>{const t=pr.type!=null?TOWERS[pr.type]:null;
+    res.textContent=pr.k==="miss"?"꽝! 다음엔 될 거야":pr.k==="char"?`영웅 당첨! ${t.name}`:`${pr.big?"대박! ":""}${KN[pr.k]} +${pr[pr.k]}${pr.pct<=30?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:""}`;
+    box.classList.add(pr.k==="miss"?"lose":pr.big?"jackpot":"win");sfx(pr.k==="miss"?"miss":pr.big?"jackpot":"win");
+    if(S)givePrize(pr);lottoBusy=false;lottoHide=setTimeout(()=>{box.className="slotm"},pr.big?1500:1000)},ms)}
+}
