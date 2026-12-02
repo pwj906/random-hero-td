@@ -41,7 +41,8 @@ fi
 OUT="$WORK/out" bash tools/build.sh
 check_js "$WORK/out/index.html"
 cp "$WORK/out/index.html" "$WORK/out/version.txt" .
-git add -A -- src ui sprites tools index.html version.txt CLAUDE.md README.md .gitattributes .nojekyll
+bash tools/build_test.sh "$ROOT/index.html"
+git add -A -- src ui sprites tools test index.html version.txt CLAUDE.md README.md .gitattributes .nojekyll
 git commit -q -m "$MSG"
 git push -q origin HEAD:main
 echo "push 완료: random-hero-td"
