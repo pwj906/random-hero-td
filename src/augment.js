@@ -167,11 +167,11 @@ function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sector
   const P=[45,27,18,9],C=["#D08A55","#B9CCE0","#FFD45E","#7FE7F2"];let acc=0;const seg=P.map((p,k)=>{const a=acc;acc+=p*3.6;return [a,acc]});
   const BC=[[417,231],[173,396],[104,196],[201,103]]; // badge centres in wheel.png (512)
   const lab=BC.map(([x,y],k)=>`<i style="left:${x/5.12}%;top:${(y+46)/5.12}%">${AUG_TNAME[k]} ${P[k]}%</i>`).join("");
-  sp.innerHTML=`<div class="wWrap"><div class="whl">${lab}</div><i class="wHub"></i><img class="dart" alt="" src="ui/aug/dart.png"><i class="dHit"></i></div><p class="wRes"></p>`;
-  const w=sp.querySelector(".whl"),dt=sp.querySelector(".dart"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
+  sp.innerHTML=`<div class="wWrap"><div class="whl">${lab}</div><i class="wHub"></i><i class="wPtr"></i></div><p class="wRes"></p>`;
+  const w=sp.querySelector(".whl"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
   w.style.transform="rotate(0deg)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform 2.8s cubic-bezier(.1,.65,.12,1)";w.style.transform=`rotate(${R}deg)`}));
   let n=0;const tk=()=>{if(n>18)return;sfx("tick");n++;setTimeout(tk,60+n*n*2.2)};tk();
-  setTimeout(()=>{dt.classList.add("throw");sfx("spike");setTimeout(()=>sp.querySelector(".dHit").classList.add("go"),380)},250);
+  
   setTimeout(()=>{sp.classList.add("done","t"+o.tier);sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
     setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1200:900)},2950)}
 function showAug(again){
@@ -296,10 +296,13 @@ function showRewardAd(done){if(window.PLATFORM_AD&&typeof window.PLATFORM_AD.rew
 function shopClose(){const ov=$("shopOv");if(ov)ov.hidden=true;shopOpen=false}
 function shopDone(ov,txt,cls){const b=ov.querySelector(".sBtns");if(b)b.innerHTML=`<button type="button" class="sBtn ok">닫기</button>`,b.classList.add("one"),b.querySelector(".ok").onclick=shopClose;const x=ov.querySelector(".sRes");if(x){x.textContent=txt;x.className="sRes "+(cls||"")}}
 const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[t.uid]]||"")+(t.area?" 범위":" 지정");
-const HCROP={};function heroCrop(uid){if(uid in HCROP)return HCROP[uid];const im=SPR[uid]&&SPR[uid].pose;if(!im||!im.naturalWidth)return null;
+const HCROP={};function heroCrop(uid){if(uid in HCROP)return HCROP[uid];const im=SPR[uid]&&SPR[uid].pose,P=POSE[uid];if(!im||!im.naturalWidth||!P)return null;
   try{const fw=Math.round(im.naturalWidth/4),fh=im.naturalHeight,c=document.createElement("canvas");c.width=fw;c.height=fh;const g=c.getContext("2d");g.drawImage(im,0,0,fw,fh,0,0,fw,fh);
     const d=g.getImageData(0,0,fw,fh).data;let x0=fw,y0=fh,x1=0,y1=0;for(let y=0;y<fh;y++)for(let x=0;x<fw;x++)if(d[(y*fw+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-    if(x1<=x0){return HCROP[uid]=null}const w=x1-x0+1,h=y1-y0+1,o=document.createElement("canvas");o.width=w;o.height=h;o.getContext("2d").drawImage(c,x0,y0,w,h,0,0,w,h);return HCROP[uid]=o.toDataURL()}catch(e){return HCROP[uid]=null}} // 12-01: same visual size for every hero in cards
+    if(x1<=x0)return HCROP[uid]=null;
+    /* one window size for everybody, scaled by 1/k so heroes keep the sizes they have on the board (KFIX evens those out) */
+    const win=Math.round(fw*1.45/P.k),cx=(x0+x1)/2,bot=y1+fw*.03,o=document.createElement("canvas");o.width=o.height=win;
+    o.getContext("2d").drawImage(c,cx-win/2,bot-win,win,win,0,0,win,win);return HCROP[uid]=o.toDataURL()}catch(e){return HCROP[uid]=null}} // 12-01: same visual size for every hero in cards
 const heroPic=(t,zoom)=>{const u=zoom&&heroCrop(t.uid);return u?`<img class="pic hc" alt="" src="${u}">`:heroPic0(t,zoom)};
 const heroPic0=(t,zoom)=>POSE[t.uid]?`<span class="pic${zoom?" zoom":""}" style="background-image:url(sprites/${POSE[t.uid].dir}/pose.webp)"></span>`:""; // zoom: crop the idle frame to the body so it reads big in a small card
 function freeSlot(t){return bestSlot(t)}
