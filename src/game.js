@@ -141,13 +141,14 @@ TOWERS.forEach(t=>{const f=TUNE2[t.uid];if(!f)return;t.dmg=Math.round(t.dmg*f);t
 const LV_R=4.6,LV_A=1,DPS_BASE=Array.from({length:8},(_,g)=>Math.round(100*Math.pow(4.4,LV_A)*Math.pow(LV_R,g-LV_A))); // xLV_R per level: one merged hero beats FOUR of the level below
 const DPS_ROLE={Melee:[1,.84],Shot:[.8,.55],Sniper:[.62,.45]};
 const AREA_SPLASH={Melee:[40,72,104],Shot:[32,60,88],Sniper:[32,60,88]};
-const AREA_HIT={Melee:2.1,Shot:1.73,Sniper:1.73}; // the wider blast hits ~2x more monsters, so each hit is lighter (area total ~10% up) // wide enough that a blast usually catches several monsters
+const AREA_HIT={Melee:2.1,Shot:1.73,Sniper:1.73};
+let SPL_K=.07,HIT_K=.05; /* 12-02: area heroes spread wider every level (radius x(1+SPL_K*grade)) and each hit is lighter (x1/(1+HIT_K*grade)) */ // the wider blast hits ~2x more monsters, so each hit is lighter (area total ~10% up) // wide enough that a blast usually catches several monsters
 // attack interval (ticks, 24 = 1s) of the redrawn heroes, set so the swing is readable; DPS is fixed by DPS_BASE below
 const HERO_CD={441:18,442:22,443:22,444:20,445:22,446:22,447:24,448:24,431:26,432:26,433:30,434:28,435:28,436:28,437:32,438:32,421:14,422:16,423:12,424:14,425:20,426:16,427:18,428:20,411:20,412:24,413:26,414:22,415:20,416:22,417:28,418:30,204:18,61:9,211:14,213:11,104:24,54:10,51:26,305:15,401:24,402:22,403:26,404:31,405:24,406:22,407:36,408:29};for(const t of TOWERS)if(HERO_CD[t.uid])t.cd=HERO_CD[t.uid];
 TOWERS.forEach(t=>{if(t.off||!ROLE[t.uid])return;
   const area=t.splash[2]>0||t.weapon.startsWith("Glave")||t.weapon==="Subterranean_Spines";t.area=area;
-  if(area&&t.splash[2]>0)t.splash=AREA_SPLASH[ROLE[t.uid]].slice();
-  const want=DPS_BASE[t.grade]*DPS_ROLE[ROLE[t.uid]][area?1:0]/(area&&t.splash[2]>0&&t.weapon!=="Subterranean_Spines"?AREA_HIT[ROLE[t.uid]]:1);
+  if(area&&t.splash[2]>0)t.splash=AREA_SPLASH[ROLE[t.uid]].map(v=>Math.round(v*(1+SPL_K*t.grade)));
+  const want=DPS_BASE[t.grade]*DPS_ROLE[ROLE[t.uid]][area?1:0]/(area&&t.splash[2]>0&&t.weapon!=="Subterranean_Spines"?AREA_HIT[ROLE[t.uid]]*(1+HIT_K*t.grade):1);
   const per=(t.factor||1)*(t.shots||1)/(t.cd/24);   // DPS per point of (dmg + 3 bonus)
   const hit=want/per;const share=t.bonus/(t.dmg+3*t.bonus||1)||.12;
   t.bonus=Math.max(0,Math.round(hit*share));t.dmg=Math.max(1,Math.round(hit-3*t.bonus))});
@@ -156,7 +157,7 @@ TOWERS.forEach(t=>{if(t.off||!ROLE[t.uid])return;
 // the 8 redrawn 근거리 heroes are exactly on the grade curve (two merged into one is always stronger: x2.2~3 per level)
 const HERO_K={44:1.12,202:.76,1:.88,3:.79,52:1.19,58:.8,20:.88,79:.87,303:.81,301:.85};
 TOWERS.forEach(t=>{const f=HERO_K[t.uid];if(!f)return;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)});
-const MAX_HIT=[4,4,5,5,6,6,7,8];
+const MAX_HIT=[4,5,6,7,8,9,10,12,13,14];
 TOWERS.forEach(t=>{t.maxHit=t.area?MAX_HIT[t.grade]:1});{const w=TOWERS.find(t=>t.uid===406);if(w)w.maxHit=3;const sl=TOWERS.find(t=>t.uid===411);if(sl)sl.maxHit=3} // wind mage throws exactly three swords
 {const t=TOWERS.find(t=>t.uid===403);if(t){t.dmg=Math.round(t.dmg*.82);t.bonus=Math.round(t.bonus*.82)}} // axeman measured 1.62x its 지정 pair on normal waves (others ~1.3x)
 const MID_K=.7;for(const t of TOWERS)if(MID_UIDS.includes(t.uid)||MID1_UIDS.includes(t.uid)){t.dmg=Math.max(1,Math.round(t.dmg*MID_K));t.bonus=Math.round(t.bonus*MID_K)} // 중거리 can stand on many more cells than 근거리 (which must hug the road), so it hits a little lighter
@@ -166,7 +167,7 @@ for(const t of TOWERS){const k=FAM_K[t.uid];if(k){t.dmg=Math.max(1,Math.round(t.
 /* 12-02 family pass 2 (one-family bot games, enemy HP x2.2 so no wave wall hides the gap): area was ~3-4 waves ahead of single, 원거리 범위 most */
 const FAM_K2={Melee_s:1.08,Melee_a:.86,Shot_s:1.08,Shot_a:.94,Sniper_s:1.04,Sniper_a:.74};for(const t of TOWERS){const k=FAM_K2[ROLE[t.uid]+"_"+(t.area?"a":"s")];if(k&&ROSTER.has(t.uid)){t.dmg=Math.max(1,Math.round(t.dmg*k));t.bonus=Math.round(t.bonus*k)}}
 const BAL2={401:1.12,402:1.07,403:1.15,404:.865,405:.93,406:1.15,407:.87,411:1.2,415:.88,416:.81,417:.87,418:.93};TOWERS.forEach(t=>{const f=BAL2[t.uid];if(!f)return;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)}); // 11-30 bot pass: each family (근접 범위 / 중거리 범위) kept at the same ratio to its level's 지정 hero (normal waves ±8%)
-{const t=TOWERS.find(t=>t.uid===408);if(t){t.splash=[60,110,160];t.maxHit=12;const f=.6;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)}} // sun hammer: wider slam (about 5 monsters instead of 3), each hit 60% so the total stays the same
+/* 12-02: 408 no longer special — every area hero now widens with level */ // sun hammer: wider slam (about 5 monsters instead of 3), each hit 60% so the total stays the same
 const liveKey=k=>TOWERS.some(t=>!t.off&&(t.upg===k||typeKey(t)===k)); // a line / attack type that has at least one character
 const byGrade=g=>TOWERS.filter(t=>t.grade===g&&!t.off);
 const UID=uid=>TOWERS.findIndex(t=>t.uid===uid);
@@ -730,7 +731,7 @@ function drawSprite(c,t,x,y,R,ang,kick,tw){
 }
 const ANIM={
   has:t=>!!(SPR[t.uid]&&(SPR[t.uid].attack||SPR[t.uid].pose)),
-  impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*(.75+.06*t.grade)*(has("area_count")?1.25:1)*(S.splK||1),life:9,max:9});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.25:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
+  impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*.85*(has("area_count")?1.25:1)*(S.splK||1),life:9,max:9});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.25:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
   release(tw,t){
     let m=tw.pend;if(!m||m.dead||!inRange(t,tw,m)){m=tw.target;if(m&&(m.dead||!inRange(t,tw,m)))m=null;if(!m)m=nearMob(tw,t);}if(!m||m.dead)return; // 준비 동작 중 사거리 밖으로 나간 몹은 안 쏘고, 사거리 안의 다른 몹을 쏜다
     if(t.aura){fire(tw,t,m);ANIM.impact(t,m.x,m.y,.7);return} // magic bolt

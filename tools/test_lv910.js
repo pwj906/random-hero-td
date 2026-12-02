@@ -4,6 +4,7 @@ if(GRADE.length<10){GRADE.push("LV9","LV10");GCOL.push("#7ff7ff","#ffffff");SELL
 const add=(uid,from,name,grade,dir,pose)=>{
   const base=TOWERS.find(t=>t.uid===from);if(!base||TOWERS.some(t=>t.uid===uid))return;
   const m=Math.pow(LV_R,grade-base.grade),t={...base,uid,name,grade,i:TOWERS.length,dmg:Math.round(base.dmg*m),bonus:Math.round(base.bonus*m)};
+  if(base.area&&base.splash[2]>0){const r=(1+SPL_K*grade)/(1+SPL_K*base.grade),h=(1+HIT_K*grade)/(1+HIT_K*base.grade);t.splash=base.splash.map(v=>Math.round(v*r));t.dmg=Math.max(1,Math.round(t.dmg/h));t.bonus=Math.round(t.bonus/h);t.maxHit=MAX_HIT[grade]||base.maxHit} /* 범위는 레벨마다 넓게, 한 대는 가볍게 */
   TOWERS.push(t);ROLE[uid]=ROLE[from];TIER[uid]=TIER[from];MODE[uid]=MODE[from];HERO_CD[uid]=HERO_CD[from];ROSTER.add(uid);
   POSE[uid]={...POSE[from],dir,...pose,k:POSE[from].k*pose.kr};delete POSE[uid].kr;
   if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
