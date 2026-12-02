@@ -938,6 +938,48 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .rz.hero small{display:none!important}
 .rz.heroName{left:20%;width:60%;top:85.3%;height:5%;font:700 13px/1 var(--display);color:#14284E}
 </style>
+<style>/* 12-02 forest ⑨ wiring */
+.whl{background:url(ui/aug/wheel.png) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.whl u{display:none}
+.whl i{position:absolute;transform:translate(-50%,0)!important;font:700 12px/1 var(--display)!important;color:#14284E;background:rgba(255,247,227,.85);border-radius:8px;padding:2px 5px;white-space:nowrap}
+.whl i img,.whl i small{display:none}
+.wHub{width:22%!important;border:0!important;background:url(ui/aug/wheel_hub.png) center/100% 100% no-repeat!important}
+.dart{width:12%!important;height:auto;top:115%;transform:translateX(-50%)}
+@keyframes dartThrow{0%{top:115%;opacity:1;transform:translateX(-50%) scale(1.3)}80%{top:-6%;transform:translateX(-50%) scale(.95)}100%{top:-3%;opacity:1;transform:translateX(-50%) scale(1)}}
+.dHit{position:absolute;left:50%;top:-14%;width:30%;aspect-ratio:1;transform:translateX(-50%);background:url(ui/aug/fx_dart_hit_6.webp) 0 0/600% 100% no-repeat;opacity:0;pointer-events:none}
+.dHit.go{opacity:1;animation:fx6 .45s steps(5) forwards}
+.dReels{position:relative;display:block!important;width:min(92%,340px);aspect-ratio:640/240;margin:6px auto 2px!important;background:center/100% 100% no-repeat}
+.dReels.gold{background-image:url(ui/shops/ui/num_frame_gold.png)}.dReels.dia{background-image:url(ui/shops/ui/num_frame_dia.png)}
+.dReel{position:absolute!important;top:12.9%;height:71.3%;width:21.25%!important;aspect-ratio:auto!important;border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+.dReel.c0{left:4.69%}.dReel.c1{left:27.81%}.dReel.c2{left:50.94%}.dReel.c3{left:74.06%}
+.dReels.gold .dReel.stop{background:url(ui/shops/ui/num_cell_stop_gold.png) center/94% 100% no-repeat!important}.dReels.dia .dReel.stop{background:url(ui/shops/ui/num_cell_stop_dia.png) center/94% 100% no-repeat!important}
+.dReel b{font-size:clamp(30px,10vw,44px)!important}
+.dBig{position:absolute;left:4%;top:-20%;width:30%;aspect-ratio:1;background:url(ui/shops/ui/fx_num_big_8.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
+.dBig.go{opacity:1;animation:fx8 .7s steps(7) forwards}
+.rCard .pic{left:6%!important;top:4.3%!important;width:88%!important;height:65%!important}
+.rCard .rTag{top:76.7%!important;height:15.2%!important;left:6%!important;right:6%!important}
+.bubble{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(300px,86vw)!important}
+.bubble .ip{position:relative;width:100%;aspect-ratio:640/300;background:url(ui/info/panel.webp) center/100% 100% no-repeat;filter:drop-shadow(0 6px 10px rgba(10,20,50,.35))}
+.bubble .ipHead{position:absolute;left:3.75%;top:7.7%;width:75.3%;height:24%;display:flex;align-items:center;gap:8px;padding:0 10px;box-sizing:border-box}
+.bubble .ipLv{font:700 15px/1 var(--display);-webkit-text-stroke:2.5px #14284E;paint-order:stroke fill}
+.bubble .ipName{font:700 15px/1 var(--display);color:#14284E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble .ipMk{position:absolute;left:83%;top:7.7%;width:12.5%;aspect-ratio:1}
+.bubble .ipStats{position:absolute;left:3.75%;top:41.3%;width:92.4%;height:48.4%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4%}
+.bubble .ipStats div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#14284E}
+.bubble .ipStats small{font-size:11px;color:#5a6a8a;display:flex;align-items:center;gap:2px}.bubble .ipStats small img{width:14px;height:14px}
+.bubble .ipStats b{font:700 16px/1 var(--display)}
+.bubble .tag{margin:6px 4px 0 0}
+.bubble .bb{margin-top:6px;gap:6%!important}
+.bubble .btn.ipSell,.bubble .btn.ipMerge{border:0!important;box-shadow:none!important;border-radius:0!important;aspect-ratio:280/88;padding:0!important;font:700 15px/1 var(--display)!important;background:center/100% 100% no-repeat!important}
+.bubble .btn.ipSell{background-image:url(ui/info/btn_sell.webp)!important;color:#14284E!important}.bubble .btn.ipSell:active{background-image:url(ui/info/btn_sell_down.webp)!important}
+.bubble .btn.ipMerge{background-image:url(ui/info/btn_merge.webp)!important;color:#14284E!important}.bubble .btn.ipMerge:active{background-image:url(ui/info/btn_merge_down.webp)!important}
+.homeLogo{display:none!important}
+.homeOv{justify-content:flex-end!important;padding-bottom:max(6dvh,24px)!important}.homeOv::before{background-position:center top!important}
+.recPlate{width:min(52vw,240px)!important;aspect-ratio:300/70!important}.recPlate span{left:6%!important;width:88%!important;top:0!important;height:88%!important;color:#14284E!important;font-family:var(--display)!important;font-weight:700!important}
+.startBtn{width:min(62vw,280px)!important}
+.homeBtns{width:min(80vw,340px);justify-content:space-between!important} /* the forest home art has the logo painted in */
+.startBtn{position:relative}.startBtn span{position:absolute;inset:0 0 8% 0;display:flex;align-items:center;justify-content:center;font:700 clamp(22px,7vw,30px)/1 var(--display);color:#14284E;pointer-events:none}
+</style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>
 body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(20,28,66,.82);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);pointer-events:none}

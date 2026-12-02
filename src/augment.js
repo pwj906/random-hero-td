@@ -165,13 +165,13 @@ function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" 
 function augSpin(o,done){ // 12-01: a dart is thrown at a spinning wheel (sectors sized by the odds) and it stops on this offer's tier
   const ov=$("augOv"),sp=$("augSpin");ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin wheelMode";
   const P=[45,27,18,9],C=["#D08A55","#B9CCE0","#FFD45E","#7FE7F2"];let acc=0;const seg=P.map((p,k)=>{const a=acc;acc+=p*3.6;return [a,acc]});
-  const lab=seg.map(([a,b],k)=>{const m=(a+b)/2*Math.PI/180,r=k===3?.40:.36;return `<i style="left:${50+r*100*Math.sin(m)}%;top:${50-r*100*Math.cos(m)}%;transform:translate(-50%,-50%) rotate(${(a+b)/2}deg)"><img alt="" src="ui/aug/plate_${["bronze","silver","gold","diamond"][k]}.webp">${AUG_TNAME[k]}<small>${P[k]}%</small></i>`}).join("");
-  const grad=seg.map(([a,b],k)=>`${C[k]} ${a}deg ${b}deg`).join(",");
-  sp.innerHTML=`<div class="wWrap"><div class="whl" style="background:conic-gradient(${grad})">${seg.map(([a])=>`<u style="transform:rotate(${a}deg)"></u>`).join("")}${lab}</div><i class="wHub"></i><svg class="dart" viewBox="0 0 40 120"><path d="M20 2 L27 22 L22 22 L22 92 L18 92 L18 22 L13 22 Z" fill="#14284E"/><path d="M20 6 L24 20 L16 20 Z" fill="#c9d3e0"/><path d="M18 84 L6 112 L18 100 Z M22 84 L34 112 L22 100 Z" fill="#EE625E" stroke="#14284E" stroke-width="2.5"/></svg></div><p class="wRes"></p>`;
+  const BC=[[417,231],[173,396],[104,196],[201,103]]; // badge centres in wheel.png (512)
+  const lab=BC.map(([x,y],k)=>`<i style="left:${x/5.12}%;top:${(y+46)/5.12}%">${AUG_TNAME[k]} ${P[k]}%</i>`).join("");
+  sp.innerHTML=`<div class="wWrap"><div class="whl">${lab}</div><i class="wHub"></i><img class="dart" alt="" src="ui/aug/dart.png"><i class="dHit"></i></div><p class="wRes"></p>`;
   const w=sp.querySelector(".whl"),dt=sp.querySelector(".dart"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.25+.5*Math.random()),R=360*5+(360-th);
   w.style.transform="rotate(0deg)";requestAnimationFrame(()=>requestAnimationFrame(()=>{w.style.transition="transform 2.8s cubic-bezier(.1,.65,.12,1)";w.style.transform=`rotate(${R}deg)`}));
   let n=0;const tk=()=>{if(n>18)return;sfx("tick");n++;setTimeout(tk,60+n*n*2.2)};tk();
-  setTimeout(()=>{dt.classList.add("throw");sfx("spike")},250);
+  setTimeout(()=>{dt.classList.add("throw");sfx("spike");setTimeout(()=>sp.querySelector(".dHit").classList.add("go"),380)},250);
   setTimeout(()=>{sp.classList.add("done","t"+o.tier);sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
     setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1200:900)},2950)}
 function showAug(again){
@@ -337,13 +337,13 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
           shopUsed("forge");renderPanels()},250)};hit()};return}
   /* 12-01 casino = a free 4-digit number draw: each digit 0~9, low digits likely (thousands rarest), you win the number shown */
   const gem=id==="diacasino",unit=gem?"다이아":"골드";
-  const ov=shopModal(id,name,`<p class="sHint">네 자리 숫자만큼 ${unit}를 받아요!</p><div class="dReels ${gem?"dia":"gold"}">${[0,1,2,3].map(i=>`<span class="dReel"><b>0</b></span>`).join("")}</div><button type="button" class="sBtn ok dSpin">돌리기</button>`,{noBtns:true});
+  const ov=shopModal(id,name,`<p class="sHint">네 자리 숫자만큼 ${unit}를 받아요!</p><div class="dReels ${gem?"dia":"gold"}">${[0,1,2,3].map(i=>`<span class="dReel c${i}"><b>0</b></span>`).join("")}<i class="dBig"></i></div><button type="button" class="sBtn ok dSpin">돌리기</button>`,{noBtns:true});
   const spinB=ov.querySelector(".dSpin"),reels=[...ov.querySelectorAll(".dReel b")],body=ov.querySelector(".sBody");
   const spin=()=>{if(spinB.disabled)return;spinB.disabled=true;spinB.textContent="두근두근…";
     const dg=[0,1,2,3].map(k=>casinoDigit(k,gem)),v=dg[0]*1000+dg[1]*100+dg[2]*10+dg[3];
     const iv=setInterval(()=>{reels.forEach(e=>{if(!e.parentNode.classList.contains("stop"))e.textContent=Math.floor(Math.random()*10)});sfx("reel")},60);
     const order=[3,2,1,0]; // ones stop first, thousands last (the suspense)
-    order.forEach((k,n)=>setTimeout(()=>{reels[k].textContent=dg[k];reels[k].parentNode.classList.add("stop");sfx(k===0&&dg[0]>0?"jackpot":"tick");if(n<3)return;clearInterval(iv);
+    order.forEach((k,n)=>setTimeout(()=>{reels[k].textContent=dg[k];reels[k].parentNode.classList.add("stop");sfx(k===0&&dg[0]>0?"jackpot":"tick");if(k===0&&dg[0]>0)ov.querySelector(".dBig").classList.add("go");if(n<3)return;clearInterval(iv);
       shopUsed(id);spinB.remove();
       let pot=v,pp=.5,busy=false;const pay=()=>{if(pot==null)return;if(gem)S.gas+=pot;else S.ore+=pot;log(`${name}: ${unit} +${pot.toLocaleString()}`,"good");pot=null;renderPanels()};
       ov.querySelector(".sX").onclick=()=>{if(busy)return;pay();shopClose()}; // closing pays out what is on the table
