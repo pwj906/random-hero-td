@@ -81,7 +81,7 @@ for(const[u,g,w,cd,sp]of[[78,2,"Energy_Gun",14,0],[46,2,"Gas",20,1],[8,2,"Bow",1
 const ROLE={441:"Sniper",442:"Sniper",443:"Sniper",444:"Sniper",445:"Sniper",446:"Sniper",447:"Sniper",448:"Sniper",431:"Sniper",432:"Sniper",433:"Sniper",434:"Sniper",435:"Sniper",436:"Sniper",437:"Sniper",438:"Sniper",421:"Shot",422:"Shot",423:"Shot",424:"Shot",425:"Shot",426:"Shot",427:"Shot",428:"Shot",411:"Shot",412:"Shot",413:"Shot",414:"Shot",415:"Shot",416:"Shot",417:"Shot",418:"Shot",401:"Melee",402:"Melee",403:"Melee",404:"Melee",405:"Melee",406:"Melee",407:"Melee",408:"Melee",211:"Melee",212:"Melee",213:"Melee",55:"Melee",78:"Shot",46:"Shot",38:"Shot",62:"Shot",8:"Sniper",2:"Sniper",53:"Sniper",81:"Sniper",305:"Melee",306:"Sniper",301:"Shot",302:"Sniper",303:"Shot",304:"Melee",204:"Melee",39:"Melee",61:"Melee",68:"Melee",104:"Melee",10:"Melee",54:"Melee",205:"Melee",51:"Melee",103:"Melee",
   70:"Shot",43:"Shot",202:"Shot",32:"Shot",3:"Shot",52:"Shot",20:"Shot",58:"Shot",19:"Shot",79:"Shot",
   0:"Sniper",66:"Sniper",1:"Sniper",30:"Sniper",21:"Sniper",71:"Sniper",44:"Sniper",76:"Sniper",99:"Sniper",100:"Sniper"};
-const TIER={441:4,442:4,443:4,444:4,445:4,446:4,447:4,448:4,431:4,432:4,433:4,434:4,435:4,436:4,437:4,438:4,401:1,402:1,403:1,404:1,405:1,406:1,407:1,408:1,211:1,212:1,213:1,55:1,8:4,2:4,53:4,81:4,305:1,306:4,301:3,302:4,303:3,304:1,204:1,39:1,61:1,68:1,104:1,10:1,54:1,205:1,51:1,103:1, 70:2,43:2,202:3,32:2,3:3,52:2,20:3,58:3,19:3,79:3,
+const TIER={441:5,442:5,443:5,444:5,445:5,446:5,447:5,448:5,431:5,432:5,433:5,434:5,435:5,436:5,437:5,438:5,401:1,402:1,403:1,404:1,405:1,406:1,407:1,408:1,211:1,212:1,213:1,55:1,8:4,2:4,53:4,81:4,305:1,306:4,301:3,302:4,303:3,304:1,204:1,39:1,61:1,68:1,104:1,10:1,54:1,205:1,51:1,103:1, 70:2,43:2,202:3,32:2,3:3,52:2,20:3,58:3,19:3,79:3,
   0:4,66:4,1:4,30:4,21:4,71:4,44:4,76:4,99:4,100:4};
 // roster: only redrawn (GPT) characters are in the game; add the uid here when new art arrives
 const ROSTER=new Set([204,61,211,213,104,54,51,305,...AREA_READY,...MID_UIDS,...MID1_UIDS,...LONG_UIDS,...SNIPE_UIDS]);
@@ -160,8 +160,11 @@ const MAX_HIT=[4,4,5,5,6,6,7,8];
 TOWERS.forEach(t=>{t.maxHit=t.area?MAX_HIT[t.grade]:1});{const w=TOWERS.find(t=>t.uid===406);if(w)w.maxHit=3;const sl=TOWERS.find(t=>t.uid===411);if(sl)sl.maxHit=3} // wind mage throws exactly three swords
 {const t=TOWERS.find(t=>t.uid===403);if(t){t.dmg=Math.round(t.dmg*.82);t.bonus=Math.round(t.bonus*.82)}} // axeman measured 1.62x its 지정 pair on normal waves (others ~1.3x)
 const MID_K=.7;for(const t of TOWERS)if(MID_UIDS.includes(t.uid)||MID1_UIDS.includes(t.uid)){t.dmg=Math.max(1,Math.round(t.dmg*MID_K));t.bonus=Math.round(t.bonus*MID_K)} // 중거리 can stand on many more cells than 근거리 (which must hug the road), so it hits a little lighter
+const AREA_MOB_K=1.1,SINGLE_BOSS_K=1.2;
 let FAM_K={401:.78,402:.78,403:.78,404:.78,405:.78,406:.78,407:.78,408:.78,421:1.35,422:1.2,423:1.2,424:1.2,425:1.2,426:1.2,427:1.2,428:1.2,411:1.4,412:1,413:1,414:1,415:1,416:1,417:1,418:1,441:.68,442:.68,443:.68,444:.68,445:.68,446:.68,447:.68,448:.68,431:.52,432:.52,433:.52,434:.52,435:.52,436:.52,437:.52,438:.52}; // 12-01 family balance from real damage dealt per hero-wave (40 bot games): 원거리 hit 1.4~2.2× 근거리 지정 because 4 cells cover the whole road, so it is cut most; 근거리 지정 = 1
 for(const t of TOWERS){const k=FAM_K[t.uid];if(k){t.dmg=Math.max(1,Math.round(t.dmg*k));t.bonus=Math.round(t.bonus*k)}}
+/* 12-02 family pass 2 (one-family bot games, enemy HP x2.2 so no wave wall hides the gap): area was ~3-4 waves ahead of single, 원거리 범위 most */
+const FAM_K2={Melee_s:1.08,Melee_a:.86,Shot_s:1.08,Shot_a:.94,Sniper_s:1.04,Sniper_a:.74};for(const t of TOWERS){const k=FAM_K2[ROLE[t.uid]+"_"+(t.area?"a":"s")];if(k&&ROSTER.has(t.uid)){t.dmg=Math.max(1,Math.round(t.dmg*k));t.bonus=Math.round(t.bonus*k)}}
 const BAL2={401:1.12,402:1.07,403:1.15,404:.865,405:.93,406:1.15,407:.87,411:1.2,415:.88,416:.81,417:.87,418:.93};TOWERS.forEach(t=>{const f=BAL2[t.uid];if(!f)return;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)}); // 11-30 bot pass: each family (근접 범위 / 중거리 범위) kept at the same ratio to its level's 지정 hero (normal waves ±8%)
 {const t=TOWERS.find(t=>t.uid===408);if(t){t.splash=[60,110,160];t.maxHit=12;const f=.6;t.dmg=Math.max(1,Math.round(t.dmg*f));t.bonus=Math.round(t.bonus*f)}} // sun hammer: wider slam (about 5 monsters instead of 3), each hit 60% so the total stays the same
 const liveKey=k=>TOWERS.some(t=>!t.off&&(t.upg===k||typeKey(t)===k)); // a line / attack type that has at least one character
@@ -293,6 +296,7 @@ function damage(m,raw,dt){
   if(v<0.5)v=0.5;
   if(m.curseT>0)v*=1+(m.curseV||.15); // venom witch curse (grows with magic upgrades)
   v=augDamage(m,v);
+  if(S.src){const bossy=m.def.boss||m.kind==="mission";if(S.src.area){if(!bossy)v*=AREA_MOB_K}else if(bossy)v*=SINGLE_BOSS_K} /* 12-02: 범위 = 일반 몹에 소폭 우위, 지정 = 보스에 소폭 우위 */
   if(Math.random()<CRIT_P+(S.src&&has("snipe_range")&&ROLE[S.src.uid]==="Sniper"?.2:0)){v*=CRIT_X;critFx(m,v);S.crit=1;S.hitC=1}
   m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;if(m.hp<=0)kill(m);else augAfterHit(m);
 }

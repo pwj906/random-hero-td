@@ -21,10 +21,10 @@ const AUGS=[
   {id:"d_wave",tier:1,cat:"dia",name:"다이아 광맥",desc:"웨이브 끝마다 다이아 +30",fx:{wave_dia:30},ic:"gem_mine"},
   {id:"d_cheap",tier:2,cat:"dia",name:"짠돌이",desc:"업그레이드 비용 -30%",fx:{upg_cost:.3},ic:"cheap_upg"},
   {id:"d_cheap2",tier:3,cat:"dia",name:"절약왕",desc:"업그레이드 비용 -40%",fx:{upg_cost:.4},ic:"cheap_upg"},
-  {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20% (쓴 골드의 90%까지)",fx:{sell:.2},ic:"junk"},
-  {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (쓴 골드의 90%까지)",fx:{sell:.4},ic:"junk"},
-  {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (쓴 골드의 90%까지)",fx:{sell:.6},ic:"junk"},
-  {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (쓴 골드의 90%까지)",fx:{sell:.8},ic:"junk"},
+  {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.2},ic:"junk"},
+  {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.4},ic:"junk"},
+  {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.6},ic:"junk"},
+  {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.8},ic:"junk"},
   {id:"summon_bless",tier:0,cat:"sumlv",name:"소환 축복",desc:"소환할 때 5% 확률로 LV2",fx:{sum_lv2:.05}},
   {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 8% 확률로 LV2",fx:{sum_lv2:.08},ic:"summon_bless"},
   {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 15% 확률로 LV2",fx:{sum_lv2:.15},ic:"summon_bless"},
@@ -350,7 +350,7 @@ function crateState(st,txt){cratePlace();const el=crateEl();el.className="crateB
   const b=el.querySelector(".cb");b.textContent=txt||"";if(txt){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
 // supply crate removed from play (2026-10-28); code kept dormant
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
-const SHOPS=[{id:"recruit",name:"인력사무소",p:.09},{id:"effect",name:"아이템상점",p:.09},{id:"forge",name:"영웅강화소",p:.09},{id:"goldcasino",name:"골드카지노",p:.05},{id:"diacasino",name:"다이아카지노",p:.05}];
+const SHOPS=[{id:"recruit",name:"인력사무소",p:.06},{id:"effect",name:"아이템상점",p:.06},{id:"forge",name:"영웅강화소",p:.06},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.03}];
 const RECRUIT_W=[70,20,7,2.4,.5,.08,.02]; // card level odds (%), LV1..LV7
 const FORGE_P=[.8,.6,.4,.2,.05,.01,.001]; // forge success by level LV1..LV7
 const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
