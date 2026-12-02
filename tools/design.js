@@ -20,6 +20,7 @@ const _crate=crateTick;crateTick=()=>{if(!D.on)_crate()};
 const _lv=lvText;lvText=(c,tw)=>{if(!D.on||D.tags)_lv(c,tw)};
 const _sfx=sfx;sfx=(...a)=>{if(!D.on||D.snd)_sfx(...a)};
 const _pose0=drawPose,_pose=function(c,t,...r){const s=SPR[t.uid],k=s&&s.aura;if(!D.on||D.aura||!k)return _pose0(c,t,...r);s.aura=null;const v=_pose0(c,t,...r);s.aura=k;return v};drawPose=function(c,t,x,y,R,ang,tw){
+  if(D.on&&tw&&D.dir){const P=POSE[t.uid],dg0=tw.dg;tw.dg=D.dir.dg&&P&&P.diag&&P.diag[D.dir.dg]?D.dir.dg:null;const pf=tw.pf;if(D.pose!=null)tw.pf=D.pose;const a=tw.atk;if(D.pose!=null)tw.atk=null;const r=_pose(c,t,x,y,R,ang,tw);tw.atk=a;tw.pf=pf;tw.dg=dg0;return r} /* 방향 고정 */
   if(!D.on||!tw||D.pose==null)return _pose(c,t,x,y,R,ang,tw);
   const a=tw.atk;tw.atk=null;tw.pf=D.pose;const r=_pose(c,t,x,y,R,ang,tw);tw.atk=a;tw.pf=null;return r};
 function mobs(){S.mons=[];for(let i=0;i<D.n;i++){const def=waveDef(themeI*20+Math.floor(i/4)%4);spawn(def,1e12,"wave");const m=S.mons[S.mons.length-1];m.d=PATHLEN*i/D.n;m.spd=2.2;const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}}
@@ -82,7 +83,8 @@ function ui(){
       return[B("－",0,()=>setN(n-1)),lab,B("＋",0,()=>setN(n+1)),...[1,3,6].map(v=>B(v+"명",n===v,()=>setN(v)))]})()),
     row("영웅",B("모두 넣기",0,()=>{roster().forEach(t=>{if(!D.pick.has(t.uid))D.pick.set(t.uid,1)});savePick();D.only=null;place()}),B("모두 빼기",0,()=>{D.pick.clear();savePick();D.only=null;place()})),
     row("속도",...[[.1,"0.1배"],[.25,"0.25배"],[.5,"0.5배"],[1,"1배"]].map(([v,t])=>B(t,speed===v,()=>speed=v))),
-    row("자세",B("자동",D.pose==null,()=>D.pose=null),...PN.map((t,k)=>B(t,D.pose===k,()=>D.pose=k))));
+    row("자세",B("자동",D.pose==null,()=>D.pose=null),...PN.map((t,k)=>B(t,D.pose===k,()=>D.pose=k))),
+    ...(()=>{const db=([n,f,dg])=>B(n,!!D.dir&&D.dir.f===f&&D.dir.dg===dg,()=>D.dir={f,dg});return[row("방향",B("자동",!D.dir,()=>D.dir=null),...[["↗ 우측 위",1,"up"],["→ 우측",1,null],["↘ 우측 아래",1,"down"]].map(db)),row("",...[["↖ 좌측 위",-1,"up"],["← 좌측",-1,null],["↙ 좌측 아래",-1,"down"]].map(db))]})());
   L.scrollLeft=sx;if(!sx){const a=L.querySelector("[aria-pressed=true]");if(a)L.scrollLeft=Math.max(0,a.offsetLeft-160)}}
 const BG=["#78aa5a","#dfe6ea","#2a2f57","#b0603f"];let bgI=0,bc=null;
 function bigUi(){const t=TOWERS[D.sel];big.replaceChildren();const h=document.createElement("div");h.style.cssText="display:flex;gap:8px;align-items:center";const s=document.createElement("span");s.style.flex="1";s.textContent=`${GRADE[t.grade]} ${t.name} · ${RN[t.upg]} · ${t.area?"범위":"지정"}`;
