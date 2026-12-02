@@ -993,6 +993,27 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .bubble .tag{display:none!important}
 .rCard .pic{object-position:50% 100%!important}
 </style>
+<style>/* 12-02 forge list: a 5-wide grid of fixed chips, two rows visible, scrolls down when there are more */
+.sBody .fList{display:grid!important;grid-template-columns:repeat(5,48px);grid-auto-rows:58px;gap:6px!important;justify-content:center;width:100%!important;max-height:138px!important;min-height:0!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;padding:8px 6px!important;box-sizing:border-box;align-items:start!important;flex:none!important}
+.sBody .fList .fChip{width:48px!important;height:58px!important;min-height:0!important;padding:2px 2px 3px!important;justify-content:flex-end;box-sizing:border-box!important}
+.sBody .fList .fChip .pic{width:38px!important;height:38px!important;flex:none!important}
+.sBody .fList .fChip b{font-size:10px!important}
+.sBody .fList .fChip .fMk{width:16px!important;height:16px!important;right:-5px!important;top:-5px!important}
+.fStage{width:22%!important}
+.sBody:has(.fStage){justify-content:flex-start!important;top:20%!important;bottom:16%!important;gap:6px!important}
+.sBody:has(.fStage) .fRate{margin-top:4px!important;min-height:44px}
+</style>
+<style>/* 12-02 forest ⑩: wheel pointer, blank banners with text on the ribbon, lotto result panel */
+.wPtr{left:40.6%!important;top:-17.4%!important;width:18.75%!important;height:23.4%!important;aspect-ratio:auto!important;transform:none!important;clip-path:none!important;background:url(ui/aug/wheel_pointer.png) center/100% 100% no-repeat!important}
+.wPtr::after{display:none!important}
+.banner.img{position:fixed!important}
+.banner.img img{width:min(360px,88vw)!important}
+.banner.img span{position:absolute;left:21%;right:21%;top:22%;height:47%;margin:0!important;display:flex;align-items:center;justify-content:center;font:700 clamp(20px,6vw,28px)/1 var(--display)!important;color:#fff!important;-webkit-text-stroke:3px #14284E!important;paint-order:stroke fill;white-space:nowrap;letter-spacing:.5px}
+.slotm{width:min(300px,78vw)!important;aspect-ratio:600/200;padding:0!important;gap:0!important;background:url(ui/gacha/lotto_reels.png) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.slotm .reel{position:absolute!important;top:10%;height:75%;width:28.5%!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.slotm .reel:nth-child(2){left:3.7%}.slotm .reel:nth-child(3){left:35.7%}.slotm .reel:nth-child(4){left:67.7%}
+.slotm .res{top:auto!important;bottom:103%!important;width:100%!important;aspect-ratio:600/80;padding:0 6%!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:url(ui/gacha/lotto_label.png) center/100% 100% no-repeat!important;border-radius:0!important;box-shadow:none!important;color:#14284E!important;font:700 clamp(12px,3.6vw,15px)/1 var(--display)!important}
+</style>
 <style>.oddsH{font-weight:900;font-size:16px;color:var(--fg);margin:16px 0 8px}</style>
 <style>
 body.menuHold .stage::before{content:"일시정지";position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(20,28,66,.82);color:#fff;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);pointer-events:none}

@@ -363,5 +363,8 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   spinB.onclick=spin;
 }
 // digit k (0 = thousands … 3 = ones): P(d) ∝ r^d, r grows to the right; thousands ≥1 about 15%, 9 thousand ~1 in 30 million
-const CASINO_R=[.15,.4,.6,.8],CASINO_RD=[.07,.3,.5,.75]; // diamond casino: lower odds (mean ~130 vs ~260, 1000+ 7% vs 15%)
-function casinoDigit(k,gem){const r=(gem?CASINO_RD:CASINO_R)[k];let w=[],t=0;for(let d=0;d<10;d++){w.push(Math.pow(r,d));t+=w[d]}let x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
+/* 12-02 casino digits: the hundreds digit is rarely 0 (prize under 100 under 10%), thousands rare, tens/ones even */
+const CASINO_TH={gold:[970,20,6,2.5,1,.3,.1,.05,.03,.02],dia:[985,10,3,1,.5,.2,.1,.05,.02,.01]},CASINO_HR={gold:.6,dia:.45};
+function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
+  if(k===0)w=CASINO_TH[key];else if(k===1)w=[gem?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]; /* hundreds 0 kept rare: under 100 total ~8% (gold) / ~9% (dia) */else w=[1,1,1,1,1,1,1,1,1,1];
+  let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
