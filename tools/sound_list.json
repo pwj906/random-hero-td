@@ -82,8 +82,8 @@
    "id": "wave",
    "ko": "웨이브 시작",
    "pri": 2,
-   "dur": 1.5,
-   "p": "short fantasy war horn call signaling enemies approaching"
+   "dur": 1.2,
+   "p": "round start cue for a cute fantasy tower defense game: two quick deep war drum hits followed by one short bright heroic brass horn note, clean, no reverb tail"
   },
   {
    "id": "clear",

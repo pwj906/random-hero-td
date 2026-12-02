@@ -4,9 +4,9 @@
 import json,os,shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 ST=json.load(open(ROOT+'/tools/sound_stats.json',encoding='utf-8'))
-PICK={'merge':2,'atk_Sniper':6,'bgm_battle':1,'bgm_boss':2,'bgm_home':2,'forge_ok':3,'crit':1}   # 사용자가 고른 것·내가 정한 것
+PICK={'merge':2,'atk_Sniper':6,'bgm_battle':1,'bgm_boss':2,'bgm_home':2,'forge_ok':3,'crit':1,'wave':7}   # 사용자가 고른 것·내가 정한 것
 UI={'click','tick','reel','flip','coin','pick'}
-TGT={'atk':.11,'hit':.10,'crit':.13,'boom':.14,'ui':.08,'ev':.20,'bgm':.14}  # crit: a bit above a normal hit
+TGT={'atk':.11,'hit':.08,'crit':.08,'boom':.14,'ui':.08,'ev':.20,'bgm':.14}  # crit: a bit above a normal hit
 def cat(i):
     if i.startswith('bgm'):return 'bgm'
     if i.startswith('atk'):return 'atk'

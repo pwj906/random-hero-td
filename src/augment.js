@@ -54,7 +54,7 @@ const AUGS=[
   {id:"l_2",tier:2,cat:"lot",name:"복권 상자",desc:"15웨이브마다 무료 복권 1장",fx:{lot_free:1/15},ic:"free_ticket"},
   {id:"l_3",tier:3,cat:"lot",name:"복권 금고",desc:"10웨이브마다 무료 복권 1장",fx:{lot_free:.1},ic:"free_ticket"},
   {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15},ic:"single_pow"},
-  {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"판에 하나뿐인 영웅 공격력 +10%",fx:{atk_lone:.1},ic:"single_spd"},
+  {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2},ic:"single_spd"},
   {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05},ic:"pure"},
   {id:"h_up",tier:3,cat:"hero",name:"승급",desc:"가장 높은 레벨 영웅 2명이 한 레벨 위로",fx:{},now:{topUp:2},ic:"god_call"},
   {id:"v_5",tier:0,cat:"life",name:"응급 처치",desc:"목숨 +5",fx:{},now:{life:5},ic:"iron_wall"},
@@ -139,7 +139,7 @@ function augAuras(){ // called from applyAuras: board-wide conditions, then each
   S.pureOn=has("pure")&&S.towers.length>=5&&Math.max(...Object.values(roles))>=S.towers.length*.7;
   S.trinOn=has("trinity")&&(roles.Melee||0)>=3&&(roles.Shot||0)>=3&&(roles.Sniper||0)>=3;
   {const cnt={},rows={},cx=COLS*WT/2;let top=null;S.lv5n=0;for(const tw of S.towers){cnt[tw.type]=(cnt[tw.type]||0)+1;const ry=Math.round(tw.slot.y);(rows[ry]=rows[ry]||[]).push(tw);const g=TOWERS[tw.type].grade;if(g>=4)S.lv5n++;if(!top||g>TOWERS[top.type].grade)top=tw}
-    S.topTw=top;for(const tw of S.towers){tw.lone=cnt[tw.type]===1;tw.rowOn=rows[Math.round(tw.slot.y)].length>=3;tw.road=slotInfo(tw.slot).ring===1;tw.rB=Math.min(1,M("rng_all")+(Math.abs(tw.slot.x-cx)<CELL*.4?M("rng_mid"):0))}} /* 12-02 board-shape item flags */
+    S.topTw=top;for(const tw of S.towers){tw.lone=!S.towers.some(o=>o!==tw&&Math.abs(o.slot.x-tw.slot.x)<CELL*1.5&&Math.abs(o.slot.y-tw.slot.y)<CELL*1.5); /* 12-02 (user): "one of a kind" was nearly every hero — now: no hero in the 8 cells around */tw.rowOn=rows[Math.round(tw.slot.y)].length>=3;tw.road=slotInfo(tw.slot).ring===1;tw.rB=Math.min(1,M("rng_all")+(Math.abs(tw.slot.x-cx)<CELL*.4?M("rng_mid"):0))}} /* 12-02 board-shape item flags */
   for(const tw of S.towers){const[p,s]=augMult(tw);tw.aPow=p;tw.aSpd=s;tw.bPow*=p;tw.bSpd*=s}
 }
 // props deal % of max HP and ignore armor; bosses and mission monsters take a quarter
