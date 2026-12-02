@@ -718,11 +718,12 @@ function drawPose(c,t,x,y,R,ang,tw){
   if(P.swords&&tw){const so=SPR[t.uid][["orbit","orbit_ready",null,"orbit_recover"][f]];if(so)c.drawImage(so,-sz/2,-sz*232/256-(f===0?Math.sin(performance.now()/500+tw.id)*sz*.015:0),sz,sz)} // LV6 wind: three floating swords behind her
   const wpn=P.wpn&&SPR[t.uid].wpn,wq=f===2&&tw&&tw.dg&&P.wpn&&P.wpn.d?P.wpn.d[tw.dg]:P.wpn&&P.wpn.p[f],drawW=()=>{const q=wq,g=P.wpn.g;c.save();c.translate((q[0]/512-.5)*sz,(q[1]-464)/512*sz);c.rotate(q[2]*Math.PI/180);const ws=sz*(q[4]||P.wpn.s||1);c.drawImage(wpn,-g[0]/512*ws,-g[1]/512*ws,ws,ws);c.restore()}; // weapon drawn apart from the body: same hammer in every pose
   if(wpn&&!wq[3])drawW();
+  const drawSw=()=>{const swd=f===2&&tw&&tw.dg&&SPR[t.uid]["swing_"+tw.dg],sw=f===2&&(swd||SPR[t.uid].swing),sds=swd&&P.dsz?P.dsz[tw.dg]||1:1,sof=swd?(P.doff&&P.doff[tw.dg]||[0,0]):(P.foff?P.foff[2]:[0,0]);if(sw){const q=tw.relAt!=null&&tw.atk>=tw.relAt?(tw.atk-tw.relAt)/3.2:0;if(q<1){const A=c.globalAlpha;c.globalAlpha=A*(1-q*q);c.drawImage(sw,-sz*sds/2+sof[0]/256*sz,-sz*sds*232/256+sof[1]/256*sz,sz*sds,sz*sds);c.globalAlpha=A}}};if(P.swb)drawSw(); /* 12-02: swb = slash trail behind the hero (LV9·10 single melee: the big old trails covered the face) */
   {const di=f===2&&tw&&tw.dg&&SPR[t.uid]["fire_"+tw.dg],ds=di&&P.dsz?P.dsz[tw.dg]||1:1,dof=di&&P.doff&&P.doff[tw.dg]||[0,0];if(di)c.drawImage(di,-sz*ds/2+dof[0]/256*sz,-sz*ds*232/256+dof[1]/256*sz,sz*ds,sz*ds);else{const fo=P.foff?P.foff[f]:[0,0];cell(c,im,f,4,-sz/2+fo[0]/256*sz,-sz*232/256+fo[1]/256*sz,sz,sz)}} // diagonal strike art for monsters above or below
   if(wpn&&wq[3])drawW();
   if(P.front&&tw&&SPR[t.uid].aura_front){const o=P.auo?P.auo[f]:[0,0],A=c.globalAlpha;c.globalAlpha=A*(.5+.08*Math.sin(performance.now()/600+tw.id));{const z=sz*.72;c.drawImage(SPR[t.uid].aura_front,-z/2+o[0]/512*sz,-sz*.406-z/2+o[1]/512*sz,z,z)}c.globalAlpha=A} // LV6 steam and sparks stay still in front
   if(P.orbit&&tw&&SPR[t.uid].aura&&SPR[t.uid].aura_front)c.drawImage(SPR[t.uid].aura_front,-sz/2,-sz*232/256+Math.sin(performance.now()/520)*sz*.012,sz,sz);
-  const swd=f===2&&tw&&tw.dg&&SPR[t.uid]["swing_"+tw.dg],sw=f===2&&(swd||SPR[t.uid].swing),sds=swd&&P.dsz?P.dsz[tw.dg]||1:1,sof=swd?(P.doff&&P.doff[tw.dg]||[0,0]):(P.foff?P.foff[2]:[0,0]);if(sw){const q=tw.relAt!=null&&tw.atk>=tw.relAt?(tw.atk-tw.relAt)/3.2:0;if(q<1){const A=c.globalAlpha;c.globalAlpha=A*(1-q*q);c.drawImage(sw,-sz*sds/2+sof[0]/256*sz,-sz*sds*232/256+sof[1]/256*sz,sz*sds,sz*sds);c.globalAlpha=A}} // swing trail, fades within 3 frames
+  if(!P.swb)drawSw(); // swing trail, fades within 3 frames
   c.restore();return true;
 }
 function drawSprite(c,t,x,y,R,ang,kick,tw){
@@ -1336,8 +1337,8 @@ const add=(uid,from,name,grade,dir,pose)=>{
   if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
 };
 /* 발사점·대각선 접점은 전달본 v2 contact.json(512칸)을 256칸으로. kr = 같은 계열 LV8 대비 크기(보이는 키 기준, 레벨당 +2%). 효과 설정은 같은 계열 LV8을 본뜸 */
-add(901,305,"월식 검황",8,"s9_moonblade",{"diag": {"up": [210.5, 68.0], "down": [216.5, 227.5]}, "mz": [220.0, 146.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 1});
-add(902,305,"천벌 무제",9,"s10_asura",{"diag": {"up": [206.0, 76.5], "down": [206.5, 193.5]}, "mz": [206.0, 139.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
+add(901,305,"월식 검황",8,"s9_moonblade",{"swb": 1, "diag": {"up": [210.5, 68.0], "down": [216.5, 227.5]}, "mz": [220.0, 146.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 1});
+add(902,305,"천벌 무제",9,"s10_asura",{"swb": 1, "diag": {"up": [206.0, 76.5], "down": [206.5, 193.5]}, "mz": [206.0, 139.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
 add(903,408,"빙하 파쇄왕",8,"a9_glacier",{"diag": {"up": [207.5, 46.5], "down": [186.5, 232.0]}, "mz": [194.0, 231.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
 add(904,408,"진동 패왕",9,"a10_quake",{"diag": {"up": [193.5, 41.0], "down": [193.0, 238.5]}, "mz": [217.0, 230.5], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
 add(905,428,"흑야 집행관",8,"t9_nighthunt",{"diag": {"up": [202.5, 75.5], "down": [202.5, 172.5]}, "mz": [211.5, 106.0], "kr": 1.06});

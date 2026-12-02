@@ -137,3 +137,4 @@
 - 12-02 스네어 같은 반복음 대응: 치명타(8%라 후반엔 계속 남)는 0.6초에 한 번·타격보다 작게(crit .08, hit .08, hit 간격 .09). 웨이브 시작음 = 북 두 번+호른 새 후보 wave_7.
 - 12-02 근접 범위 LV9(glacier-lv9-six.zip)·LV10(melee-area-lv9-10.zip의 a10만) 반영: 완성 자세 PNG(무기 포함), swing 켬(384칸 효과를 방향별 접점에 맞춰 512틀로 옮김), hit는 땅 갈라짐 타원 중심을 그림 가운데로 다시 잡음(ground 효과가 가운데 기준), diag=contact/2, mz=fire/2.
 - 12-02 숲 바닥+나가는 길 = GPT ⑬ floor_exit.png(1300x1580) 한 장을 나눔: floor.webp=아래 1500줄, goal.webp=위 80줄+겹침 10(가로 0~150), drawStart에서 y0~+.118WT에 그림. tools/make_goal.py는 다른 맵용 임시 방식.
+- 12-02 POSE swb:1 = 휘두르기 궤적을 영웅 뒤에 그림(근접 지정 LV9·10: 예전 큰 궤적이 얼굴을 덮음).
