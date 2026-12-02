@@ -1248,9 +1248,9 @@ const INTRO_MS=[0,0,0,0,0,1100,1500,2000,3000,3300,3600];
 function heroIn(t,slot){
   const lv=t.grade+1,P=POSE[t.uid];S.fx.push({k:"pillar",x:slot.x,y:slot.y,lv,life:20+lv*4,max:20+lv*4});
   if(!P||window.FAST_LOTTO||introEl&&introLv>=lv)return;introEnd();
-  const el=document.createElement("div");el.className="heroIn lv"+Math.min(lv,8)+(lv>8?" lvx":""); /* LV9·10 reuse the LV8 band and cut until their own art arrives */el.style.setProperty("--n",Math.max(4,t.name.length));
+  const el=document.createElement("div");el.className="heroIn lv"+Math.min(lv,8)+(lv>8?" lvx":""); /* LV9 = LV8 effects (lvx) + its own band/cut (GPT LV10 art) */el.style.setProperty("--n",Math.max(4,t.name.length));
   const n=lv>=10?34:lv===9?28:lv===8?22:lv===7?14:0,sp=n?'<i class="sparks">'+Array.from({length:n},(_,k)=>`<u style="--x:${(k*37+11)%100}%;--d:${(k*.13%1.2).toFixed(2)}s;--s:${5+k%4*3}px;--f:${k%4}"></u>`).join("")+"</i>":"";
-  el.innerHTML=`<i class="dim"></i><i class="orb"></i><i class="rays"></i><div class="band"><i class="line a"></i><i class="line b"></i><i class="streak"></i><span class="cut"><img alt="" src="ui/intro/cut_lv${Math.min(lv,8)}.webp"><i class="hero" style="background-image:url(sprites/${P.dir}/pose.webp)"></i></span><div class="tx"><small>LV${lv}</small><b>${t.name}</b></div></div>${sp}`;
+  el.innerHTML=`<i class="dim"></i><i class="orb"></i><i class="rays"></i><div class="band"><i class="line a"></i><i class="line b"></i><i class="streak"></i><span class="cut"><img alt="" src="ui/intro/cut_lv${Math.min(lv,9)}.webp"><i class="hero" style="background-image:url(sprites/${P.dir}/pose.webp)"></i></span><div class="tx"><small>LV${lv}</small><b>${t.name}</b></div></div>${sp}`;
   document.body.appendChild(el);introEl=el;introLv=lv;if(typeof voice==="function")voice(t.uid);introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+Math.min(lv,8));
   el.onclick=introEnd;introEnd.t=setTimeout(introEnd,INTRO_MS[lv]);introEnd.h=setTimeout(()=>introHold=false,lv>=8?2300:lv===7?1200:0)}
 function introEnd(){if(introEl)introEl.remove();introEl=null;introLv=0;introHold=false;cv.classList.remove("quake7","quake8");clearTimeout(introEnd.t);clearTimeout(introEnd.h)}
@@ -1342,9 +1342,9 @@ const add=(uid,from,name,grade,dir,pose)=>{
 // off: needs fix · add(903,408,"빙하 파쇄왕",8,"a9_glacier",{"diag": {"up": [207.5, 46.5], "down": [186.5, 232.0]}, "mz": [194.0, 231.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
 // off: needs fix · add(904,408,"진동 패왕",9,"a10_quake",{"diag": {"up": [193.5, 41.0], "down": [193.0, 238.5]}, "mz": [217.0, 230.5], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
 // off: kept the LV10 art instead · add(905,428,"흑야 집행관",8,"t9_nighthunt",{"diag": {"up": [202.5, 75.5], "down": [202.5, 172.5]}, "mz": [211.5, 106.0], "kr": 1.06});
-add(906,428,"초신성 집행자",8,"t10_supernova",{"diag": {"up": [220.5, 82.5], "down": [210.5, 178.5]}, "mz": [212.5, 117.5], "kr": 1.06});
+add(906,428,"초신성 집행자",8,"t10_supernova",{"diag": {"up": [206.5, 70.5], "down": [210.5, 178.5]}, "mz": [212.5, 117.5], "kr": 1.06});
 // off: kept the LV10 art instead · add(907,418,"허공 대현자",8,"m9_voidsage",{"diag": {"up": [184.0, 79.0], "down": [191.0, 157.0]}, "mz": [199.0, 109.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}});
-add(908,418,"일식 여제",8,"m10_eclipse",{"diag": {"up": [191.0, 79.0], "down": [184.5, 150.5]}, "mz": [174.0, 96.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}});
+add(908,418,"일식 여제",8,"m10_eclipse",{"diag": {"up": [209.5, 77.5], "down": [184.5, 150.5]}, "mz": [174.0, 96.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}});
 // off: needs fix · add(909,448,"성흔 명사수",8,"r9_stigma",{"diag": {"up": [212.0, 70.0], "down": [213.0, 210.0]}, "mz": [220.0, 133.0], "kr": 1.107});
 // off: needs fix · add(910,448,"운명 관측자",9,"r10_fate",{"diag": {"up": [200.5, 124.0], "down": [187.0, 194.5]}, "mz": [182.0, 149.0], "kr": 1.079});
 // off: kept the LV10 art instead · add(911,438,"황혼 함포제독",8,"b9_admiral",{"diag": {"up": [176.0, 73.5], "down": [209.0, 162.0]}, "mz": [195.5, 103.5], "kr": 1.063});
