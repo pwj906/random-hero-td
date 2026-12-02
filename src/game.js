@@ -372,7 +372,7 @@ function tick(){
     if(m){const want=Math.atan2(m.y-tw.y,m.x-tw.x);let da=((want-tw.ang+Math.PI*3)%(Math.PI*2))-Math.PI;tw.ang+=Math.max(-.35,Math.min(.35,da))}
     if(tw.atk!=null){tw.atk++;if(!tw.fired&&tw.atk>=tw.relAt){tw.fired=true;ANIM.release(tw,t)}if(tw.atk>=tw.atkDur){tw.atk=null;tw.rec=4}}else if(tw.rec>0)tw.rec--;
     if(tw.cool>0){tw.cool--;continue}
-    if(m){sfx("atk_"+(ROLE[t.uid]||"Shot"));if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1);tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1);tw.kick=4}}
+    if(m){sfx("atk_"+(ROLE[t.uid]||"Shot"),t.grade);if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1);tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1);tw.kick=4}}
   }
   augTick();ANIM.stepProj();
   if(S.mons.some(m=>m.dead))S.mons=S.mons.filter(m=>!m.dead);

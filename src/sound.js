@@ -1,5 +1,5 @@
 // ---------- sound: every effect and the music are synthesized with Web Audio (no audio files) ----------
-const SND={ctx:null,master:null,sfx:null,music:null,on:true,last:{},recent:[],bgm:null};
+const SND={ctx:null,master:null,sfx:null,music:null,on:true,last:{},recent:[],bgm:null,cq:{},pf:1,vk:1,buf:{}};
 try{SND.on=localStorage.getItem("rhd_sound")!=="off"}catch(e){}
 function audioInit(){
   if(SND.ctx){if(SND.ctx.state==="suspended")SND.ctx.resume();return}
@@ -9,13 +9,13 @@ function audioInit(){
   SND.sfx=c.createGain();SND.sfx.gain.value=.42;SND.sfx.connect(comp);
   SND.music=c.createGain();SND.music.gain.value=.16;SND.music.connect(comp);
   const n=c.sampleRate*.5,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SND.noise=b;
-  bgmStart();
+  bgmStart();sfxLoad();
 }
 function setSound(on){SND.on=on;try{localStorage.setItem("rhd_sound",on?"on":"off")}catch(e){}if(SND.master)SND.master.gain.setTargetAtTime(on?1:0,SND.ctx.currentTime,.05);const b=$("sndBtn");if(b){b.setAttribute("aria-pressed",String(!on));b.setAttribute("aria-label",on?"소리 끄기":"소리 켜기")}}
 // one synth voice: osc type, start freq -> end freq, length, volume
-function tone(type,f0,f1,len,vol,at,dest){const c=SND.ctx,t=at||c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+len);
+function tone(type,f0,f1,len,vol,at,dest){if(!dest||dest===SND.sfx){f0*=SND.pf;f1*=SND.pf;vol*=SND.vk}const c=SND.ctx,t=at||c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+len);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.012,len*.2));g.gain.exponentialRampToValueAtTime(0.0001,t+len);o.connect(g);g.connect(dest||SND.sfx);o.start(t);o.stop(t+len+.02)}
-function noise(len,vol,fq,q,at,type,dest){const c=SND.ctx,t=at||c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=SND.noise;f.type=type||"bandpass";f.frequency.setValueAtTime(fq,t);f.Q.value=q||1;
+function noise(len,vol,fq,q,at,type,dest){if(!dest||dest===SND.sfx){fq*=SND.pf;vol*=SND.vk}const c=SND.ctx,t=at||c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=SND.noise;f.type=type||"bandpass";f.frequency.setValueAtTime(fq,t);f.Q.value=q||1;
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+len);s.connect(f);f.connect(g);g.connect(dest||SND.sfx);s.start(t,Math.random()*.3);s.stop(t+len+.02)}
 const notes=(base,steps,gap,type,len,vol)=>{const t=SND.ctx.currentTime;steps.forEach((s,i)=>tone(type,base*Math.pow(2,s/12),0,len,vol,t+i*gap))};
 const SFX={
@@ -47,12 +47,25 @@ const SFX={
   zap(){noise(.25,.35,3500,.4,0,"highpass");tone("sawtooth",1800,90,.22,.12)},
   over(){notes(392,[0,-2,-4,-7],.18,"triangle",.4,.15)},
 };
-// throttle: busy fights trigger hundreds of hits; keep it to a pleasant rate
-const SFX_GAP={atk_Melee:.07,atk_Shot:.06,atk_Sniper:.09,boom:.1,pop:.05,frost:.12,spike:.08,zap:.15,reel:.05,tick:.03};
-function sfx(name){
-  if(!SND.ctx||!SND.on||!SFX[name])return;const now=SND.ctx.currentTime;
-  if(SFX_GAP[name]){if(now-(SND.last[name]||0)<SFX_GAP[name]*(speed>2?1.6:1))return;SND.recent=SND.recent.filter(x=>now-x<.25);if(SND.recent.length>=6)return;SND.recent.push(now)}
-  SND.last[name]=now;try{SFX[name]()}catch(e){}
+/* 12-02 mixer (how busy defense / merge games keep 3~5x speed listenable):
+   - counted in REAL seconds (AudioContext time), so 5x speed does not mean 5x more sounds — the density stays the same as 1x
+   - each name has a minimum gap; each category (attacks, kills, blasts…) has a cap per short window; above it the sound is skipped
+   - at 3x+ the caps tighten by one; strong heroes (LV7+) and bosses get one extra slot so their hits still come through
+   - every repeat gets a slightly different pitch (±8%) and the more sounds are already playing, the quieter the next one
+   - sound files (ElevenLabs etc.) drop in through SFX_FILES; until a file exists the synthesized sound is used */
+const SFX_GAP={atk_Melee:.08,atk_Shot:.07,atk_Sniper:.1,boom:.12,pop:.06,frost:.12,spike:.08,zap:.15,reel:.05,tick:.03};
+const SFX_CAT={atk_Melee:"atk",atk_Shot:"atk",atk_Sniper:"atk",pop:"kill",boom:"big",frost:"fx",spike:"fx",zap:"fx",reel:"ui",tick:"ui"};
+const CAT_CAP={atk:[3,.25],kill:[3,.2],big:[2,.3],fx:[2,.25],ui:[4,.2]};
+const SFX_FILES={}; /* name → ["sounds/name_1.mp3", …]: a random one plays (with ±8% rate) instead of the synth */
+function sfxLoad(){if(!SND.ctx)return;for(const[n,list]of Object.entries(SFX_FILES)){SND.buf[n]=SND.buf[n]||[];for(const u of list)fetch(u).then(r=>r.arrayBuffer()).then(a=>SND.ctx.decodeAudioData(a)).then(b=>SND.buf[n].push(b)).catch(()=>{})}}
+function sfxBuf(b){const c=SND.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=SND.pf;g.gain.value=SND.vk;s.connect(g);g.connect(SND.sfx);s.start()}
+function sfx(name,pri){
+  if(!SND.ctx||!SND.on||!(SFX[name]||SND.buf[name]&&SND.buf[name].length))return;const now=SND.ctx.currentTime;SND.pf=1;SND.vk=1;
+  if(SFX_GAP[name]){if(now-(SND.last[name]||0)<SFX_GAP[name])return;
+    const cat=SFX_CAT[name]||"misc",[cap,win]=CAT_CAP[cat]||[4,.25],q=SND.cq[cat]=(SND.cq[cat]||[]).filter(x=>now-x<win),n=cap-(typeof speed!=="undefined"&&speed>=3?1:0)+((pri||0)>=6?1:0);
+    if(q.length>=n)return;q.push(now);SND.recent=SND.recent.filter(x=>now-x<.25);if(SND.recent.length>=7&&!((pri||0)>=6))return;SND.recent.push(now);
+    SND.pf=1+(Math.random()-.5)*.16;SND.vk=1/(1+.22*q.length+.06*SND.recent.length)}
+  SND.last[name]=now;try{const B=SND.buf[name];if(B&&B.length)sfxBuf(B[Math.floor(Math.random()*B.length)]);else SFX[name]()}catch(e){}SND.pf=1;SND.vk=1;
 }
 // ---------- music: a small looping chiptune; calm for normal waves, faster minor key for bosses ----------
 const SONGS={
