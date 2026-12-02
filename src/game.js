@@ -1246,7 +1246,7 @@ function heroIn(t,slot){
   document.body.appendChild(el);introEl=el;introLv=lv;introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+lv);
   el.onclick=introEnd;introEnd.t=setTimeout(introEnd,INTRO_MS[lv]);introEnd.h=setTimeout(()=>introHold=false,lv===8?2300:lv===7?1200:0)}
 function introEnd(){if(introEl)introEl.remove();introEl=null;introLv=0;introHold=false;cv.classList.remove("quake7","quake8");clearTimeout(introEnd.t);clearTimeout(introEnd.h)}
-function drawPillar(c,f,a){const u=1-a,C=["96,200,255","255,176,92","255,70,60","190,130,255"][f.lv-5],w=TS*(.7+.12*(f.lv-5))*(u<.2?u/.2:1-.5*u),h=TS*(5+f.lv),X=f.x*K,Y=f.y*K+TS*.4;
+function drawPillar(c,f,a){const u=1-a,C=["96,200,255","255,176,92","255,70,60","190,130,255","120,250,255","255,250,235"][Math.max(0,Math.min(5,f.lv-5))],w=TS*(.7+.12*(f.lv-5))*(u<.2?u/.2:1-.5*u),h=TS*(5+f.lv),X=f.x*K,Y=f.y*K+TS*.4;
   c.globalAlpha=Math.min(1,a*1.5);const g=c.createLinearGradient(0,Y,0,Y-h);g.addColorStop(0,`rgba(${C},.95)`);g.addColorStop(.5,`rgba(${C},.45)`);g.addColorStop(1,`rgba(${C},0)`);c.fillStyle=g;c.fillRect(X-w,Y-h,w*2,h);
   const g2=c.createLinearGradient(0,Y,0,Y-h*.8);g2.addColorStop(0,"rgba(255,255,255,.85)");g2.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g2;c.fillRect(X-w*.35,Y-h*.8,w*.7,h*.8);
   for(let k=0;k<f.lv-4;k++){const q=Math.min(1,Math.max(0,u*1.5-k*.16));if(q<=0||q>=1)continue;const r=TS*(.6+q*(1.2+.45*(f.lv-4)));c.globalAlpha=1-q;c.lineWidth=TS*.16*(1-q)+1;c.strokeStyle=`rgb(${C})`;c.beginPath();c.ellipse(X,Y,r,r*.42,0,0,7);c.stroke()}}
