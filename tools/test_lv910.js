@@ -11,4 +11,6 @@ const add=(uid,from,name,grade,dir,pose)=>{
 /* 발사점·대각선 접점은 전달본 contact.json(512칸)을 256칸으로. kr = 같은 계열 LV8 대비 크기(보이는 키 기준, 레벨당 +2%) */
 add(449,448,"성흔 명사수",8,"r9_stigma",{diag:{up:[212,70],down:[213,210]},mz:[220,133],kr:1.107});
 add(440,438,"성계 지배자",9,"b10_starrealm",{diag:{up:[193.5,89],down:[180,166.5]},mz:[192,116],kr:1.142});
+/* 처음 온 사람에겐 새 영웅과 같은 계열 LV8을 먼저 세워 둔다 */
+if(window.DM&&DM.pick&&!DM.pick.size)for(const u of[448,449,438,440])DM.pick.set(u,1);
 })();

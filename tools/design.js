@@ -102,7 +102,7 @@ function draw(cn,bigMode){
   else{const s=Math.min(h*1.0,w/5);frame(c,im,k,w/10,h-18,s);lab("반복",w/10,h-5,11);for(let i=0;i<4;i++){const x=w*(i+1.5)/5;frame(c,im,i,x,h-18,s);lab(PN[i],x,h-5,11)}}}
 (function raf(now){if(D.on&&S){clock+=Math.min(60,now-lastT)*speed;if(!D.tags)S.fx=S.fx.filter(f=>f.k!=="txt");if(cvs)draw(cvs,false);if(bc)draw(bc,true)}lastT=now;requestAnimationFrame(raf)})(0);
 /* 시험판은 열자마자 디자인 확인 화면. 일반 게임도 8명을 미리 세워 둔다 */
-(function wait(){if(!Object.keys(ICON0).length||!roster().every(t=>(SPR[t.uid]||{}).pose))return setTimeout(wait,150);if(document.body.classList.contains("atHome"))enter()})();
+(function wait(n){n=n||0;const ready=Object.keys(ICON0).length&&roster().every(t=>(SPR[t.uid]||{}).pose);if(!ready&&n<20)return setTimeout(()=>wait(n+1),150);if(!D.on)enter()})(); /* 12-02: wait at most 3s for the pictures, then open design mode anyway (slow PCs started a normal game) */
 const _start=start;start=d=>{_start(d);if(S&&!D.on&&!D.entering){place();S.cd=240}};
 /* 홈 단추 */
 const hb=document.createElement("button");hb.type="button";hb.id="dmOpen";hb.textContent="디자인 확인";hb.style.cssText="display:block;margin:10px auto 0;padding:10px 22px;border-radius:14px;border:2px solid #fff;background:#243D83;color:#fff;font:800 15px sans-serif;cursor:pointer";hb.onclick=enter;document.querySelector("#startOv .homeLow").append(hb);
