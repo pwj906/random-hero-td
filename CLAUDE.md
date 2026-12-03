@@ -209,7 +209,7 @@
 - 12-03 강무 → 류온(425, ryuon-hammer.zip: 망치 든 중갑 기사, 중거리 지정 그대로·mz=망치 머리). 이름 NEW_NAME, 대사 voice_lines(v425b) 새로 만듦. 백업 $TEMP/chk/old_g9. make_voice.py는 기존 mp3가 있으면 건너뛰고 tmp 목소리를 지워 버리니 옛 파일을 먼저 옮길 것.
 - 12-03 레벨 공용 이펙트(LV5~9, ui/lvfx, GPT 6그룹 A): game.js LVFX — aura_lv5~9(몸 뒤, 384칸 발 (192,348)=512칸 464 기준, 크기 sz×2), particles(64칸 5개, 앞에서 위로 떠오름 grade-2개), impact_lv5~9(192칸 4프레임, hitBoom 'boom' fx를 대체, LV9도 포함). 영웅별 오라는 그대로 같이 그림.
 - 12-03 소리 압축: 배경음 96→56kbps 스테레오, 대사 96→48kbps 모노(imageio-ffmpeg의 ffmpeg, libmp3lame). 7.2→4.0MB, 길이 같음. 원본 ../_legacy_backup_1203/sounds_orig. 새 대사를 만들면 같은 설정으로 다시 압축할 것.
-- 12-03 레벨 이펙트 세기(사용자: 레벨 오를수록 강하게·LV5부터 과함): 오라 크기 sz×2×(.7+.06×q)·불투명 [.26,.38,.5,.6,.7][q](q=LV−5), 덧칠(lighter) 없음 — 덧칠하면 여러 명 겹칠 때 흰 기둥. 입자 1+q개 lighter, 임팩트 TS×(1.15+.12q)+lighter .2+.05q. 판 전체 점검 scratchpad py/boardshot.py <빌드> <out.png> <uid,…>.
+- 12-03 레벨 공용 오라는 사용자 지시로 뺌(파일은 ../_legacy_backup_1203/lvfx). 예전 세기 기록: 오라 크기 sz×2×(.7+.06×q)·불투명 [.26,.38,.5,.6,.7][q](q=LV−5), 덧칠(lighter) 없음 — 덧칠하면 여러 명 겹칠 때 흰 기둥. 입자 1+q개 lighter, 임팩트 TS×(1.15+.12q)+lighter .2+.05q. 판 전체 점검 scratchpad py/boardshot.py <빌드> <out.png> <uid,…>.
 - 12-03 소리 2차: 사용자 고르기 결과 pick_sounds PICK 반영·VOX_PICK. LV9 대사에서 자기 이름 뺌(ffmpeg로 앞부분 자름). 안 고른 소리 후보(sounds/cand)·안 쓰는 대사 파일은 지운다(사용자 지시). 범위 폭발·소환·웨이브 클리어 새 후보는 사용자 고르기 대기(페이지 https://claude.ai/artifact/Y2DLmvMfFgBN4zxrGq9RmJ).
 - 12-03 보스 등장 대사: tools/boss_lines.json(보스 11종 문구·목소리 설명) → tools/make_boss_voice.py → sounds/voice/boss_<spr>.mp3(압축 필수). sound.js bossVoice(spr): 보스 경고음 0.9초 뒤(startWave). ElevenLabs 목소리 만들기는 월 65회 한도(12-03 소진) — 한도 차면 기본 목소리(premade)로 읽힘.
 - 12-03 LV·마크 글자는 영웅마다 그 영웅 바로 뒤에 그림(자기 영웅 위, 아랫줄 영웅 밑). 숲 바닥 왼쪽 위 두꺼운 연석 한 칸을 옆 칸 복사로 고침(원본 ../_legacy_backup_1203/meadow_floor_before_curb.webp).
