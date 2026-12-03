@@ -23,11 +23,11 @@
   "uid": 425,
   "name": "류온",
   "lv": 5,
-  "who": "망치 중갑 전사 (중거리 지정)",
-  "voice": "v425b",
-  "desc": "A heavily armored Korean male knight in his forties with a great war hammer, deep low steady voice, calm and powerful, few words, dry close recording, no reverb, native Korean pronunciation",
-  "line": "망치의 울림은 멀리까지 닿는다.",
-  "tts": "[calm] 망치의 울림은 멀리까지 닿는다.",
+  "who": "망치 든 젊은 전사 (중거리 지정)",
+  "voice": "v425c",
+  "desc": "A strong young Korean male warrior in his twenties with a war hammer, low confident firm voice, short and determined, dry close recording, no reverb, native Korean pronunciation",
+  "line": "한 놈만 짚어라. 내 망치가 닿을 테니.",
+  "tts": "[determined] 한 놈만 짚어라. 내 망치가 닿을 테니.",
   "tmp": true
  },
  {
@@ -150,14 +150,14 @@
  },
  {
   "uid": 903,
-  "name": "백륜",
+  "name": "이솔",
   "lv": 9,
-  "who": "거인 철퇴 왕 (근거리 범위)",
-  "voice": "baekryun",
+  "who": "은발 중갑 여전사, 대형 해머 내려찍기 (근거리 범위 LV9)",
+  "voice": "v903c",
   "tmp": true,
-  "desc": "A mature Korean male fantasy giant king, resonant low-mid voice with clear consonants and controlled authority. One compact phrase, confident rather than shouting, dry close recording, no laugh or reverb, native Korean pronunciation",
-  "line": "대지를 꿇려 주마.",
-  "tts": "[confident] 대지를 꿇려 주마."
+  "desc": "A battle-hardened Korean female warlord in heavy silver armor, low commanding confident alto voice, calm and fierce, native Korean speaker, clear pronunciation",
+  "line": "땅이 울리면, 그때 진격해라.",
+  "tts": "[commanding] 땅이 울리면, 그때 진격해라."
  },
  {
   "uid": 904,
@@ -222,8 +222,9 @@
   "voice": "v906b",
   "tmp": true,
   "desc": "A confident young adult Korean woman gunner in gold-green armor with a heavy two-handed cannon, sharp steady mid voice, cool and decisive, one compact phrase, dry close recording, no laugh or reverb, native Korean pronunciation",
-  "line": "아델. 이 전선의 끝을 내가 정한다.",
-  "tts": "[confident] 아델. 이 전선의 끝을 내가 정한다."
+  "line": "이 전선의 끝을 내가 정한다.",
+  "tts": "[confident] 이 전선의 끝을 내가 정한다.",
+  "note": "12-03 이름 부분을 오디오에서 잘라냄(사용자: 자기 이름 말하지 않게)"
  },
  {
   "uid": 416,
@@ -277,8 +278,9 @@
   "voice": "v908b",
   "tmp": true,
   "desc": "A mature Korean woman eclipse mage with a crescent staff, low cold elegant voice, calm menace, one compact phrase, dry close recording, no laugh or reverb, native Korean pronunciation",
-  "line": "베이라가 왔다. 이제 해가 저문다.",
-  "tts": "[cold] 베이라가 왔다. 이제 해가 저문다."
+  "line": "이제 해가 저문다.",
+  "tts": "[cold] 이제 해가 저문다.",
+  "note": "12-03 이름 부분을 오디오에서 잘라냄(사용자: 자기 이름 말하지 않게)"
  },
  {
   "uid": 446,
@@ -321,8 +323,9 @@
   "voice": "v909b",
   "tmp": true,
   "desc": "A Korean male gold-armored crossbow knight in his thirties, focused steady low-mid voice, precise and noble, one compact phrase, dry close recording, no laugh or reverb, native Korean pronunciation",
-  "line": "카르덴. 내 사정권에 빈틈은 없다.",
-  "tts": "[focused] 카르덴. 내 사정권에 빈틈은 없다."
+  "line": "내 사정권에 빈틈은 없다.",
+  "tts": "[focused] 내 사정권에 빈틈은 없다.",
+  "note": "12-03 이름 부분을 오디오에서 잘라냄(사용자: 자기 이름 말하지 않게)"
  },
  {
   "uid": 910,
@@ -387,7 +390,8 @@
   "voice": "v912b",
   "tmp": true,
   "desc": "A majestic Korean star sovereign woman with a star scepter, grand cold commanding voice, one compact phrase, dry close recording, no reverb, native Korean pronunciation",
-  "line": "세르온. 오늘 밤 별은 내 명령을 따른다.",
-  "tts": "[commanding] 세르온. 오늘 밤 별은 내 명령을 따른다."
+  "line": "오늘 밤 별은 내 명령을 따른다.",
+  "tts": "[commanding] 오늘 밤 별은 내 명령을 따른다.",
+  "note": "12-03 이름 부분을 오디오에서 잘라냄(사용자: 자기 이름 말하지 않게)"
  }
 ]

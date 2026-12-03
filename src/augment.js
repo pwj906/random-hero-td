@@ -50,9 +50,9 @@ const AUGS=[
   {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1},ic:"jackpot"},
   {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 항상 성공",fx:{cas_sure:1},ic:"jackpot"},
   {id:"free_ticket",tier:0,cat:"lot",name:"꽝 보험",desc:"룰렛이 꽝(0배)이면 건 골드의 30%를 돌려받음",fx:{lot_refund:.3}},
-  {id:"l_1",tier:1,cat:"lot",name:"룰렛 쿠폰",desc:"20웨이브마다 무료 룰렛 1번",fx:{lot_free:.05},ic:"free_ticket"},
-  {id:"l_2",tier:2,cat:"lot",name:"룰렛 쿠폰 묶음",desc:"15웨이브마다 무료 룰렛 1번",fx:{lot_free:1/15},ic:"free_ticket"},
-  {id:"l_3",tier:3,cat:"lot",name:"룰렛 쿠폰 금고",desc:"10웨이브마다 무료 룰렛 1번",fx:{lot_free:.1},ic:"free_ticket"},
+  {id:"l_1",tier:1,cat:"lot",name:"안전 베팅권",desc:"20웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.05},ic:"free_ticket"},
+  {id:"l_2",tier:2,cat:"lot",name:"안전 베팅권 묶음",desc:"15웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:1/15},ic:"free_ticket"},
+  {id:"l_3",tier:3,cat:"lot",name:"안전 베팅권 금고",desc:"10웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.1},ic:"free_ticket"},
   {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15},ic:"single_pow"},
   {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2},ic:"single_spd"},
   {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05},ic:"pure"},
@@ -292,7 +292,7 @@ function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 
 const CRATE_P=.03,CRATE_P_UP=.10;
 const CRATE=[ // weights per 100
   {k:"gold",w:30},{k:"gem",w:22},{k:"tix",w:12},{k:"elite",w:12},{k:"hero",w:8},{k:"frenzy",w:8},{k:"upg",w:5},{k:"legend",w:3}];
-const CRATE_NAME={gold:"골드 (200 + 웨이브×15)",gem:"보석 (100 + 웨이브×5)",tix:"무료 룰렛 3번",elite:"LV3 영웅",hero:"LV4 영웅",frenzy:"광폭: 20초간 모두 공격력·공속 1.5배",upg:"모든 업글 +1",legend:"LV5 영웅"};
+const CRATE_NAME={gold:"골드 (200 + 웨이브×15)",gem:"보석 (100 + 웨이브×5)",tix:"안전 베팅권 3장",elite:"LV3 영웅",hero:"LV4 영웅",frenzy:"광폭: 20초간 모두 공격력·공속 1.5배",upg:"모든 업글 +1",legend:"LV5 영웅"};
 const crateP=()=>has("supply_call")?CRATE_P_UP:CRATE_P;
 const CRATE_POS=()=>({x:COLS*WT-WT*.85,y:ROWS*WT-WT*.85}); // bottom-right corner of the map
 const C_TEASE=34,C_OPEN=40; // frames: rattle, then (on a win) glow + open
@@ -319,7 +319,7 @@ function crateGive(o){
   const w=S.wi+1,vip=has("supply_vip")?2:1,pr={k:o.k};let txt,rare=false;
   if(o.k==="gold"){pr.v=(200+15*w)*vip;S.ore+=pr.v;txt=`골드 +${pr.v}`}
   else if(o.k==="gem"){pr.v=(100+5*w)*vip;S.gas+=pr.v;txt=`보석 +${pr.v}`}
-  else if(o.k==="tix"){S.freeTix=(S.freeTix||0)+3;txt="무료 룰렛 3번"}
+  else if(o.k==="tix"){S.freeTix=(S.freeTix||0)+3;txt="안전 베팅권 3장"}
   else if(o.k==="frenzy"){S.cBuff=24*20;applyAuras();txt="광폭! 20초간 공격력·공속 1.5배";rare=true}
   else if(o.k==="upg"){for(const k in S.upg)if(S.upg[k]<255)S.upg[k]++;txt="모든 업글 +1";rare=true}
   else{const g={elite:2,hero:3,legend:4}[o.k];pr.type=pick(byGrade(g)).i;placePrize(pr.type);txt=`${GRADE[g]} ${TOWERS[pr.type].name}`;rare=g>=3}
@@ -330,7 +330,7 @@ function crateGive(o){
   renderPanels()}
 // roulette: the 8 prizes sit in a ring, the light runs around, slows down and stops on the prize
 const CRATE_ICON=Object.fromEntries(Object.entries({gold:"gold",gem:"gem",tix:"ticket",elite:"elite",hero:"hero",frenzy:"frenzy",upg:"upgrade",legend:"legend"}).map(([k,f])=>[k,`<img alt="" src="${A(`ui/roulette/prize_${f}.webp`)}">`]));
-const CRATE_SHORT={gold:"골드",gem:"보석",tix:"룰렛 3번",elite:GRADE[2],hero:GRADE[3],frenzy:"광폭",upg:"업글 +1",legend:GRADE[4]};
+const CRATE_SHORT={gold:"골드",gem:"보석",tix:"안전권 3장",elite:GRADE[2],hero:GRADE[3],frenzy:"광폭",upg:"업글 +1",legend:GRADE[4]};
 function crateWheel(k,done){
   let el=$("crateInfo");if(!el){el=document.createElement("div");el.id="crateInfo";el.className="crateInfo";document.body.appendChild(el)}
   el.onclick=null;clearTimeout(crateInfoHide);el.classList.remove("jp","won");
@@ -470,7 +470,7 @@ function oddsBody(tab){
   if(tab==="lotto"){const P=lotMultP(),ev=Object.entries(P).reduce((a,[m,p])=>a+m*p,0);
     return `<p class="oNote">골드를 ${LOT_STEP} 단위로 걸고 룰렛을 돌려요. 바늘이 멈춘 칸의 배율만큼 받아요. 칸 넓이가 곧 확률이에요.</p>`
       +oddsRows(Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>[m?`<b style="color:${LOT_COL[m]}">${m}배</b>`:"꽝 (0배)",pctS(P[m])]))
-      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요. 무료 룰렛은 ${LOT_FREE_BET}을 걸고 공짜로 돌려요.</p>`}
+      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요. 안전 베팅권이 있으면 다음 판이 꽝일 때 건 골드를 최대 ${LOT_SAFE_MAX.toLocaleString()}까지 돌려받아요.</p>`}
   if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(shopP(o.id))]));
   if(tab==="boss")return `<p class="oNote">보스 보상·카지노 당첨 뒤 2배 뽑기. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 받지 못해요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 2배`,pctS(Math.pow(.5,n))]));
   return ""}

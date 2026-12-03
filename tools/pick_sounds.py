@@ -5,8 +5,8 @@ import json,os,shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 ST=json.load(open(ROOT+'/tools/sound_stats.json',encoding='utf-8'))
 # 12-03 GPT 소리 검토(sound-selection-review.md) A표 + 새로 만든 후보 중 대역·본체 길이로 고른 번호(사용자 청취 전)
-PICK={'atk_Melee':2,'atk_MeleeA':5,'atk_Shot':1,'atk_ShotA':50,'atk_Sniper':5,'atk_SniperA':5,'hit':1,'pop':2,'boom':50,'build':6,'merge':4,'wave':14,'clear':3,'boss':8,
-      'rare':3,'god':1,'reel':6,'tick':50,'win':3,'jackpot':2,'miss':5,'forge_ok':5,'forge_fail':3,'ding':2,'hurt':8,'over':2,'victory':2,'crit':2,'bosshit':50,
+PICK={'atk_Melee':2,'atk_MeleeA':2,'atk_Shot':1,'atk_ShotA':7,'atk_Sniper':3,'atk_SniperA':1,'hit':1,'pop':2,'boom':11,'build':1,'merge':5,'wave':11,'clear':5,'boss':50,
+      'rare':2,'god':1,'reel':6,'tick':1,'win':5,'jackpot':2,'miss':2,'forge_ok':5,'forge_fail':5,'ding':1,'hurt':8,'over':2,'victory':2,'crit':2,'bosshit':50,
       'click':5,'flip':1,'coin':5,'pick':2,'gold_short':3,'exit_warn':2,'bgm_home':2,'reveal_charge':1,'reveal_lv9':3}
 # 12-03 GPT 2차: 후보 50번 = GPT가 EQ·자르기로 다듬은 g1 파일(sounds/cand/<id>_50.mp3). 배율은 1.0 고정(파일 자체를 목표 크기로 맞춰 줌)
 GFIX={i:1.0 for i,n in PICK.items() if n==50}

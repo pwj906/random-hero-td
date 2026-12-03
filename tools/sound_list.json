@@ -71,20 +71,18 @@
    "ko": "범위 폭발",
    "pri": 1,
    "dur": 1.0,
-   "p": "One brittle clay pot bursting on stone: a compact crack followed by three tiny gravel taps, all within 0.25 seconds followed by silence. Clear middle frequencies, dry close perspective, no music, voice or long tail.",
+   "p": "Fantasy game area explosion: a punchy fiery blast with a deep low-end thump, crackling fire burst and short debris rumble that fades quickly. Big, satisfying impact, no music or voice.",
    "p_old": "fantasy explosion: deep heavy boom with a punchy low-end thump and a short rumble, chunky and satisfying, not harsh or hissy",
-   "nostyle": true,
-   "gen_dur": 0.5
+   "gen_dur": 1.0
   },
   {
    "id": "build",
    "ko": "소환",
    "pri": 2,
    "dur": 1.2,
-   "p": "One friendly fantasy unit materializing: soft wooden landing pop followed by two rounded marimba notes rising a major third. Restrained midrange. No bells, sparkly hiss, music bed or voice. Audible duration 0.24 seconds, then complete silence.",
+   "p": "Magical hero summon in a mobile game: a quick rising magical whoosh that lands on a bright sparkling chime with a soft impact, like a hero appearing from light. Short and clear, no music bed or voice.",
    "p_old": "mysterious magical hero summon: shimmering mystical chime swell with soft rising sparkles ending in a clear bright bell ping, clearly audible",
-   "nostyle": true,
-   "gen_dur": 0.5
+   "gen_dur": 0.8
   },
   {
    "id": "merge",
@@ -108,7 +106,9 @@
    "ko": "웨이브 클리어",
    "pri": 2,
    "dur": 1.5,
-   "p": "cheerful bright victory chime 'ti-ri-ring': short ascending bell arpeggio resolving on a happy final note, complete and satisfying, round cleared"
+   "p": "Mobile game wave cleared jingle: a short complete victory fanfare of four ascending bright notes on brass and bells, ending on a resolved major chord with a sparkle tail. Feels finished and rewarding, no voice.",
+   "p_old2": "cheerful bright victory chime 'ti-ri-ring': short ascending bell arpeggio resolving on a happy final note, complete and satisfying, round cleared",
+   "gen_dur": 2.0
   },
   {
    "id": "boss",

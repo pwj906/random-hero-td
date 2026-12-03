@@ -210,3 +210,9 @@
 - 12-03 레벨 공용 이펙트(LV5~9, ui/lvfx, GPT 6그룹 A): game.js LVFX — aura_lv5~9(몸 뒤, 384칸 발 (192,348)=512칸 464 기준, 크기 sz×2), particles(64칸 5개, 앞에서 위로 떠오름 grade-2개), impact_lv5~9(192칸 4프레임, hitBoom 'boom' fx를 대체, LV9도 포함). 영웅별 오라는 그대로 같이 그림.
 - 12-03 소리 압축: 배경음 96→56kbps 스테레오, 대사 96→48kbps 모노(imageio-ffmpeg의 ffmpeg, libmp3lame). 7.2→4.0MB, 길이 같음. 원본 ../_legacy_backup_1203/sounds_orig. 새 대사를 만들면 같은 설정으로 다시 압축할 것.
 - 12-03 레벨 이펙트 세기(사용자: 레벨 오를수록 강하게·LV5부터 과함): 오라 크기 sz×2×(.7+.06×q)·불투명 [.26,.38,.5,.6,.7][q](q=LV−5), 덧칠(lighter) 없음 — 덧칠하면 여러 명 겹칠 때 흰 기둥. 입자 1+q개 lighter, 임팩트 TS×(1.15+.12q)+lighter .2+.05q. 판 전체 점검 scratchpad py/boardshot.py <빌드> <out.png> <uid,…>.
+- 12-03 소리 2차: 사용자 고르기 결과 pick_sounds PICK 반영·VOX_PICK. LV9 대사에서 자기 이름 뺌(ffmpeg로 앞부분 자름). 안 고른 소리 후보(sounds/cand)·안 쓰는 대사 파일은 지운다(사용자 지시). 범위 폭발·소환·웨이브 클리어 새 후보는 사용자 고르기 대기(페이지 https://claude.ai/artifact/Y2DLmvMfFgBN4zxrGq9RmJ).
+- 12-03 보스 등장 대사: tools/boss_lines.json(보스 11종 문구·목소리 설명) → tools/make_boss_voice.py → sounds/voice/boss_<spr>.mp3(압축 필수). sound.js bossVoice(spr): 보스 경고음 0.9초 뒤(startWave). ElevenLabs 목소리 만들기는 월 65회 한도(12-03 소진) — 한도 차면 기본 목소리(premade)로 읽힘.
+- 12-03 LV·마크 글자를 영웅보다 먼저 그림(아랫줄 영웅 얼굴을 가리던 것). 숲 바닥 왼쪽 위 두꺼운 연석 한 칸을 옆 칸 복사로 고침(원본 ../_legacy_backup_1203/meadow_floor_before_curb.webp).
+- 12-03 룰렛 아이템: 무료 룰렛(500 걸기)은 베팅 룰과 안 맞아 '안전 베팅권'으로 바꿈(S.freeTix 재사용) — 있으면 다음 판이 꽝일 때 건 골드를 최대 LOT_SAFE_MAX 1000까지 돌려받음. 실버 20·골드 15·다이아 10웨이브마다 1장.
+- 12-03 8그룹: 백륜 → 이솔(903, 은발 중갑 여전사·해머, sprites/a9_new 덮어씀, KFIX3 1.048). 대사 '땅이 울리면, 그때 진격해라.'(premade Lily·Sarah). 백업 $TEMP/chk/old_g10. 앞으로 GPT 요청은 대기 1장 먼저 받아 비율 확정 → 그다음 여섯 자세.
+- 12-03 크기 기준 보정: 머리 끝 기준은 올린 머리(아델 포니테일)·풍성한 머리에 흔들림 → 눈높이~발 길이도 같이 봄. 아델(906) 눈~발 129 vs 이솔·류온 137이라 ×1.06(KFIX3 1.054). 브론 443 .835(키움)·토토 421 .843(줄임).
