@@ -509,7 +509,7 @@ function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(
   return Math.max(2,Math.min(60,best*G))}
 /* 12-03 lotto = bet roulette: bet any amount in steps of 100, the wheel shows the multipliers and their real widths.
    (12-03 v4, user: no 0.5x, no 4x, gain ~40%) 0x 61% · 2x 33% · 3x 5% · 5x 1% → average payback 0.86x of the bet. A free ticket spins a 500 bet at no cost. */
-const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,15.25],[2,11],[0,15.25],[3,2.5],[2,11],[0,15.25],[5,1],[2,11],[0,15.25],[3,2.5]],
+const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,61],[5,1],[2,33],[3,5]] /* 12-03 user: one slice per multiplier, not split */,
   LOT_COL={0:"#5b6478",.5:"#8fa3c9",2:"#35b468",3:"#2f86df",4:"#9a55d4",5:"#f2a516"};
 const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;return o};
 let lotRot=0;
@@ -518,7 +518,7 @@ function lotto(){
   if(!(S.freeTix>0)&&S.ore<LOT_STEP){log(`골드가 부족해요 (최소 ${LOT_STEP})`,"warn");return}
   let a=0;const segs=LOT_WHEEL.map(([m,w])=>{const s={m,a0:a*3.6,a1:(a+w)*3.6};a+=w;return s});
   const grad=segs.map(s=>`${LOT_COL[s.m]} ${s.a0}deg ${s.a1}deg`).join(",");
-  const lab=segs.map(s=>{const c=(s.a0+s.a1)/2;const th=s.a1-s.a0<15;return `<i class="lwL${th?" thin":""}" style="transform:rotate(${c}deg)"><b${th?` style="background:${LOT_COL[s.m]}"`:""}>${s.m?s.m+"배":"꽝"}</b></i>` /* thin slices (under ~4%): the label stands upright along the slice on a strip of its colour */}).join("");
+  const lab=segs.map(s=>{const c=(s.a0+s.a1)/2;const th=s.a1-s.a0<15;return `<i class="lwL${th?" thin":""}" style="transform:rotate(${c}deg)"><b${th?` style="background:${LOT_COL[s.m]}"`:""}>${s.m?"x"+s.m:"꽝"}</b></i>` /* thin slices (under ~4%): the label stands upright along the slice on a strip of its colour */}).join("");
   const sep=segs.map(s=>`<i class="lwS" style="transform:rotate(${s.a0}deg)"></i>`).join("");
   const ov=shopModal("goldcasino","복권 룰렛",`<p class="sHint">걸 골드를 정하고 돌려요. 바늘이 멈춘 배율만큼 받아요</p>
     <div class="lwBox"><i class="lwPin"></i><div class="lwWheel" style="background:conic-gradient(${grad});transform:rotate(${lotRot}deg)">${sep}${lab}<i class="lwHub"></i></div></div>
