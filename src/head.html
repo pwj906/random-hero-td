@@ -969,7 +969,8 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .dReels.gold .dReel.stop{background:url(ui/shops/ui/num_cell_stop_gold.png) center/94% 100% no-repeat!important}.dReels.dia .dReel.stop{background:url(ui/shops/ui/num_cell_stop_dia.png) center/94% 100% no-repeat!important}
 .dReel b{font-size:clamp(30px,10vw,44px)!important}
 .dBig{position:absolute;left:4%;top:-20%;width:30%;aspect-ratio:1;background:url(ui/shops/ui/fx_num_big_8.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
-.dBig.go{opacity:1;animation:fx8 .7s steps(7) forwards}
+.dBig.go{opacity:1;animation:fx8 .7s steps(7) forwards,dBigOut .75s forwards} /* 12-03: 마지막 프레임(옅은 네모)이 남던 것 → 끝에 사라지게 */
+@keyframes dBigOut{0%,80%{opacity:1}100%{opacity:0}}
 .rCard .pic{left:6%!important;top:4.3%!important;width:88%!important;height:65%!important}
 .rCard .rTag{top:76.7%!important;height:15.2%!important;left:6%!important;right:6%!important}
 .bubble{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(300px,86vw)!important}
