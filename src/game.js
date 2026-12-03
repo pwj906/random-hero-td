@@ -508,8 +508,8 @@ function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(
   let best=0;for(const k of Object.keys(A)){if(!liveKey(k))continue;const st=upgStep(k),lv=isType(k)?S.upg[k]:S.upg[k]-3,g=A[k]/D*(st/(1+st*lv))/upgCostOf(k);if(g>best)best=g}
   return Math.max(2,Math.min(60,best*G))}
 /* 12-03 lotto = bet roulette: bet any amount in steps of 100, the wheel shows the multipliers and their real widths.
-   (12-03 v6, user: less 3x, more 5x) 0x 62% · 2x 31% · 3x 3% · 5x 4% → average payback 0.91x of the bet. A free ticket spins a 500 bet at no cost. */
-const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,62],[5,4],[2,31],[3,3]] /* 12-03 user: one slice per multiplier, not split */,
+   (12-03 v7, user: x5 slice must be smaller than x3) 0x 62% · 2x 31% · 3x 4% · 5x 3% → average payback 0.89x of the bet. A free ticket spins a 500 bet at no cost. */
+const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,62],[5,3],[2,31],[3,4]] /* 12-03 user: one slice per multiplier, not split */,
   LOT_COL={0:"#8B93A8",.5:"#C6DCEA",2:"#7FD67A",3:"#7DB8F2",4:"#C59AF0",5:"#FFB648"} /* pastel like the item wheel */;
 const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;return o};
 let lotRot=0;
