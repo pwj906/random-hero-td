@@ -209,4 +209,4 @@
 - 12-03 강무 → 류온(425, ryuon-hammer.zip: 망치 든 중갑 기사, 중거리 지정 그대로·mz=망치 머리). 이름 NEW_NAME, 대사 voice_lines(v425b) 새로 만듦. 백업 $TEMP/chk/old_g9. make_voice.py는 기존 mp3가 있으면 건너뛰고 tmp 목소리를 지워 버리니 옛 파일을 먼저 옮길 것.
 - 12-03 레벨 공용 이펙트(LV5~9, ui/lvfx, GPT 6그룹 A): game.js LVFX — aura_lv5~9(몸 뒤, 384칸 발 (192,348)=512칸 464 기준, 크기 sz×2), particles(64칸 5개, 앞에서 위로 떠오름 grade-2개), impact_lv5~9(192칸 4프레임, hitBoom 'boom' fx를 대체, LV9도 포함). 영웅별 오라는 그대로 같이 그림.
 - 12-03 소리 압축: 배경음 96→56kbps 스테레오, 대사 96→48kbps 모노(imageio-ffmpeg의 ffmpeg, libmp3lame). 7.2→4.0MB, 길이 같음. 원본 ../_legacy_backup_1203/sounds_orig. 새 대사를 만들면 같은 설정으로 다시 압축할 것.
-- 12-03 레벨 이펙트 세기(사용자 "강하게"→"과한 건 없나"): 오라 sz×1.76·불투명 .62+.05/LV(LV8·9 ×.75, 그림이 밝아서)·덧칠(lighter) 없음 — 덧칠하면 여러 명 겹칠 때 LV8·9가 흰 기둥이 됨. 입자 2+1/LV개 lighter, 임팩트 TS×(1.15+.12/LV)+lighter .2+.05/LV. 판 전체 점검 scratchpad py/boardshot.py <빌드> <out.png> <uid,…>.
+- 12-03 레벨 이펙트 세기(사용자: 레벨 오를수록 강하게·LV5부터 과함): 오라 크기 sz×2×(.7+.06×q)·불투명 [.26,.38,.5,.6,.7][q](q=LV−5), 덧칠(lighter) 없음 — 덧칠하면 여러 명 겹칠 때 흰 기둥. 입자 1+q개 lighter, 임팩트 TS×(1.15+.12q)+lighter .2+.05q. 판 전체 점검 scratchpad py/boardshot.py <빌드> <out.png> <uid,…>.
