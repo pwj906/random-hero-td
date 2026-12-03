@@ -25,10 +25,12 @@ const AUGS=[
   {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.4},ic:"junk"},
   {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.6},ic:"junk"},
   {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.8},ic:"junk"},
-  {id:"summon_bless",tier:0,cat:"sumlv",name:"소환 축복",desc:"소환할 때 5% 확률로 LV2",fx:{sum_lv2:.05}},
-  {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 8% 확률로 LV2",fx:{sum_lv2:.08},ic:"summon_bless"},
-  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 10% 확률로 LV2",fx:{sum_lv2:.1},ic:"summon_bless"},
-  {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 20% 확률로 LV2",fx:{sum_lv2:.2},ic:"summon_bless"},
+  {id:"summon_bless",tier:0,cat:"sumlv",name:"소환 축복",desc:"소환할 때 LV2가 나올 확률 +5%p",fx:{sum_lv2:.05}},
+  {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 LV2가 나올 확률 +8%p",fx:{sum_lv2:.08},ic:"summon_bless"},
+  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 LV2가 나올 확률 +10%p",fx:{sum_lv2:.1},ic:"summon_bless"},
+  {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 LV2가 나올 확률 +20%p",fx:{sum_lv2:.2},ic:"summon_bless"},
+  {id:"sum_jack1",tier:1,cat:"sumlv",name:"행운의 손",desc:"소환할 때 LV3이 나올 확률 +2%p",fx:{sum_lv3:.02}},
+  {id:"sum_jack2",tier:3,cat:"sumlv",name:"대박 소환",desc:"소환할 때 LV3 확률 +3.5%p, LV4 확률 +0.4%p",fx:{sum_lv3:.035,sum_lv4:.004}},
   ...[["recruit","인력사무소",2],["effect","아이템상점",4],["forge","영웅진급실",4],["goldcasino","골드카지노",2],["diacasino","다이아카지노",4]].map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
   {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05},ic:"lucky_coin"},
   {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1},ic:"lucky_coin"},
@@ -91,7 +93,9 @@ const AUGS=[
   {id:"snipe_range",tier:1,cat:"sp",name:"매의 눈",desc:"원거리 영웅 치명타 확률 +15%p (치명타 = 2.5배 피해)",fx:{},need:"Sniper"},
   {id:"pure",tier:0,cat:"sp",name:"순수 혈통",desc:"근거리·중거리·원거리 중 하나가 판의 70% 이상이면 모든 영웅 공격력·공속 +25%",fx:{}},
   {id:"trinity",tier:2,cat:"sp",name:"삼위일체",desc:"세 계열이 각각 3명 이상이면 공격력·공속 +10%",fx:{}},
-  {id:"double_up",tier:2,cat:"sp",name:"겹경사",desc:"합성할 때 2% 확률로 한 레벨이 아니라 두 레벨 위 영웅이 나옴",fx:{}},
+  {id:"mrg_luck1",tier:1,cat:"sp",name:"합성 운",desc:"합성할 때 두 레벨 위 영웅이 나올 확률 +1.5%p",fx:{mrg2:.015},ic:"double_up"},
+  {id:"double_up",tier:2,cat:"sp",name:"겹경사",desc:"합성할 때 두 레벨 위 영웅이 나올 확률 +3%p",fx:{mrg2:.03}},
+  {id:"mrg_luck3",tier:3,cat:"sp",name:"대박 합성",desc:"합성할 때 두 레벨 위 확률 +2.5%p, 세 레벨 위 확률 +0.4%p",fx:{mrg2:.025,mrg3:.004},ic:"double_up"},
   {id:"recycle",tier:2,cat:"sp",name:"재활용",desc:"합성할 때 4% 확률로 재료 영웅 1명이 사라지지 않고 남음",fx:{}},
   {id:"god_call",tier:3,cat:"sp",name:"신의 부름",desc:"다음 번 LV4 이상 영웅 합성 1회는 두 레벨 위 영웅이 나옴",fx:{}},
   {id:"boss_hunter",tier:2,cat:"sp",name:"보스 사냥꾼",desc:"보스에게 주는 피해 +100%, 일반 적에게 +20%",fx:{}},
@@ -100,7 +104,7 @@ const AUGS=[
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
 ];
 /* caps on the summed effects (stacking guard) */
-const ITEM_CAP={shop_wave:1,atk_Melee:1.5,atk_Shot:1.5,atk_Sniper:1.5,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:1,atk_Area:1,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,lot_free:.3,lot_refund:.3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.15,int_cap:600,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
+const ITEM_CAP={shop_wave:1,atk_Melee:1.5,atk_Shot:1.5,atk_Sniper:1.5,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:1,atk_Area:1,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,sum_lv3:.1,sum_lv4:.02,mrg2:.15,mrg3:.03,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,lot_free:.3,lot_refund:.3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.15,int_cap:600,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
 const SHOP_P_MAX=.5,FORGE_P_MAX=.95,INT_RATE_MAX=.25;
 function M(k){if(typeof S==="undefined"||!S||!S.aug)return 0;let v=0;for(const id of S.aug){const a=AUG[id];if(a&&a.fx&&a.fx[k])v+=a.fx[k]}return ITEM_CAP[k]!=null?Math.min(ITEM_CAP[k],v):v}
 
@@ -233,7 +237,7 @@ function ensureAugDom(){
   $("augReroll").onclick=()=>{const o=S.augOffer;if(!o)return;if(o.free>0){o.free--;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true);return}if(o.rerolled)return;showRewardAd(()=>{o.rerolled=true;const t=o.tier;o.ch=augRoll(3,o.ch.map(a=>a.id),t);if(!o.ch.length)o.ch=augRoll(3,[],t);showAug(true)})}; // 12-01: one re-roll per visit, by watching an ad
 }
 // the main number of an augment (+20%, 3배…) shown big in the card's lower box; the full text sits under the card
-const AUG_KEY={devil_deal:"LV6!",god_call:"LV +2",free_ticket:"30%",fate_dice:"LV3 ×6",x_dice2:"LV2 ×8",h_up:"LV5 ×2",junk:"교환",all_in:"×3",time_warp:"-35%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
+const AUG_KEY={sum_jack1:"LV3",sum_jack2:"LV3·4",mrg_luck1:"+2단",double_up:"+2단",mrg_luck3:"+3단",devil_deal:"LV6!",god_call:"LV +2",free_ticket:"30%",fate_dice:"LV3 ×6",x_dice2:"LV2 ×8",h_up:"LV5 ×2",junk:"교환",all_in:"×3",time_warp:"-35%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
 function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier>=2?`<img class="glow" alt="" src="${A(a.tier===3?"ui/aug/diamond_glow.webp":"ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.ic||a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${String(a.desc).replace(/([+\-×x]?\d[\d,.]*%?)/g,"<b>$1</b>")}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
@@ -457,13 +461,14 @@ function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
   let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
 
 // 12-02 "확률" window: every random table in the game, read from the live constants
-const ODDS_TABS=[["summon","소환"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","룰렛"],["shops","상점 열림"]];
+const ODDS_TABS=[["summon","소환"],["merge","합성"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","룰렛"],["shops","상점 열림"]];
 const pctS=v=>{v*=100;return (v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2)).replace(/\.?0+$/,"")+"%"};
 function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((c,i)=>`<${i?"td":"th"}>${c}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table>`}
 function oddsBody(tab){
   const lvB=g=>`<b style="color:${GCOL[g]}">LV${g+1}</b>`;
-  if(tab==="summon"){const lv2=M("sum_lv2"),b=lv2>0,p1=1-lv2,L1=byGrade(0),L2=byGrade(1);
-    return `<p class="oNote">소환하면 LV1 영웅 ${L1.length}명 중 하나가 같은 확률로 나와요.${b?` (아이템: ${Math.round(lv2*100)}%로 LV2)`:""}</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(p1/L1.length)]).concat(b?L2.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name} ${lvB(1)}`,pctS(lv2/L2.length)]):[]))}
+  if(tab==="summon"){const P=sumOdds();let h=`<p class="oNote">소환하면 대부분 LV1이 나오지만, 운이 좋으면 높은 레벨이 바로 나와요. 같은 레벨 안에서는 영웅마다 같은 확률이에요.</p>`+oddsRows(P.map((p,g)=>[lvB(g),pctS(p)]).filter(r=>r[1]!=="0%"));
+    const L1=byGrade(0);return h+`<p class="oSub">LV1 영웅별</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(P[0]/L1.length)]))}
+  if(tab==="merge"){const [j2,j3]=mrgOdds();return `<p class="oNote">같은 영웅 둘을 합치면 보통 한 레벨 위 영웅이 나와요. 운이 좋으면 두세 레벨을 건너뛰어요. 건너뛴 결과는 LV7까지예요(LV8·LV9는 꼭 합성으로).</p>`+oddsRows([["한 레벨 위",pctS(1-j2-j3)],["두 레벨 위",pctS(j2)],["세 레벨 위",pctS(j3)]])}
   if(tab==="recruit"){const RW=RECRUIT_W.map((w,g)=>g>=2?w*Math.pow(2,M("rec_luck")):w),T=RW.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 ${3+M("rec_cards")}장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RW.map((w,g)=>[lvB(g),pctS(w/T)]))}
   if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라지고 바로 끝나요. 한 번 열릴 때 최대 3번까지 진급할 수 있어요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(forgeP(g))]));
   if(tab==="effect")return `<p class="oNote">원판으로 등급을 정하고 그 등급 아이템 3장 중 1장을 골라요.</p>`+(()=>{const w=itemTierW(),T=w.reduce((a,b)=>a+b,0);return oddsRows(["브론즈","실버","골드","다이아"].map((n,k)=>[n,pctS(w[k]/T)]))})();
