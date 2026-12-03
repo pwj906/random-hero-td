@@ -508,8 +508,8 @@ function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(
   let best=0;for(const k of Object.keys(A)){if(!liveKey(k))continue;const st=upgStep(k),lv=isType(k)?S.upg[k]:S.upg[k]-3,g=A[k]/D*(st/(1+st*lv))/upgCostOf(k);if(g>best)best=g}
   return Math.max(2,Math.min(60,best*G))}
 /* 12-03 lotto = bet roulette: bet any amount in steps of 100, the wheel shows the multipliers and their real widths.
-   (12-03 v2, user: 2x should come up often) 0x 51% · 0.5x 15% · 2x 29% · 3x 3.5% · 4x 1% · 5x 0.5% → average payback 0.825x of the bet. A free ticket spins a 500 bet at no cost. */
-const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,13],[2,10],[.5,8],[0,13],[3,3.5],[2,9],[0,12.5],[5,.5],[2,10],[.5,7],[0,12.5],[4,1]],
+   (12-03 v3, user: no 0.5x, a gain about 40% of the time) 0x 60% · 2x 38% · 3x 1.5% · 4x 0.4% · 5x 0.1% → average payback 0.826x of the bet. A free ticket spins a 500 bet at no cost. */
+const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,15],[2,13],[0,15],[3,1.5],[2,12.5],[0,15],[4,.4],[2,12.5],[0,15],[5,.1]],
   LOT_COL={0:"#5b6478",.5:"#8fa3c9",2:"#35b468",3:"#2f86df",4:"#9a55d4",5:"#f2a516"};
 const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;return o};
 let lotRot=0;
