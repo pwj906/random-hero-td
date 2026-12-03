@@ -508,8 +508,8 @@ function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(
   let best=0;for(const k of Object.keys(A)){if(!liveKey(k))continue;const st=upgStep(k),lv=isType(k)?S.upg[k]:S.upg[k]-3,g=A[k]/D*(st/(1+st*lv))/upgCostOf(k);if(g>best)best=g}
   return Math.max(2,Math.min(60,best*G))}
 /* 12-03 lotto = bet roulette: bet any amount in steps of 100, the wheel shows the multipliers and their real widths.
-   0x 52% · 0.5x 25% · 2x 10% · 3x 6% · 4x 4% · 5x 3% → average payback 0.815x of the bet. A free ticket spins a 500 bet at no cost. */
-const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,13],[2,5],[.5,8],[0,13],[3,6],[.5,9],[0,13],[4,4],[.5,8],[0,6.5],[5,3],[0,6.5],[2,5]],
+   (12-03 v2, user: 2x should come up often) 0x 51% · 0.5x 15% · 2x 29% · 3x 3.5% · 4x 1% · 5x 0.5% → average payback 0.825x of the bet. A free ticket spins a 500 bet at no cost. */
+const LOT_STEP=100,LOT_FREE_BET=500,LOT_WHEEL=[[0,13],[2,10],[.5,8],[0,13],[3,3.5],[2,9],[0,12.5],[5,.5],[2,10],[.5,7],[0,12.5],[4,1]],
   LOT_COL={0:"#5b6478",.5:"#8fa3c9",2:"#35b468",3:"#2f86df",4:"#9a55d4",5:"#f2a516"};
 const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;return o};
 let lotRot=0;
@@ -1369,7 +1369,7 @@ const add=(uid,from,name,grade,dir,pose)=>{
 /* 발사점·대각선 접점은 전달본 v2 contact.json(512칸)을 256칸으로. kr = 같은 계열 LV8 대비 크기(보이는 키 기준, 레벨당 +2%). 효과 설정은 같은 계열 LV8을 본뜸 */
 add(901,305,"흑성군주 단휘",8,"s9_dark",{"diag": {"up": [228.5, 20.0], "down": [228.5, 222.5]}, "mz": [246.0, 127.5], "kr": 1.07, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": null, "shot": null}); // 12-02 s9_new.zip: new design (thrust; old 월식 검황 dropped)
 // off: needs fix · add(902,305,"천벌 무제",9,"s10_asura",{"swb": 1, "diag": {"up": [206.0, 76.5], "down": [206.5, 193.5]}, "mz": [206.0, 139.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
-// off: needs fix · add(903,408,"빙하 파쇄왕",8,"a9_glacier",{"diag": {"up": [207.5, 46.5], "down": [186.5, 232.0]}, "mz": [194.0, 231.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
+add(903,408,"진종왕 백륜",8,"a9_new",{"diag": {"up": [238.5, 221.0], "down": [212.5, 240.0]}, "mz": [219.5, 228.5], "kr": 1.067, "foff": [[0,0],[0,0],[0,0],[0,0]], "doff": {"up": [0,0], "down": [0,0]}, "dsz": {"up": 1, "down": 1}, "reach": 1, "swing": 1, "dust": null, "xfer": null}); // 12-03 a9_new_windup.zip: new design (spiked mace slam; old 빙하 파쇄왕 dropped)
 // off: needs fix · add(904,408,"진동 패왕",9,"a10_quake",{"diag": {"up": [193.5, 41.0], "down": [193.0, 238.5]}, "mz": [217.0, 230.5], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
 // off: kept the LV10 art instead · add(905,428,"흑야 집행관",8,"t9_nighthunt",{"diag": {"up": [202.5, 75.5], "down": [202.5, 172.5]}, "mz": [211.5, 106.0], "kr": 1.06});
 add(906,428,"초신성 집행자",8,"t10_supernova",{"diag": {"up": [206.5, 70.5], "down": [210.5, 178.5]}, "mz": [212.5, 117.5], "kr": 1.06});
