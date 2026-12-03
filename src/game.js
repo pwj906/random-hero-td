@@ -518,7 +518,7 @@ function lotto(){
   if(!(S.freeTix>0)&&S.ore<LOT_STEP){log(`골드가 부족해요 (최소 ${LOT_STEP})`,"warn");return}
   let a=0;const segs=LOT_WHEEL.map(([m,w])=>{const s={m,a0:a*3.6,a1:(a+w)*3.6};a+=w;return s});
   const grad=segs.map(s=>`${LOT_COL[s.m]} ${s.a0}deg ${s.a1}deg`).join(",");
-  const lab=segs.map(s=>{const c=(s.a0+s.a1)/2;return `<i class="lwL" style="transform:rotate(${c}deg)"><b>${s.m?s.m+"배":"꽝"}</b></i>`}).join("");
+  const lab=segs.map(s=>{const c=(s.a0+s.a1)/2;const th=s.a1-s.a0<15;return `<i class="lwL${th?" thin":""}" style="transform:rotate(${c}deg)"><b${th?` style="background:${LOT_COL[s.m]}"`:""}>${s.m?s.m+"배":"꽝"}</b></i>` /* thin slices (under ~4%): the label stands upright along the slice on a strip of its colour */}).join("");
   const sep=segs.map(s=>`<i class="lwS" style="transform:rotate(${s.a0}deg)"></i>`).join("");
   const ov=shopModal("goldcasino","복권 룰렛",`<p class="sHint">걸 골드를 정하고 돌려요. 바늘이 멈춘 배율만큼 받아요</p>
     <div class="lwBox"><i class="lwPin"></i><div class="lwWheel" style="background:conic-gradient(${grad});transform:rotate(${lotRot}deg)">${sep}${lab}<i class="lwHub"></i></div></div>
