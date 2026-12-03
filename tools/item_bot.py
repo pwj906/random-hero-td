@@ -22,7 +22,7 @@ window.IBOT=function(seed,item,cap){
     if(rewardOpen||S.tok.boss>0){if(S.bPot==null)S.bPot=BOSS_GOLD*Math.max(1,Math.floor((S.wi)/10));S.ore+=S.bPot;S.bPot=null;S.tok.boss=0;rewardOpen=false;$("rewardOv").hidden=true}
     S.augPending=false;S.augOffer=null;
     shops();
-    while(S.freeTix>0&&SLOTS.some(s=>!s.tower))lotto();
+    // 12-03: 룰렛은 베팅(봇은 안 함), 안전 베팅권도 안 씀
     let guard=0;while(S.ore>=sumCost()&&SLOTS.some(s=>!s.tower)&&guard++<60)summon();
     for(let k=0;k<4;k++){if(!mergeablePairs())break;mergeAll()}
     for(const tw of [...S.towers])settle(tw);

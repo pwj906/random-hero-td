@@ -7,36 +7,36 @@ const AUGS=[
     {id:`f_pow_${r}`,tier:0,cat:"fam",name:`${FAMN[r]} 강타`,desc:`${FAMN[r]} 영웅 공격력 +20%`,fx:{[`atk_${r}`]:.2},need:r,ic:`${FAMIC[r]}_pow`},
     {id:`f_spd_${r}`,tier:1,cat:"fam",name:`${FAMN[r]} 연타`,desc:`${FAMN[r]} 영웅 공속 +25%`,fx:{[`spd_${r}`]:.25},need:r,ic:`${FAMIC[r]}_spd`},
     {id:`f_all_${r}`,tier:3,cat:"fam",name:`${FAMN[r]} 군단`,desc:`${FAMN[r]} 영웅 공격력·공속 +50%`,fx:{[`atk_${r}`]:.5,[`spd_${r}`]:.5},need:r,ic:`${FAMIC[r]}_pow`}]),
-  {id:"f_single",tier:2,cat:"fam",name:"일점사",desc:"지정 영웅 공격력 +25%",fx:{atk_Single:.25},need:"Single",ic:"single_pow"},
+  {id:"f_single",tier:2,cat:"fam",name:"일점사",desc:"지정(한 명 공격) 영웅 공격력 +35%",fx:{atk_Single:.35},need:"Single",ic:"single_pow"},
   {id:"f_area",tier:2,cat:"fam",name:"광역 폭격",desc:"범위 영웅 공격력 +25%",fx:{atk_Area:.25},need:"Area",ic:"area_pow"},
   {id:"p_road",tier:0,cat:"pos",name:"길목 수비",desc:"길 옆 칸 영웅 공격력 +15%",fx:{atk_road:.15},ic:"melee_pow"},
-  {id:"p_mid",tier:1,cat:"pos",name:"중앙 망루",desc:"가운데 세로줄 영웅 사거리 +1칸",fx:{rng_mid:1},ic:"snipe_range"},
+  {id:"p_mid",tier:1,cat:"pos",name:"중앙 망루",desc:"가운데 세로줄(길에서 가장 먼 줄) 영웅 사거리 +1칸",fx:{rng_mid:1},ic:"snipe_range"},
   {id:"p_row",tier:2,cat:"pos",name:"일렬 진형",desc:"같은 가로줄에 3명 이상이면 그 줄 공격력 +20%",fx:{atk_row:.2},ic:"trinity"},
   {id:"p_all",tier:3,cat:"pos",name:"천리안",desc:"모든 영웅 사거리 +1칸",fx:{rng_all:1},ic:"snipe_range"},
   {id:"g_now",tier:0,cat:"gold",name:"금화 주머니",desc:"지금 바로 골드 +200",fx:{},now:{gold:200},ic:"cash_now"},
-  {id:"g_pct",tier:1,cat:"gold",name:"현상금",desc:"웨이브 보상 골드 +10%",fx:{wave_gold_pct:.1},ic:"hunter"},
-  {id:"g_wave",tier:2,cat:"gold",name:"금광",desc:"웨이브 끝마다 골드 +30",fx:{wave_gold:30},ic:"cash_now"},
-  {id:"g_rain",tier:3,cat:"gold",name:"황금 비",desc:"웨이브 끝마다 골드 +50",fx:{wave_gold:50},ic:"cash_now"},
+  {id:"g_pct",tier:1,cat:"gold",name:"현상금",desc:"웨이브 보상 골드 +20%",fx:{wave_gold_pct:.2},ic:"hunter"},
+  {id:"g_wave",tier:2,cat:"gold",name:"금광",desc:"웨이브 끝마다 골드 +40",fx:{wave_gold:40},ic:"cash_now"},
+  {id:"g_rain",tier:3,cat:"gold",name:"황금 비",desc:"웨이브 끝마다 골드 +60",fx:{wave_gold:60},ic:"cash_now"},
   {id:"d_now",tier:0,cat:"dia",name:"다이아 주머니",desc:"지금 바로 다이아 +150",fx:{},now:{gem:150},ic:"gem_mine"},
-  {id:"d_wave",tier:1,cat:"dia",name:"다이아 광맥",desc:"웨이브 끝마다 다이아 +30",fx:{wave_dia:30},ic:"gem_mine"},
-  {id:"d_cheap",tier:2,cat:"dia",name:"짠돌이",desc:"업그레이드 비용 -30%",fx:{upg_cost:.3},ic:"cheap_upg"},
-  {id:"d_cheap2",tier:3,cat:"dia",name:"절약왕",desc:"업그레이드 비용 -40%",fx:{upg_cost:.4},ic:"cheap_upg"},
+  {id:"d_wave",tier:1,cat:"dia",name:"다이아 광맥",desc:"웨이브 끝마다 다이아 +50",fx:{wave_dia:50},ic:"gem_mine"},
+  {id:"d_cheap",tier:2,cat:"dia",name:"짠돌이",desc:"업그레이드 비용 -20%",fx:{upg_cost:.2},ic:"cheap_upg"},
+  {id:"d_cheap2",tier:3,cat:"dia",name:"절약왕",desc:"업그레이드 비용 -30%",fx:{upg_cost:.3},ic:"cheap_upg"},
   {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.2},ic:"junk"},
   {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.4},ic:"junk"},
   {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.6},ic:"junk"},
   {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.8},ic:"junk"},
   {id:"summon_bless",tier:0,cat:"sumlv",name:"소환 축복",desc:"소환할 때 5% 확률로 LV2",fx:{sum_lv2:.05}},
   {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 8% 확률로 LV2",fx:{sum_lv2:.08},ic:"summon_bless"},
-  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 15% 확률로 LV2",fx:{sum_lv2:.15},ic:"summon_bless"},
+  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 10% 확률로 LV2",fx:{sum_lv2:.1},ic:"summon_bless"},
   {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 20% 확률로 LV2",fx:{sum_lv2:.2},ic:"summon_bless"},
-  ...[["recruit","인력사무소"],["effect","아이템상점"],["forge","영웅진급실"],["goldcasino","골드카지노"],["diacasino","다이아카지노"]].map(([k,n])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +10%p`,fx:{[`shop_${k}`]:.1},ic:"lucky_coin"})),
+  ...[["recruit","인력사무소",2],["effect","아이템상점",4],["forge","영웅진급실",4],["goldcasino","골드카지노",2],["diacasino","다이아카지노",4]].map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
   {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05},ic:"lucky_coin"},
-  {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 3개가 열림",fx:{shop_boss:3},ic:"lucky_coin"},
-  {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"2웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/2},ic:"lucky_coin"},
+  {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1},ic:"lucky_coin"},
+  {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"5웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/5},ic:"lucky_coin"},
   {id:"r_luck",tier:0,cat:"rec",name:"인재 발굴",desc:"인력사무소 LV3 이상 카드 확률 2배",fx:{rec_luck:1},ic:"supply_call"},
   {id:"r_card",tier:1,cat:"rec",name:"면접 확대",desc:"인력사무소 카드 +1장",fx:{rec_cards:1},ic:"supply_call"},
   {id:"r_one",tier:2,cat:"rec",name:"특급 인재",desc:"인력사무소 카드 1장은 LV3 이상",fx:{rec_hi:1},ic:"supply_vip"},
-  {id:"r_all",tier:3,cat:"rec",name:"드림팀",desc:"인력사무소 카드가 모두 LV3 이상",fx:{rec_hi:9},ic:"supply_vip"},
+  {id:"r_all",tier:3,cat:"rec",name:"드림팀",desc:"인력사무소 카드 +1장, 모두 LV3 이상",fx:{rec_hi:9,rec_cards:1},ic:"supply_vip"},
   {id:"k_p1",tier:0,cat:"forge",name:"숙련공",desc:"영웅진급실 성공 확률 +10%p",fx:{forge_p:.1},ic:"god_call"},
   {id:"k_save",tier:1,cat:"forge",name:"보험 증서",desc:"진급에 실패해도 1번은 영웅이 남음",fx:{},now:{forgeTok:1},ic:"god_call"},
   {id:"k_p2",tier:2,cat:"forge",name:"명장",desc:"영웅진급실 성공 확률 +20%p",fx:{forge_p:.2},ic:"god_call"},
@@ -45,7 +45,7 @@ const AUGS=[
   {id:"i_luck2",tier:1,cat:"ish",name:"황금 부적",desc:"아이템상점 골드 이상 확률 +15%p",fx:{ish_gold:.15},ic:"lucky_coin"},
   {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"아이템상점 무료 다시 뽑기 +1회",fx:{ish_roll:1},ic:"fate_dice"},
   {id:"i_dia",tier:3,cat:"ish",name:"다이아 예약",desc:"다음 아이템상점 1번은 다이아 등급",fx:{},now:{diaNext:1},ic:"lucky_coin"},
-  {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"카지노 백의 자리 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1},ic:"jackpot"},
+  {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"카지노 백의 자리에 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1},ic:"jackpot"},
   {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"카지노 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1},ic:"jackpot"},
   {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1},ic:"jackpot"},
   {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 항상 성공",fx:{cas_sure:1},ic:"jackpot"},
@@ -56,48 +56,48 @@ const AUGS=[
   {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15},ic:"single_pow"},
   {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2},ic:"single_spd"},
   {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05},ic:"pure"},
-  {id:"h_up",tier:3,cat:"hero",name:"승급",desc:"가장 높은 레벨 영웅 2명이 한 레벨 위로",fx:{},now:{topUp:2},ic:"god_call"},
+  {id:"h_up",tier:3,cat:"hero",name:"전설 소환권",desc:"다음 소환 2번은 LV5 영웅이 나옴",fx:{},now:{sumTok:[4,2]},ic:"god_call"},
   {id:"v_5",tier:0,cat:"life",name:"응급 처치",desc:"목숨 +5",fx:{},now:{life:5},ic:"iron_wall"},
   {id:"iron_wall",tier:1,cat:"life",name:"철벽",desc:"목숨 +10",fx:{},now:{life:10}},
-  {id:"v_boss",tier:2,cat:"life",name:"성벽 보강",desc:"보스를 놓쳐도 목숨 -5만",fx:{boss_leak:5},ic:"iron_wall"},
-  {id:"v_30",tier:3,cat:"life",name:"불굴",desc:"목숨 +40",fx:{},now:{life:40},ic:"iron_wall"},
-  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +100",fx:{int_cap:100},ic:"interest"},
-  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +5%p",fx:{int_rate:.05},ic:"interest"},
+  {id:"v_boss",tier:2,cat:"life",name:"성벽 보강",desc:"목숨 +15, 보스를 놓치면 목숨 -5만",fx:{boss_leak:5},now:{life:15},ic:"iron_wall"},
+  {id:"v_30",tier:3,cat:"life",name:"불굴",desc:"목숨 +25",fx:{},now:{life:25},ic:"iron_wall"},
+  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +100 (기본 200)",fx:{int_cap:100},ic:"interest"},
+  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +5%p (기본: 가진 골드의 5%)",fx:{int_rate:.05},ic:"interest"},
   {id:"n_bank",tier:2,cat:"int",name:"은행가",desc:"이자율 +5%p, 이자 최대치 +200",fx:{int_rate:.05,int_cap:200},ic:"interest"},
   {id:"n_rich",tier:3,cat:"int",name:"재벌",desc:"이자율 +10%p, 이자 최대치 +400",fx:{int_rate:.1,int_cap:400},ic:"interest"},
-  ...[[0,"신병",1],[1,"용병",2],[2,"정예병",3],[3,"영웅 초빙",4]].map(([t,n,g])=>({id:`e_lv${g+1}`,tier:t,cat:"get",name:n,desc:`무작위 LV${g+1} 영웅 1명`,fx:{},now:{hero:g},ic:"devil_deal"})),
-  {id:"x_one",tier:0,cat:"rnd",name:"변신술",desc:"가장 낮은 레벨 영웅 1명을 같은 레벨 다른 영웅으로",fx:{},now:{swapOne:1},ic:"junk"},
-  {id:"x_dice2",tier:1,cat:"rnd",name:"작은 주사위",desc:"판의 영웅을 모두 다른 영웅으로, 2명은 한 레벨 위",fx:{},now:{dice:2},ic:"fate_dice"},
-  {id:"fate_dice",tier:2,cat:"rnd",name:"운명의 주사위",desc:"판의 영웅을 모두 다른 영웅으로, 4명은 한 레벨 위",fx:{},now:{dice:4}},
-  {id:"x_rise",tier:3,cat:"rnd",name:"대승급",desc:"판의 LV1·LV2 영웅이 모두 한 레벨 위로",fx:{},now:{rise:1},ic:"double_up"},
+  ...[[0,"신병",1],[1,"용병",2],[2,"정예병",3],[3,"영웅 초빙",5]].map(([t,n,g])=>({id:`e_lv${g+1}`,tier:t,cat:"get",name:n,desc:`무작위 LV${g+1} 영웅 ${g>=4?1:g===2?3:2}명`,fx:{},now:{hero:g,heroN:g>=4?1:g===2?3:2},ic:"devil_deal"})),
+  {id:"x_one",tier:0,cat:"rnd",name:"특훈",desc:"가장 낮은 레벨 영웅 1명이 한 레벨 위로",fx:{},now:{lowUp:1},ic:"junk"},
+  {id:"x_dice2",tier:1,cat:"rnd",name:"소환권 묶음",desc:"다음 소환 8번은 LV2 영웅이 나옴",fx:{},now:{sumTok:[1,8]},ic:"fate_dice"},
+  {id:"fate_dice",tier:2,cat:"rnd",name:"황금 소환권",desc:"다음 소환 6번은 LV3 영웅이 나옴",fx:{},now:{sumTok:[2,6]}},
+  {id:"x_rise",tier:3,cat:"rnd",name:"대승급",desc:"판의 LV1~LV3 영웅이 모두 한 레벨 위로",fx:{},now:{rise:1},ic:"double_up"},
   {id:"m_c1",tier:0,cat:"scost",name:"할인 쿠폰",desc:"소환 비용 -3%",fx:{sum_cost:.03},ic:"cash_now"},
   {id:"m_c2",tier:1,cat:"scost",name:"도매가",desc:"소환 비용 -7%",fx:{sum_cost:.07},ic:"cash_now"},
   {id:"m_c3",tier:2,cat:"scost",name:"원가 소환",desc:"소환 비용 -12%",fx:{sum_cost:.12},ic:"cash_now"},
-  {id:"m_free",tier:3,cat:"scost",name:"반값 소환",desc:"소환 비용 -20%",fx:{sum_cost:.2},ic:"summon_bless"},
-  {id:"t_k1",tier:0,cat:"kill",name:"전리품",desc:"적 3마리를 잡을 때마다 골드 +1",fx:{kill_gold:1/3},ic:"hunter"},
+  {id:"m_free",tier:3,cat:"scost",name:"대량 구매",desc:"소환 비용 -15%",fx:{sum_cost:.15},ic:"summon_bless"},
+  {id:"t_k1",tier:0,cat:"kill",name:"전리품",desc:"적 2마리를 잡을 때마다 골드 +1",fx:{kill_gold:1/2},ic:"hunter"},
   {id:"t_k2",tier:1,cat:"kill",name:"약탈",desc:"적 3마리를 잡을 때마다 골드 +2",fx:{kill_gold:2/3},ic:"hunter"},
   {id:"t_boss",tier:2,cat:"kill",name:"보스 현상금",desc:"보스를 잡으면 골드 +400, 다이아 +200",fx:{boss_dia:200,boss_gold:400},ic:"boss_hunter"},
-  {id:"t_k3",tier:3,cat:"kill",name:"싹쓸이",desc:"적 2마리를 잡을 때마다 골드 +3",fx:{kill_gold:1.5},ic:"hunter"},
-  {id:"w_start",tier:0,cat:"weak",name:"기습",desc:"웨이브 시작 3초 동안 나오는 적 30% 느려짐",fx:{start_slow:1},ic:"trap_frost"},
-  {id:"w_boss",tier:1,cat:"weak",name:"보스 약화",desc:"보스 체력 -25%",fx:{hp_boss:.25},ic:"boss_hunter"},
-  {id:"w_all",tier:2,cat:"weak",name:"쇠약",desc:"모든 적 체력 -10%",fx:{hp_all:.1},ic:"totem_curse"},
+  {id:"t_k3",tier:3,cat:"kill",name:"싹쓸이",desc:"적 1마리를 잡을 때마다 골드 +1",fx:{kill_gold:1},ic:"hunter"},
+  {id:"w_start",tier:0,cat:"weak",name:"진흙길",desc:"모든 적 이동 속도 -6%",fx:{slow_all:.06},ic:"trap_frost"},
+  {id:"w_boss",tier:1,cat:"weak",name:"보스 약화",desc:"보스 체력 -35%",fx:{hp_boss:.35},ic:"boss_hunter"},
+  {id:"w_all",tier:2,cat:"weak",name:"쇠약",desc:"모든 적 체력 -15%",fx:{hp_all:.15},ic:"totem_curse"},
   {id:"time_warp",tier:3,cat:"weak",name:"시간 왜곡",desc:"모든 적이 영구히 35% 느려짐",fx:{}},
   {id:"z_once",tier:0,cat:"ins",name:"액땜",desc:"처음 놓치는 적 1마리는 목숨이 안 줆",fx:{},now:{leakTok:1},ic:"iron_wall"},
-  {id:"z_wave",tier:1,cat:"ins",name:"수호 결계",desc:"웨이브마다 처음 놓치는 적 1마리는 목숨이 안 줆",fx:{leak_wave:1},ic:"ward_break"},
-  {id:"z_boss",tier:2,cat:"ins",name:"보스 방패",desc:"보스를 1번 놓쳐도 목숨이 안 줆",fx:{},now:{bossTok:1},ic:"iron_wall"},
+  {id:"z_wave",tier:1,cat:"ins",name:"수호 결계",desc:"웨이브마다 처음 놓치는 적 2마리는 목숨이 안 줆 (보스 제외)",fx:{leak_wave:2},ic:"ward_break"},
+  {id:"z_boss",tier:2,cat:"ins",name:"보스 방패",desc:"보스를 놓쳐도 목숨이 안 줆 (3번까지)",fx:{},now:{bossTok:3},ic:"iron_wall"},
   {id:"z_rev",tier:3,cat:"ins",name:"부활",desc:"목숨이 0이 되면 1번 목숨 20으로 부활",fx:{},now:{revive:1},ic:"god_call"},
   /* kept specials */
-  {id:"area_count",tier:2,cat:"sp",name:"파편 탄",desc:"범위 공격 크기 +25%, 때리는 수 +2명",fx:{},need:"Area"},
-  {id:"snipe_range",tier:1,cat:"sp",name:"매의 눈",desc:"원거리 치명타 확률 +20% (치명타 2.5배)",fx:{},need:"Sniper"},
-  {id:"pure",tier:0,cat:"sp",name:"순수 혈통",desc:"한 계열이 판의 70% 이상이면 공격력·공속 +25%",fx:{}},
+  {id:"area_count",tier:2,cat:"sp",name:"파편 탄",desc:"범위 공격 크기 +50%, 한 번에 때리는 적 +3마리",fx:{},need:"Area"},
+  {id:"snipe_range",tier:1,cat:"sp",name:"매의 눈",desc:"원거리 영웅 치명타 확률 +15%p (치명타 = 2.5배 피해)",fx:{},need:"Sniper"},
+  {id:"pure",tier:0,cat:"sp",name:"순수 혈통",desc:"근거리·중거리·원거리 중 하나가 판의 70% 이상이면 모든 영웅 공격력·공속 +25%",fx:{}},
   {id:"trinity",tier:2,cat:"sp",name:"삼위일체",desc:"세 계열이 각각 3명 이상이면 공격력·공속 +10%",fx:{}},
-  {id:"double_up",tier:2,cat:"sp",name:"겹경사",desc:"합성할 때 6% 확률로 두 레벨 위",fx:{}},
-  {id:"recycle",tier:2,cat:"sp",name:"재활용",desc:"합성할 때 10% 확률로 재료 1명이 남음",fx:{}},
-  {id:"god_call",tier:3,cat:"sp",name:"신의 부름",desc:"다음 LV4 이상 합성 1회는 두 레벨 위로",fx:{}},
-  {id:"boss_hunter",tier:2,cat:"sp",name:"보스 사냥꾼",desc:"보스 피해 +100%, 일반 적 피해 +10%",fx:{}},
-  {id:"execute",tier:1,cat:"sp",name:"처형",desc:"체력 10% 이하 적 즉시 처치 (보스 제외)",fx:{}},
-  {id:"last_stand",tier:0,cat:"sp",name:"마지막 저항",desc:"목숨 5 이하일 때 공속 +50%",fx:{}},
-  {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV5 1명",fx:{}},
+  {id:"double_up",tier:2,cat:"sp",name:"겹경사",desc:"합성할 때 2% 확률로 한 레벨이 아니라 두 레벨 위 영웅이 나옴",fx:{}},
+  {id:"recycle",tier:2,cat:"sp",name:"재활용",desc:"합성할 때 4% 확률로 재료 영웅 1명이 사라지지 않고 남음",fx:{}},
+  {id:"god_call",tier:3,cat:"sp",name:"신의 부름",desc:"다음 번 LV4 이상 영웅 합성 1회는 두 레벨 위 영웅이 나옴",fx:{}},
+  {id:"boss_hunter",tier:2,cat:"sp",name:"보스 사냥꾼",desc:"보스에게 주는 피해 +100%, 일반 적에게 +20%",fx:{}},
+  {id:"execute",tier:1,cat:"sp",name:"처형",desc:"체력이 15% 이하로 남은 적을 바로 처치 (보스 제외)",fx:{}},
+  {id:"last_stand",tier:0,cat:"sp",name:"마지막 저항",desc:"목숨이 5 이하일 때 모든 영웅 공속 +25%",fx:{}},
+  {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
 ];
 /* caps on the summed effects (stacking guard) */
 const ITEM_CAP={shop_wave:1,atk_Melee:1.5,atk_Shot:1.5,atk_Sniper:1.5,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:1,atk_Area:1,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,lot_free:.3,lot_refund:.3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.15,int_cap:600,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
@@ -119,7 +119,7 @@ const ok=im=>im&&im.complete&&im.naturalWidth;
 
 // ----- stat helpers used by combat -----
 function rtOf(t){return t.rt}
-function mh(t){return (t.maxHit||1)+(t.area&&has("area_count")?2:0)}
+function mh(t){return (t.maxHit||1)+(t.area&&has("area_count")?3:0)}
 function upgPrice(lv){return Math.round(upgCost(lv)*(1-M("upg_cost")))}
 function augMult(tw){
   const t=TOWERS[tw.type],r=ROLE[t.uid],N=(tw.conc||0)+1;let p=(S.allIn||1),s=1;
@@ -132,7 +132,7 @@ function augMult(tw){
   if(tw.road)p*=1+M("atk_road");if(tw.rowOn)p*=1+M("atk_row");if(tw===S.topTw)p*=1+M("atk_top");if(tw.lone)p*=1+M("atk_lone");p*=1+Math.min(.4,(S.lv5n||0)*M("atk_lv5"));
   if(S.cBuff>0){p*=1.5;s*=1.5}
   if(S.pureOn){p*=1.25;s*=1.25}if(S.trinOn){p*=1.1;s*=1.1}
-  if(has("last_stand")&&S.life<=5)s*=1.5;
+  if(has("last_stand")&&S.life<=5)s*=1.25;
   return[p,s]}
 function augAuras(){ // called from applyAuras: board-wide conditions, then each character's multipliers
   const roles={};for(const tw of S.towers){const r=ROLE[TOWERS[tw.type].uid];roles[r]=(roles[r]||0)+1}
@@ -145,11 +145,11 @@ function augAuras(){ // called from applyAuras: board-wide conditions, then each
 // props deal % of max HP and ignore armor; bosses and mission monsters take a quarter
 function pctHit(m,pct){if(m.dead)return;const big=m.def.boss||m.kind==="mission";m.hp-=m.maxhp*pct*(big?.25:1);if(m.hp<=0)kill(m)}
 function augDamage(m,v){ // final damage multipliers (after armor)
-  if(has("boss_hunter"))v*=m.def.boss||m.kind==="mission"?2:1.1;
+  if(has("boss_hunter"))v*=m.def.boss||m.kind==="mission"?2:1.2;
   if(m.wardT>0)v*=1.3;
   if(S.props&&S.props.totem&&inSquare(2,m.x-S.props.totem.x,m.y-S.props.totem.y,monR(m)*.5))v*=1.15;
   return v}
-function augAfterHit(m){if(!m.dead&&has("execute")&&!m.def.boss&&m.kind!=="mission"&&m.hp<=m.maxhp*.1){m.hp=0;kill(m)}}
+function augAfterHit(m){if(!m.dead&&has("execute")&&!m.def.boss&&m.kind!=="mission"&&m.hp<=m.maxhp*.15){m.hp=0;kill(m)}}
 
 // ----- props placed on the ring path (cell index c sits at path distance c*CELL) -----
 const PROP_CELLS={trap_frost:[3,9,16],trap_spike:[2,11,20],ward_break:[6,7,8],totem_curse:22,tower_bolt:5};
@@ -209,16 +209,19 @@ function augTake(id){S.aug.push(id);sfx("pick");S.augOffer=null;S.augPending=fal
 function augEffect(id){
   const a=AUG[id];
   {const n=a.now||{};if(n.gold)S.ore+=n.gold;if(n.gem)S.gas+=n.gem;if(n.life)S.life+=n.life;for(const k of["forgeTok","diaNext","leakTok","bossTok","revive"])if(n[k])S[k]=(S[k]||0)+n[k];
-    if(n.hero!=null)placePrize(pick(byGrade(n.hero)).i);
-    if(n.topUp){const ts=[...S.towers].filter(q=>TOWERS[q.type].grade<LEGEND).sort((x,y)=>TOWERS[y.type].grade-TOWERS[x.type].grade).slice(0,n.topUp);for(const tw of ts)itemUp(tw)}
+    if(n.hero!=null)for(let q=0;q<(n.heroN||1);q++)placePrize(pick(byGrade(n.hero)).i);
+    if(n.topUp){const ts=[...S.towers].filter(q=>TOWERS[q.type].grade<GOD-1).sort((x,y)=>TOWERS[y.type].grade-TOWERS[x.type].grade).slice(0,n.topUp);for(const tw of ts)itemUp(tw)}
     if(n.swapOne){const tw=[...S.towers].sort((x,y)=>TOWERS[x.type].grade-TOWERS[y.type].grade)[0];if(tw){const t=TOWERS[tw.type],o=byGrade(t.grade).filter(q=>q.i!==t.i);if(o.length){const sl=tw.slot,pd=tw.paid;removeTower(tw);const nw=addTower(sl,pick(o).i,false);nw.paid=pd}}}
     if(n.dice){for(const tw of[...S.towers]){const t=TOWERS[tw.type],o=byGrade(t.grade).filter(q=>q.i!==t.i);if(o.length){const sl=tw.slot,cc=tw.conc,pd=tw.paid;removeTower(tw);const nw=addTower(sl,pick(o).i,false);if(cc)nw.conc=cc;nw.paid=pd}}
       for(let k=0;k<n.dice;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;itemUp(pick(up))}}
-    if(n.rise)for(const tw of[...S.towers])if(TOWERS[tw.type].grade<=1)itemUp(tw)}
+    if(n.rise)for(const tw of[...S.towers])if(TOWERS[tw.type].grade<=2)itemUp(tw);
+    if(n.lowUp){const tw=[...S.towers].sort((x,y)=>TOWERS[x.type].grade-TOWERS[y.type].grade)[0];if(tw&&TOWERS[tw.type].grade<LEGEND)itemUp(tw)}
+    if(n.sumTok){S.sumTok={g:n.sumTok[0],n:n.sumTok[1]}}
+    if(n.randUp)for(let k=0;k<n.randUp;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;itemUp(pick(up))}}
   if(id==="god_call")S.godCall=1;
   if(id==="airdrop"){S.crateQ=(S.crateQ||0)+2}
   if(id==="supply_call")cratePlace();
-  if(id==="devil_deal"){S.life=Math.max(1,S.life-10);placePrize(pick(byGrade(4)).i)}
+  if(id==="devil_deal"){S.life=Math.max(1,S.life-10);placePrize(pick(byGrade(5)).i)}
   if(id==="all_in"){const bet=S.ore;if(Math.random()<.5){S.ore=bet*3;banner("올인 성공!","var(--ore)");log(`올인 성공! 골드 ${bet} → ${bet*3}`,"good");sfx("jackpot")}else{S.ore=0;banner("올인 실패…","var(--life)");log(`올인 실패… 골드 ${bet}을(를) 잃었어요`,"warn");sfx("miss")}}
   if(["trap_frost","trap_spike","ward_break","totem_curse","tower_bolt"].includes(id))placeProps(id);
   log(`아이템 획득 · ${a.name}`,"good");renderPanels();
@@ -230,7 +233,7 @@ function ensureAugDom(){
   $("augReroll").onclick=()=>{const o=S.augOffer;if(!o)return;if(o.free>0){o.free--;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true);return}if(o.rerolled)return;showRewardAd(()=>{o.rerolled=true;const t=o.tier;o.ch=augRoll(3,o.ch.map(a=>a.id),t);if(!o.ch.length)o.ch=augRoll(3,[],t);showAug(true)})}; // 12-01: one re-roll per visit, by watching an ad
 }
 // the main number of an augment (+20%, 3배…) shown big in the card's lower box; the full text sits under the card
-const AUG_KEY={devil_deal:"LV5!",god_call:"LV +2",free_ticket:"무료",fate_dice:"LV↑",junk:"교환",all_in:"×3",time_warp:"-28%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
+const AUG_KEY={devil_deal:"LV6!",god_call:"LV +2",free_ticket:"30%",fate_dice:"LV3 ×6",x_dice2:"LV2 ×8",h_up:"LV5 ×2",junk:"교환",all_in:"×3",time_warp:"-35%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
 function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier>=2?`<img class="glow" alt="" src="${A(a.tier===3?"ui/aug/diamond_glow.webp":"ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.ic||a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${String(a.desc).replace(/([+\-×x]?\d[\d,.]*%?)/g,"<b>$1</b>")}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
