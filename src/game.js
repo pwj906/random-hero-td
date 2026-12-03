@@ -402,7 +402,7 @@ function addTower(slot,type,msg){
   return tw;
 }
 // the 소환 button: same draw as tapping a cell, the game picks the cell (melee beside the road, the rest inside first)
-function summon(){
+function summon(){if(modalUp())return; /* 12-03 검토: 창이 떠 있으면 하단 버튼 무시 */
   if(!S||!running)return;const empty=SLOTS.filter(s=>!s.tower);
   if(!empty.length){log("빈 칸이 없어요. 합성하거나 팔아 주세요","warn");return}
   const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
@@ -461,7 +461,7 @@ function merge(tw,quiet,noSel){
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
   return Object.values(by).reduce((n,a)=>n+Math.floor(a.length/2),0)}
 function mergeAll(){
-  if(!running)return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
+  if(!running||modalUp())return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
   let n=0;const keep=S.sel;for(const list of Object.values(by)){list.sort((a,b)=>a.born-b.born);for(let i=0;i+1<list.length;i+=2){if(!S.towers.includes(list[i])||!S.towers.includes(list[i+1]))continue;merge(list[i],true);n++}}
   S.sel=null;if(n)log(`합성 ${n}번`,"good");renderPanels()}
 const xCost=g=>50<<g; // 고물상: swap price doubles per grade (견습 50 ... 전설 3200)
@@ -529,7 +529,7 @@ const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;r
 let lotRot=0;
 /* 12-03 v2: the roulette uses the item shop wheel's look (same rim, bulbs, red pin, hub, odds legend) on the same dark overlay; bet controls under it */
 function lotto(){
-  if(lottoBusy||shopOpen||!S||!running)return;
+  if(lottoBusy||modalUp()||!S||!running)return;
   if(!S.towers.length){log("영웅을 먼저 소환해요","warn");return} /* 12-03 (user): no roulette with an empty board */
   if(S.ore<LOT_STEP){sfx("gold_short");log(`골드가 부족해요 (최소 ${LOT_STEP})`,"warn");return}
   let ov=$("rlOv");if(!ov){ov=document.createElement("div");ov.id="rlOv";ov.className="augOv rlOv";document.querySelector(".stage").appendChild(ov)}
@@ -1207,7 +1207,7 @@ function renderPanels(){
 function hud(){
   if(!S)return;
   if(S.phase==="prep")$("sTimer").textContent=Math.ceil(S.cd/24)+"초";$("skipBtn").hidden=S.phase!=="prep"||!running;
-  $("sLife").textContent=S.life;$("sLife").parentNode.classList.toggle("danger",S.life<=5);const kf=n=>n>=10000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":String(n);$("sOre").textContent=kf(S.ore);{const ic=$("sInt"),v=interestNow();if(ic){ic.textContent=`이자 +${v}`;ic.classList.toggle("max",v>=INTEREST_MAX)}}$("sGas").textContent=kf(S.gas);$("sKill").textContent=S.kills;
+  $("sLife").textContent=S.life;$("sLife").parentNode.classList.toggle("danger",S.life<=5);const kf=n=>n>=10000?(n/1000).toFixed(1).replace(/\.0$/,"")+"k":String(n);$("sOre").textContent=kf(S.ore);{const ic=$("sInt"),v=interestNow();if(ic){ic.textContent=`이자 +${v}`;ic.classList.toggle("max",v>=INTEREST_MAX+M("int_cap"))}}$("sGas").textContent=kf(S.gas);$("sKill").textContent=S.kills;
 }
 
 // ---------- input ----------
@@ -1222,7 +1222,7 @@ function clampPan(){
   const r=cv.getBoundingClientRect(),w=r.width,h=r.height;
   panX=Math.max(0,Math.min(panX,w-vp.clientWidth));panY=Math.max(0,Math.min(panY,h-vp.clientHeight));
   cv.style.transform=`translate(${-panX}px,${-panY}px)`}
-function fitVp(){if(MQ.matches){const sp=document.querySelector(".speed.ctl"),hd=document.querySelector(".hud");if(sp&&hd&&sp.parentElement!==hd)hd.append(sp)}
+function fitVp(){{const sp=document.querySelector(".speed.ctl"),hd=document.querySelector(".hud");if(sp&&!fitVp.home)fitVp.home={p:sp.parentElement,n:sp.nextSibling};if(MQ.matches){if(sp&&hd&&sp.parentElement!==hd)hd.append(sp)}else if(sp&&fitVp.home&&sp.parentElement!==fitVp.home.p){fitVp.home.p.insertBefore(sp,fitVp.home.n);vp.style.marginTop=""}} /* 12-03 검토: 700px을 넘나들면 되돌림 */
   // whole board always fits the screen: no scrolling
   const top=(MQ.matches?document.querySelector(".stage"):vp).getBoundingClientRect().top+window.scrollY,nav=MQ.matches?(document.querySelector(".mnav").offsetHeight||58):16;
   const availH=Math.max(240,window.innerHeight-top-nav-(MQ.matches?4:8)-CRATE_STRIP-(MQ.matches?SHOP_STRIP:0)),availW=document.querySelector(".board").clientWidth-2;
@@ -1283,7 +1283,7 @@ $("goHome").onclick=()=>{$("endOv").hidden=true;$("rewardOv").hidden=true;reward
 function start(d){
   audioInit();
   S=null;running=false;fitVp();
-  closeAug();setTheme(0,false);S=fresh(d);$("startOv").hidden=true;document.body.classList.remove("atHome");$("endOv").hidden=true;$("log").innerHTML="";running=true;
+  closeAug();shopBusy=false;if(typeof bgmMode==="function")bgmMode("calm"); /* 12-03 검토: 보스전 중 죽고 다시 하면 보스 음악이 남던 것 */setTheme(0,false);S=fresh(d);$("startOv").hidden=true;document.body.classList.remove("atHome");$("endOv").hidden=true;$("log").innerHTML="";running=true;
   log("50초 뒤 첫 웨이브가 옵니다. 빈 발판을 눌러 타워를 지으세요.");renderPanels();
 }
 
@@ -1323,7 +1323,7 @@ function loop(now){
   if(S&&S.sel)placeBubble();
   augLoopCheck();shopRender();
   const menuHold=S&&running&&(S.sel||(MQ.matches&&rail.classList.contains("open")));document.body.classList.toggle("menuHold",!!menuHold&&!paused);
-  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold&&!lottoBusy){ /* 12-02: the field stops while the lotto spins */acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running){tick();acc-=1;n++}}
+  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold&&!lottoBusy){ /* 12-02: the field stops while the lotto spins */acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!lottoBusy){tick();acc-=1;n++}if(acc>=1)acc=0} /* 12-03 검토: 틱 도중 보상창이 뜨면 남은 틱 멈춤 */
   render();uiT+=dt;if(uiT>.25){uiT=0;hud();if(S&&tab)refreshLive()}
   requestAnimationFrame(loop);
 }
@@ -1373,7 +1373,7 @@ setInterval(()=>{const el=$("pUpg");if(!el||!el.offsetParent)return;el.querySele
 const COVER={};function coverOf(sl,N){const k=SLOTS.indexOf(sl)+"/"+N;if(k in COVER)return COVER[k].n;let n=0,f=1e9;for(let d=0;d<=PATHLEN;d+=6){const p=pathAt(d);if(inSquare(N,p[0]-sl.x,p[1]-sl.y,-CELL*.25)){n++;if(d<f)f=d}}COVER[k]={n,f};return n}
 function firstHitOf(sl,N){coverOf(sl,N);return COVER[SLOTS.indexOf(sl)+"/"+N].f}
 function heroPower(tw){const t=TOWERS[tw.type];return DPS_BASE[Math.min(t.grade,DPS_BASE.length-1)]*(1+(tw.conc||0))*(tw.bPow||1)*(tw.bSpd||1)}
-function autoArrange(){if(!S||!running||!S.towers.length)return;applyAuras();
+function autoArrange(){if(!S||!running||!S.towers.length||modalUp())return;applyAuras();
   const isM=tw=>ROLE[TOWERS[tw.type].uid]==="Melee",road=sl=>slotInfo(sl).ring===1;
   const T=[...S.towers].sort((a,b)=>heroPower(b)-heroPower(a)||(isM(b)-isM(a)));const free=new Set(SLOTS),plan=new Map();let meleeLeft=T.filter(isM).length;
   for(const tw of T){const t=TOWERS[tw.type],N=rtOf(t)+(tw.rB||0),m=isM(tw);if(m)meleeLeft--;

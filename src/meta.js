@@ -11,12 +11,12 @@ $("homeCodex").onclick=()=>{for(const k of["augPart","codex"])$("codexSlot").app
 document.querySelectorAll(".homeModal [data-close]").forEach(b=>b.onclick=()=>{const m=b.closest(".homeModal");m.hidden=true;if(m.id==="codexModal"){const C=$("codexCard"),H=C.querySelector("h3"),P=C.querySelector(".cxH");H.after($("augPart"));P.after($("codex"));$("augPart").classList.remove("home")}});
 document.querySelectorAll(".homeModal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.querySelector("[data-close]").click()}));
 function showResult(){
-  const wave=S.wi+1,prev=bestWave(),isNew=wave>prev;if(isNew)try{localStorage.setItem("rhd_best",wave)}catch(e){}
+  const wave=S.wi+(S.phase==="prep"&&S.wi>0?0:1),prev=bestWave(),isNew=wave>prev;if(isNew)try{localStorage.setItem("rhd_best",wave)}catch(e){}
   $("resBanner").src=`ui/result/banner_${isNew?"newrecord":"record"}.png`;$("resBanner").alt=isNew?"신기록!":"기록";$("resBT").textContent=isNew?"신기록!":"결과";
   $("resWave").textContent=wave;$("resBest").textContent=`최고 기록 ${Math.max(prev,wave)} 웨이브`;
-  $("resAugs").innerHTML=S.aug.length?S.aug.map(id=>`<img alt="${AUG[id].name}" title="${AUG[id].name}" src="ui/aug/icons/${id}.png">`).join(""):``; // empty slots say it already
+  {const L=[...S.aug].sort((a,b)=>AUG[b].tier-AUG[a].tier),im=id=>`<img alt="${AUG[id].name}" title="${AUG[id].name}" src="ui/aug/icons/${AUG[id].ic||id}.png">`;$("resAugs").innerHTML=L.length<=5?L.map(im).join(""):L.slice(0,4).map(im).join("")+`<b class="more">+${L.length-4}</b>`} // 12-03: icon = a.ic (was id → broken), 5 slots: highest tiers first, "+N" for the rest
   const top=[...S.towers].sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade||(b.conc||0)-(a.conc||0))[0];
-  $("resHero").innerHTML=top?`${(typeof heroPic==="function"&&heroPic(TOWERS[top.type],1))||`<img alt="" src="${ICON[top.type]}">`}<small>${TOWERS[top.type].name}${top.conc?" ★"+(top.conc+1):""}</small>`:"";{const hn=$("resHeroName");if(hn)hn.textContent=top?TOWERS[top.type].name+(top.conc?" ★"+(top.conc+1):""):""}
+  $("resHero").innerHTML=top?`${(typeof heroPic==="function"&&heroPic(TOWERS[top.type],1))||`<img alt="" src="${ICON[top.type]}">`}<small>${TOWERS[top.type].name}${top.conc?" ★"+(top.conc+1):""}</small>`:"";$("resHero").style.visibility=top?"":"hidden"; /* 12-03: no hero left → hide the empty circle */{const hn=$("resHeroName");if(hn)hn.textContent=top?TOWERS[top.type].name+(top.conc?" ★"+(top.conc+1):""):""}
 }
 showHome();
 
