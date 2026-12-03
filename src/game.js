@@ -991,11 +991,12 @@ function render0(){
   const tc={};for(const tw of S.towers)tc[tw.type]=(tc[tw.type]||0)+1;
   const far=m=>TILT<1&&m.y<WT*2,near=S.mons.filter(m=>!far(m)).sort((a,b)=>a.y-b.y),tws=TILT<1?[...S.towers].sort((a,b)=>a.y-b.y):S.towers;
   if(TILT<1){drawPropsFloor(c,time);drawStart(c);for(const m of S.mons)if(far(m)&&m.d<WT*1.6)drawMon(c,m,time);for(const m of S.mons)if(far(m)&&m.d>=WT*1.6)drawMon(c,m,time)}
-  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>{const dragging=tdrag&&tdrag.active&&tdrag.tw===tw;if(dragging)c.globalAlpha=.35;drawTower(c,TOWERS[tw.type],tw.x*K,tw.y*K,TS*1.38*(POSE[TOWERS[tw.type].uid]?1:TOWER_K),tw.ang,time,tw.kick,tw);c.globalAlpha=1;lvText(c,tw)}); /* 12-03: LV·마크는 자기 영웅 바로 뒤에 그림 → 자기 영웅보다 위, 나중에 그리는 아랫줄 영웅보다 밑 */
+  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>{const dragging=tdrag&&tdrag.active&&tdrag.tw===tw;if(dragging)c.globalAlpha=.35;drawTower(c,TOWERS[tw.type],tw.x*K,tw.y*K,TS*1.38*(POSE[TOWERS[tw.type].uid]?1:TOWER_K),tw.ang,time,tw.kick,tw);c.globalAlpha=1});
   if(tdrag&&tdrag.active){const o=tdrag.over;if(o&&o!==tdrag.tw.slot){c.fillStyle=o.tower?"rgba(255,194,58,.28)":"rgba(78,240,176,.28)";c.strokeStyle=o.tower?"#ffc23a":"#4ef0b0";c.lineWidth=3;c.fillRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6);c.strokeRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6)}
     c.globalAlpha=.9;bb(c,tdrag.cx,tdrag.cy/TILT,()=>drawTower(c,TOWERS[tdrag.tw.type],tdrag.cx,tdrag.cy/TILT-TS*.4,TS*1.38,tdrag.tw.ang,time,0,null));c.globalAlpha=1}
   // small upgrade-line badge under each character (sword = 근접, gun = 사격, cannon = 범위)
   for(const tw of S.towers){if(tw.conc)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.7,by=tw.y*K-TS*.72;c.font=`900 ${TS*.38}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.1;c.strokeStyle="#5a2a6e";c.strokeText("★"+(tw.conc+1),bx,by);c.fillStyle="#ffe45a";c.fillText("★"+(tw.conc+1),bx,by);c.textBaseline="alphabetic"})}
+  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>lvText(c,tw)); /* 12-03 사용자: LV 라벨은 맨 앞(모든 영웅 위) */
   for(const tw of tws){const t=TOWERS[tw.type];if(t.aura||(tdrag&&tdrag.active&&tdrag.tw===tw)||reachPath(tw.slot,rtOf(t)))continue; // red "!" over a hero whose range never touches the path
     bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.72,by=tw.y*K-TS*1.0+Math.sin(time*.2+tw.id)*TS*.04,br=TS*.24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ff3b3b";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a0d0d";c.stroke();
       c.font=`900 ${TS*.36}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";c.fillText("!",bx,by+TS*.02);c.textBaseline="alphabetic"})}
