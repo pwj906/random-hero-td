@@ -1,3 +1,4 @@
+# 12-03: 후보 폴더(sounds/cand)는 지웠다. 지금 sounds/*.mp3가 정본이고 SFX_PICK은 손으로 고친 값(boom=boom_54+옛 크랙 겹침, g .5). 다시 돌리면 덮어쓰니 주의.
 # 후보 중 하나를 골라 sounds/<id>.mp3 로 복사하고, 크기를 맞출 배율(g)과 함께 src/sound.js 의 SFX_PICK 줄을 다시 쓴다.
 #   py -X utf8 tools/pick_sounds.py            자동 고르기(PICK에 적은 건 그대로)
 # 자동 기준: 최대값 0.3 이상인 후보 중 RMS가 큰 것(짧은 UI 소리는 본체가 짧은 것). 배율 = 목표 RMS / RMS (최대값이 0.95를 넘지 않게)
@@ -5,7 +6,7 @@ import json,os,shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 ST=json.load(open(ROOT+'/tools/sound_stats.json',encoding='utf-8'))
 # 12-03 GPT 소리 검토(sound-selection-review.md) A표 + 새로 만든 후보 중 대역·본체 길이로 고른 번호(사용자 청취 전)
-PICK={'atk_Melee':2,'atk_MeleeA':2,'atk_Shot':1,'atk_ShotA':7,'atk_Sniper':3,'atk_SniperA':1,'hit':1,'pop':2,'boom':11,'build':1,'merge':5,'wave':11,'clear':5,'boss':50,
+PICK={'atk_Melee':2,'atk_MeleeA':2,'atk_Shot':1,'atk_ShotA':7,'atk_Sniper':3,'atk_SniperA':1,'hit':1,'pop':2,'boom':54,'build':9,'merge':5,'wave':11,'clear':6,'boss':50,
       'rare':2,'god':1,'reel':6,'tick':1,'win':5,'jackpot':2,'miss':2,'forge_ok':5,'forge_fail':5,'ding':1,'hurt':8,'over':2,'victory':2,'crit':2,'bosshit':50,
       'click':5,'flip':1,'coin':5,'pick':2,'gold_short':3,'exit_warn':2,'bgm_home':2,'reveal_charge':1,'reveal_lv9':3}
 # 12-03 GPT 2차: 후보 50번 = GPT가 EQ·자르기로 다듬은 g1 파일(sounds/cand/<id>_50.mp3). 배율은 1.0 고정(파일 자체를 목표 크기로 맞춰 줌)
