@@ -200,3 +200,4 @@
 - 사람 모양 아닌 6명(스콜라·펜리크·모스록·볼트렌·유키바·아케)은 그대로.
 - 실측값·계산: $TEMP/chk/hfit.py (hs_*.png 눈금 시트에서 읽음). 이전 game.js: $TEMP/chk/game_before_hfit.js.
 - 12-03 4그룹(단휘 901·백륜 903·메리디안 448·세레스 438) 재작화 넣음. 머리 끝 y67 → 키 165 → k = 281×1.02^(LV−2)/165 (LV8 1.918, LV9 1.956). 901·903은 add() 등록이라 install_redesign이 못 찾음 → diag·mz 직접 교체. 백업 $TEMP/chk/old_g4.
+- 12-03 5그룹(906 아델·908 베이라·909 카르덴·912 세르온, 이름 변경) + 4그룹 보정(단휘·백륜·메리디안) 넣음. add() 등록 영웅은 diag·mz·이름 직접 교체. 크기 = 머리 끝 기준(README 머리 위 y). 대사는 GPT dialogue.json의 lv9_reveal로 새로 생성(voice v906b 등, sounds/voice). make_voice.py 출력 폴더는 sounds/voice 로 줘야 함. VOX_PICK 909 제거. 백업 $TEMP/chk/old_g5.

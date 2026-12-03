@@ -215,14 +215,14 @@
  },
  {
   "uid": 906,
-  "name": "초신성 집행자",
-  "lv": 10,
+  "name": "아델",
+  "lv": 9,
   "who": "초신성 집행자",
-  "voice": "v906",
+  "voice": "v906b",
   "tmp": true,
-  "desc": "A fierce confident young adult woman with a star cannon, powerful bright female battle cry, native Korean speaker, clear pronunciation, game character voice",
-  "line": "별이 터지는 빛을 봐라!",
-  "tts": "[shouting] 별이 터지는 빛을 봐라!"
+  "desc": "A confident young adult Korean woman gunner in gold-green armor with a heavy two-handed cannon, sharp steady mid voice, cool and decisive, one compact phrase, dry close recording, no laugh or reverb, native Korean pronunciation",
+  "line": "아델. 이 전선의 끝을 내가 정한다.",
+  "tts": "[confident] 아델. 이 전선의 끝을 내가 정한다."
  },
  {
   "uid": 416,
@@ -270,14 +270,14 @@
  },
  {
   "uid": 908,
-  "name": "일식 여제",
-  "lv": 10,
+  "name": "베이라",
+  "lv": 9,
   "who": "일식 여제",
-  "voice": "v908",
+  "voice": "v908b",
   "tmp": true,
-  "desc": "A regal majestic empress of the eclipse, commanding powerful mature female voice, grand and proud, native Korean speaker, clear pronunciation, game character voice",
-  "line": "해와 달이여, 내 앞에 무릎 꿇어라.",
-  "tts": "해와 달이여, [commanding] 내 앞에 무릎 꿇어라."
+  "desc": "A mature Korean woman eclipse mage with a crescent staff, low cold elegant voice, calm menace, one compact phrase, dry close recording, no laugh or reverb, native Korean pronunciation",
+  "line": "베이라가 왔다. 이제 해가 저문다.",
+  "tts": "[cold] 베이라가 왔다. 이제 해가 저문다."
  },
  {
   "uid": 446,
@@ -314,14 +314,14 @@
  },
  {
   "uid": 909,
-  "name": "관철왕 라온",
+  "name": "카르덴",
   "lv": 9,
   "who": "중석궁 기사왕 (원거리 지정)",
-  "voice": "raon",
+  "voice": "v909b",
   "tmp": true,
-  "desc": "A Korean male armored crossbow knight king in his thirties, focused steady mid voice, precise and noble, clear consonants, one compact phrase, quiet confidence, dry close recording, no laugh or reverb, native Korean pronunciation",
-  "line": "한 발이면 충분하다.",
-  "tts": "[focused] 한 발이면 충분하다."
+  "desc": "A Korean male gold-armored crossbow knight in his thirties, focused steady low-mid voice, precise and noble, one compact phrase, dry close recording, no laugh or reverb, native Korean pronunciation",
+  "line": "카르덴. 내 사정권에 빈틈은 없다.",
+  "tts": "[focused] 카르덴. 내 사정권에 빈틈은 없다."
  },
  {
   "uid": 910,
@@ -380,13 +380,13 @@
  },
  {
   "uid": 912,
-  "name": "성계 지배자",
-  "lv": 10,
+  "name": "세르온",
+  "lv": 9,
   "who": "성계 지배자",
-  "voice": "v912",
+  "voice": "v912b",
   "tmp": true,
-  "desc": "A cosmic ruler queen of the stars, majestic powerful commanding female voice, grand and cold, native Korean speaker, clear pronunciation, game character voice",
-  "line": "별들이여, 내 명령을 따르라.",
-  "tts": "[commanding] 별들이여, 내 명령을 따르라."
+  "desc": "A majestic Korean star sovereign woman with a star scepter, grand cold commanding voice, one compact phrase, dry close recording, no reverb, native Korean pronunciation",
+  "line": "세르온. 오늘 밤 별은 내 명령을 따른다.",
+  "tts": "[commanding] 세르온. 오늘 밤 별은 내 명령을 따른다."
  }
 ]
