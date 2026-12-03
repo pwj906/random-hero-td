@@ -21,13 +21,14 @@
  },
  {
   "uid": 425,
-  "name": "강무",
+  "name": "류온",
   "lv": 5,
-  "who": "장풍 격투가 (중거리 지정)",
-  "voice": "monk",
-  "desc": "A disciplined Korean male martial artist in his thirties, calm but intense, strong breath and focus, martial arts movie hero voice, native Korean speaker",
-  "line": "이 주먹을 받아라!",
-  "tts": "[shouting] 이 주먹을 받아라!"
+  "who": "망치 중갑 전사 (중거리 지정)",
+  "voice": "v425b",
+  "desc": "A heavily armored Korean male knight in his forties with a great war hammer, deep low steady voice, calm and powerful, few words, dry close recording, no reverb, native Korean pronunciation",
+  "line": "망치의 울림은 멀리까지 닿는다.",
+  "tts": "[calm] 망치의 울림은 멀리까지 닿는다.",
+  "tmp": true
  },
  {
   "uid": 415,

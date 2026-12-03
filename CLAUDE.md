@@ -205,3 +205,6 @@
 - 12-03: 베이라(908) 머리·몸 폭이 커 보여서 아델 수준으로 ×0.9(KFIX3 .93→.837, 사용자 눈 판단).
 - 12-03: 백륜(903) 얼굴 수정본(baekryun-face.zip) pose·fire_up·fire_down 교체, diag·mz=contact. 키 같아서 KFIX3 그대로. 백업 $TEMP/chk/old_g7.
 - 12-03 용량 정리: 40MB → 약 30MB. 지움(백업 ../_legacy_backup_1203): sounds/cand(소리 후보 8.6MB, 고르기 페이지 test/sounds.html·deploy의 build_sound_page 끔), 안 나오는 몹 16종(sprites/mon), 옛 슬롯머신 그림(ui/shops/ui gold_*·dia_*), 옛 복권 시트(lotto_*_4), 안 쓰는 상자·카드·영웅 impact 몇 개. 남은 큰 것: 배경음 7곡 5MB·몹 3.4MB·맵 3.5MB·대사 2.2MB.
+- 12-03 6그룹(group6.zip): 토토 421·레드 423(모자 줄임)·아델 906(적갈 머리)·베이라 908(흑발·진홍)·세르온 912(남색·흰수염) 교체. 크기: 머리 끝 규칙 뒤 토토 ×1.12·레드 ×1.1 눈 보정(KFIX3 421 .906·423 .928·906 .994·908 .941·912 .939). 사요 424 ×.92. 백업 $TEMP/chk/old_g8.
+- 12-03 강무 → 류온(425, ryuon-hammer.zip: 망치 든 중갑 기사, 중거리 지정 그대로·mz=망치 머리). 이름 NEW_NAME, 대사 voice_lines(v425b) 새로 만듦. 백업 $TEMP/chk/old_g9. make_voice.py는 기존 mp3가 있으면 건너뛰고 tmp 목소리를 지워 버리니 옛 파일을 먼저 옮길 것.
+- 12-03 레벨 공용 이펙트(LV5~9, ui/lvfx, GPT 6그룹 A): game.js LVFX — aura_lv5~9(몸 뒤, 384칸 발 (192,348)=512칸 464 기준, 크기 sz×2), particles(64칸 5개, 앞에서 위로 떠오름 grade-2개), impact_lv5~9(192칸 4프레임, hitBoom 'boom' fx를 대체, LV9도 포함). 영웅별 오라는 그대로 같이 그림.
