@@ -1284,6 +1284,7 @@ function start(d){
   audioInit();
   S=null;running=false;fitVp();
   closeAug();shopBusy=false;if(typeof bgmMode==="function")bgmMode("calm"); /* 12-03 검토: 보스전 중 죽고 다시 하면 보스 음악이 남던 것 */setTheme(0,false);S=fresh(d);$("startOv").hidden=true;document.body.classList.remove("atHome");$("endOv").hidden=true;$("log").innerHTML="";running=true;
+  for(let k=0;k<2;k++){const ty=pick(byGrade(0)).i;addTower(bestSlot(TOWERS[ty])||SLOTS.find(sl=>!sl.tower),ty,false)} /* 12-03 사용자: 처음에 영웅 2명 주고 시작 */
   log("50초 뒤 첫 웨이브가 옵니다. 빈 발판을 눌러 타워를 지으세요.");renderPanels();
 }
 
