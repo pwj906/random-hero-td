@@ -220,7 +220,7 @@ function augEffect(id){
       for(let k=0;k<n.dice;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;itemUp(pick(up))}}
     if(n.rise)for(const tw of[...S.towers])if(TOWERS[tw.type].grade<=2)itemUp(tw);
     if(n.lowUp){const tw=[...S.towers].sort((x,y)=>TOWERS[x.type].grade-TOWERS[y.type].grade)[0];if(tw&&TOWERS[tw.type].grade<LEGEND)itemUp(tw)}
-    if(n.sumTok){S.sumTok={g:n.sumTok[0],n:n.sumTok[1]}}
+    if(n.sumTok){if(!Array.isArray(S.sumTok))S.sumTok=[];S.sumTok.push({g:n.sumTok[0],n:n.sumTok[1]});S.sumTok.sort((a,b)=>b.g-a.g)}
     if(n.randUp)for(let k=0;k<n.randUp;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;itemUp(pick(up))}}
   if(id==="god_call")S.godCall=1;
   if(id==="airdrop"){S.crateQ=(S.crateQ||0)+2}
@@ -292,7 +292,7 @@ window.__rtd={get S(){return S},start,tick,TOWERS,WAVES,SLOTS,build,merge,addTow
 // every augment by tier, for the codex
 function augAllHTML(){return [3,2,1,0].map(t=>`<p class="augT t${t}">${AUG_TNAME[t]}</p><div class="augDet">${AUGS.filter(a=>a.tier===t&&augLive(a)).map(a=>`<div class="ad t${t}"><img alt="" src="ui/aug/icons/${a.ic||a.id}.png"><div><b>${a.name}</b><small>${a.desc}</small></div></div>`).join("")}</div>`).join("")}
 function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 아이템이 없어요.</p>`;
-  return `<div class="augDet">${S.aug.map(id=>`<div class="ad t${AUG[id].tier}"><img alt="" src="ui/aug/icons/${id}.png"><div><b>${AUG[id].name}</b><small>${AUG[id].desc}</small></div></div>`).join("")}</div>`}
+  return `<div class="augDet">${S.aug.map(id=>`<div class="ad t${AUG[id].tier}"><img alt="" src="ui/aug/icons/${AUG[id].ic||id}.png"><div><b>${AUG[id].name}</b><small>${AUG[id].desc}</small></div></div>`).join("")}</div>`}
 
 // ---------- supply crate (OFF: not called from the game any more): a small crate waits in a corner of the map. every cleared wave it rattles as if it will open;
 // 3% of the time it really opens (glows, lid flies up) and a prize roulette runs ----------
@@ -468,17 +468,17 @@ function oddsBody(tab){
   const lvB=g=>`<b style="color:${GCOL[g]}">LV${g+1}</b>`;
   if(tab==="summon"){const P=sumOdds();let h=`<p class="oNote">소환하면 대부분 LV1이 나오지만, 운이 좋으면 높은 레벨이 바로 나와요. 같은 레벨 안에서는 영웅마다 같은 확률이에요.</p>`+oddsRows(P.map((p,g)=>[lvB(g),pctS(p)]).filter(r=>r[1]!=="0%"));
     const L1=byGrade(0);return h+`<p class="oSub">LV1 영웅별</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(P[0]/L1.length)]))}
-  if(tab==="merge"){const [j2,j3]=mrgOdds();return `<p class="oNote">같은 영웅 둘을 합치면 보통 한 레벨 위 영웅이 나와요. 운이 좋으면 두세 레벨을 건너뛰어요. 건너뛴 결과는 LV7까지예요(LV8·LV9는 꼭 합성으로).</p>`+oddsRows([["한 레벨 위",pctS(1-j2-j3)],["두 레벨 위",pctS(j2)],["세 레벨 위",pctS(j3)]])}
+  if(tab==="merge"){const [j2,j3]=mrgOdds();return `<p class="oNote">같은 영웅 둘을 합치면 보통 한 레벨 위 영웅이 나와요. 운이 좋으면 두세 레벨을 건너뛰어요. 건너뛴 결과는 LV7까지라서 LV5는 두 레벨까지만, LV6 이상은 건너뛰지 않아요(LV8·LV9는 꼭 합성으로). 아래 확률은 LV4 이하 기준이에요.</p>`+oddsRows([["한 레벨 위",pctS(1-j2-j3)],["두 레벨 위",pctS(j2)],["세 레벨 위",pctS(j3)]])}
   if(tab==="recruit"){const RW=RECRUIT_W.map((w,g)=>g>=2?w*Math.pow(2,M("rec_luck")):w),T=RW.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 ${3+M("rec_cards")}장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RW.map((w,g)=>[lvB(g),pctS(w/T)]))}
   if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라지고 바로 끝나요. 한 번 열릴 때 최대 3번까지 진급할 수 있어요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(forgeP(g))]));
   if(tab==="effect")return `<p class="oNote">원판으로 등급을 정하고 그 등급 아이템 3장 중 1장을 골라요.</p>`+(()=>{const w=itemTierW(),T=w.reduce((a,b)=>a+b,0);return oddsRows(["브론즈","실버","골드","다이아"].map((n,k)=>[n,pctS(w[k]/T)]))})();
-  if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key]:k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key],d-1))]:[1,1,1,1,1,1,1,1,1,1];
+  if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key].map((x,d)=>d?x*(1+M("cas_th")):x):k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key]+M("cas_hr"),d-1))]:[1,1,1,1,1,1,1,1,1,1];
     const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;
     for(let d=0;d<10;d++)h+=`<tr><th>${d}</th>${P.map(r=>`<td>${pctS(r[d])}</td>`).join("")}</tr>`;h+=`</table><p class="oSub">받는 금액</p>`;const p0=P[0][0],p00=p0*P[1][0];const sum=[["1,000 이상",1-p0],["100 ~ 999",p0-p00],["100 미만",p00]];h+=oddsRows(sum.map(([n,q])=>[n,pctS(q)]));return h}
   if(tab==="lotto"){const P=lotMultP(),ev=Object.entries(P).reduce((a,[m,p])=>a+m*p,0);
     return `<p class="oNote">골드를 ${LOT_STEP} 단위로 걸고 룰렛을 돌려요. 바늘이 멈춘 칸의 배율만큼 받아요. 칸 넓이가 곧 확률이에요.</p>`
       +oddsRows(Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>[m?`<b style="color:${LOT_COL[m]}">${m}배</b>`:"꽝 (0배)",pctS(P[m])]))
-      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요. 안전 베팅권이 있으면 다음 판이 꽝일 때 건 골드를 최대 ${LOT_SAFE_MAX.toLocaleString()}까지 돌려받아요.</p>`}
+      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요. 안전 베팅권이 있으면 다음 판이 꽝일 때 건 골드를 최대 ${LOT_SAFE_MAX.toLocaleString()}까지 돌려받아요(베팅권은 꽝일 때만 써요. 꽝 보험이 더 크면 보험으로 받고 베팅권은 남아요).</p>`}
   if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(shopP(o.id))]));
   if(tab==="boss")return `<p class="oNote">보스 보상·카지노 당첨 뒤 2배 뽑기. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 받지 못해요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 2배`,pctS(Math.pow(.5,n))]));
   return ""}

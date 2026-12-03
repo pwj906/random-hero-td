@@ -428,8 +428,10 @@ function removeTower(tw){tw.slot.tower=null;S.towers=S.towers.filter(o=>o!==tw);
 const SUM_HI=[.015,.0015,.00015],MRG_JUMP=[.005,.0005]; /* 기본: 소환 LV2 1.5%·LV3 0.15%·LV4 0.015%, 합성 두 단계 0.5%·세 단계 0.05%. (0.6% 때 기본만으로 봇 +19%±10) 결과는 LV7까지(첫 측정 3%/0.3%·LV8까지는 기본만으로 봇 +32% → 낮춤) */
 function sumOdds(){const p=[0,SUM_HI[0]+M("sum_lv2"),SUM_HI[1]+M("sum_lv3"),SUM_HI[2]+M("sum_lv4")];p[0]=1-p[1]-p[2]-p[3];return p}
 function mrgOdds(){return [MRG_JUMP[0]+M("mrg2"),MRG_JUMP[1]+M("mrg3")]}
+function sumTokNext(){const q=S.sumTok;if(!Array.isArray(q))return null;while(q.length&&!(q[0].n>0))q.shift();if(!q.length)return null;q[0].n--;return q[0].g} /* 12-03 리뷰: 소환권이 겹치면 덮어쓰지 않고 쌓음(높은 레벨부터) */
+function sumTokLabel(){const q=Array.isArray(S.sumTok)?S.sumTok.filter(o=>o.n>0):[];return q.length?` · LV${q[0].g+1}권 ${q[0].n}`:""}
 function sumGrade(){const p=sumOdds();let r=Math.random();for(let g=3;g>0;g--){if(r<p[g])return g;r-=p[g]}return 0}
-const drawType=()=>{if(S.picks.length)return S.picks.shift();if(S.sumTok&&S.sumTok.n>0){S.sumTok.n--;return pick(byGrade(S.sumTok.g)).i}const g=sumGrade();if(g>=2){log(`대박! LV${g+1} 소환`,"good");if(typeof banner==="function")banner(`대박 소환 · LV${g+1}`,GCOL[g])}return pick(byGrade(g)).i}; /* 12-03 아이템 소환권: 다음 소환 N번은 LV g+1 */
+const drawType=()=>{if(S.picks.length)return S.picks.shift();const tk=sumTokNext();if(tk!=null)return pick(byGrade(tk)).i;const g=sumGrade();if(g>=2){log(`대박! LV${g+1} 소환`,"good");if(typeof banner==="function")banner(`대박 소환 · LV${g+1}`,GCOL[g])}return pick(byGrade(g)).i}; /* 12-03 아이템 소환권: 다음 소환 N번은 LV g+1 */
 function build(slot){
   if(!running||slot.tower)return;
   const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
@@ -554,7 +556,7 @@ function lotto(){
   ov.querySelectorAll(".lwB").forEach(b=>b.onclick=()=>{bet+=LOT_STEP*(+b.dataset.d);draw();sfx("tick")});
   ov.querySelectorAll(".lwQ button").forEach(b=>b.onclick=()=>{const q=b.dataset.q,mx=maxBet();bet=q==="min"?LOT_STEP:q==="all"?mx:Math.max(LOT_STEP,Math.floor(mx/2/LOT_STEP)*LOT_STEP);draw();sfx("tick")});
   spinB.onclick=()=>{if(busy)return;const f=free();let stake;
-    if(S.ore<bet||bet<LOT_STEP)return;S.ore-=bet;stake=bet;S.lotBet=bet;if(f)S.freeTix--;
+    if(S.ore<bet){draw();if(S.ore<LOT_STEP)return}if(bet<LOT_STEP)return;S.ore-=bet;stake=bet;S.lotBet=bet;
     busy=true;lottoBusy=true;draw();spinB.textContent="두근두근…";sp.className="augSpin wheelMode rlSpin";res.textContent="";ov.querySelectorAll(".wSec.win,.wLg.on").forEach(e=>e.classList.remove("win","on"));renderPanels();
     let r=Math.random()*100,k=0;for(;k<seg.length-1;k++){if((r-=seg[k].w)<0)break}
     const s=seg[k],th=s.a0+(s.a1-s.a0)*(.2+.6*Math.random()),cur=lotRot,R=cur+360*5+(((360-th-cur)%360)+360)%360,OV=Math.min(6,(s.a1-th)*.6),T=3400,D=R-cur;
@@ -567,7 +569,7 @@ function lotto(){
     requestAnimationFrame(step);
     function fin(){const m=s.m;let pay=Math.round(stake*m),txt;sfx("reel");
       sp.classList.add("done");ov.querySelector(".wSec.s"+k).classList.add("win");const lg=ov.querySelector(".wLg."+mk(m));if(lg)lg.classList.add("on");
-      if(m===0){const rf=f?Math.min(stake,LOT_SAFE_MAX):Math.round(stake*M("lot_refund")/10)*10;if(rf){pay=rf;txt=`꽝! ${f?"안전 베팅권":"보험"} +${rf.toLocaleString()}`}else txt="꽝!";sfx("miss")}
+      if(m===0){const ins=Math.round(stake*M("lot_refund")/10)*10,safe=f?Math.min(stake,LOT_SAFE_MAX):0,useT=safe>ins,rf=Math.max(safe,ins);if(useT)S.freeTix--; /* 12-03 리뷰: 베팅권은 꽝일 때만 쓰이고, 보험이 더 크면 보험 */if(rf){pay=rf;txt=`꽝! ${useT?"안전 베팅권":"보험"} +${rf.toLocaleString()}`}else txt="꽝!";sfx("miss")}
       else{txt=`x${m}! 골드 +${pay.toLocaleString()}`;sfx(m>=3?"jackpot":"win");if(m>=5)banner(`x${m} 대박!`,LOT_COL[m])}
       res.textContent=txt;res.style.color=m?LOT_COL[m]:"#C9D0E0";
       if(pay)S.ore+=pay;log(`룰렛 ${m?"x"+m:"꽝"} (${stake.toLocaleString()} 걸고 ${pay.toLocaleString()})`,m>=2?"good":"warn");
@@ -796,7 +798,7 @@ function drawSprite(c,t,x,y,R,ang,kick,tw){
 }
 const ANIM={
   has:t=>!!(SPR[t.uid]&&(SPR[t.uid].attack||SPR[t.uid].pose)),
-  impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*.85*(has("area_count")?1.5:1)*(S.splK||1),life:9,max:9});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.25:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
+  impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*.85*(has("area_count")?1.5:1)*(S.splK||1),life:9,max:9});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.5:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
   release(tw,t){
     let m=tw.pend;if(!m||m.dead||!inRange(t,tw,m)){m=tw.target;if(m&&(m.dead||!inRange(t,tw,m)))m=null;if(!m)m=nearMob(tw,t);}if(!m||m.dead)return; // 준비 동작 중 사거리 밖으로 나간 몹은 안 쏘고, 사거리 안의 다른 몹을 쏜다
     if(t.aura){fire(tw,t,m);ANIM.impact(t,m.x,m.y,.7);return} // magic bolt
@@ -1193,10 +1195,10 @@ function renderPanels(){
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
   $("pMis").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mission(+b.dataset.m));
-  {const fr=S.freeTix>0,dis=S.ore<LOT_STEP||lottoBusy||!S.towers.length;$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=fr?`안전 ${S.freeTix}장`:"골드 걸기";$("lottoBtn").querySelector("span").textContent=lb;$("navLotto").querySelector("small").textContent=lb;$("navFree").hidden=!fr;const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료"):"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=sc?`골드 ${sc}`:"무료"}}
+  {const fr=S.freeTix>0,dis=S.ore<LOT_STEP||lottoBusy||!S.towers.length;$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=fr?`안전 ${S.freeTix}장`:"골드 걸기";$("lottoBtn").querySelector("span").textContent=lb;$("navLotto").querySelector("small").textContent=lb;$("navFree").hidden=!fr;const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료")+sumTokLabel():"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=(sc?`골드 ${sc}`:"무료")+sumTokLabel()}}
   {const n=mergeablePairs();$("mergeAll").disabled=!n||!running;$("mergeAllN").textContent=n;$("navMerge").disabled=!n||!running;$("navMergeN").textContent=n;$("navMergeN").hidden=!n}
   if(rail.dataset.view==="sel"&&!S.sel&&viewType==null)closeSheet();
-  {const el=$("lottoOdds");if(el)el.innerHTML=lottoOddsHTML()}
+  {const el=$("lottoOdds");if(el)el.innerHTML=`<p class="cxH">룰렛 확률</p>`+oddsBody("lotto")}
   // codex
   const oc={};for(const o of S.towers)oc[o.type]=(oc[o.type]||0)+1;
   document.querySelectorAll("#codex .ci").forEach(b=>{const n=oc[+b.dataset.t]||0;b.classList.toggle("own",n>0);b.querySelector(".cnt").textContent=n?n:""});
