@@ -365,7 +365,7 @@ function tick(){
     else if(S.mons.length===0)endWave();
   }
   for(const m of S.mons){if(m.dead)continue;if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1);if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
-    if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
+    if(!m.ew&&m.d>=PATHLEN*.85){m.ew=1;sfx("exit_warn")} /* 12-03 GPT sound review: warn once when a mob nears the exit */if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
   if(S.frame%6===0)applyAuras();
   crateTick();
   for(const tw of S.towers){const t=TOWERS[tw.type];
@@ -398,7 +398,7 @@ function addTower(slot,type,msg){
 function summon(){
   if(!S||!running)return;const empty=SLOTS.filter(s=>!s.tower);
   if(!empty.length){log("빈 칸이 없어요. 합성하거나 팔아 주세요","warn");return}
-  const cost=sumCost();if(S.ore<cost){log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
+  const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
   S.ore-=cost;if(!cost)S.freeSum--;const type=drawType();
   const nw=addTower(bestSlot(TOWERS[type]),type);nw.paid=cost;renderPanels()}
 const SLOTINFO=new Map();function slotInfo(sl){let o=SLOTINFO.get(sl);if(o)return o;let ring=9,best=1e9;for(const g of SEG)for(let d=0;d<=g.l;d+=4){const f=d/g.l,px=g.a[0]+(g.b[0]-g.a[0])*f,py=g.a[1]+(g.b[1]-g.a[1])*f,c=Math.max(Math.abs(px-sl.x),Math.abs(py-sl.y))/CELL;ring=Math.min(ring,Math.round(c+.1));if(c<=1.3&&g.s+d<best)best=g.s+d}o={ring:Math.max(1,ring),at:best<1e9?best:PATHLEN};SLOTINFO.set(sl,o);return o}
@@ -420,7 +420,7 @@ function removeTower(tw){tw.slot.tower=null;S.towers=S.towers.filter(o=>o!==tw);
 const drawType=()=>S.picks.length?S.picks.shift():pick(byGrade(Math.random()<M("sum_lv2")?1:0)).i;
 function build(slot){
   if(!running||slot.tower)return;
-  const cost=sumCost();if(S.ore<cost){log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
+  const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
   S.ore-=cost;if(!cost)S.freeSum--;
   addTower(slot,drawType()).paid=cost;renderPanels(); // a new character is not auto-selected
 }
@@ -452,7 +452,7 @@ function mergeAll(){
   S.sel=null;if(n)log(`합성 ${n}번`,"good");renderPanels()}
 const xCost=g=>50<<g; // 고물상: swap price doubles per grade (견습 50 ... 전설 3200)
 function exchange(tw){ // 고물상 augment: swap for a different character of the same grade
-  const t=TOWERS[tw.type],c=xCost(t.grade);if(t.grade>=GOD||!has("junk"))return;if(S.ore<c){log(`골드가 부족해요 (교환 ${c})`,"warn");return}
+  const t=TOWERS[tw.type],c=xCost(t.grade);if(t.grade>=GOD||!has("junk"))return;if(S.ore<c){sfx("gold_short");log(`골드가 부족해요 (교환 ${c})`,"warn");return}
   const opts=byGrade(t.grade).filter(o=>o.i!==t.i);if(!opts.length)return;S.ore-=c;const sl=tw.slot;removeTower(tw);S.sel=addTower(sl,pick(opts).i,false);sfx("coin");renderPanels()}
 function sell(tw){
   const t=TOWERS[tw.type];if(t.grade>=LEGEND){log("LV7부터는 팔 수 없어요","warn");return}
@@ -516,7 +516,7 @@ let lotRot=0;
 /* 12-03 v2: the roulette uses the item shop wheel's look (same rim, bulbs, red pin, hub, odds legend) on the same dark overlay; bet controls under it */
 function lotto(){
   if(lottoBusy||shopOpen||!S||!running)return;
-  if(!(S.freeTix>0)&&S.ore<LOT_STEP){log(`골드가 부족해요 (최소 ${LOT_STEP})`,"warn");return}
+  if(!(S.freeTix>0)&&S.ore<LOT_STEP){sfx("gold_short");log(`골드가 부족해요 (최소 ${LOT_STEP})`,"warn");return}
   let ov=$("rlOv");if(!ov){ov=document.createElement("div");ov.id="rlOv";ov.className="augOv rlOv";document.querySelector(".stage").appendChild(ov)}
   const pt=(a,r)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)],RS=82,NB=16;
   let acc=0;const seg=LOT_WHEEL.map(([m,w])=>{const a=acc;acc+=w*3.6;return{m,w,a0:a,a1:acc}});
@@ -552,7 +552,7 @@ function lotto(){
       kick*=.82;nd.style.transform=`rotate(${(-22*kick).toFixed(1)}deg)`;
       if(t<T+350)requestAnimationFrame(step);else{nd.style.transform="";lotRot=R;fin()}};
     requestAnimationFrame(step);
-    function fin(){const m=s.m;let pay=Math.round(stake*m),txt;
+    function fin(){const m=s.m;let pay=Math.round(stake*m),txt;sfx("reel");
       sp.classList.add("done");ov.querySelector(".wSec.s"+k).classList.add("win");const lg=ov.querySelector(".wLg."+mk(m));if(lg)lg.classList.add("on");
       if(m===0){const rf=Math.round(stake*M("lot_refund")/10)*10;if(rf){pay=rf;txt=`꽝! 보험 +${rf}`}else txt=f?"꽝! (무료)":"꽝!";sfx("miss")}
       else{txt=`x${m}! 골드 +${pay.toLocaleString()}`;sfx(m>=3?"jackpot":"win");if(m>=5)banner(`x${m} 대박!`,LOT_COL[m])}

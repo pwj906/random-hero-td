@@ -4,14 +4,14 @@
 import json,os,shutil
 ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 ST=json.load(open(ROOT+'/tools/sound_stats.json',encoding='utf-8'))
-# 12-02 사용자가 소리 고르기 페이지에서 고른 번호
-PICK={'atk_Melee':1,'atk_MeleeA':2,'atk_Shot':1,'atk_Sniper':5,'atk_SniperA':1,'pop':2,'boss':1,'god':1,'reel':1,'tick':1,'jackpot':2,'miss':2,'forge_fail':2,
-      'ding':1,'over':2,'victory':2,'crit':2,'bosshit':1,'flip':1,'coin':1,'pick':1,'bgm_home':2}
-# '다시'라고 한 것: 이 번호부터가 새 후보 — 사용자가 다시 고르기 전까지는 새 후보 중에서 자동으로 고른다
-NEWFROM={'atk_ShotA':3,'hit':3,'boom':3,'build':3,'merge':3,'wave':9,'clear':3,'rare':3,'win':3,'forge_ok':5,'hurt':3,'click':3}
+# 12-03 GPT 소리 검토(sound-selection-review.md) A표 + 새로 만든 후보 중 대역·본체 길이로 고른 번호(사용자 청취 전)
+PICK={'atk_Melee':2,'atk_MeleeA':5,'atk_Shot':1,'atk_ShotA':3,'atk_Sniper':5,'atk_SniperA':5,'hit':1,'pop':2,'boom':1,'build':6,'merge':4,'wave':14,'clear':3,'boss':4,
+      'rare':3,'god':1,'reel':3,'tick':3,'win':3,'jackpot':2,'miss':5,'forge_ok':5,'forge_fail':3,'ding':2,'hurt':8,'over':2,'victory':2,'crit':2,'bosshit':4,
+      'click':5,'flip':1,'coin':5,'pick':2,'gold_short':3,'exit_warn':2,'bgm_home':2}
+NEWFROM={}
 # 여러 곡을 차례로 트는 배경음 (sounds/<id>_<k>.mp3)
-MULTI={'bgm_battle':[1,2,3,4],'bgm_boss':[1,2,3,4]}
-UI={'click','tick','reel','flip','coin','pick'}
+MULTI={'bgm_battle':[1,2,3],'bgm_boss':[1,2,3]}  # 12-03 GPT: 4번은 앞·끝 저에너지 구간이 길어 뺌
+UI={'click','tick','reel','flip','coin','pick','gold_short'}
 TGT={'atk':.11,'hit':.08,'crit':.08,'boom':.14,'ui':.08,'ev':.20,'bgm':.14}  # crit: a bit above a normal hit
 def cat(i):
     if i.startswith('bgm'):return 'bgm'
@@ -22,7 +22,7 @@ def cat(i):
     if i in UI:return 'ui'
     return 'ev'
 out={}
-def gain(i,c):g=TGT[cat(i)]/max(c['rms'],1e-3);return round(max(.3,min(4,g,(1.9 if cat(i)=='bgm' else .95)/max(c['pk'],1e-3))),2)  # music bus is .5, so music may peak to 1.9 before it
+def gain(i,c):g=TGT[cat(i)]/max(c['rms'],1e-3);safe=(1.9 if cat(i)=='bgm' else .95)/max(c['pk'],1e-3);return round(min(safe,max(.3,min(4,g))),2)  # 12-03 GPT: peak-safe gain is the outermost limit  # music bus is .5, so music may peak to 1.9 before it
 for i,cs in ST.items():
     num=lambda x,i=i:int(x['f'][len(i)+1:-4])
     if i in MULTI:

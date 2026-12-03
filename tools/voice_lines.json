@@ -94,14 +94,14 @@
  },
  {
   "uid": 901,
-  "name": "월식 검황",
+  "name": "흑성군주 단휘",
   "lv": 9,
-  "who": "월식 검황",
-  "voice": "v901",
+  "who": "흑성 갑주 기사왕 (근거리 지정)",
+  "voice": "danhwi",
   "tmp": true,
-  "desc": "A young noble male sword emperor, dignified commanding clear voice, cool and majestic, native Korean speaker, clear pronunciation, game character voice",
-  "line": "달이 가려졌다. 이제, 베어 주마.",
-  "tts": "달이 가려졌다. [serious] 이제, 베어 주마."
+  "desc": "A mature Korean male dark knight lord in black star armor, cold deep low-mid voice with clear consonants, calm menacing authority, one compact phrase, not shouting, dry close recording, no laugh or reverb, native Korean pronunciation",
+  "line": "어둠이 너를 꿰뚫는다.",
+  "tts": "[cold] 어둠이 너를 꿰뚫는다."
  },
  {
   "uid": 902,
@@ -149,14 +149,14 @@
  },
  {
   "uid": 903,
-  "name": "빙하 파쇄왕",
+  "name": "진종왕 백륜",
   "lv": 9,
-  "who": "빙하 파쇄왕",
-  "voice": "v903",
+  "who": "거인 철퇴 왕 (근거리 범위)",
+  "voice": "baekryun",
   "tmp": true,
-  "desc": "An old mighty bearded ice king with a crystal hammer, deep booming regal male voice, cold and heavy, native Korean speaker, clear pronunciation, game character voice",
-  "line": "모두 얼려서 부숴 주마!",
-  "tts": "[shouting] 모두 얼려서 부숴 주마!"
+  "desc": "A mature Korean male fantasy giant king, resonant low-mid voice with clear consonants and controlled authority. One compact phrase, confident rather than shouting, dry close recording, no laugh or reverb, native Korean pronunciation",
+  "line": "대지를 꿇려 주마.",
+  "tts": "[confident] 대지를 꿇려 주마."
  },
  {
   "uid": 904,
@@ -314,14 +314,14 @@
  },
  {
   "uid": 909,
-  "name": "성흔 명사수",
+  "name": "관철왕 라온",
   "lv": 9,
-  "who": "성흔 명사수",
-  "voice": "v909",
+  "who": "중석궁 기사왕 (원거리 지정)",
+  "voice": "raon",
   "tmp": true,
-  "desc": "A stoic white-haired masked male sharpshooter, low steady intense voice, few words, native Korean speaker, clear pronunciation, game character voice",
-  "line": "이 한 발에… 모든 걸 건다.",
-  "tts": "이 한 발에… [serious] 모든 걸 건다."
+  "desc": "A Korean male armored crossbow knight king in his thirties, focused steady mid voice, precise and noble, clear consonants, one compact phrase, quiet confidence, dry close recording, no laugh or reverb, native Korean pronunciation",
+  "line": "한 발이면 충분하다.",
+  "tts": "[focused] 한 발이면 충분하다."
  },
  {
   "uid": 910,

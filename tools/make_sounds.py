@@ -6,7 +6,7 @@ import sys,os,json,time,requests
 ROOT=os.path.dirname(os.path.abspath(__file__))+'/..'
 KEY=open(os.path.expanduser('~/.elevenlabs_key'),encoding='utf-8').read().strip()
 L=json.load(open(ROOT+'/tools/sound_list.json',encoding='utf-8'))
-kind=sys.argv[1];ids=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] not in('all','') else None;N=int(sys.argv[3]) if len(sys.argv)>3 else 2
+kind=sys.argv[1];ids=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] not in('all','') else None;NA=sys.argv[3] if len(sys.argv)>3 else '2'  # '+2' = 지금 있는 후보 뒤에 2개 더
 os.makedirs(ROOT+'/sounds/cand',exist_ok=True)
 H={'xi-api-key':KEY,'Content-Type':'application/json'}
 def used():
@@ -14,6 +14,8 @@ def used():
 u0=used();print('start credits used',u0,flush=True)
 items=[x for x in L[kind] if not ids or x['id'] in ids]
 for it in items:
+    have=max([n for n in range(1,60) if os.path.exists(f"{ROOT}/sounds/cand/{it['id']}_{n}.mp3")] or [0])
+    N=have+int(NA[1:]) if NA.startswith('+') else int(NA)
     for n in range(1,N+1):
         out=f"{ROOT}/sounds/cand/{it['id']}_{n}.mp3"
         if os.path.exists(out):continue
@@ -21,7 +23,7 @@ for it in items:
             try:
                 if kind=='sfx':
                     r=requests.post('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_64',headers=H,
-                        json={'text':f"{it['p']}. {L['style']}",'duration_seconds':max(0.5,it['dur']),'prompt_influence':0.6},timeout=120)
+                        json={'text':it['p'] if it.get('nostyle') else f"{it['p']}. {L['style']}",'duration_seconds':max(0.5,it.get('gen_dur',it['dur'])),'prompt_influence':0.6},timeout=120)
                 else:
                     r=requests.post('https://api.elevenlabs.io/v1/music?output_format=mp3_44100_96',headers=H,
                         json={'prompt':it['p'],'music_length_ms':it['sec']*1000},timeout=600)

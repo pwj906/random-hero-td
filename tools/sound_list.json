@@ -13,7 +13,10 @@
    "ko": "근거리 내려찍기(범위)",
    "pri": 1,
    "dur": 0.7,
-   "p": "heavy hammer slam into the ground, deep thud with small rock debris"
+   "p": "One heavy iron mace striking dry stone. A rounded midrange knock and two tiny debris taps, readable on phone speakers. No sub-bass, ringing, reverb, music or voice. Audible duration 0.2 seconds, then complete silence.",
+   "p_old": "heavy hammer slam into the ground, deep thud with small rock debris",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "atk_Shot",
@@ -27,7 +30,10 @@
    "ko": "중거리 마법 발사",
    "pri": 1,
    "dur": 0.6,
-   "p": "magic orb launched: soft round whoosh with a warm glowing hum, gentle and smooth, not sharp, no high-pitched hiss"
+   "p": "One compact magical orb leaving a staff: a rounded woody pulse and soft airy release. Gentle attack, clear mids. No electrical hiss, laser squeal, drone, reverb, music or voice. Audible duration 0.16 seconds, then complete silence.",
+   "p_old": "magic orb launched: soft round whoosh with a warm glowing hum, gentle and smooth, not sharp, no high-pitched hiss",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "atk_Sniper",
@@ -41,7 +47,10 @@
    "ko": "원거리 포격",
    "pri": 1,
    "dur": 0.8,
-   "p": "distant cannon fire, muffled boom with a whistle"
+   "p": "One stylized siege cannon firing: a hollow barrel knock and warm compact air burst. Weight in the low mids, audible on small speakers. No sub-bass, whistle, sustained rumble, music or voice. Audible duration 0.23 seconds, then complete silence.",
+   "p_old": "distant cannon fire, muffled boom with a whistle",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "hit",
@@ -62,14 +71,20 @@
    "ko": "범위 폭발",
    "pri": 1,
    "dur": 1.0,
-   "p": "fantasy explosion: deep heavy boom with a punchy low-end thump and a short rumble, chunky and satisfying, not harsh or hissy"
+   "p": "One small fantasy area explosion at the target: compact midrange crack, warm thump and two dry debris taps. No sub-bass, sustained noise, tinnitus ring, music or voice. Audible duration 0.26 seconds, then complete silence.",
+   "p_old": "fantasy explosion: deep heavy boom with a punchy low-end thump and a short rumble, chunky and satisfying, not harsh or hissy",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "build",
    "ko": "소환",
    "pri": 2,
    "dur": 1.2,
-   "p": "mysterious magical hero summon: shimmering mystical chime swell with soft rising sparkles ending in a clear bright bell ping, clearly audible"
+   "p": "One friendly fantasy unit materializing: soft wooden landing pop followed by two rounded marimba notes rising a major third. Restrained midrange. No bells, sparkly hiss, music bed or voice. Audible duration 0.24 seconds, then complete silence.",
+   "p_old": "mysterious magical hero summon: shimmering mystical chime swell with soft rising sparkles ending in a clear bright bell ping, clearly audible",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "merge",
@@ -83,7 +98,10 @@
    "ko": "웨이브 시작",
    "pri": 2,
    "dur": 2.2,
-   "p": "epic fantasy army war horn signaling the start of battle: one deep long cinematic brass horn blast with a distant war drum hit, like a medieval fantasy movie battle scene"
+   "p": "A brief two-note muted horn cue announcing the next wave in a fantasy defense game. Calm readiness and rounded mids. No dramatic swell, low rumble, sharp brass, drums, music bed or voice. Audible duration 0.32 seconds, then complete silence.",
+   "p_old": "epic fantasy army war horn signaling the start of battle: one deep long cinematic brass horn blast with a distant war drum hit, like a medieval fantasy movie battle scene",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "clear",
@@ -97,7 +115,10 @@
    "ko": "보스 등장",
    "pri": 2,
    "dur": 2.5,
-   "p": "ominous boss arrival, deep drum hit and low roar rumble"
+   "p": "A short ominous two-hit boss warning: low-mid tom knock followed by a restrained dissonant horn chord with clear midrange harmonics. No sub-bass drone, scream, cymbal wash, music bed or voice. Audible duration 0.7 seconds, then complete silence.",
+   "p_old": "ominous boss arrival, deep drum hit and low roar rumble",
+   "nostyle": true,
+   "gen_dur": 1.0
   },
   {
    "id": "rare",
@@ -118,14 +139,20 @@
    "ko": "숫자·릴 멈춤",
    "pri": 3,
    "dur": 0.4,
-   "p": "slot reel stopping, mechanical click thunk"
+   "p": "One small slot reel locking into place: a compact wooden clack with a warm lower click underneath. One event only. No hiss, bell, rumble, music or voice. Audible duration 0.085 seconds, then complete silence.",
+   "p_old": "slot reel stopping, mechanical click thunk",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "tick",
    "ko": "룰렛·릴 돌아가는 틱",
    "pri": 3,
    "dur": 0.2,
-   "p": "single short wooden tick click of a spinning prize wheel"
+   "p": "One tiny dry wooden detent click from a casual roulette pointer. Rounded midrange tap and very soft attack. No hiss, ringing, melody, mechanical loop, music or voice. Audible duration 0.035 seconds, then complete silence.",
+   "p_old": "single short wooden tick click of a spinning prize wheel",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "win",
@@ -146,7 +173,10 @@
    "ko": "꽝",
    "pri": 3,
    "dur": 1.0,
-   "p": "cartoon fail sound, sad descending trombone wah"
+   "p": "A tiny neutral unsuccessful-spin closing cue: two soft wooden notes descending a whole tone. Kind and understated. No sad trombone, buzzer, mocking voice or music bed. Audible duration 0.14 seconds, then complete silence.",
+   "p_old": "cartoon fail sound, sad descending trombone wah",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "forge_ok",
@@ -160,7 +190,10 @@
    "ko": "진급 실패",
    "pri": 3,
    "dur": 1.2,
-   "p": "magic shatter, glass crystal breaking with a sad low tone"
+   "p": "An unsuccessful fantasy upgrade closing: one soft stone latch and a small warm descending pluck. Neutral, not punishing. No glass shatter, hiss, long failure melody, music or voice. Audible duration 0.2 seconds, then complete silence.",
+   "p_old": "magic shatter, glass crystal breaking with a sad low tone",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "ding",
@@ -174,7 +207,10 @@
    "ko": "목숨 잃음",
    "pri": 4,
    "dur": 0.8,
-   "p": "player loses a life: short dull heart thump with a soft glassy crack and a low warning tone, mobile game ui, not too harsh"
+   "p": "An urgent but gentle two-pulse low-mid wooden alarm for losing a life in a defense game. Distinct rounded notes, readable on phone speakers. No sub-bass, harsh buzzer, sustained alarm, music or voice. Audible duration 0.28 seconds, then complete silence.",
+   "p_old": "player loses a life: short dull heart thump with a soft glassy crack and a low warning tone, mobile game ui, not too harsh",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "over",
@@ -202,7 +238,10 @@
    "ko": "보스 맞음",
    "pri": 4,
    "dur": 0.6,
-   "p": "heavy impact on a giant monster, deep meaty thud"
+   "p": "One armored boss being struck: a dry chunky metal-and-stone crack with a compact low-mid body. No bell resonance, sub-bass, electrical hiss, music or voice. Audible duration 0.13 seconds, then complete silence.",
+   "p_old": "heavy impact on a giant monster, deep meaty thud",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "click",
@@ -223,7 +262,10 @@
    "ko": "동전 획득",
    "pri": 4,
    "dur": 0.5,
-   "p": "collect gold coins, bright coin clink"
+   "p": "One gold coin credited to a fantasy wallet: a soft rounded brass plink with clear midrange harmonics. No sharp high bell, coin shower, reverb, music or voice. Audible duration 0.12 seconds, then complete silence.",
+   "p_old": "collect gold coins, bright coin clink",
+   "nostyle": true,
+   "gen_dur": 0.5
   },
   {
    "id": "pick",
@@ -231,6 +273,24 @@
    "pri": 4,
    "dur": 0.6,
    "p": "select item, magical pickup chime"
+  },
+  {
+   "id": "gold_short",
+   "ko": "골드 부족",
+   "pri": 4,
+   "dur": 0.5,
+   "p": "One soft muted wooden double tap for insufficient gold. Friendly and dry. Audible for 0.10 seconds then silence, no buzzer, music or voice.",
+   "nostyle": true,
+   "gen_dur": 0.5
+  },
+  {
+   "id": "exit_warn",
+   "ko": "몹 출구 접근 경고",
+   "pri": 4,
+   "dur": 0.5,
+   "p": "Two restrained midrange wooden warning notes for an enemy approaching the exit. Audible for 0.24 seconds then silence. No siren, music or voice.",
+   "nostyle": true,
+   "gen_dur": 0.5
   }
  ],
  "music": [
