@@ -42,7 +42,7 @@ OUT="$WORK/out" bash tools/build.sh
 check_js "$WORK/out/index.html"
 cp "$WORK/out/index.html" "$WORK/out/version.txt" .
 bash tools/build_test.sh "$ROOT/index.html"
-py -X utf8 tools/build_sound_page.py
+# (12-03 후보 정리로 끔) py -X utf8 tools/build_sound_page.py
 git add -A -- src ui sprites sounds tools test index.html version.txt CLAUDE.md README.md .gitattributes .nojekyll
 git commit -q -m "$MSG"
 git push -q origin HEAD:main

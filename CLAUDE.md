@@ -204,3 +204,4 @@
 - 12-03 6차(adel-danhwi.zip): 단휘 901·아델 906 그림 교체(add() 직접: diag=contact fire_up/down, mz=fire). 머리 끝 단휘 75(투구 본체, 볏 제외)·아델 64 → KFIX3 1.063/.976. 이름에서 칭호 뺌(흑성군주 단휘→단휘, 진종왕 백륜→백륜, voice_lines.json도). 백업 $TEMP/chk/old_g6.
 - 12-03: 베이라(908) 머리·몸 폭이 커 보여서 아델 수준으로 ×0.9(KFIX3 .93→.837, 사용자 눈 판단).
 - 12-03: 백륜(903) 얼굴 수정본(baekryun-face.zip) pose·fire_up·fire_down 교체, diag·mz=contact. 키 같아서 KFIX3 그대로. 백업 $TEMP/chk/old_g7.
+- 12-03 용량 정리: 40MB → 약 30MB. 지움(백업 ../_legacy_backup_1203): sounds/cand(소리 후보 8.6MB, 고르기 페이지 test/sounds.html·deploy의 build_sound_page 끔), 안 나오는 몹 16종(sprites/mon), 옛 슬롯머신 그림(ui/shops/ui gold_*·dia_*), 옛 복권 시트(lotto_*_4), 안 쓰는 상자·카드·영웅 impact 몇 개. 남은 큰 것: 배경음 7곡 5MB·몹 3.4MB·맵 3.5MB·대사 2.2MB.
