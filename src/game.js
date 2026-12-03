@@ -991,8 +991,7 @@ function render0(){
   const tc={};for(const tw of S.towers)tc[tw.type]=(tc[tw.type]||0)+1;
   const far=m=>TILT<1&&m.y<WT*2,near=S.mons.filter(m=>!far(m)).sort((a,b)=>a.y-b.y),tws=TILT<1?[...S.towers].sort((a,b)=>a.y-b.y):S.towers;
   if(TILT<1){drawPropsFloor(c,time);drawStart(c);for(const m of S.mons)if(far(m)&&m.d<WT*1.6)drawMon(c,m,time);for(const m of S.mons)if(far(m)&&m.d>=WT*1.6)drawMon(c,m,time)}
-  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>lvText(c,tw)); /* 12-03: LV·마크를 영웅보다 먼저 그림(아랫줄 영웅 얼굴을 가리지 않게) */
-  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>{const dragging=tdrag&&tdrag.active&&tdrag.tw===tw;if(dragging)c.globalAlpha=.35;drawTower(c,TOWERS[tw.type],tw.x*K,tw.y*K,TS*1.38*(POSE[TOWERS[tw.type].uid]?1:TOWER_K),tw.ang,time,tw.kick,tw);c.globalAlpha=1});
+  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>{const dragging=tdrag&&tdrag.active&&tdrag.tw===tw;if(dragging)c.globalAlpha=.35;drawTower(c,TOWERS[tw.type],tw.x*K,tw.y*K,TS*1.38*(POSE[TOWERS[tw.type].uid]?1:TOWER_K),tw.ang,time,tw.kick,tw);c.globalAlpha=1;lvText(c,tw)}); /* 12-03: LV·마크는 자기 영웅 바로 뒤에 그림 → 자기 영웅보다 위, 나중에 그리는 아랫줄 영웅보다 밑 */
   if(tdrag&&tdrag.active){const o=tdrag.over;if(o&&o!==tdrag.tw.slot){c.fillStyle=o.tower?"rgba(255,194,58,.28)":"rgba(78,240,176,.28)";c.strokeStyle=o.tower?"#ffc23a":"#4ef0b0";c.lineWidth=3;c.fillRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6);c.strokeRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6)}
     c.globalAlpha=.9;bb(c,tdrag.cx,tdrag.cy/TILT,()=>drawTower(c,TOWERS[tdrag.tw.type],tdrag.cx,tdrag.cy/TILT-TS*.4,TS*1.38,tdrag.tw.ang,time,0,null));c.globalAlpha=1}
   // small upgrade-line badge under each character (sword = 근접, gun = 사격, cannon = 범위)
