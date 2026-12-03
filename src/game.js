@@ -391,7 +391,7 @@ function addTower(slot,type,msg){
   if(msg!==false)log(`[${GRADE[t.grade]}] ${t.name} 건설`,t.grade>=4?"hi":"");
   if(t.grade>=4)heroIn(t,slot);
   S.fx.push({k:"pop",x:slot.x,y:slot.y,r:40,c:GCOL[t.grade],life:14,max:14});
-  sfx(t.grade>=7?"god":t.grade>=4?"rare":"build");
+  if(t.grade>=GOD&&typeof sfxReveal==="function")sfxReveal();else sfx(t.grade>=7?"god":t.grade>=4?"rare":"build"); /* 12-03 GPT sound 2: LV9 gets its own reveal */
   return tw;
 }
 // the 소환 button: same draw as tapping a cell, the game picks the cell (melee beside the road, the rest inside first)
@@ -436,7 +436,7 @@ function merge(tw,quiet,noSel){
   // gods concentrate instead: the two become one, keeping both powers. ★ shows how many gods are inside (★3 = 3 gods = attack x3)
   if(t.grade>=GOD){tw.conc=(tw.conc||0)+(partner.conc||0)+1;removeTower(partner);sfx("merge");
     S.fx.push({k:"pop",x:tw.x,y:tw.y,r:48,c:GCOL[GOD],life:16,max:16});banner(`농축 ★${tw.conc+1} · ${t.name}`,GCOL[GOD]);applyAuras();S.sel=quiet||noSel?null:tw;renderPanels();return}
-  sfx("merge");
+  if(t.grade!==GOD-1)sfx("merge"); /* LV8+LV8: the LV9 reveal has its own charge sound */
   const done=line=>{
     const slot=tw.slot,bs=SELL[t.grade]*2;let pd=(tw.paid!=null?tw.paid:bs);if(!(has("recycle")&&Math.random()<.1)){pd+=partner.paid!=null?partner.paid:bs;removeTower(partner)}else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
     let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall=0}else if(has("double_up")&&t.grade+2<=LEGEND&&Math.random()<.06){g=t.grade+2;log("겹경사! 두 레벨 위","good")}
@@ -1293,7 +1293,7 @@ function heroIn(t,slot){
   const el=document.createElement("div");el.className="heroIn lv"+Math.min(lv,8)+(lv>8?" lvx":""); /* LV9 = LV8 effects (lvx) + its own band/cut (GPT LV10 art) */el.style.setProperty("--n",Math.max(4,t.name.length));
   const n=lv>=10?34:lv===9?28:lv===8?22:lv===7?14:0,sp=n?'<i class="sparks">'+Array.from({length:n},(_,k)=>`<u style="--x:${(k*37+11)%100}%;--d:${(k*.13%1.2).toFixed(2)}s;--s:${5+k%4*3}px;--f:${k%4}"></u>`).join("")+"</i>":"";
   el.innerHTML=`<i class="dim"></i><i class="orb"></i><i class="rays"></i><div class="band"><i class="line a"></i><i class="line b"></i><i class="streak"></i><span class="cut"><img alt="" src="ui/intro/cut_lv${Math.min(lv,9)}.webp"><i class="hero" style="background-image:url(sprites/${P.dir}/pose.webp)"></i></span><div class="tx"><small>LV${lv}</small><b>${t.name}</b></div></div>${sp}`;
-  document.body.appendChild(el);introEl=el;introLv=lv;if(typeof voice==="function")voice(t.uid);introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+Math.min(lv,8));
+  document.body.appendChild(el);introEl=el;introLv=lv;if(typeof voice==="function")voice(t.uid,lv>=9?.57:0);introHold=lv>=7;if(lv>=7)cv.classList.add("quake"+Math.min(lv,8));
   el.onclick=introEnd;introEnd.t=setTimeout(introEnd,INTRO_MS[lv]);introEnd.h=setTimeout(()=>introHold=false,lv>=8?2300:lv===7?1200:0)}
 function introEnd(){if(introEl)introEl.remove();introEl=null;introLv=0;introHold=false;cv.classList.remove("quake7","quake8");clearTimeout(introEnd.t);clearTimeout(introEnd.h)}
 function drawPillar(c,f,a){const u=1-a,C=["96,200,255","255,176,92","255,70,60","190,130,255","120,250,255","255,250,235"][Math.max(0,Math.min(5,f.lv-5))],w=TS*(.7+.12*(f.lv-5))*(u<.2?u/.2:1-.5*u),h=TS*(5+f.lv),X=f.x*K,Y=f.y*K+TS*.4;
@@ -1396,4 +1396,4 @@ add(912,438,"성계 지배자",8,"b10_starrealm",{"diag": {"up": [193.5, 89.0], 
 /* 12-03 size pass 2: KFIX evened out visible HEIGHT only, so squat/wide heroes (kneeling sniper, wide beasts) looked big and thin ones (kendo kid, Hakon) small. Now each hero is scaled so height^.3 × sqrt(body area)^.7 follows one smooth curve over the levels (+1.8%/LV), clamp .78~1.25. Measured from the idle frame alpha (scratch sz.py). */
 const KFIX2={"204":1.153,"61":1.093,"211":0.969,"213":0.917,"104":0.877,"54":0.878,"51":0.946,"305":0.99,"401":1.062,"402":0.961,"403":1.181,"404":0.963,"405":0.841,"406":0.982,"407":0.956,"408":0.934,"411":0.913,"412":0.947,"413":0.941,"414":1.021,"415":0.945,"416":0.91,"417":1.046,"418":1.121,"421":1.037,"422":1.062,"423":1.053,"424":1.048,"425":1.047,"427":1.011,"428":1.044,"431":0.977,"432":1.053,"433":1.028,"434":1.1,"435":0.945,"436":0.969,"437":1.023,"438":0.942,"441":1.017,"442":0.912,"443":0.904,"444":1.09,"445":1.071,"446":0.916,"447":1.037,"448":1.068,"901":1.054,"906":0.986,"908":1.082,"912":1.036};for(const[u,f]of Object.entries(KFIX2))if(POSE[u])POSE[u].k*=f;
 /* 12-03 size pass 3 (user: 앉은 브론이 브루노보다, 무진이 두만보다 커 보임): pass 2 counted guns/wings/bulk as body. Hand-tuned by eye on per-level lineups, then on one long line of all heroes comparing heads and legs. Then GPT size review (hero-size-review.zip, judged by head+chest+leg, weapons/wings/tails excluded) multiplied in. */
-const KFIX3={"61":0.838,"402":1.039,"412":0.988,"422":0.987,"442":0.92,"403":1.037,"413":0.985,"433":1.03,"443":0.905,"213":0.997,"414":0.978,"444":0.999,"405":1.04,"425":0.853,"415":1.06,"104":1.043,"416":1.027,"436":0.988,"406":1.03,"426":1.02,"51":1.003,"407":1.015,"417":0.959,"428":0.978,"448":0.978,"901":0.985,"906":1.029,"438":1.037,"437":1.03,"447":1.009,"445":0.968,"432":1.009,"204":0.912,"401":0.97,"411":1.02,"421":0.98,"211":1.02,"424":0.99,"434":0.98,"54":1.02,"435":1.04,"446":1.06,"427":1.02,"408":1.06,"418":0.96,"903":1.01,"908":0.99,"909":0.98,"912":1.03};for(const[u,f]of Object.entries(KFIX3))if(POSE[u])POSE[u].k*=f;
+const KFIX3={"61":0.838,"402":1.039,"412":0.988,"422":0.938,"442":0.846,"403":1.037,"413":0.985,"433":1.092,"443":0.833,"213":0.997,"414":0.978,"444":0.999,"405":1.04,"425":0.853,"415":1.06,"104":1.043,"416":1.027,"436":0.988,"406":1.03,"426":1.02,"51":1.003,"407":1.015,"417":0.959,"428":0.978,"448":0.978,"901":0.985,"906":1.029,"438":1.037,"437":1.03,"447":1.009,"445":0.968,"432":1.07,"204":0.912,"401":0.97,"411":1.02,"421":0.98,"211":1.02,"424":0.99,"434":0.98,"54":1.02,"435":1.04,"446":1.06,"427":1.02,"408":1.06,"418":0.96,"903":1.01,"908":0.99,"909":0.98,"912":1.03,"441":0.95,"423":0.95};for(const[u,f]of Object.entries(KFIX3))if(POSE[u])POSE[u].k*=f;

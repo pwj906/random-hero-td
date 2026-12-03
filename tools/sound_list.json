@@ -30,7 +30,7 @@
    "ko": "중거리 마법 발사",
    "pri": 1,
    "dur": 0.6,
-   "p": "One compact magical orb leaving a staff: a rounded woody pulse and soft airy release. Gentle attack, clear mids. No electrical hiss, laser squeal, drone, reverb, music or voice. Audible duration 0.16 seconds, then complete silence.",
+   "p": "One small hollow wooden sphere springing free with a rounded tok and a tiny airy release. Clear body around the speaking range, dry and close. Single event within 0.15 seconds followed by silence. No music, voice, drone or reverberation.",
    "p_old": "magic orb launched: soft round whoosh with a warm glowing hum, gentle and smooth, not sharp, no high-pitched hiss",
    "nostyle": true,
    "gen_dur": 0.5
@@ -47,7 +47,7 @@
    "ko": "원거리 포격",
    "pri": 1,
    "dur": 0.8,
-   "p": "One stylized siege cannon firing: a hollow barrel knock and warm compact air burst. Weight in the low mids, audible on small speakers. No sub-bass, whistle, sustained rumble, music or voice. Audible duration 0.23 seconds, then complete silence.",
+   "p": "One short heavy wooden-and-steel latch snapping open under pressure, followed by a compact air puff. Strong audible midrange, a single dry event within 0.20 seconds followed by silence. No music, voice, ringing or sustained rumble.",
    "p_old": "distant cannon fire, muffled boom with a whistle",
    "nostyle": true,
    "gen_dur": 0.5
@@ -71,7 +71,7 @@
    "ko": "범위 폭발",
    "pri": 1,
    "dur": 1.0,
-   "p": "One small fantasy area explosion at the target: compact midrange crack, warm thump and two dry debris taps. No sub-bass, sustained noise, tinnitus ring, music or voice. Audible duration 0.26 seconds, then complete silence.",
+   "p": "One brittle clay pot bursting on stone: a compact crack followed by three tiny gravel taps, all within 0.25 seconds followed by silence. Clear middle frequencies, dry close perspective, no music, voice or long tail.",
    "p_old": "fantasy explosion: deep heavy boom with a punchy low-end thump and a short rumble, chunky and satisfying, not harsh or hissy",
    "nostyle": true,
    "gen_dur": 0.5
@@ -115,7 +115,7 @@
    "ko": "보스 등장",
    "pri": 2,
    "dur": 2.5,
-   "p": "A short ominous two-hit boss warning: low-mid tom knock followed by a restrained dissonant horn chord with clear midrange harmonics. No sub-bass drone, scream, cymbal wash, music bed or voice. Audible duration 0.7 seconds, then complete silence.",
+   "p": "Two restrained muted wooden-horn warning notes, first around 580 Hz then around 440 Hz, with a compact wooden knock underneath. Clear midrange authority, total event under 0.55 seconds then silence. No music bed, voice, cymbal or drone.",
    "p_old": "ominous boss arrival, deep drum hit and low roar rumble",
    "nostyle": true,
    "gen_dur": 1.0
@@ -139,7 +139,7 @@
    "ko": "숫자·릴 멈춤",
    "pri": 3,
    "dur": 0.4,
-   "p": "One small slot reel locking into place: a compact wooden clack with a warm lower click underneath. One event only. No hiss, bell, rumble, music or voice. Audible duration 0.085 seconds, then complete silence.",
+   "p": "Exactly one small wooden latch closing, a soft low-mid clack with a muted felt end. One transient lasting 0.07 seconds then silence. No metal ring, ticking loop, voice or music.",
    "p_old": "slot reel stopping, mechanical click thunk",
    "nostyle": true,
    "gen_dur": 0.5
@@ -149,7 +149,7 @@
    "ko": "룰렛·릴 돌아가는 틱",
    "pri": 3,
    "dur": 0.2,
-   "p": "One tiny dry wooden detent click from a casual roulette pointer. Rounded midrange tap and very soft attack. No hiss, ringing, melody, mechanical loop, music or voice. Audible duration 0.035 seconds, then complete silence.",
+   "p": "Exactly one small wooden peg tapped with a fingernail. One rounded dry tok, one transient only, lasting 0.03 seconds, followed by complete silence. No second click, rattle, melody, ringing, voice or music.",
    "p_old": "single short wooden tick click of a spinning prize wheel",
    "nostyle": true,
    "gen_dur": 0.5
@@ -291,6 +291,24 @@
    "p": "Two restrained midrange wooden warning notes for an enemy approaching the exit. Audible for 0.24 seconds then silence. No siren, music or voice.",
    "nostyle": true,
    "gen_dur": 0.5
+  },
+  {
+   "id": "reveal_charge",
+   "ko": "LV9 공개 모으기",
+   "pri": 3,
+   "dur": 0.5,
+   "p": "One brief inward wooden-and-air suction gesture for a fantasy hero reveal. Soft middle frequencies, steadily narrowing into silence, audible within 0.28 seconds. No low drone, high hiss, melody, music bed or voice.",
+   "nostyle": true,
+   "gen_dur": 0.5
+  },
+  {
+   "id": "reveal_lv9",
+   "ko": "LV9 공개 화음",
+   "pri": 3,
+   "dur": 1.0,
+   "p": "One authoritative gold-and-stone knock followed by exactly three rounded warm notes forming a rising major triad. Compact legendary hero reveal, audible within 0.55 seconds then silence. Clear midrange, restrained, no cymbal wash, sub-bass, voice or music bed.",
+   "nostyle": true,
+   "gen_dur": 1.0
   }
  ],
  "music": [
