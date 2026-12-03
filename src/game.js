@@ -8,7 +8,7 @@ const CRATE_STRIP=0,SHOP_STRIP=92; // SHOP_STRIP: room under the board (phones) 
 const GRID=[],RECTS=[],PATH=[],SEG=[],SLOTS=[];let PATHLEN=0,SPEED_K=1;
 function buildBoard(){
   GRID.length=0;RECTS.length=0;RECTS.push([PADX,PADY,COLS-PADX*2,ROWS-PADY*2]);
-  const ax=PADX/2,ay=PADY/2,rp=[[ax,ay],[COLS-ax,ay],[COLS-ax,ROWS-ay],[ax,ROWS-ay],[ax,-.55]];/* 12-01: the road ends one step past the start, on the heart goal above it *//* no exit gate: monsters walk back into the entrance cave */PATH.length=0;for(const p of rp)PATH.push([p[0]*WT,p[1]*WT]);
+  const ax=PADX/2,ay=PADY/2,rp=[[ax,ay],[COLS-ax,ay],[COLS-ax,ROWS-ay],[ax,ROWS-ay],[ax,-1.75]];/* 12-01: the road ends one step past the start, on the heart goal above it *//* no exit gate: monsters walk back into the entrance cave */PATH.length=0;for(const p of rp)PATH.push([p[0]*WT,p[1]*WT]);
   SEG.length=0;PATHLEN=0;for(let i=0;i<PATH.length-1;i++){const a=PATH[i],b=PATH[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);SEG.push({a,b,l,s:PATHLEN});PATHLEN+=l}
   SPEED_K=0.32; // 12-01: slower monsters (was .43) — longer under fire, more hits land
   SLOTS.length=0;for(const[x,y,w,h]of RECTS)for(let sy=y;sy<y+h;sy+=2)for(let sx=x;sx<x+w;sx+=2)SLOTS.push({x:(sx+1)*WT,y:(sy+1)*WT,tower:null});
@@ -910,7 +910,7 @@ const BADGE=new Image();BADGE.src="ui/badge_merge.png";
 // themed boards, one per 20 waves (all drawn from 3D at the game angle, same cells and path): 1~20 forest, cave, country, city, sea, snow, desert, volcano, dino, 181~200 Mars, 201~ space (endless). cy: entrance foot, in TS
 const THEMES=[{id:"map_meadow",name:"숲",d3:1,cx:1.0,cy:1.38,goal:1},{id:"map_cave",name:"동굴",d3:1,cy:1.6},{id:"map_country",name:"시골",d3:1,cy:1.66},{id:"map_city",name:"도시",d3:1,cy:1.66},{id:"map_sea",name:"바다",d3:1},{id:"map_snow",name:"설원",d3:1,cy:1.5},{id:"map_desert",name:"사막",d3:1,cy:1.66},{id:"map_volcano",name:"화산",d3:1},{id:"map_dino",name:"공룡시대",d3:1,cy:1.66},{id:"map_mars",name:"화성",d3:1,cy:1.5},{id:"map_space",name:"우주",d3:1,cy:1.66}];
 function themeLoad(k){const th=THEMES[k];if(!th||th.img)return;th.img=new Image();th.img.onload=()=>{if(MAP_TEXTURE===th.img)mapLayer=null};th.img.src=th.d3?`ui/maps/${th.id}/floor.webp`:`ui/maps/${th.id}/board.jpg`;new Image().src=`ui/maps/${th.id}/${th.d3?"bg3d":"bg"}.jpg`;
-  if(th.goal){th.gim=new Image();th.gim.src=`ui/maps/${th.id}/goal.webp`;th.gglow=new Image();th.gglow.src=`ui/maps/${th.id}/goal_glow.webp`}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
+  {th.gim=new Image();th.gim.src=`ui/maps/${th.id}/goal.webp`;if(th.goal){th.gglow=new Image();th.gglow.src=`ui/maps/${th.id}/goal_glow.webp`}}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
 document.body.classList.add("d3");themeLoad(0);themeLoad(1); // later maps load a few waves before they are needed
 let MAP_TEXTURE=THEMES[0].img,themeI=0,oldLayer=null,fadeT=0;
 const themeOf=wi=>Math.min(10,Math.floor(wi/20));
@@ -924,7 +924,7 @@ function setTheme(k,announce){
 }
 
 const MQ=matchMedia("(max-width:700px)");
-const TOPM=.75; // empty band above the board (in TS): heads and HP bars on the top road are not cut off
+const TOPM=1.95; // empty band above the board (in TS): heads and HP bars on the top road are not cut off
 const TOPPX=()=>Math.round(TOPM*TS);
 function sizeCanvas(){TS=MQ.matches?84:48;K=TS/WT;cv.width=COLS*TS;cv.height=Math.round((ROWS*TILT+WALL)*TS)+TOPPX();mapLayer=null}
 sizeCanvas();MQ.addEventListener?.("change",()=>{sizeCanvas();closeSheet()});
@@ -1037,7 +1037,7 @@ function render0(){
 // the standing cave of a 3D map: monsters walk out from behind it
 function drawCave(c){} // 12-01: no cave any more (heroes seemed to hit a tree stump): a start mark painted on the floor
 function drawStart(c){const t=performance.now()/1000,p=.5+.5*Math.sin(t*3),r=TS*.5;
-  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,FT=MAP_TEXTURE;if(gi&&gi.naturalWidth){const y2=.118*WT*K;c.drawImage(gi,x0,y0,x1-x0,y2-y0);const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl){c.save();c.globalAlpha=fl*.45;c.fillStyle="#ff4860";c.fillRect(x0,y0,x1-x0,y2-y0);c.restore()}} /* 12-02 GPT ⑬: floor and exit painted as one 1300x1580 picture — floor.webp = rows 80+, goal.webp = the top 80 rows + 10 overlap (x 0~150), so they meet without a seam */
+  {const th=THEMES[themeI],gi=th.gim,x0=0,x1=PADX*WT*K,y0=-.95*WT*K,y1=.35*WT*K,FT=MAP_TEXTURE;if(gi&&gi.naturalWidth){const py=ROWS*WT*K/1500,y0=-(gi.naturalHeight-12)*py,y2=12*py;c.drawImage(gi,x0,y0,x1-x0,y2-y0); /* 12-04: every map: the left road runs one more cell up (goal.webp 150x212 = rows 0~212 of a 1300x1700 picture, floor.webp = rows 200+) */const fl=S&&S.goalFlash>0?S.goalFlash/14:0;if(fl){c.save();c.globalAlpha=fl*.45;c.fillStyle="#ff4860";c.fillRect(x0,y0,x1-x0,y2-y0);c.restore()}} /* 12-02 GPT ⑬: floor and exit painted as one 1300x1580 picture — floor.webp = rows 80+, goal.webp = the top 80 rows + 10 overlap (x 0~150), so they meet without a seam */
   else if(FT&&FT.naturalWidth&&FT.naturalWidth>=1200){ /* 12-01: the goal is just the same road bulging one cell up — cut from the floor's own top corners (left half: top-left corner, right half: top-right corner) */
     const fw=FT.naturalWidth,fh=FT.naturalHeight,rw=fw*PADX/COLS,sy=fh/(ROWS*WT*K),w=x1-x0,hu=-y0,sh=hu*sy;
     c.drawImage(FT,0,0,rw/2,sh,x0,y0,w/2+1,hu); // left half of the bump = the floor's top-left corner (top + left kerb)
