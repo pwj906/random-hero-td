@@ -209,3 +209,4 @@
 - 12-03 강무 → 류온(425, ryuon-hammer.zip: 망치 든 중갑 기사, 중거리 지정 그대로·mz=망치 머리). 이름 NEW_NAME, 대사 voice_lines(v425b) 새로 만듦. 백업 $TEMP/chk/old_g9. make_voice.py는 기존 mp3가 있으면 건너뛰고 tmp 목소리를 지워 버리니 옛 파일을 먼저 옮길 것.
 - 12-03 레벨 공용 이펙트(LV5~9, ui/lvfx, GPT 6그룹 A): game.js LVFX — aura_lv5~9(몸 뒤, 384칸 발 (192,348)=512칸 464 기준, 크기 sz×2), particles(64칸 5개, 앞에서 위로 떠오름 grade-2개), impact_lv5~9(192칸 4프레임, hitBoom 'boom' fx를 대체, LV9도 포함). 영웅별 오라는 그대로 같이 그림.
 - 12-03 소리 압축: 배경음 96→56kbps 스테레오, 대사 96→48kbps 모노(imageio-ffmpeg의 ffmpeg, libmp3lame). 7.2→4.0MB, 길이 같음. 원본 ../_legacy_backup_1203/sounds_orig. 새 대사를 만들면 같은 설정으로 다시 압축할 것.
+- 12-03 레벨 이펙트 강화(사용자 "강하게"): 오라 크기 ×(1.06+.04/LV)·불투명 .85+ + lighter 덧칠(.36+.05/LV), 입자 3+2/LV개·lighter, 임팩트 TS×(1.3+.18/LV)+lighter 덧칠.
