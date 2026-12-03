@@ -202,3 +202,4 @@
 - 12-03 4그룹(단휘 901·백륜 903·메리디안 448·세레스 438) 재작화 넣음. 머리 끝 y67 → 키 165 → k = 281×1.02^(LV−2)/165 (LV8 1.918, LV9 1.956). 901·903은 add() 등록이라 install_redesign이 못 찾음 → diag·mz 직접 교체. 백업 $TEMP/chk/old_g4.
 - 12-03 5그룹(906 아델·908 베이라·909 카르덴·912 세르온, 이름 변경) + 4그룹 보정(단휘·백륜·메리디안) 넣음. add() 등록 영웅은 diag·mz·이름 직접 교체. 크기 = 머리 끝 기준(README 머리 위 y). 대사는 GPT dialogue.json의 lv9_reveal로 새로 생성(voice v906b 등, sounds/voice). make_voice.py 출력 폴더는 sounds/voice 로 줘야 함. VOX_PICK 909 제거. 백업 $TEMP/chk/old_g5.
 - 12-03 6차(adel-danhwi.zip): 단휘 901·아델 906 그림 교체(add() 직접: diag=contact fire_up/down, mz=fire). 머리 끝 단휘 75(투구 본체, 볏 제외)·아델 64 → KFIX3 1.063/.976. 이름에서 칭호 뺌(흑성군주 단휘→단휘, 진종왕 백륜→백륜, voice_lines.json도). 백업 $TEMP/chk/old_g6.
+- 12-03: 베이라(908) 머리·몸 폭이 커 보여서 아델 수준으로 ×0.9(KFIX3 .93→.837, 사용자 눈 판단).
