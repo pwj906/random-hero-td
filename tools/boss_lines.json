@@ -12,6 +12,18 @@
   "tts": "[whispering, sinister] 내 거미줄에 걸렸구나... 얘들아, 먹어라."
  },
  {
+  "spr": "cb1_driller",
+  "w": "30 동굴",
+  "desc": "A crazy mining drill robot boss, loud rough mechanical male voice with engine grind, maniacal, native Korean speaker, clear pronunciation",
+  "tts": "[shouting, maniacal] 땅속까지 다 뚫어 주마!"
+ },
+ {
+  "spr": "cb2_crystal_queen",
+  "w": "40 동굴",
+  "desc": "A giant crystal spider queen of the deep cave, cold glassy echoing female villain voice, regal and cruel, native Korean speaker, clear pronunciation",
+  "tts": "[cold, regal] 내 수정 동굴에 들어온 이상... 너희도 보석이 될 것이다."
+ },
+ {
   "spr": "b_driller",
   "w": "30",
   "desc": "A crazy mining drill robot boss, loud rough mechanical male voice with engine grind, maniacal, native Korean speaker, clear pronunciation",
