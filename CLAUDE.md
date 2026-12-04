@@ -235,3 +235,7 @@
 - 지운 코드: 보급상자(10-28부터 꺼져 있던 것) 전체 + CSS, 함정/토템/번개탑/결계 props(augTick·drawPropsFloor·PROP_CELLS·pctHit), 옛 증강 분기(melee_pow 등 has()·all_in·airdrop·supply_call·supply_vip·choose_line·askLine·cBuff·allIn·wardT), dart CSS. 카테고리 아이콘(cat_*)으로 덮이던 증강별 ic 필드 70개 삭제.
 - AUG_OFF는 o_all만. PIMG는 time_warp만(drawPropsTop = 시간 왜곡 얼음 프레임만).
 - 남은 문제: fuzz.py 7 120이 10~18스텝(웨이브 10 전후, 증강 30개+)에서 headless 페이지 크래시. 정리 전 코드·옛 맵에서도 똑같이 나서 이번 변경과 무관. 원인 미확인.
+
+## 12-04 오라 크기 · 승부사
+- 영웅 오라(sprites/*/aura.webp)가 2~2.7칸까지 퍼져 옆 칸을 덮었음 → game.js `auFit`: 그림의 보이는 부분(알파>25 테두리)이 `AURA_CELLS`(1.25칸) 안에 들어오게 줄임. 1칸으로 하면 몸에 가려 거의 안 보임.
+- 승부사(c_sure): "첫 2배 항상 성공"은 카지노마다 확정 2배라 돈복사 → "첫 2배는 실패해도 원래 금액을 받음"(성공률은 보통대로)으로 바꿈.

@@ -50,7 +50,7 @@ const AUGS=[
   {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"카지노 백의 자리에 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1}},
   {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"카지노 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1}},
   {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1}},
-  {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 항상 성공",fx:{cas_sure:1}},
+  {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 실패해도 원래 금액을 받음",fx:{cas_sure:1}},
   {id:"free_ticket",tier:0,cat:"lot",name:"꽝 보험",desc:"룰렛이 꽝(0배)이면 건 골드의 30%를 돌려받음",fx:{lot_refund:.3}},
   {id:"l_1",tier:1,cat:"lot",name:"안전 베팅권",desc:"20웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.05}},
   {id:"l_2",tier:2,cat:"lot",name:"안전 베팅권 묶음",desc:"15웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:1/15}},
@@ -323,7 +323,7 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
     const order=[3,2,1,0]; // ones stop first, thousands last (the suspense)
     order.forEach((k,n)=>setTimeout(()=>{reels[k].textContent=dg[k];reels[k].parentNode.classList.add("stop");sfx(k===0&&dg[0]>0?"jackpot":"tick");if(k===0&&dg[0]>0)ov.querySelector(".dBig").classList.add("go");if(n<3)return;clearInterval(iv);shopBusy=false;
       shopUsed(id);spinB.remove();
-      let pot=v,nD=0,busy=false;const ppNow=()=>nD===0&&M("cas_sure")?1:Math.min(.9,Math.pow(.5,nD+1)+M("cas_dbl"));const pay=()=>{if(pot==null)return;if(gem)S.gas+=pot;else S.ore+=pot;log(`${name}: ${unit} +${pot.toLocaleString()}`,"good");pot=null;renderPanels()};
+      let pot=v,nD=0,busy=false;const ppNow=()=>Math.min(.9,Math.pow(.5,nD+1)+M("cas_dbl"));const pay=()=>{if(pot==null)return;if(gem)S.gas+=pot;else S.ore+=pot;log(`${name}: ${unit} +${pot.toLocaleString()}`,"good");pot=null;renderPanels()};
       ov.querySelector(".sX").onclick=()=>{if(busy)return;pay();shopClose()}; // closing pays out what is on the table
       const gam=document.createElement("div");gam.className="cGam in";body.append(gam);
       if(!v){gam.innerHTML=`<p class="lost">아쉽다! 0이 나왔어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose;sfx("miss");return}
@@ -333,6 +333,7 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
         gam.querySelector(".cDbl").onclick=()=>{if(busy)return;busy=true;const win=Math.random()<ppNow(),a=pot,b=a*2;let n=0;gam.classList.add("rolling");
           const t=setInterval(()=>{{const ca=gam.querySelector(".cAmt");if(ca)ca.lastChild.textContent=(n%2?b:0).toLocaleString()}sfx("tick");if(++n<14)return;clearInterval(t);gam.classList.remove("rolling");busy=false;
             if(win){pot=b;nD++;sfx("jackpot");offer(`성공! 다음 2배는 ${pcTxt(ppNow())}`)}
+            else if(nD===0&&M("cas_sure")){sfx("miss");gam.innerHTML=`<p class="won">2배 실패! 승부사 덕분에 ${unit} +${a.toLocaleString()} 받았어요</p><div><button type="button" class="cTake one">닫기</button></div>`;pay();gam.querySelector(".cTake").onclick=shopClose} /* 12-04 사용자: 첫 2배 확정 성공은 돈복사 → 첫 번 실패 보험으로 바꿈 */
             else{pot=null;sfx("miss");log(`${name} 2배 뽑기 실패 (${a.toLocaleString()} 잃음)`,"warn");gam.innerHTML=`<p class="lost">꽝! ${unit} ${a.toLocaleString()}이(가) 날아갔어요…</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose}},70)}};
       offer()},900+n*450))};
   spinB.onclick=spin;
