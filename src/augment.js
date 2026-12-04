@@ -242,7 +242,7 @@ function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 
 
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
 const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"아이템상점",p:.06},{id:"forge",name:"영웅진급실",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·진급실 ~0) */
-const RECRUIT_W=[25,30,25,13,5,1.5,.5]; // card level odds (%), LV1..LV7 (12-03: was 70/20/7/2.4/.5/.08/.02; rare shop, so the best of 3 cards is LV3+ ~84%, LV4+ ~49%)
+const RECRUIT_W=[40,30,18,8,3,.8,.2]; // 12-04 사용자: LV1↑ 전체↓ (3장 중 LV7 0.6%·LV6+ 3%·LV5+ 12%·LV4+ 32%) · 그전 25/30/25/13/5/1.5/.5 · card level odds (%), LV1..LV7 (12-03: was 70/20/7/2.4/.5/.08/.02; rare shop, so the best of 3 cards is LV3+ ~84%, LV4+ ~49%)
 const FORGE_P=[.85,.7,.5,.3,.15,.08,.04,.02,.01]; // 진급 success LV1→2 … LV9→10 (12-02: every step has a real chance; high steps are a big gamble)
 const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
 let shopOpen=false,shopBusy=false; /* 12-03 검토: shopBusy = 카지노 릴·진급 망치 도는 중엔 닫기 막음 */
