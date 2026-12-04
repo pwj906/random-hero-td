@@ -229,3 +229,9 @@
 - GPT floors(1300×1700 한 장)를 판 이음새 보정 후 설치: 붙인 티 나는 출구/모서리 조각을 판 왼쪽 길의 깨끗한 구간으로 덮음(scratchpad py/fixext.py). 길 안 소품(사막 화분·설원 나무·공룡 풀·화성 램프·우주 접시)도 같은 방식으로 지움.
 - 파일: floor.webp = 1700장의 200행부터(1300×1500), goal.webp = 왼쪽 위 150×212(판과 12px 겹침). 숲은 자기 판+기존 캡으로 같은 길이 출구를 만듦.
 - 코드: 모든 테마 goal.webp 로드(goal_glow는 숲만), drawStart가 goal 높이를 그림 높이로 계산(1px=ROWS*WT*K/1500), 길 끝 [ax,-1.75], TOPM .75→1.95(판이 화면에서 ~7% 작아짐).
+
+## 12-04 안 쓰는 파일·죽은 코드 정리
+- 지운 파일(110개, 1.3MB, 백업 scratchpad bak_unused_1204): 몹 idle.webp 12, 함정·토템·번개탑·결계 props, 옛 아이템 아이콘 25, ui/cards·ui/crate·ui/roulette 전부, 안 쓰는 ui/icons 24, ic_lotto, dart.png, 없는 영웅(902·904·905·907·910·911) 대사 12. 일회성 변환 도구 7개(enc*.py·floor5·make_goal).
+- 지운 코드: 보급상자(10-28부터 꺼져 있던 것) 전체 + CSS, 함정/토템/번개탑/결계 props(augTick·drawPropsFloor·PROP_CELLS·pctHit), 옛 증강 분기(melee_pow 등 has()·all_in·airdrop·supply_call·supply_vip·choose_line·askLine·cBuff·allIn·wardT), dart CSS. 카테고리 아이콘(cat_*)으로 덮이던 증강별 ic 필드 70개 삭제.
+- AUG_OFF는 o_all만. PIMG는 time_warp만(drawPropsTop = 시간 왜곡 얼음 프레임만).
+- 남은 문제: fuzz.py 7 120이 10~18스텝(웨이브 10 전후, 증강 30개+)에서 headless 페이지 크래시. 정리 전 코드·옛 맵에서도 똑같이 나서 이번 변경과 무관. 원인 미확인.

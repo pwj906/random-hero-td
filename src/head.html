@@ -457,40 +457,6 @@ body{background:radial-gradient(ellipse at 30% 0%,#A5D9E8 0%,#6CA9D5 42%,#527CB4
 <style>/* lotto slot machine */
 .slotm{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;padding:10px 12px;background:linear-gradient(#3a5bb0,#2a438a);border:3px solid #FFC23A;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,70,.45);transform:translate(-50%,30px) scale(.9);opacity:0;pointer-events:none;transition:transform .18s,opacity .18s}
 @media (min-width:701px){.slotm{bottom:120px}}
-.crateInfo{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top,0px));z-index:41;width:min(330px,calc(100vw - 32px));padding:12px 14px 10px;background:linear-gradient(#3a5bb0,#2a438a);border:3px solid #FFC23A;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,70,.45);color:#fff;transform:translate(-50%,-16px) scale(.92);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
-.crateInfo.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
-.crateInfo h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.25}
-.crateInfo h4 img{width:40px;height:40px;flex:none}
-.crateInfo h4 b{color:#FFD34F}
-.crateInfo ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13.5px}
-.crateInfo li{display:contents}
-.crateInfo li span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#cfe0ff}
-.crateInfo li.rare span{color:#FFD34F;font-weight:700}
-.crateInfo p{margin:8px 0 0;font-size:12.5px;color:#cfe0ff;text-align:center}
-.crateInfo .cw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.crateInfo .cc{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border-radius:10px;background:#1d2f66;border:2px solid #3e5aa8;transition:transform .06s}
-.crateInfo .cc i{font-style:normal;height:24px;display:flex;align-items:center;font-size:18px;color:var(--g,#fff);font-weight:900;letter-spacing:-2px}
-.crateInfo .cc i img{width:22px;height:22px}
-.crateInfo .cc b{font-size:12.5px;color:var(--g,#fff)}
-.crateInfo .cc small{font-size:11px;color:#9fb4e8;font-variant-numeric:tabular-nums}
-.crateInfo .cc.on{background:#ffd34f;border-color:#fff;transform:scale(1.08)}
-.crateInfo .cc.on b,.crateInfo .cc.on i,.crateInfo .cc.on small{color:#3a2600}
-.crateInfo .cc.hit{animation:ccHit .5s ease-out 2;box-shadow:0 0 16px #ffd34f}
-@keyframes ccHit{50%{transform:scale(1.2)}}
-.crateInfo.jp{border-color:#fff;box-shadow:0 0 30px #ffd34f,0 8px 24px rgba(20,30,70,.45)}
-.crateInfo.wheel{top:calc(128px + env(safe-area-inset-top,0px));width:min(360px,calc(100vw - 20px));aspect-ratio:680/400;padding:0;border:0;border-radius:0;box-shadow:none;background:url(ui/roulette/panel.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 18px rgba(10,20,60,.5))}
-.crateInfo.wheel.jp{box-shadow:none;filter:drop-shadow(0 0 22px #ffd34f)}
-.crateInfo.wheel .ctop{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;font-size:15px;font-weight:900;color:#fff;-webkit-text-stroke:4px #1b2650;paint-order:stroke}
-.crateInfo.wheel .ctop b{color:#ffd34f}
-.crateInfo.wheel h4{position:absolute;left:27.5%;width:45%;top:6.5%;height:15%;margin:0;justify-content:center;font-size:clamp(11px,3.6vw,14px);white-space:nowrap;overflow:hidden;color:#ffe9a8}
-.crateInfo.wheel .cw{position:absolute;left:11.5%;right:11.5%;top:27%;bottom:13.5%;grid-template-rows:1fr 1fr;gap:4px}
-.crateInfo.wheel .cc{background:url(ui/roulette/cell.webp) center/100% 100% no-repeat;border:0;border-radius:0;padding:2px 0 0;justify-content:center;gap:0}
-.crateInfo.wheel .cc i{height:auto;width:38%;aspect-ratio:1;margin-top:-2px}.crateInfo.wheel .cc i img{width:100%;height:100%}
-.crateInfo.wheel .cc b{font-size:10px;line-height:1}.crateInfo.wheel .cc small{font-size:9px;line-height:1;margin-top:1px}
-.crateInfo.wheel .cc.on{background-image:url(ui/roulette/cell_on.webp);transform:scale(1.08)}
-.crateInfo.wheel .cc.on b,.crateInfo.wheel .cc.on small{color:#fff}
-.crateInfo.wheel .cc.hit{background-image:url(ui/roulette/cell_win.webp);box-shadow:none}
-.crateInfo.wheel .cc.hit b,.crateInfo.wheel .cc.hit small{color:#3a2600}
 .slotm.show{transform:translate(-50%,0) scale(1);opacity:1}
 .slotm .reel{width:60px;height:60px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 -4px 0 #d9e2f5}
 .slotm .reel img{width:46px;height:46px}
@@ -626,27 +592,7 @@ body{background:radial-gradient(ellipse at 30% 0%,#A5D9E8 0%,#6CA9D5 42%,#527CB4
 .augOwn .ag img{width:24px;height:24px}
 </style>
 <style>
-.crateBox{position:absolute;z-index:6;left:14px;top:14px;height:34px;padding:0 10px 0 40px;display:flex;align-items:center;border-radius:17px;border:2px solid #fff;background:#3d5bd9;box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
-.crateBox .cs{position:absolute;left:-4px;top:-9px;width:46px;height:46px;background:url(ui/crate/crate_idle.webp) center bottom/100% auto no-repeat}
-.crateBox.tease .cs{background-image:url(ui/crate/crate_tease_6.webp);background-size:600% 100%;background-position:0 0;animation:crTease 1.4s steps(5) forwards}
-.crateBox.open .cs{background-image:url(ui/crate/crate_open_8.webp);background-size:800% 100%;animation:crOpen8 .6s steps(7) forwards}
-.crateBox.opened .cs{background-image:url(ui/crate/crate_open_idle.webp)}
-.crateBox .cg{position:absolute;left:19px;top:14px;width:90px;height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,110,.95),rgba(255,226,110,0));opacity:0;transition:opacity .3s;pointer-events:none}
-.crateBox.tease .cg{opacity:.45;transition:opacity 1.4s}
-.crateBox.open .cg,.crateBox.opened .cg{opacity:1;width:170px;height:170px;background:repeating-conic-gradient(from 0deg,rgba(255,240,170,.75) 0 10deg,rgba(255,240,170,0) 10deg 36deg),radial-gradient(closest-side,rgba(255,226,110,1),rgba(255,226,110,0));-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:crSpin2 3s linear infinite}
-@keyframes crSpin2{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.crateBox .cfx{position:absolute;left:19px;top:12px;width:130px;aspect-ratio:1;transform:translate(-50%,-50%);background:url(ui/crate/fx_crate_burst_8.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
-.crateBox.open .cfx{opacity:1;animation:crOpen8 .7s steps(7) forwards}
-.crateBox .cpf{position:absolute;left:0;top:-30px;width:38px;aspect-ratio:1;background:url(ui/crate/fx_crate_fail.webp) center/contain no-repeat;opacity:0}
-.crateBox .cpf.go{animation:crPuff 1.2s ease-out forwards}
-.crateBox .cl{position:relative;white-space:nowrap;font-size:11.5px;font-weight:800;color:#fff;letter-spacing:-.02em}
-.crateBox .cb{position:absolute;left:30px;top:-20px;white-space:nowrap;font-size:13px;font-weight:900;color:#fff;-webkit-text-stroke:3px #23305a;paint-order:stroke;opacity:0}
-.crateBox .cb.pop{animation:crBub 1.4s ease-out forwards}
-@keyframes crTease{from{background-position:0 0}to{background-position:100% 0}}
-@keyframes crOpen8{from{background-position:0 0}to{background-position:100% 0}}
-@keyframes crPuff{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-18px) scale(1.2)}}
 @keyframes crSpin{to{rotate:360deg}}
-@keyframes crBub{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .sndBtn{position:absolute;top:14px;right:14px;z-index:6;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#3d5bd9;box-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sndBtn svg{width:20px;height:20px}.sndBtn .spk{fill:#fff}.sndBtn .on,.sndBtn .off{stroke:#fff}
 .sndBtn .off{display:none}.sndBtn[aria-pressed="true"]{background:#8a93ad}.sndBtn[aria-pressed="true"] .on{display:none}.sndBtn[aria-pressed="true"] .off{display:inline}
@@ -861,9 +807,6 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .whl i{position:absolute;transform:translate(-50%,-50%);font:900 13px/1.05 var(--body);font-style:normal;color:#14284E;text-align:center;white-space:nowrap}
 .whl i small{display:block;font-size:11px;font-weight:800;opacity:.8}
 .wHub{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FFF7E3;border:5px solid #14284E}
-.dart{position:absolute;left:50%;top:115%;width:14%;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 3px 0 rgba(20,40,78,.35))}
-.dart.throw{animation:dartThrow .45s cubic-bezier(.3,.7,.4,1) forwards}
-@keyframes dartThrow{0%{top:115%;opacity:1;transform:translateX(-50%) scale(1.3)}80%{top:-2%;transform:translateX(-50%) scale(.95)}100%{top:1%;opacity:1;transform:translateX(-50%) scale(1)}}
 .wRes{margin:10px 0 0;font:900 26px/1 var(--body);color:#fff;-webkit-text-stroke:5px #14284E;paint-order:stroke fill;opacity:0}
 .augSpin.done .wRes{opacity:1;animation:tierPop .5s ease-out}
 .augSpin.done.t0 .wRes{color:#E9A066}.augSpin.done.t1 .wRes{color:#DFE9FF}.augSpin.done.t2 .wRes{color:#FFD45E}.augSpin.done.t3 .wRes{color:#7FF7EA}
@@ -959,8 +902,6 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .whl i{position:absolute;transform:translate(-50%,0)!important;font:700 12px/1 var(--display)!important;color:#14284E;background:rgba(255,247,227,.85);border-radius:8px;padding:2px 5px;white-space:nowrap}
 .whl i img,.whl i small{display:none}
 .wHub{width:22%!important;border:0!important;background:url(ui/aug/wheel_hub.png) center/100% 100% no-repeat!important}
-.dart{width:12%!important;height:auto;top:115%;transform:translateX(-50%)}
-@keyframes dartThrow{0%{top:115%;opacity:1;transform:translateX(-50%) scale(1.3)}80%{top:-6%;transform:translateX(-50%) scale(.95)}100%{top:-3%;opacity:1;transform:translateX(-50%) scale(1)}}
 .dHit{position:absolute;left:50%;top:-14%;width:30%;aspect-ratio:1;transform:translateX(-50%);background:url(ui/aug/fx_dart_hit_6.webp) 0 0/600% 100% no-repeat;opacity:0;pointer-events:none}
 .dHit.go{opacity:1;animation:fx6 .45s steps(5) forwards}
 .dReels{position:relative;display:block!important;width:min(92%,340px);aspect-ratio:640/240;margin:6px auto 2px!important;background:center/100% 100% no-repeat}

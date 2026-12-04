@@ -458,40 +458,6 @@ body{background:radial-gradient(ellipse at 30% 0%,#A5D9E8 0%,#6CA9D5 42%,#527CB4
 <style>/* lotto slot machine */
 .slotm{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:8px;padding:10px 12px;background:linear-gradient(#3a5bb0,#2a438a);border:3px solid #FFC23A;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,70,.45);transform:translate(-50%,30px) scale(.9);opacity:0;pointer-events:none;transition:transform .18s,opacity .18s}
 @media (min-width:701px){.slotm{bottom:120px}}
-.crateInfo{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top,0px));z-index:41;width:min(330px,calc(100vw - 32px));padding:12px 14px 10px;background:linear-gradient(#3a5bb0,#2a438a);border:3px solid #FFC23A;border-radius:18px;box-shadow:0 8px 24px rgba(20,30,70,.45);color:#fff;transform:translate(-50%,-16px) scale(.92);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
-.crateInfo.show{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
-.crateInfo h4{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.25}
-.crateInfo h4 img{width:40px;height:40px;flex:none}
-.crateInfo h4 b{color:#FFD34F}
-.crateInfo ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13.5px}
-.crateInfo li{display:contents}
-.crateInfo li span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#cfe0ff}
-.crateInfo li.rare span{color:#FFD34F;font-weight:700}
-.crateInfo p{margin:8px 0 0;font-size:12.5px;color:#cfe0ff;text-align:center}
-.crateInfo .cw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.crateInfo .cc{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border-radius:10px;background:#1d2f66;border:2px solid #3e5aa8;transition:transform .06s}
-.crateInfo .cc i{font-style:normal;height:24px;display:flex;align-items:center;font-size:18px;color:var(--g,#fff);font-weight:900;letter-spacing:-2px}
-.crateInfo .cc i img{width:22px;height:22px}
-.crateInfo .cc b{font-size:12.5px;color:var(--g,#fff)}
-.crateInfo .cc small{font-size:11px;color:#9fb4e8;font-variant-numeric:tabular-nums}
-.crateInfo .cc.on{background:#ffd34f;border-color:#fff;transform:scale(1.08)}
-.crateInfo .cc.on b,.crateInfo .cc.on i,.crateInfo .cc.on small{color:#3a2600}
-.crateInfo .cc.hit{animation:ccHit .5s ease-out 2;box-shadow:0 0 16px #ffd34f}
-@keyframes ccHit{50%{transform:scale(1.2)}}
-.crateInfo.jp{border-color:#fff;box-shadow:0 0 30px #ffd34f,0 8px 24px rgba(20,30,70,.45)}
-.crateInfo.wheel{top:calc(128px + env(safe-area-inset-top,0px));width:min(360px,calc(100vw - 20px));aspect-ratio:680/400;padding:0;border:0;border-radius:0;box-shadow:none;background:url(ui/roulette/panel.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 18px rgba(10,20,60,.5))}
-.crateInfo.wheel.jp{box-shadow:none;filter:drop-shadow(0 0 22px #ffd34f)}
-.crateInfo.wheel .ctop{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;font-size:15px;font-weight:900;color:#fff;-webkit-text-stroke:4px #1b2650;paint-order:stroke}
-.crateInfo.wheel .ctop b{color:#ffd34f}
-.crateInfo.wheel h4{position:absolute;left:27.5%;width:45%;top:6.5%;height:15%;margin:0;justify-content:center;font-size:clamp(11px,3.6vw,14px);white-space:nowrap;overflow:hidden;color:#ffe9a8}
-.crateInfo.wheel .cw{position:absolute;left:11.5%;right:11.5%;top:27%;bottom:13.5%;grid-template-rows:1fr 1fr;gap:4px}
-.crateInfo.wheel .cc{background:url(ui/roulette/cell.webp) center/100% 100% no-repeat;border:0;border-radius:0;padding:2px 0 0;justify-content:center;gap:0}
-.crateInfo.wheel .cc i{height:auto;width:38%;aspect-ratio:1;margin-top:-2px}.crateInfo.wheel .cc i img{width:100%;height:100%}
-.crateInfo.wheel .cc b{font-size:10px;line-height:1}.crateInfo.wheel .cc small{font-size:9px;line-height:1;margin-top:1px}
-.crateInfo.wheel .cc.on{background-image:url(ui/roulette/cell_on.webp);transform:scale(1.08)}
-.crateInfo.wheel .cc.on b,.crateInfo.wheel .cc.on small{color:#fff}
-.crateInfo.wheel .cc.hit{background-image:url(ui/roulette/cell_win.webp);box-shadow:none}
-.crateInfo.wheel .cc.hit b,.crateInfo.wheel .cc.hit small{color:#3a2600}
 .slotm.show{transform:translate(-50%,0) scale(1);opacity:1}
 .slotm .reel{width:60px;height:60px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 -4px 0 #d9e2f5}
 .slotm .reel img{width:46px;height:46px}
@@ -627,27 +593,7 @@ body{background:radial-gradient(ellipse at 30% 0%,#A5D9E8 0%,#6CA9D5 42%,#527CB4
 .augOwn .ag img{width:24px;height:24px}
 </style>
 <style>
-.crateBox{position:absolute;z-index:6;left:14px;top:14px;height:34px;padding:0 10px 0 40px;display:flex;align-items:center;border-radius:17px;border:2px solid #fff;background:#3d5bd9;box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
-.crateBox .cs{position:absolute;left:-4px;top:-9px;width:46px;height:46px;background:url(ui/crate/crate_idle.webp) center bottom/100% auto no-repeat}
-.crateBox.tease .cs{background-image:url(ui/crate/crate_tease_6.webp);background-size:600% 100%;background-position:0 0;animation:crTease 1.4s steps(5) forwards}
-.crateBox.open .cs{background-image:url(ui/crate/crate_open_8.webp);background-size:800% 100%;animation:crOpen8 .6s steps(7) forwards}
-.crateBox.opened .cs{background-image:url(ui/crate/crate_open_idle.webp)}
-.crateBox .cg{position:absolute;left:19px;top:14px;width:90px;height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,110,.95),rgba(255,226,110,0));opacity:0;transition:opacity .3s;pointer-events:none}
-.crateBox.tease .cg{opacity:.45;transition:opacity 1.4s}
-.crateBox.open .cg,.crateBox.opened .cg{opacity:1;width:170px;height:170px;background:repeating-conic-gradient(from 0deg,rgba(255,240,170,.75) 0 10deg,rgba(255,240,170,0) 10deg 36deg),radial-gradient(closest-side,rgba(255,226,110,1),rgba(255,226,110,0));-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:crSpin2 3s linear infinite}
-@keyframes crSpin2{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.crateBox .cfx{position:absolute;left:19px;top:12px;width:130px;aspect-ratio:1;transform:translate(-50%,-50%);background:url(ui/crate/fx_crate_burst_8.webp) 0 0/800% 100% no-repeat;opacity:0;pointer-events:none}
-.crateBox.open .cfx{opacity:1;animation:crOpen8 .7s steps(7) forwards}
-.crateBox .cpf{position:absolute;left:0;top:-30px;width:38px;aspect-ratio:1;background:url(ui/crate/fx_crate_fail.webp) center/contain no-repeat;opacity:0}
-.crateBox .cpf.go{animation:crPuff 1.2s ease-out forwards}
-.crateBox .cl{position:relative;white-space:nowrap;font-size:11.5px;font-weight:800;color:#fff;letter-spacing:-.02em}
-.crateBox .cb{position:absolute;left:30px;top:-20px;white-space:nowrap;font-size:13px;font-weight:900;color:#fff;-webkit-text-stroke:3px #23305a;paint-order:stroke;opacity:0}
-.crateBox .cb.pop{animation:crBub 1.4s ease-out forwards}
-@keyframes crTease{from{background-position:0 0}to{background-position:100% 0}}
-@keyframes crOpen8{from{background-position:0 0}to{background-position:100% 0}}
-@keyframes crPuff{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-18px) scale(1.2)}}
 @keyframes crSpin{to{rotate:360deg}}
-@keyframes crBub{0%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .sndBtn{position:absolute;top:14px;right:14px;z-index:6;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#3d5bd9;box-shadow:0 2px 0 rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .sndBtn svg{width:20px;height:20px}.sndBtn .spk{fill:#fff}.sndBtn .on,.sndBtn .off{stroke:#fff}
 .sndBtn .off{display:none}.sndBtn[aria-pressed="true"]{background:#8a93ad}.sndBtn[aria-pressed="true"] .on{display:none}.sndBtn[aria-pressed="true"] .off{display:inline}
@@ -862,9 +808,6 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .whl i{position:absolute;transform:translate(-50%,-50%);font:900 13px/1.05 var(--body);font-style:normal;color:#14284E;text-align:center;white-space:nowrap}
 .whl i small{display:block;font-size:11px;font-weight:800;opacity:.8}
 .wHub{position:absolute;left:50%;top:50%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FFF7E3;border:5px solid #14284E}
-.dart{position:absolute;left:50%;top:115%;width:14%;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 3px 0 rgba(20,40,78,.35))}
-.dart.throw{animation:dartThrow .45s cubic-bezier(.3,.7,.4,1) forwards}
-@keyframes dartThrow{0%{top:115%;opacity:1;transform:translateX(-50%) scale(1.3)}80%{top:-2%;transform:translateX(-50%) scale(.95)}100%{top:1%;opacity:1;transform:translateX(-50%) scale(1)}}
 .wRes{margin:10px 0 0;font:900 26px/1 var(--body);color:#fff;-webkit-text-stroke:5px #14284E;paint-order:stroke fill;opacity:0}
 .augSpin.done .wRes{opacity:1;animation:tierPop .5s ease-out}
 .augSpin.done.t0 .wRes{color:#E9A066}.augSpin.done.t1 .wRes{color:#DFE9FF}.augSpin.done.t2 .wRes{color:#FFD45E}.augSpin.done.t3 .wRes{color:#7FF7EA}
@@ -960,8 +903,6 @@ html,body{overscroll-behavior:none}*{-webkit-user-select:none;user-select:none;-
 .whl i{position:absolute;transform:translate(-50%,0)!important;font:700 12px/1 var(--display)!important;color:#14284E;background:rgba(255,247,227,.85);border-radius:8px;padding:2px 5px;white-space:nowrap}
 .whl i img,.whl i small{display:none}
 .wHub{width:22%!important;border:0!important;background:url(ui/aug/wheel_hub.png) center/100% 100% no-repeat!important}
-.dart{width:12%!important;height:auto;top:115%;transform:translateX(-50%)}
-@keyframes dartThrow{0%{top:115%;opacity:1;transform:translateX(-50%) scale(1.3)}80%{top:-6%;transform:translateX(-50%) scale(.95)}100%{top:-3%;opacity:1;transform:translateX(-50%) scale(1)}}
 .dHit{position:absolute;left:50%;top:-14%;width:30%;aspect-ratio:1;transform:translateX(-50%);background:url(ui/aug/fx_dart_hit_6.webp) 0 0/600% 100% no-repeat;opacity:0;pointer-events:none}
 .dHit.go{opacity:1;animation:fx6 .45s steps(5) forwards}
 .dReels{position:relative;display:block!important;width:min(92%,340px);aspect-ratio:640/240;margin:6px auto 2px!important;background:center/100% 100% no-repeat}
@@ -1414,7 +1355,7 @@ html,body{overflow-x:clip}
   <button type="button" class="sub" id="navMerge" aria-label="합성"><img alt="" src="ui/nav/ic_merge.webp">합성<span class="dot" id="navMergeN" hidden>0</span></button>
   <button type="button" class="sub" data-sheet="codex" aria-pressed="false"><img alt="" src="ui/nav/ic_codex.webp">도감</button>
 </nav>
-<script>const BUILD="1796339168";
+<script>const BUILD="1796343870";
 if(window.__SHELL)throw "shell";
 const TOWERS=[{"uid": 39, "unit": "Zerg Ultralisk", "name": "대검타워", "grade": 0, "weapon": "Kaiser_Blades", "dmg": 46, "bonus": 8, "cd": 15, "range": 96, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 38, "unit": "Zerg Hydralisk", "name": "독침 타워", "grade": 0, "weapon": "Needle_Spines", "dmg": 34, "bonus": 5, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMissile"}, {"uid": 8, "unit": "Terran Wraith", "name": "레이저 타워", "grade": 0, "weapon": "Burst_Lasers", "dmg": 35, "bonus": 5, "cd": 30, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 2, "unit": "Terran Vulture", "name": "바이클 타워", "grade": 0, "weapon": "Fragmentation_Grenade", "dmg": 50, "bonus": 8, "cd": 30, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Concussive", "factor": 1, "upg": "TVeh"}, {"uid": 70, "unit": "Protoss Scout", "name": "스카웃 타워", "grade": 0, "weapon": "Dual_Photon_Blasters", "dmg": 30, "bonus": 7, "cd": 10, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PAir"}, {"uid": 66, "unit": "Protoss Dragoon", "name": "캐논 타워", "grade": 0, "weapon": "Phase_Disruptor", "dmg": 34, "bonus": 9, "cd": 30, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PGround"}, {"uid": 43, "unit": "Zerg Mutalisk", "name": "표창 타워", "grade": 0, "weapon": "Glave_Wurm", "dmg": 63, "bonus": 16, "cd": 30, "range": 96, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 0, "unit": "Terran Marine", "name": "피스톨 타워", "grade": 0, "weapon": "Gauss_Rifle", "dmg": 27, "bonus": 4, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 16, "unit": "Sarah Kerrigan (Ghost)", "name": "EMP 타워", "grade": 1, "weapon": "EMP_Shockwave", "dmg": 49, "bonus": 7, "cd": 30, "range": 224, "splash": [64, 64, 64], "exp": "Radial_Splash", "dtype": "Concussive", "factor": 1, "upg": "TShip"}, {"uid": 30, "unit": "Terran Siege Tank (Siege Mode)", "name": "대포 타워", "grade": 1, "weapon": "Arclite_Shock_Cannon", "dmg": 50, "bonus": 11, "cd": 30, "range": 160, "splash": [10, 25, 40], "exp": "Radial_Splash", "dtype": "Explosive", "factor": 1, "upg": "TVeh"}, {"uid": 61, "unit": "Protoss Dark Templar", "name": "블레이드 타워", "grade": 1, "weapon": "Warp_Blades", "dmg": 100, "bonus": 11, "cd": 15, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 88, "unit": "Artanis (Scout)", "name": "빔 타워", "grade": 1, "weapon": "Neutron_Flare", "dmg": 28, "bonus": 4, "cd": 8, "range": 160, "splash": [5, 50, 100], "exp": "Air_Splash", "dtype": "Explosive", "factor": 1, "upg": "PAir"}, {"uid": 68, "unit": "Protoss Archon", "name": "쇼크 타워", "grade": 1, "weapon": "Psionic_Shockwave", "dmg": 160, "bonus": 25, "cd": 20, "range": 64, "splash": [3, 15, 30], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 1, "unit": "Terran Ghost", "name": "스나이퍼 타워", "grade": 1, "weapon": "C_10_Canister_Rifle", "dmg": 120, "bonus": 9, "cd": 22, "range": 224, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Concussive", "factor": 1, "upg": "TInf"}, {"uid": 46, "unit": "Zerg Defiler", "name": "포이즌 타워", "grade": 1, "weapon": "", "dmg": 70, "bonus": 10, "cd": 22, "range": 160, "splash": [10, 20, 30], "exp": "Radial_Splash", "dtype": "Concussive", "factor": 1, "upg": "ZMissile"}, {"uid": 32, "unit": "Terran Firebat", "name": "폭발 타워", "grade": 1, "weapon": "Arclite_Shock_Cannon", "dmg": 50, "bonus": 11, "cd": 30, "range": 160, "splash": [10, 25, 40], "exp": "Radial_Splash", "dtype": "Explosive", "factor": 1, "upg": "TVeh"}, {"uid": 3, "unit": "Terran Goliath", "name": "고철 타워", "grade": 2, "weapon": "Twin_Autocannons", "dmg": 50, "bonus": 3, "cd": 10, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TVeh"}, {"uid": 71, "unit": "Protoss Arbiter", "name": "광폭 타워", "grade": 2, "weapon": "Phase_Disruptor_Cannon", "dmg": 280, "bonus": 46, "cd": 45, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PAir"}, {"uid": 62, "unit": "Zerg Devourer", "name": "맹독 타워", "grade": 2, "weapon": "Corrosive_Acid", "dmg": 150, "bonus": 14, "cd": 22, "range": 192, "splash": [0, 0, 0], "exp": "Corrosive_Acid", "dtype": "Explosive", "factor": 1, "upg": "ZFlyer"}, {"uid": 52, "unit": "Unclean One (Defiler)", "name": "블러드 타워", "grade": 2, "weapon": "Plague", "dmg": 63, "bonus": 9, "cd": 15, "range": 128, "splash": [52, 52, 52], "exp": "Radial_Splash", "dtype": "Normal", "factor": 1, "upg": "ZMissile"}, {"uid": 21, "unit": "Tom Kazansky (Wraith)", "name": "빔소드 타워", "grade": 2, "weapon": "ATS_Laser_Battery", "dmg": 224, "bonus": 32, "cd": 30, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 104, "unit": "Infested Duran", "name": "촉수 타워", "grade": 2, "weapon": "Subterranean_Tentacle", "dmg": 105, "bonus": 15, "cd": 15, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMelee"}, {"uid": 78, "unit": "Fenix (Dragoon)", "name": "포토캐논 타워", "grade": 2, "weapon": "Phase_Disruptor_Fenix", "dmg": 200, "bonus": 17, "cd": 22, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PGround"}, {"uid": 10, "unit": "Gui Montag (Firebat)", "name": "플레임 타워", "grade": 2, "weapon": "Flame_Thrower_Gui_Montag", "dmg": 130, "bonus": 9, "cd": 15, "range": 160, "splash": [15, 20, 25], "exp": "Enemy_Splash", "dtype": "Concussive", "factor": 1, "upg": "TInf"}, {"uid": 54, "unit": "Devouring One (Zergling)", "name": "학살 타워", "grade": 3, "weapon": "Claws_Devouring_One", "dmg": 140, "bonus": 35, "cd": 8, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 44, "unit": "Zerg Guardian", "name": "저격 타워", "grade": 3, "weapon": "Acid_Spore", "dmg": 500, "bonus": 68, "cd": 30, "range": 256, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 20, "unit": "Jim Raynor (Marine)", "name": "불릿 타워", "grade": 3, "weapon": "Gauss_Rifle_Jim_Raynor", "dmg": 250, "bonus": 42, "cd": 9, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 58, "unit": "Terran Valkyrie", "name": "폭격 타워", "grade": 3, "weapon": "Halo_Rockets", "dmg": 108, "bonus": 19, "cd": 8, "range": 192, "splash": [5, 50, 100], "exp": "Air_Splash", "dtype": "Explosive", "factor": 2, "upg": "TShip"}, {"uid": 76, "unit": "Tassadar/Zeratul (Archon)", "name": "미사일 타워", "grade": 3, "weapon": "Gemini_Missiles_Tom_Kazansky", "dmg": 120, "bonus": 69, "cd": 22, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "TShip"}, {"uid": 53, "unit": "Hunter Killer (Hydralisk)", "name": "니들 타워", "grade": 3, "weapon": "Needle_Spines_Hunter_Killer", "dmg": 380, "bonus": 55, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMissile"}, {"uid": 81, "unit": "Warbringer (Reaver)", "name": "복 주머니", "grade": 3, "weapon": "Scarab", "dmg": 200, "bonus": 200, "cd": 60, "range": 256, "splash": [20, 40, 60], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "Scarab"}, {"uid": 67, "unit": "Protoss High Templar", "name": "폭풍 타워", "grade": 3, "weapon": "Psionic_Storm", "dmg": 112, "bonus": 16, "cd": 30, "range": 128, "splash": [48, 48, 48], "exp": "Radial_Splash", "dtype": "Ignore_Armor", "factor": 1, "upg": "PGround"}, {"uid": 82, "unit": "Gantrithor (Carrier)", "name": "거인 타워", "grade": 4, "weapon": "Pulse_Cannon", "dmg": 31, "bonus": 5, "cd": 30, "range": 256, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PAir", "shots": 8}, {"uid": 19, "unit": "Jim Raynor (Vulture)", "name": "래피드 타워", "grade": 4, "weapon": "Fragmentation_Grenade_Jim_Raynor", "dmg": 500, "bonus": 68, "cd": 6, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TVeh"}, {"uid": 79, "unit": "Tassadar (Templar)", "name": "핵 타워", "grade": 4, "weapon": "Psi_Assault", "dmg": 1500, "bonus": 168, "cd": 15, "range": 128, "splash": [64, 64, 64], "exp": "Radial_Splash", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 55, "unit": "Kukulza (Mutalisk)", "name": "수리검 타워", "grade": 4, "weapon": "Glave_Wurm_Kukulza", "dmg": 350, "bonus": 26, "cd": 30, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 100, "unit": "Alexei Stukov (Ghost)", "name": "야마토 타워", "grade": 4, "weapon": "Yamato_Gun", "dmg": 448, "bonus": 64, "cd": 15, "range": 320, "splash": [0, 0, 0], "exp": "Yamato_Gun", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 51, "unit": "Infested Kerrigan", "name": "여왕 타워", "grade": 4, "weapon": "Claws_Infested_Kerrigan", "dmg": 818, "bonus": 180, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 99, "unit": "Samir Duran (Ghost)", "name": "유령 타워", "grade": 4, "weapon": "C_10_Canister_Rifle_Samir_Duran", "dmg": 200, "bonus": 29, "cd": 15, "range": 224, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 103, "unit": "Zerg Lurker", "name": "지옥불 타워", "grade": 4, "weapon": "Subterranean_Spines", "dmg": 700, "bonus": 220, "cd": 37, "range": 192, "splash": [20, 20, 20], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "ZMissile"}];
 const WAVES=[{"u": 90, "name": "벵갈라스", "hp": 100.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 34, "name": "메딕", "hp": 290.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 50, "name": "감염된 테란", "hp": 300.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.82}, {"u": 48, "name": "토라스크", "hp": 380.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.12}, {"u": 37, "name": "저글링", "hp": 680.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.49}, {"u": 23, "name": "에드먼드 듀크", "hp": 800.0, "sh": 0, "ar": 0, "size": 3, "spd": 4.0}, {"u": 64, "name": "프로브", "hp": 777.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 74, "name": "다크 템플러", "hp": 1400.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 40, "name": "브루들링", "hp": 1200.0, "sh": 0, "ar": 0, "size": 1, "spd": 6.0}, {"u": 57, "name": "이그드라실", "hp": 14000.0, "sh": 0, "ar": 0, "size": 3, "spd": 0.83, "boss": 1}, {"u": 11, "name": "드랍쉽", "hp": 2800.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.47}, {"u": 96, "name": "우르사돈", "hp": 3880.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 86, "name": "다니모스", "hp": 5300.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.0}, {"u": 45, "name": "퀸", "hp": 3900.0, "sh": 0, "ar": 0, "size": 2, "spd": 6.67}, {"u": 41, "name": "드론", "hp": 7000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 56, "name": "쿠쿨자", "hp": 13900.0, "sh": 0, "ar": 0, "size": 3, "spd": 2.5}, {"u": 75, "name": "제라툴", "hp": 9200.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 84, "name": "옵저버", "hp": 11500.0, "sh": 0, "ar": 0, "size": 1, "spd": 3.33}, {"u": 47, "name": "스커지", "hp": 10000.0, "sh": 0, "ar": 0, "size": 1, "spd": 6.67}, {"u": 12, "name": "배틀크루저", "hp": 120000.0, "sh": 0, "ar": 70, "size": 3, "spd": 2.5, "boss": 1}, {"u": 9, "name": "사이언스 베슬", "hp": 19000.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.0}, {"u": 69, "name": "셔틀", "hp": 19500.0, "sh": 0, "ar": 10, "size": 3, "spd": 4.43}, {"u": 89, "name": "라이나돈", "hp": 24500.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 22, "name": "마젤란", "hp": 24000.0, "sh": 0, "ar": 20, "size": 3, "spd": 5.0}, {"u": 93, "name": "스캔티드", "hp": 27000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 49, "name": "마트리아크", "hp": 27000.0, "sh": 0, "ar": 0, "size": 2, "spd": 6.67}, {"u": 94, "name": "카카루", "hp": 30500.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.0}, {"u": 77, "name": "페닉스", "hp": 31000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 80, "name": "모조", "hp": 37500.0, "sh": 0, "ar": 10, "size": 3, "spd": 5.0}, {"u": 83, "name": "리버", "hp": 705555.0, "sh": 1, "ar": 55, "size": 3, "spd": 1.78, "boss": 1}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 72, "name": "캐리어", "hp": 4988888.0, "sh": 50000, "ar": 200, "size": 3, "spd": 1.66, "boss": 2}];
@@ -1599,7 +1540,7 @@ function fresh(diff){
   SLOTS.forEach(s=>s.tower=null);
   return {diff,ore:300,gas:0,gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
     upg:{...Object.fromEntries(UPGS.map(u=>[u[0],3])),Single:0,Area:0},towers:[],mons:[],fx:[],proj:[],picks:[],
-    tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:SHOP_TEST?{recruit:true,effect:true,forge:true,goldcasino:true,diacasino:true}:{},freeTix:0,allIn:1,props:null};
+    tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:SHOP_TEST?{recruit:true,effect:true,forge:true,goldcasino:true,diacasino:true}:{},freeTix:0};
 }
 let speed=1,paused=false,running=false;
 
@@ -1666,7 +1607,6 @@ function startWave(){
 function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind!=="mission"&&typeof M==="function"){hp*=(1-M("hp_all"))*(def&&def.boss?1-M("hp_boss"):1)} /* 12-02 items */
   const p=pathAt(0);
   S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});{const ss=typeof M==="function"?M("start_slow"):0;if(ss&&S.frame-(S.waveF0||0)<72*ss){const mm=S.mons[S.mons.length-1];mm.slowT=72;mm.slowV=.3}}
-  augSpawn(S.mons[S.mons.length-1]);
 }
 const INTEREST_R=.05,INTEREST_MAX=200;const intRate=()=>Math.min(.25,INTEREST_R+M("int_rate")),intMax=()=>INTEREST_MAX+M("int_cap");const interestNow=()=>S?Math.min(intMax(),Math.floor(S.ore*intRate())):0;
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast(`이자: 웨이브가 끝날 때 가진 골드의 ${Math.round(intRate()*100)}%가 들어와요 (최대 ${intMax()})`)}); // 12-01: tap the interest chip for the rule
@@ -1722,7 +1662,7 @@ function damage(m,raw,dt){
   if(m.dead||raw<=0)return;
   let d=raw;
   if(m.sh>0){if(d<=m.sh){m.sh-=d;return}d-=m.sh;m.sh=0}
-  const ar=dt==="Ignore_Armor"||m.wardT>0?0:m.ar-m.acid;
+  const ar=dt==="Ignore_Armor"?0:m.ar-m.acid;
   let v=(d-ar)*(MULT[dt]||MULT.Normal)[m.size];
   if(v<0.5)v=0.5;
   if(m.curseT>0)v*=1+(m.curseV||.15); // venom witch curse (grows with magic upgrades)
@@ -1795,7 +1735,6 @@ function tick(){
   for(const m of S.mons){if(m.dead)continue;if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1)*(1-M("slow_all"));if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
     if(!m.ew&&m.d>=PATHLEN*.85){m.ew=1;sfx("exit_warn")} /* 12-03 GPT sound review: warn once when a mob nears the exit */if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
   if(S.frame%6===0)applyAuras();
-  crateTick();
   for(const tw of S.towers){const t=TOWERS[tw.type];
     if(t.aura&&(tw.acool=(tw.acool||1)-1)<=0){tw.acool=72;ANIM.impact(t,tw.x,tw.y,t.aura.r>9?7:(t.aura.r*2+1)*2/1.5)} // buff ring every 3s; magic also attacks
     let m=tw.target;if(t.upg==="Melee"&&tw.cool<=0)tw.target=m=frontMob(tw,t);
@@ -1805,7 +1744,7 @@ function tick(){
     if(tw.cool>0){tw.cool--;continue}
     if(m){sfx("atk_"+(ROLE[t.uid]||"Shot")+(t.area?"A":""),t.grade);if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1);tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1);tw.kick=4}}
   }
-  augTick();ANIM.stepProj();
+  ANIM.stepProj();
   if(S.mons.some(m=>m.dead))S.mons=S.mons.filter(m=>!m.dead);
   for(const f of S.fx)f.life--;S.fx=S.fx.filter(f=>f.life>0);
   for(const tw of S.towers)if(tw.kick>0)tw.kick--;
@@ -1877,7 +1816,7 @@ function merge(tw,quiet,noSel){
     let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall=0}else{const [j2,j3]=mrgOdds(),r=Math.random();if(r<j3&&t.grade+3<=LEGEND)g=t.grade+3;else if(r<j3+j2&&t.grade+2<=LEGEND)g=t.grade+2;if(g>t.grade+1){log(`대박! ${g-t.grade}단계 합성 · LV${g+1}`,"good");banner(`${g-t.grade}단계 합성 · LV${g+1}`,GCOL[g])}}
     let pool=byGrade(g);if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
     const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
-  if(!quiet&&has("choose_line")&&t.grade<LEGEND&&!(S.godCall&&t.grade>=3)&&!window.AUG_AUTO)askLine(done);else done(null);
+  done(null);
 }
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
   return Object.values(by).reduce((n,a)=>n+Math.floor(a.length/2),0)}
@@ -2418,7 +2357,7 @@ function render0(){
   else if(S.sel){const tt=TOWERS[S.sel.type];drawRange(S.sel.x,S.sel.y,tt.aura?tt.aura.r:rtOf(tt),!!tt.aura)}
   const tc={};for(const tw of S.towers)tc[tw.type]=(tc[tw.type]||0)+1;
   const far=m=>TILT<1&&m.y<WT*2,near=S.mons.filter(m=>!far(m)).sort((a,b)=>a.y-b.y),tws=TILT<1?[...S.towers].sort((a,b)=>a.y-b.y):S.towers;
-  if(TILT<1){drawPropsFloor(c,time);drawStart(c);for(const m of S.mons)if(far(m)&&m.d<WT*1.6)drawMon(c,m,time);for(const m of S.mons)if(far(m)&&m.d>=WT*1.6)drawMon(c,m,time)}
+  if(TILT<1){drawStart(c);for(const m of S.mons)if(far(m)&&m.d<WT*1.6)drawMon(c,m,time);for(const m of S.mons)if(far(m)&&m.d>=WT*1.6)drawMon(c,m,time)}
   for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>{const dragging=tdrag&&tdrag.active&&tdrag.tw===tw;if(dragging)c.globalAlpha=.35;drawTower(c,TOWERS[tw.type],tw.x*K,tw.y*K,TS*1.38*(POSE[TOWERS[tw.type].uid]?1:TOWER_K),tw.ang,time,tw.kick,tw);c.globalAlpha=1});
   if(tdrag&&tdrag.active){const o=tdrag.over;if(o&&o!==tdrag.tw.slot){c.fillStyle=o.tower?"rgba(255,194,58,.28)":"rgba(78,240,176,.28)";c.strokeStyle=o.tower?"#ffc23a":"#4ef0b0";c.lineWidth=3;c.fillRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6);c.strokeRect(o.x*K-TS+3,o.y*K-TS+3,TS*2-6,TS*2-6)}
     c.globalAlpha=.9;bb(c,tdrag.cx,tdrag.cy/TILT,()=>drawTower(c,TOWERS[tdrag.tw.type],tdrag.cx,tdrag.cy/TILT-TS*.4,TS*1.38,tdrag.tw.ang,time,0,null));c.globalAlpha=1}
@@ -2433,11 +2372,9 @@ function render0(){
     c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#2bd889";c.fill();c.lineWidth=TS*.05;c.strokeStyle="#0d3b26";c.stroke();
     c.beginPath();c.moveTo(bx,by-br*.55);c.lineTo(bx+br*.5,by+br*.05);c.lineTo(bx+br*.2,by+br*.05);c.lineTo(bx+br*.2,by+br*.55);c.lineTo(bx-br*.2,by+br*.55);c.lineTo(bx-br*.2,by+br*.05);c.lineTo(bx-br*.5,by+br*.05);c.closePath();c.fillStyle="#fff";c.fill()})}
   if(S.sel){c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(S.sel.x*K-TS+3,S.sel.y*K-TS+3,TS*2-6,TS*2-6)}
-  if(TILT>=1)drawPropsFloor(c,time);
   for(const f of S.fx)if(f.k==="blast"||f.k==="ground")bb(c,f.x*K,f.y*K,()=>drawFx(c,f,1)); // area blasts: the full picture goes UNDER the monsters, so the monster that was hit (white flash, squash) stays visible
   for(const m of TILT<1?near:S.mons)drawMon(c,m,time);
   drawPropsTop(c,time);
-  drawCrate(c,time);
   // status icons: slowed (storm) and cursed monsters, buffed characters
   const si=(k,x,y,z)=>{const im=STAT_IMG[k];if(im&&im.complete&&im.naturalWidth)c.drawImage(im,x-z/2,y-z/2,z,z)};
   for(const m of S.mons){let n=0;if(!(m.slowT>0||m.curseT>0))continue;bb(c,m.x*K,m.y*K,()=>{const z=TS*.5,y=m.y*K-monR(m)*K-TS*.55;if(m.slowT>0)si("status_slow",m.x*K-z*.55+n++*z*1.1,y,z);if(m.curseT>0)si("status_curse",m.x*K-z*.55+n++*z*1.1,y,z)})}
@@ -2849,85 +2786,85 @@ const AUGS=[
     {id:`f_all_${r}`,tier:3,cat:"fam",name:`${FAMN[r]} 군단`,desc:`${FAMN[r]} 영웅 공격력·공속 +50%`,fx:{[`atk_${r}`]:.5,[`spd_${r}`]:.5},need:r,ic:`${FAMIC[r]}_pow`}]),
   {id:"f_single",tier:2,cat:"fam",name:"일점사",desc:"지정(한 명 공격) 영웅 공격력 +35%",fx:{atk_Single:.35},need:"Single",ic:"single_pow"},
   {id:"f_area",tier:2,cat:"fam",name:"광역 폭격",desc:"범위 영웅 공격력 +25%",fx:{atk_Area:.25},need:"Area",ic:"area_pow"},
-  {id:"p_road",tier:0,cat:"pos",name:"길목 수비",desc:"길 옆 칸 영웅 공격력 +15%",fx:{atk_road:.15},ic:"melee_pow"},
-  {id:"p_mid",tier:1,cat:"pos",name:"중앙 망루",desc:"가운데 세로줄(길에서 가장 먼 줄) 영웅 사거리 +1칸",fx:{rng_mid:1},ic:"snipe_range"},
-  {id:"p_row",tier:2,cat:"pos",name:"일렬 진형",desc:"같은 가로줄에 3명 이상이면 그 줄 공격력 +20%",fx:{atk_row:.2},ic:"trinity"},
-  {id:"p_all",tier:3,cat:"pos",name:"천리안",desc:"모든 영웅 사거리 +1칸",fx:{rng_all:1},ic:"snipe_range"},
-  {id:"g_now",tier:0,cat:"gold",name:"금화 주머니",desc:"지금 바로 골드 +200",fx:{},now:{gold:200},ic:"cash_now"},
-  {id:"g_pct",tier:1,cat:"gold",name:"현상금",desc:"웨이브 보상 골드 +20%",fx:{wave_gold_pct:.2},ic:"hunter"},
-  {id:"g_wave",tier:2,cat:"gold",name:"금광",desc:"웨이브 끝마다 골드 +40",fx:{wave_gold:40},ic:"cash_now"},
-  {id:"g_rain",tier:3,cat:"gold",name:"황금 비",desc:"웨이브 끝마다 골드 +60",fx:{wave_gold:60},ic:"cash_now"},
-  {id:"d_now",tier:0,cat:"dia",name:"다이아 주머니",desc:"지금 바로 다이아 +150",fx:{},now:{gem:150},ic:"gem_mine"},
-  {id:"d_wave",tier:1,cat:"dia",name:"다이아 광맥",desc:"웨이브 끝마다 다이아 +50",fx:{wave_dia:50},ic:"gem_mine"},
-  {id:"d_cheap",tier:2,cat:"dia",name:"짠돌이",desc:"업그레이드 비용 -20%",fx:{upg_cost:.2},ic:"cheap_upg"},
-  {id:"d_cheap2",tier:3,cat:"dia",name:"절약왕",desc:"업그레이드 비용 -30%",fx:{upg_cost:.3},ic:"cheap_upg"},
-  {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.2},ic:"junk"},
-  {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.4},ic:"junk"},
-  {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.6},ic:"junk"},
-  {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.8},ic:"junk"},
+  {id:"p_road",tier:0,cat:"pos",name:"길목 수비",desc:"길 옆 칸 영웅 공격력 +15%",fx:{atk_road:.15}},
+  {id:"p_mid",tier:1,cat:"pos",name:"중앙 망루",desc:"가운데 세로줄(길에서 가장 먼 줄) 영웅 사거리 +1칸",fx:{rng_mid:1}},
+  {id:"p_row",tier:2,cat:"pos",name:"일렬 진형",desc:"같은 가로줄에 3명 이상이면 그 줄 공격력 +20%",fx:{atk_row:.2}},
+  {id:"p_all",tier:3,cat:"pos",name:"천리안",desc:"모든 영웅 사거리 +1칸",fx:{rng_all:1}},
+  {id:"g_now",tier:0,cat:"gold",name:"금화 주머니",desc:"지금 바로 골드 +200",fx:{},now:{gold:200}},
+  {id:"g_pct",tier:1,cat:"gold",name:"현상금",desc:"웨이브 보상 골드 +20%",fx:{wave_gold_pct:.2}},
+  {id:"g_wave",tier:2,cat:"gold",name:"금광",desc:"웨이브 끝마다 골드 +40",fx:{wave_gold:40}},
+  {id:"g_rain",tier:3,cat:"gold",name:"황금 비",desc:"웨이브 끝마다 골드 +60",fx:{wave_gold:60}},
+  {id:"d_now",tier:0,cat:"dia",name:"다이아 주머니",desc:"지금 바로 다이아 +150",fx:{},now:{gem:150}},
+  {id:"d_wave",tier:1,cat:"dia",name:"다이아 광맥",desc:"웨이브 끝마다 다이아 +50",fx:{wave_dia:50}},
+  {id:"d_cheap",tier:2,cat:"dia",name:"짠돌이",desc:"업그레이드 비용 -20%",fx:{upg_cost:.2}},
+  {id:"d_cheap2",tier:3,cat:"dia",name:"절약왕",desc:"업그레이드 비용 -30%",fx:{upg_cost:.3}},
+  {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.2}},
+  {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.4}},
+  {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.6}},
+  {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.8}},
   {id:"summon_bless",tier:0,cat:"sumlv",name:"소환 축복",desc:"소환할 때 LV2가 나올 확률 +5%p",fx:{sum_lv2:.05}},
-  {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 LV2가 나올 확률 +8%p",fx:{sum_lv2:.08},ic:"summon_bless"},
-  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 LV2가 나올 확률 +10%p",fx:{sum_lv2:.1},ic:"summon_bless"},
-  {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 LV2가 나올 확률 +20%p",fx:{sum_lv2:.2},ic:"summon_bless"},
+  {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 LV2가 나올 확률 +8%p",fx:{sum_lv2:.08}},
+  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 LV2가 나올 확률 +10%p",fx:{sum_lv2:.1}},
+  {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 LV2가 나올 확률 +20%p",fx:{sum_lv2:.2}},
   {id:"sum_jack1",tier:1,cat:"sumlv",name:"행운의 손",desc:"소환할 때 LV3이 나올 확률 +2%p",fx:{sum_lv3:.02}},
   {id:"sum_jack2",tier:3,cat:"sumlv",name:"대박 소환",desc:"소환할 때 LV3 확률 +3.5%p, LV4 확률 +0.4%p",fx:{sum_lv3:.035,sum_lv4:.004}},
   ...[["recruit","인력사무소",2],["effect","아이템상점",4],["forge","영웅진급실",4],["goldcasino","골드카지노",2],["diacasino","다이아카지노",4]].map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
-  {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05},ic:"lucky_coin"},
-  {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1},ic:"lucky_coin"},
-  {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"5웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/5},ic:"lucky_coin"},
-  {id:"r_luck",tier:0,cat:"rec",name:"인재 발굴",desc:"인력사무소 LV3 이상 카드 확률 2배",fx:{rec_luck:1},ic:"supply_call"},
-  {id:"r_card",tier:1,cat:"rec",name:"면접 확대",desc:"인력사무소 카드 +1장",fx:{rec_cards:1},ic:"supply_call"},
-  {id:"r_one",tier:2,cat:"rec",name:"특급 인재",desc:"인력사무소 카드 1장은 LV3 이상",fx:{rec_hi:1},ic:"supply_vip"},
-  {id:"r_all",tier:3,cat:"rec",name:"드림팀",desc:"인력사무소 카드 +1장, 모두 LV3 이상",fx:{rec_hi:9,rec_cards:1},ic:"supply_vip"},
-  {id:"k_p1",tier:0,cat:"forge",name:"숙련공",desc:"영웅진급실 성공 확률 +10%p",fx:{forge_p:.1},ic:"god_call"},
-  {id:"k_save",tier:1,cat:"forge",name:"보험 증서",desc:"진급에 실패해도 1번은 영웅이 남음",fx:{},now:{forgeTok:1},ic:"god_call"},
-  {id:"k_p2",tier:2,cat:"forge",name:"명장",desc:"영웅진급실 성공 확률 +20%p",fx:{forge_p:.2},ic:"god_call"},
-  {id:"k_safe",tier:3,cat:"forge",name:"불멸의 망치",desc:"진급에 실패해도 영웅이 사라지지 않음",fx:{forge_safe:1},ic:"god_call"},
-  {id:"i_luck1",tier:0,cat:"ish",name:"행운 부적",desc:"아이템상점 실버 이상 확률 +15%p",fx:{ish_luck:.15},ic:"lucky_coin"},
-  {id:"i_luck2",tier:1,cat:"ish",name:"황금 부적",desc:"아이템상점 골드 이상 확률 +15%p",fx:{ish_gold:.15},ic:"lucky_coin"},
-  {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"아이템상점 무료 다시 뽑기 +1회",fx:{ish_roll:1},ic:"fate_dice"},
-  {id:"i_dia",tier:3,cat:"ish",name:"다이아 예약",desc:"다음 아이템상점 1번은 다이아 등급",fx:{},now:{diaNext:1},ic:"lucky_coin"},
-  {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"카지노 백의 자리에 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1},ic:"jackpot"},
-  {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"카지노 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1},ic:"jackpot"},
-  {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1},ic:"jackpot"},
-  {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 항상 성공",fx:{cas_sure:1},ic:"jackpot"},
+  {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05}},
+  {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1}},
+  {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"5웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/5}},
+  {id:"r_luck",tier:0,cat:"rec",name:"인재 발굴",desc:"인력사무소 LV3 이상 카드 확률 2배",fx:{rec_luck:1}},
+  {id:"r_card",tier:1,cat:"rec",name:"면접 확대",desc:"인력사무소 카드 +1장",fx:{rec_cards:1}},
+  {id:"r_one",tier:2,cat:"rec",name:"특급 인재",desc:"인력사무소 카드 1장은 LV3 이상",fx:{rec_hi:1}},
+  {id:"r_all",tier:3,cat:"rec",name:"드림팀",desc:"인력사무소 카드 +1장, 모두 LV3 이상",fx:{rec_hi:9,rec_cards:1}},
+  {id:"k_p1",tier:0,cat:"forge",name:"숙련공",desc:"영웅진급실 성공 확률 +10%p",fx:{forge_p:.1}},
+  {id:"k_save",tier:1,cat:"forge",name:"보험 증서",desc:"진급에 실패해도 1번은 영웅이 남음",fx:{},now:{forgeTok:1}},
+  {id:"k_p2",tier:2,cat:"forge",name:"명장",desc:"영웅진급실 성공 확률 +20%p",fx:{forge_p:.2}},
+  {id:"k_safe",tier:3,cat:"forge",name:"불멸의 망치",desc:"진급에 실패해도 영웅이 사라지지 않음",fx:{forge_safe:1}},
+  {id:"i_luck1",tier:0,cat:"ish",name:"행운 부적",desc:"아이템상점 실버 이상 확률 +15%p",fx:{ish_luck:.15}},
+  {id:"i_luck2",tier:1,cat:"ish",name:"황금 부적",desc:"아이템상점 골드 이상 확률 +15%p",fx:{ish_gold:.15}},
+  {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"아이템상점 무료 다시 뽑기 +1회",fx:{ish_roll:1}},
+  {id:"i_dia",tier:3,cat:"ish",name:"다이아 예약",desc:"다음 아이템상점 1번은 다이아 등급",fx:{},now:{diaNext:1}},
+  {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"카지노 백의 자리에 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1}},
+  {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"카지노 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1}},
+  {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1}},
+  {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 항상 성공",fx:{cas_sure:1}},
   {id:"free_ticket",tier:0,cat:"lot",name:"꽝 보험",desc:"룰렛이 꽝(0배)이면 건 골드의 30%를 돌려받음",fx:{lot_refund:.3}},
-  {id:"l_1",tier:1,cat:"lot",name:"안전 베팅권",desc:"20웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.05},ic:"free_ticket"},
-  {id:"l_2",tier:2,cat:"lot",name:"안전 베팅권 묶음",desc:"15웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:1/15},ic:"free_ticket"},
-  {id:"l_3",tier:3,cat:"lot",name:"안전 베팅권 금고",desc:"10웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.1},ic:"free_ticket"},
-  {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15},ic:"single_pow"},
-  {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2},ic:"single_spd"},
-  {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05},ic:"pure"},
-  {id:"h_up",tier:3,cat:"hero",name:"전설 소환권",desc:"다음 소환 2번은 LV5 영웅이 나옴",fx:{},now:{sumTok:[4,2]},ic:"god_call"},
-  {id:"v_5",tier:0,cat:"life",name:"응급 처치",desc:"목숨 +5",fx:{},now:{life:5},ic:"iron_wall"},
+  {id:"l_1",tier:1,cat:"lot",name:"안전 베팅권",desc:"20웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.05}},
+  {id:"l_2",tier:2,cat:"lot",name:"안전 베팅권 묶음",desc:"15웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:1/15}},
+  {id:"l_3",tier:3,cat:"lot",name:"안전 베팅권 금고",desc:"10웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.1}},
+  {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15}},
+  {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2}},
+  {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05}},
+  {id:"h_up",tier:3,cat:"hero",name:"전설 소환권",desc:"다음 소환 2번은 LV5 영웅이 나옴",fx:{},now:{sumTok:[4,2]}},
+  {id:"v_5",tier:0,cat:"life",name:"응급 처치",desc:"목숨 +5",fx:{},now:{life:5}},
   {id:"iron_wall",tier:1,cat:"life",name:"철벽",desc:"목숨 +10",fx:{},now:{life:10}},
-  {id:"v_boss",tier:2,cat:"life",name:"성벽 보강",desc:"목숨 +15, 보스를 놓치면 목숨 -5만",fx:{boss_leak:5},now:{life:15},ic:"iron_wall"},
-  {id:"v_30",tier:3,cat:"life",name:"불굴",desc:"목숨 +25",fx:{},now:{life:25},ic:"iron_wall"},
-  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +100 (기본 200)",fx:{int_cap:100},ic:"interest"},
-  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +5%p (기본: 가진 골드의 5%)",fx:{int_rate:.05},ic:"interest"},
-  {id:"n_bank",tier:2,cat:"int",name:"은행가",desc:"이자율 +5%p, 이자 최대치 +200",fx:{int_rate:.05,int_cap:200},ic:"interest"},
-  {id:"n_rich",tier:3,cat:"int",name:"재벌",desc:"이자율 +10%p, 이자 최대치 +400",fx:{int_rate:.1,int_cap:400},ic:"interest"},
+  {id:"v_boss",tier:2,cat:"life",name:"성벽 보강",desc:"목숨 +15, 보스를 놓치면 목숨 -5만",fx:{boss_leak:5},now:{life:15}},
+  {id:"v_30",tier:3,cat:"life",name:"불굴",desc:"목숨 +25",fx:{},now:{life:25}},
+  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +100 (기본 200)",fx:{int_cap:100}},
+  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +5%p (기본: 가진 골드의 5%)",fx:{int_rate:.05}},
+  {id:"n_bank",tier:2,cat:"int",name:"은행가",desc:"이자율 +5%p, 이자 최대치 +200",fx:{int_rate:.05,int_cap:200}},
+  {id:"n_rich",tier:3,cat:"int",name:"재벌",desc:"이자율 +10%p, 이자 최대치 +400",fx:{int_rate:.1,int_cap:400}},
   ...[[0,"신병",1],[1,"용병",2],[2,"정예병",3],[3,"영웅 초빙",5]].map(([t,n,g])=>({id:`e_lv${g+1}`,tier:t,cat:"get",name:n,desc:`무작위 LV${g+1} 영웅 ${g>=4?1:g===2?3:2}명`,fx:{},now:{hero:g,heroN:g>=4?1:g===2?3:2},ic:"devil_deal"})),
-  {id:"x_one",tier:0,cat:"rnd",name:"특훈",desc:"가장 낮은 레벨 영웅 1명이 한 레벨 위로",fx:{},now:{lowUp:1},ic:"junk"},
-  {id:"x_dice2",tier:1,cat:"rnd",name:"소환권 묶음",desc:"다음 소환 8번은 LV2 영웅이 나옴",fx:{},now:{sumTok:[1,8]},ic:"fate_dice"},
+  {id:"x_one",tier:0,cat:"rnd",name:"특훈",desc:"가장 낮은 레벨 영웅 1명이 한 레벨 위로",fx:{},now:{lowUp:1}},
+  {id:"x_dice2",tier:1,cat:"rnd",name:"소환권 묶음",desc:"다음 소환 8번은 LV2 영웅이 나옴",fx:{},now:{sumTok:[1,8]}},
   {id:"fate_dice",tier:2,cat:"rnd",name:"황금 소환권",desc:"다음 소환 6번은 LV3 영웅이 나옴",fx:{},now:{sumTok:[2,6]}},
-  {id:"x_rise",tier:3,cat:"rnd",name:"대승급",desc:"판의 LV1~LV3 영웅이 모두 한 레벨 위로",fx:{},now:{rise:1},ic:"double_up"},
-  {id:"m_c1",tier:0,cat:"scost",name:"할인 쿠폰",desc:"소환 비용 -3%",fx:{sum_cost:.03},ic:"cash_now"},
-  {id:"m_c2",tier:1,cat:"scost",name:"도매가",desc:"소환 비용 -7%",fx:{sum_cost:.07},ic:"cash_now"},
-  {id:"m_c3",tier:2,cat:"scost",name:"원가 소환",desc:"소환 비용 -12%",fx:{sum_cost:.12},ic:"cash_now"},
-  {id:"m_free",tier:3,cat:"scost",name:"대량 구매",desc:"소환 비용 -15%",fx:{sum_cost:.15},ic:"summon_bless"},
-  {id:"t_k1",tier:0,cat:"kill",name:"전리품",desc:"적 2마리를 잡을 때마다 골드 +1",fx:{kill_gold:1/2},ic:"hunter"},
-  {id:"t_k2",tier:1,cat:"kill",name:"약탈",desc:"적 3마리를 잡을 때마다 골드 +2",fx:{kill_gold:2/3},ic:"hunter"},
-  {id:"t_boss",tier:2,cat:"kill",name:"보스 현상금",desc:"보스를 잡으면 골드 +400, 다이아 +200",fx:{boss_dia:200,boss_gold:400},ic:"boss_hunter"},
-  {id:"t_k3",tier:3,cat:"kill",name:"싹쓸이",desc:"적 1마리를 잡을 때마다 골드 +1",fx:{kill_gold:1},ic:"hunter"},
-  {id:"w_start",tier:0,cat:"weak",name:"진흙길",desc:"모든 적 이동 속도 -6%",fx:{slow_all:.06},ic:"trap_frost"},
-  {id:"w_boss",tier:1,cat:"weak",name:"보스 약화",desc:"보스 체력 -35%",fx:{hp_boss:.35},ic:"boss_hunter"},
-  {id:"w_all",tier:2,cat:"weak",name:"쇠약",desc:"모든 적 체력 -15%",fx:{hp_all:.15},ic:"totem_curse"},
+  {id:"x_rise",tier:3,cat:"rnd",name:"대승급",desc:"판의 LV1~LV3 영웅이 모두 한 레벨 위로",fx:{},now:{rise:1}},
+  {id:"m_c1",tier:0,cat:"scost",name:"할인 쿠폰",desc:"소환 비용 -3%",fx:{sum_cost:.03}},
+  {id:"m_c2",tier:1,cat:"scost",name:"도매가",desc:"소환 비용 -7%",fx:{sum_cost:.07}},
+  {id:"m_c3",tier:2,cat:"scost",name:"원가 소환",desc:"소환 비용 -12%",fx:{sum_cost:.12}},
+  {id:"m_free",tier:3,cat:"scost",name:"대량 구매",desc:"소환 비용 -15%",fx:{sum_cost:.15}},
+  {id:"t_k1",tier:0,cat:"kill",name:"전리품",desc:"적 2마리를 잡을 때마다 골드 +1",fx:{kill_gold:1/2}},
+  {id:"t_k2",tier:1,cat:"kill",name:"약탈",desc:"적 3마리를 잡을 때마다 골드 +2",fx:{kill_gold:2/3}},
+  {id:"t_boss",tier:2,cat:"kill",name:"보스 현상금",desc:"보스를 잡으면 골드 +400, 다이아 +200",fx:{boss_dia:200,boss_gold:400}},
+  {id:"t_k3",tier:3,cat:"kill",name:"싹쓸이",desc:"적 1마리를 잡을 때마다 골드 +1",fx:{kill_gold:1}},
+  {id:"w_start",tier:0,cat:"weak",name:"진흙길",desc:"모든 적 이동 속도 -6%",fx:{slow_all:.06}},
+  {id:"w_boss",tier:1,cat:"weak",name:"보스 약화",desc:"보스 체력 -35%",fx:{hp_boss:.35}},
+  {id:"w_all",tier:2,cat:"weak",name:"쇠약",desc:"모든 적 체력 -15%",fx:{hp_all:.15}},
   {id:"time_warp",tier:3,cat:"weak",name:"시간 왜곡",desc:"모든 적이 영구히 35% 느려짐",fx:{}},
-  {id:"z_once",tier:0,cat:"ins",name:"액땜",desc:"처음 놓치는 적 1마리는 목숨이 안 줆",fx:{},now:{leakTok:1},ic:"iron_wall"},
-  {id:"z_wave",tier:1,cat:"ins",name:"수호 결계",desc:"웨이브마다 처음 놓치는 적 2마리는 목숨이 안 줆 (보스 제외)",fx:{leak_wave:2},ic:"ward_break"},
-  {id:"z_boss",tier:2,cat:"ins",name:"보스 방패",desc:"보스를 놓쳐도 목숨이 안 줆 (3번까지)",fx:{},now:{bossTok:3},ic:"iron_wall"},
-  {id:"z_rev",tier:3,cat:"ins",name:"부활",desc:"목숨이 0이 되면 1번 목숨 20으로 부활",fx:{},now:{revive:1},ic:"god_call"},
+  {id:"z_once",tier:0,cat:"ins",name:"액땜",desc:"처음 놓치는 적 1마리는 목숨이 안 줆",fx:{},now:{leakTok:1}},
+  {id:"z_wave",tier:1,cat:"ins",name:"수호 결계",desc:"웨이브마다 처음 놓치는 적 2마리는 목숨이 안 줆 (보스 제외)",fx:{leak_wave:2}},
+  {id:"z_boss",tier:2,cat:"ins",name:"보스 방패",desc:"보스를 놓쳐도 목숨이 안 줆 (3번까지)",fx:{},now:{bossTok:3}},
+  {id:"z_rev",tier:3,cat:"ins",name:"부활",desc:"목숨이 0이 되면 1번 목숨 20으로 부활",fx:{},now:{revive:1}},
   /* kept specials */
   {id:"area_count",tier:2,cat:"sp",name:"파편 탄",desc:"범위 공격 크기 +50%, 한 번에 때리는 적 +3마리",fx:{},need:"Area"},
   {id:"snipe_range",tier:1,cat:"sp",name:"매의 눈",desc:"원거리 영웅 치명타 확률 +15%p (치명타 = 2.5배 피해)",fx:{},need:"Sniper"},
@@ -2950,7 +2887,7 @@ function M(k){if(typeof S==="undefined"||!S||!S.aug)return 0;let v=0;for(const i
 
 // cards for lines / attack types nobody has yet (and swaps that need a second character per level) are not offered
 const AUG_NEED={};
-const AUG_OFF=new Set(["trap_frost","trap_spike","totem_curse","ward_break","interest","o_all"]) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
+const AUG_OFF=new Set(["o_all"]) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
 const augLive=a=>AUG_OFF.has(a.id)?false:a.need?liveKey(a.need):a.id==="trinity"?["Melee","Shot","Sniper"].every(liveKey):a.id==="junk"||a.id==="fate_dice"?GRADE.every((_,g)=>byGrade(g).length>1):true;
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold","diamond"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
@@ -2958,7 +2895,7 @@ const has=id=>!!(S&&S.aug&&S.aug.includes(id));
 for(const a of AUGS)if(a.cat&&!["fam","sp"].includes(a.cat))a.ic="cat_"+a.cat; /* 12-02 ⑫: one icon per category, tier shown by the card colour */
 const AUG_IMG={};for(const a of AUGS){const im=new Image();im.src=`ui/aug/icons/${a.ic||a.id}.png`;AUG_IMG[a.id]=im}
 // props art
-const PIMG={};for(const[k,files]of Object.entries({trap_frost:["idle","trigger"],trap_spike:["idle","trigger"],totem_curse:["idle","floor"],ward_break:["floor","floor_corner","status_break"],time_warp:["impact"]})){PIMG[k]={};for(const f of files){const im=new Image();im.src=`sprites/props/${k}/${f}.png`;PIMG[k][f]=im}}
+const PIMG={};for(const[k,files]of Object.entries({time_warp:["impact"]})){PIMG[k]={};for(const f of files){const im=new Image();im.src=`sprites/props/${k}/${f}.png`;PIMG[k][f]=im}}
 const ok=im=>im&&im.complete&&im.naturalWidth;
 
 // ----- stat helpers used by combat -----
@@ -2966,15 +2903,10 @@ function rtOf(t){return t.rt}
 function mh(t){return (t.maxHit||1)+(t.area&&has("area_count")?3:0)}
 function upgPrice(lv){return Math.round(upgCost(lv)*(1-M("upg_cost")))}
 function augMult(tw){
-  const t=TOWERS[tw.type],r=ROLE[t.uid],N=(tw.conc||0)+1;let p=(S.allIn||1),s=1;
+  const t=TOWERS[tw.type],r=ROLE[t.uid],N=(tw.conc||0)+1;let p=1,s=1;
   if(N>1){p*=1+.1*N;s*=N} // 농축: N gods -> attack speed xN and damage +N0%
-  if(r==="Melee"){if(has("melee_pow"))p*=1.2;if(has("melee_spd"))s*=1.25}
-  if(r==="Shot"){if(has("shot_pow"))p*=1.2;if(has("shot_spd"))s*=1.25}
-  if(r==="Sniper"){if(has("snipe_pow"))p*=1.2;if(has("snipe_spd"))s*=1.25}
-  if(t.area){if(has("area_pow"))p*=1.15;if(has("area_spd"))s*=1.2}else{if(has("single_pow"))p*=1.15;if(has("single_spd"))s*=1.2}
   p*=1+M("atk_"+r);s*=1+M("spd_"+r);p*=1+(t.area?M("atk_Area"):M("atk_Single")); /* 12-02 items */
   if(tw.road)p*=1+M("atk_road");if(tw.rowOn)p*=1+M("atk_row");if(tw===S.topTw)p*=1+M("atk_top");if(tw.lone)p*=1+M("atk_lone");p*=1+Math.min(.4,(S.lv5n||0)*M("atk_lv5"));
-  if(S.cBuff>0){p*=1.5;s*=1.5}
   if(S.pureOn){p*=1.25;s*=1.25}if(S.trinOn){p*=1.1;s*=1.1}
   if(has("last_stand")&&S.life<=5)s*=1.25;
   return[p,s]}
@@ -2986,51 +2918,13 @@ function augAuras(){ // called from applyAuras: board-wide conditions, then each
     S.topTw=top;for(const tw of S.towers){tw.lone=!S.towers.some(o=>o!==tw&&Math.abs(o.slot.x-tw.slot.x)<CELL*1.5&&Math.abs(o.slot.y-tw.slot.y)<CELL*1.5); /* 12-02 (user): "one of a kind" was nearly every hero — now: no hero in the 8 cells around */tw.rowOn=rows[Math.round(tw.slot.y)].length>=3;tw.road=slotInfo(tw.slot).ring===1;tw.rB=Math.min(1,M("rng_all")+(Math.abs(tw.slot.x-cx)<CELL*.4?M("rng_mid"):0))}} /* 12-02 board-shape item flags */
   for(const tw of S.towers){const[p,s]=augMult(tw);tw.aPow=p;tw.aSpd=s;tw.bPow*=p;tw.bSpd*=s}
 }
-// props deal % of max HP and ignore armor; bosses and mission monsters take a quarter
-function pctHit(m,pct){if(m.dead)return;const big=m.def.boss||m.kind==="mission";m.hp-=m.maxhp*pct*(big?.25:1);if(m.hp<=0)kill(m)}
 function augDamage(m,v){ // final damage multipliers (after armor)
   if(has("boss_hunter"))v*=m.def.boss||m.kind==="mission"?2:1.2;
-  if(m.wardT>0)v*=1.3;
-  if(S.props&&S.props.totem&&inSquare(2,m.x-S.props.totem.x,m.y-S.props.totem.y,monR(m)*.5))v*=1.15;
   return v}
 function augAfterHit(m){if(!m.dead&&has("execute")&&!m.def.boss&&m.kind!=="mission"&&m.hp<=m.maxhp*.15){m.hp=0;kill(m)}}
 
-// ----- props placed on the ring path (cell index c sits at path distance c*CELL) -----
-const PROP_CELLS={trap_frost:[3,9,16],trap_spike:[2,11,20],ward_break:[6,7,8],totem_curse:22,tower_bolt:5};
-function cellPos(c){const p=pathAt(c*CELL);return{d:c*CELL,x:p[0],y:p[1],a:p[2]}}
-function placeProps(id){
-  S.props=S.props||{};
-  if(id==="trap_frost"||id==="trap_spike")S.props[id]=PROP_CELLS[id].map((c,i)=>({...cellPos(c),key:id+i,trig:0}));
-  if(id==="ward_break"){const cs=PROP_CELLS.ward_break.map(cellPos);S.props.ward={cells:cs,d0:cs[0].d-CELL/2,d1:cs[2].d+CELL/2}}
-  if(id==="totem_curse")S.props.totem=cellPos(PROP_CELLS.totem_curse);
-  if(id==="tower_bolt")S.props.bolt={...cellPos(PROP_CELLS.tower_bolt),cd:72,atk:0};
-}
-function augTick(){
-  const P=S.props;if(!P)return;
-  for(const k of["trap_frost","trap_spike"])for(const tr of P[k]||[]){if(tr.trig>0)tr.trig--;
-    for(const m of S.mons){if(m.dead||Math.abs(m.d-tr.d)>CELL*.45)continue;m.tr=m.tr||new Set();if(m.tr.has(tr.key))continue;m.tr.add(tr.key);tr.trig=8;sfx(k==="trap_frost"?"frost":"spike");
-      if(k==="trap_frost"){m.slowT=48;m.slowV=Math.max(m.slowV&&m.slowT>0?m.slowV:0,.4)}else pctHit(m,.04)}}
-  if(P.ward)for(const m of S.mons){if(m.dead)continue;if(m.d>=P.ward.d0&&m.d<=P.ward.d1)m.wardT=120;else if(m.wardT>0)m.wardT--}
-  const b=P.bolt;if(b){if(b.atk>0)b.atk--;if(--b.cd<=0){b.cd=72;const live=S.mons.filter(m=>!m.dead);
-    if(live.length){b.atk=8;sfx("zap");for(let i=live.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[live[i],live[j]]=[live[j],live[i]]}
-      for(const m of live.slice(0,3)){pctHit(m,.06);if(ok(PIMG.tower_bolt.impact))S.fx.push({k:"imp",im:PIMG.tower_bolt.impact,x:m.x,y:m.y-6,s:1.1,life:8,max:8})}}}}
-}
-function augSpawn(m){}
-function drawPropsFloor(c,time){
-  const P=S&&S.props;if(!P)return;const z=CELL*K;
-  const at=(x,y,a,f)=>{c.save();c.translate(x*K,y*K);if(a)c.rotate(a);f();c.restore()};
-  if(P.totem&&ok(PIMG.totem_curse.floor)){const zz=z*1.7;c.save();c.globalAlpha=.7;c.drawImage(PIMG.totem_curse.floor,P.totem.x*K-zz/2,P.totem.y*K-zz/2,zz,zz);c.restore()}
-  if(P.ward&&ok(PIMG.ward_break.floor)){const m=P.ward.cells[1];at(m.x,m.y,m.a,()=>c.drawImage(PIMG.ward_break.floor,-z*1.5,-z/2,z*3,z))}
-  for(const k of["trap_frost","trap_spike"])for(const tr of P[k]||[]){const I=PIMG[k];
-    at(tr.x,tr.y,tr.a,()=>{if(tr.trig>0&&ok(I.trigger))cell(c,I.trigger,Math.min(3,Math.floor((8-tr.trig)/2)),4,-z/2,-z/2,z,z);else if(ok(I.idle))c.drawImage(I.idle,-z/2,-z/2,z,z)})}
-}
-function drawPropsTop(c,time){
-  const P=S&&S.props,z=CELL*K;
-  if(P&&P.totem&&ok(PIMG.totem_curse.idle))bb(c,P.totem.x*K,P.totem.y*K,()=>cell(c,PIMG.totem_curse.idle,Math.floor(time/3)%4,4,P.totem.x*K-z/2,P.totem.y*K-z*.6,z,z));
-  if(P&&P.bolt)bb(c,P.bolt.x*K,P.bolt.y*K,()=>{const I=PIMG.tower_bolt;if(P.bolt.atk>0&&ok(I.attack))cell(c,I.attack,Math.min(5,Math.floor((8-P.bolt.atk)*6/8)),6,P.bolt.x*K-z/2,P.bolt.y*K-z*.6,z,z);else if(ok(I.idle))c.drawImage(I.idle,P.bolt.x*K-z/2,P.bolt.y*K-z*.6,z,z)});
-  for(const m of S.mons){if(m.dead||!(m.frozen>0||m.wardT>0))continue;bb(c,m.x*K,m.y*K,()=>{
-    if(m.frozen>0&&ok(PIMG.time_warp.impact)){const zz=z*1.4,fr=Math.min(3,Math.floor((120-m.frozen)/3));cell(c,PIMG.time_warp.impact,fr,4,m.x*K-zz/2,m.y*K-zz*.9,zz,zz)}
-    if(m.wardT>0&&ok(PIMG.ward_break.status_break)){const zz=TS*.5;c.drawImage(PIMG.ward_break.status_break,m.x*K+monR(m)*K*.6,m.y*K-monR(m)*K-zz,zz,zz)}})}
+function drawPropsTop(c,time){ // time warp: frozen monsters show the ice frames
+  const z=CELL*K;for(const m of S.mons){if(m.dead||!(m.frozen>0)||!ok(PIMG.time_warp.impact))continue;bb(c,m.x*K,m.y*K,()=>{const zz=z*1.4,fr=Math.min(3,Math.floor((120-m.frozen)/3));cell(c,PIMG.time_warp.impact,fr,4,m.x*K-zz/2,m.y*K-zz*.9,zz,zz)})}
 }
 
 // ----- offer / pick -----
@@ -3063,11 +2957,7 @@ function augEffect(id){
     if(n.sumTok){if(!Array.isArray(S.sumTok))S.sumTok=[];S.sumTok.push({g:n.sumTok[0],n:n.sumTok[1]});S.sumTok.sort((a,b)=>b.g-a.g)}
     if(n.randUp)for(let k=0;k<n.randUp;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;itemUp(pick(up))}}
   if(id==="god_call")S.godCall=1;
-  if(id==="airdrop"){S.crateQ=(S.crateQ||0)+2}
-  if(id==="supply_call")cratePlace();
   if(id==="devil_deal"){S.life=Math.max(1,S.life-10);placePrize(pick(byGrade(5)).i)}
-  if(id==="all_in"){const bet=S.ore;if(Math.random()<.5){S.ore=bet*3;banner("올인 성공!","var(--ore)");log(`올인 성공! 골드 ${bet} → ${bet*3}`,"good");sfx("jackpot")}else{S.ore=0;banner("올인 실패…","var(--life)");log(`올인 실패… 골드 ${bet}을(를) 잃었어요`,"warn");sfx("miss")}}
-  if(["trap_frost","trap_spike","ward_break","totem_curse","tower_bolt"].includes(id))placeProps(id);
   log(`아이템 획득 · ${a.name}`,"good");renderPanels();
 }
 function ensureAugDom(){
@@ -3117,13 +3007,6 @@ function showAug(again){
 }
 function closeAug(){augOpen=false;if($("augOv")){$("augOv").hidden=true;$("augCards").classList.remove("in")}}
 function augLoopCheck(){if(S&&S.augPending&&!augOpen&&!rewardOpen&&!pickOpen&&running)showAug()}
-// choose_line: ask which line the merge result should be
-function askLine(cb){
-  ensureAugDom();pickOpen=true;const ov=document.createElement("div");ov.className="augOv linePick";
-  ov.innerHTML=`<div class="box"><h2>어느 계열로 받을까요?</h2><div class="lines">${UPGS.filter(u=>liveKey(u[0])).map(([k,n])=>`<button type="button" data-l="${k}" style="--c:${UPG_COL[k]}"><img alt="" src="ui/icons/icon_${UPG_ICON[k]}.svg">${n}</button>`).join("")}</div></div>`;
-  document.querySelector(".stage").appendChild(ov);
-  ov.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ov.remove();pickOpen=false;cb(b.dataset.l)});
-}
 function augList(){if(!S||!S.aug||!S.aug.length)return"";
   return `<div class="augOwn"><b>내 증강</b><div>${S.aug.map(id=>`<span class="ag t${AUG[id].tier}" title="${AUG[id].name}: ${AUG[id].desc}"><img alt="${AUG[id].name}" src="ui/aug/icons/${AUG[id].ic||id}.png"></span>`).join("")}</div></div>`}
 
@@ -3134,69 +3017,6 @@ function augAllHTML(){return [3,2,1,0].map(t=>`<p class="augT t${t}">${AUG_TNAME
 function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 아이템이 없어요.</p>`;
   return `<div class="augDet">${S.aug.map(id=>`<div class="ad t${AUG[id].tier}"><img alt="" src="ui/aug/icons/${AUG[id].ic||id}.png"><div><b>${AUG[id].name}</b><small>${AUG[id].desc}</small></div></div>`).join("")}</div>`}
 
-// ---------- supply crate (OFF: not called from the game any more): a small crate waits in a corner of the map. every cleared wave it rattles as if it will open;
-// 3% of the time it really opens (glows, lid flies up) and a prize roulette runs ----------
-const CRATE_P=.03,CRATE_P_UP=.10;
-const CRATE=[ // weights per 100
-  {k:"gold",w:30},{k:"gem",w:22},{k:"tix",w:12},{k:"elite",w:12},{k:"hero",w:8},{k:"frenzy",w:8},{k:"upg",w:5},{k:"legend",w:3}];
-const CRATE_NAME={gold:"골드 (200 + 웨이브×15)",gem:"보석 (100 + 웨이브×5)",tix:"안전 베팅권 3장",elite:"LV3 영웅",hero:"LV4 영웅",frenzy:"광폭: 20초간 모두 공격력·공속 1.5배",upg:"모든 업글 +1",legend:"LV5 영웅"};
-const crateP=()=>has("supply_call")?CRATE_P_UP:CRATE_P;
-const CRATE_POS=()=>({x:COLS*WT-WT*.85,y:ROWS*WT-WT*.85}); // bottom-right corner of the map
-const C_TEASE=34,C_OPEN=40; // frames: rattle, then (on a win) glow + open
-function cratePool(){return CRATE.map(o=>has("supply_vip")&&["hero","legend","frenzy"].includes(o.k)?{...o,w:o.w*3}:o)}
-function crateOddsHTML(){const pool=cratePool(),tot=pool.reduce((a,o)=>a+o.w,0);const pc=w=>{const v=w/tot*100;return v>=1?v.toFixed(1)+"%":v.toFixed(2)+"%"};
-  return `<div class="oddsH">보급상자 <small>웨이브가 끝날 때마다 ${Math.round(crateP()*100)}% 확률로 열림${has("supply_vip")?" · 증강 적용":""}</small></div><table class="odds">${pool.map(o=>`<tr class="${["hero","legend","frenzy"].includes(o.k)?"hero":""}"><td>${CRATE_NAME[o.k]}</td><td>${pc(o.w)}</td></tr>`).join("")}</table>`}
-// called when a wave is cleared (and twice by the airdrop augment)
-function crateTry(force){if(S.cA&&S.cA.t<C_TEASE+C_OPEN){S.crateQ=(S.crateQ||0)+(force?1:0);return}
-  S.cA={t:0,win:force||Math.random()<crateP()};sfx("reel");crateState("tease")}
-function crateTick(){
-  if(S.cBuff>0)S.cBuff--;
-  const A=S.cA;if(!A){if(S.crateQ>0){S.crateQ--;crateTry(true)}return}
-  A.t++;if(A.t%5===0&&A.t<C_TEASE)sfx("tick");
-  if(A.t===C_TEASE){if(!A.win){sfx("miss");crateState("","fail");S.cA=null;return}
-    sfx("jackpot");crateState("open");setTimeout(()=>{if(S.cA)crateState("opened")},620);log("보급상자가 열렸어요!","good")}
-  if(A.win&&A.t===C_TEASE+14)crateOpen();
-  if(A.t>=C_TEASE+C_OPEN){S.cA=null;setTimeout(()=>{if(!S.cA)crateState("")},2500)}}
-let crateInfoHide=0;
-function crateOpen(){
-  const pool=cratePool(),tot=pool.reduce((a,o)=>a+o.w,0);let r=Math.random()*tot,o=pool[0];for(const q of pool){if((r-=q.w)<0){o=q;break}}
-  if(window.FAST_LOTTO){crateGive(o);return}
-  crateWheel(o.k,()=>crateGive(o))}
-function crateGive(o){
-  const w=S.wi+1,vip=has("supply_vip")?2:1,pr={k:o.k};let txt,rare=false;
-  if(o.k==="gold"){pr.v=(200+15*w)*vip;S.ore+=pr.v;txt=`골드 +${pr.v}`}
-  else if(o.k==="gem"){pr.v=(100+5*w)*vip;S.gas+=pr.v;txt=`보석 +${pr.v}`}
-  else if(o.k==="tix"){S.freeTix=(S.freeTix||0)+3;txt="안전 베팅권 3장"}
-  else if(o.k==="frenzy"){S.cBuff=24*20;applyAuras();txt="광폭! 20초간 공격력·공속 1.5배";rare=true}
-  else if(o.k==="upg"){for(const k in S.upg)if(S.upg[k]<255)S.upg[k]++;txt="모든 업글 +1";rare=true}
-  else{const g={elite:2,hero:3,legend:4}[o.k];pr.type=pick(byGrade(g)).i;placePrize(pr.type);txt=`${GRADE[g]} ${TOWERS[pr.type].name}`;rare=g>=3}
-  log(`보급상자: ${txt}`,"good");if(rare)banner(o.k==="legend"?"보급 대박! "+GRADE[4]:"보급 대박!",o.k==="legend"?GCOL[4]:GCOL[3]);
-  if(!window.FAST_LOTTO){const el=$("crateInfo");if(el){el.querySelector("h4 span").textContent=txt;el.classList.add(rare?"jp":"won");sfx(rare?"jackpot":"win");
-    if(o.k==="legend"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
-    clearTimeout(crateInfoHide);crateInfoHide=setTimeout(()=>el.classList.remove("show","jp","won"),rare?2600:1900)}}
-  renderPanels()}
-// roulette: the 8 prizes sit in a ring, the light runs around, slows down and stops on the prize
-const CRATE_ICON=Object.fromEntries(Object.entries({gold:"gold",gem:"gem",tix:"ticket",elite:"elite",hero:"hero",frenzy:"frenzy",upg:"upgrade",legend:"legend"}).map(([k,f])=>[k,`<img alt="" src="${A(`ui/roulette/prize_${f}.webp`)}">`]));
-const CRATE_SHORT={gold:"골드",gem:"보석",tix:"안전권 3장",elite:GRADE[2],hero:GRADE[3],frenzy:"광폭",upg:"업글 +1",legend:GRADE[4]};
-function crateWheel(k,done){
-  let el=$("crateInfo");if(!el){el=document.createElement("div");el.id="crateInfo";el.className="crateInfo";document.body.appendChild(el)}
-  el.onclick=null;clearTimeout(crateInfoHide);el.classList.remove("jp","won");
-  const pool=cratePool(),tot=pool.reduce((a,o)=>a+o.w,0),RING=[0,1,2,3,7,6,5,4]; // grid 4x2, walk around the edge
-  const col={elite:GCOL[2],hero:GCOL[3],legend:GCOL[4]};
-  el.innerHTML=`<p class="ctop"><b>${Math.round(crateP()*100)}%</b> 확률로 보급상자가 열렸어요!</p><h4><span>보급상자</span></h4><div class="cw">${pool.map(o=>`<div class="cc ${o.k}"${col[o.k]?` style="--g:${col[o.k]}"`:""}><i>${CRATE_ICON[o.k]}</i><b>${CRATE_SHORT[o.k]}</b><small>${Math.round(o.w/tot*1000)/10}%</small></div>`).join("")}</div>`;
-  el.className="crateInfo wheel show spin";const cells=[...el.querySelectorAll(".cc")],target=pool.findIndex(o=>o.k===k),tpos=RING.indexOf(target);
-  let N=16+Math.floor(Math.random()*8);while(N%8!==tpos)N++;let i=0;
-  const step=()=>{cells.forEach(c=>c.classList.remove("on"));cells[RING[i%8]].classList.add("on");sfx("tick");
-    if(i>=N){el.classList.remove("spin");cells[target].classList.add("hit");setTimeout(done,350);return}
-    i++;const left=N-i;setTimeout(step,left>10?55:left>5?95:left>2?170:left>0?280:0)};
-  setTimeout(step,500)}
-function drawCrate(){} // the crate is a page element under the board (outside the road and the hero slots)
-function crateEl(){let el=$("crateBox");if(!el){el=document.createElement("div");el.id="crateBox";el.className="crateBox";el.innerHTML=`<i class="cg"></i><i class="cs" role="img" aria-label="보급상자"></i><i class="cfx"></i><i class="cpf"></i><b class="cb"></b><small class="cl"></small>`;document.querySelector(".stage").appendChild(el)}return el}
-function cratePlace(){const el=crateEl(),l=el.querySelector(".cl");if(l)l.textContent=`열릴 확률 ${Math.round(crateP()*100)}%`}
-function crateState(st,txt){cratePlace();const el=crateEl();el.className="crateBox"+(st?" "+st:"");
-  if(txt==="fail"){const pf=el.querySelector(".cpf");pf.classList.remove("go");void pf.offsetWidth;pf.classList.add("go");txt="아깝다!"}
-  const b=el.querySelector(".cb");b.textContent=txt||"";if(txt){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
-// supply crate removed from play (2026-10-28); code kept dormant
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
 const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"아이템상점",p:.06},{id:"forge",name:"영웅진급실",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·진급실 ~0) */
 const RECRUIT_W=[25,30,25,13,5,1.5,.5]; // card level odds (%), LV1..LV7 (12-03: was 70/20/7/2.4/.5/.08/.02; rare shop, so the best of 3 cards is LV3+ ~84%, LV4+ ~49%)
