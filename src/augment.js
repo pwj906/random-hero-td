@@ -31,7 +31,7 @@ const AUGS=[
   {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 LV2가 나올 확률 +20%p",fx:{sum_lv2:.2}},
   {id:"sum_jack1",tier:1,cat:"sumlv",name:"행운의 손",desc:"소환할 때 LV3이 나올 확률 +2%p",fx:{sum_lv3:.02}},
   {id:"sum_jack2",tier:3,cat:"sumlv",name:"대박 소환",desc:"소환할 때 LV3 확률 +3.5%p, LV4 확률 +0.4%p",fx:{sum_lv3:.035,sum_lv4:.004}},
-  ...[["recruit","인력사무소",2],["effect","아이템상점",4],["forge","영웅진급실",4],["goldcasino","골드카지노",2],["diacasino","다이아카지노",4]].map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
+  ...[["recruit","인력사무소",2],["effect","아이템상점",2],["forge","영웅진급실",2],["goldcasino","골드카지노",2],["diacasino","다이아카지노",2]] /* 12-04 사용자: 상점 열림 증강은 최대 +2%p */.map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
   {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05}},
   {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1}},
   {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"5웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/5}},
@@ -51,10 +51,6 @@ const AUGS=[
   {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"카지노 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1}},
   {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1}},
   {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 실패해도 원래 금액을 받음",fx:{cas_sure:1}},
-  {id:"free_ticket",tier:0,cat:"lot",name:"꽝 보험",desc:"룰렛이 꽝(0배)이면 건 골드의 30%를 돌려받음",fx:{lot_refund:.3}},
-  {id:"l_1",tier:1,cat:"lot",name:"안전 베팅권",desc:"20웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.05}},
-  {id:"l_2",tier:2,cat:"lot",name:"안전 베팅권 묶음",desc:"15웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:1/15}},
-  {id:"l_3",tier:3,cat:"lot",name:"안전 베팅권 금고",desc:"10웨이브마다 안전 베팅권 1장: 룰렛이 꽝이면 건 골드를 최대 1,000까지 돌려받음",fx:{lot_free:.1}},
   {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15}},
   {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2}},
   {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05}},
@@ -104,7 +100,7 @@ const AUGS=[
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
 ];
 /* caps on the summed effects (stacking guard) */
-const ITEM_CAP={shop_wave:1,atk_Melee:1.5,atk_Shot:1.5,atk_Sniper:1.5,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:1,atk_Area:1,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,sum_lv3:.1,sum_lv4:.02,mrg2:.15,mrg3:.03,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,lot_free:.3,lot_refund:.3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.15,int_cap:600,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
+const ITEM_CAP={shop_wave:1,atk_Melee:1.5,atk_Shot:1.5,atk_Sniper:1.5,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:1,atk_Area:1,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,sum_lv3:.1,sum_lv4:.02,mrg2:.15,mrg3:.03,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.15,int_cap:600,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
 const SHOP_P_MAX=.5,FORGE_P_MAX=.95,INT_RATE_MAX=.25;
 function M(k){if(typeof S==="undefined"||!S||!S.aug)return 0;let v=0;for(const id of S.aug){const a=AUG[id];if(a&&a.fx&&a.fx[k])v+=a.fx[k]}return ITEM_CAP[k]!=null?Math.min(ITEM_CAP[k],v):v}
 
@@ -363,7 +359,7 @@ function oddsBody(tab){
   if(tab==="lotto"){const P=lotMultP(),ev=Object.entries(P).reduce((a,[m,p])=>a+m*p,0);
     return `<p class="oNote">골드를 ${LOT_STEP} 단위로 걸고 룰렛을 돌려요. 바늘이 멈춘 칸의 배율만큼 받아요. 칸 넓이가 곧 확률이에요.</p>`
       +oddsRows(Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>[m?`<b style="color:${LOT_COL[m]}">${m}배</b>`:"꽝 (0배)",pctS(P[m])]))
-      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요. 안전 베팅권이 있으면 다음 판이 꽝일 때 건 골드를 최대 ${LOT_SAFE_MAX.toLocaleString()}까지 돌려받아요(베팅권은 꽝일 때만 써요. 꽝 보험이 더 크면 보험으로 받고 베팅권은 남아요).</p>`}
+      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요.</p>`}
   if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(shopP(o.id))]));
   if(tab==="boss")return `<p class="oNote">보스 보상·카지노 당첨 뒤 2배 뽑기. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 받지 못해요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 2배`,pctS(Math.pow(.5,n))]));
   return ""}

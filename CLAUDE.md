@@ -242,3 +242,4 @@
 - 판 위 영웅 크기 `HERO_R` 1.38→1.22(칸 밖으로 삐죽 나온다는 피드백). TS*1.38을 쓰던 6곳(tipOf·발사 위치·드래그 등)이 모두 HERO_R을 씀.
 - 강한 fuzz(증강 30개+·상점 반복) 중 "Page crashed"는 게임 문제가 아님: 기본 chrome-headless-shell에서만 10~15분 뒤 터지고, 같은 시나리오를 `p.chromium.launch(channel='chromium')`(정식 크롬 엔진)로 돌리면 45단계 끝까지 오류 0. JS 메모리 9MB·캔버스 1개·DOM 그대로라 누수도 없음. 긴 fuzz는 channel='chromium'으로 돌릴 것.
 - 인력사무소 카드 확률 RECRUIT_W 25/30/25/13/5/1.5/.5 → 40/30/18/8/3/.8/.2 (사용자: 초반에 LV7이 나옴, LV1↑ 전체↓). 3장 기준 LV7 0.6%·LV6+ 3%·LV5+ 12%. 확률표는 자동으로 따라감.
+- 상점 열림 증강(o_*) 모두 +2%p로 통일(사용자: 최대 2%). 룰렛 증강 4개(꽝 보험·안전 베팅권 3종)와 그 장치(S.freeTix·tixAcc·LOT_SAFE_MAX·navFree·cat_lot 아이콘) 삭제 → 증강 106개. 백업 ../rh_bak_lot/.
