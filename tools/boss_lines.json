@@ -76,5 +76,89 @@
   "w": "110+",
   "desc": "An endless cosmic void entity, layered whispering deep otherworldly voice, eerie and vast, native Korean speaker, clear pronunciation",
   "tts": "[eerie whisper] 끝은 없다. 너희가 쓰러질 때까지."
+ },
+ {
+  "spr": "vb1_scarecrow_king",
+  "w": "50 시골",
+  "voice": "N2lVS1w4EtoT3dr4eOWO",
+  "tts": "[creepy laugh] 내 밭을 짓밟은 놈들... 허수아비로 세워 주마!"
+ },
+ {
+  "spr": "vb2_harvest_colossus",
+  "w": "60 시골",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "tts": "[booming] 수확의 시간이다. 모조리 거둬 가겠다!"
+ },
+ {
+  "spr": "ub2_demolisher",
+  "w": "80 도시",
+  "voice": "SOYHLrjzK2X1ezoPC6cr",
+  "tts": "[shouting] 철거 개시! 전부 부숴 버려라!"
+ },
+ {
+  "spr": "sb2_leviathan",
+  "w": "100 바다",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "tts": "[deep, ominous] 바다의 왕이 깨어났다. 파도에 삼켜져라."
+ },
+ {
+  "spr": "wb2_frost_dragon",
+  "w": "120 설원",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "tts": "[roaring] 서리의 숨결로... 모두 얼려 주마!"
+ },
+ {
+  "spr": "db1_sphinx",
+  "w": "130 사막",
+  "voice": "pFZP5JQG7iQjIQuC4Bku",
+  "tts": "[mysterious] 내 수수께끼를 풀지 못한 자는... 모래가 된다."
+ },
+ {
+  "spr": "db2_anubis",
+  "w": "140 사막",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "tts": "[cold, solemn] 너희의 심장을 저울에 올려라. 심판의 시간이다."
+ },
+ {
+  "spr": "lb2_caldera_dragon",
+  "w": "160 화산",
+  "voice": "SOYHLrjzK2X1ezoPC6cr",
+  "tts": "[roaring, furious] 용암이 끓는다! 모두 불타 사라져라!"
+ },
+ {
+  "spr": "rb1_trex",
+  "w": "170 공룡시대",
+  "voice": "IKne3meq5aSn9XLyUdCD",
+  "tts": "[roaring] 크아아! 여긴 내 사냥터다!"
+ },
+ {
+  "spr": "rb2_ancient_dragon",
+  "w": "180 공룡시대",
+  "voice": "pqHfZKP75CvOlQylNhV4",
+  "tts": "[ancient, menacing] 태초부터 이 땅의 주인은 나였다. 사라져라."
+ },
+ {
+  "spr": "ub1_mega_factory",
+  "w": "90",
+  "desc": "A giant robot war factory, flat synthetic robotic announcer voice, cold machine tone, native Korean speaker, clear pronunciation",
+  "tts": "[robotic, flat] 생산 개시. 병기, 출격."
+ },
+ {
+  "spr": "sb1_kraken",
+  "w": "80",
+  "desc": "A gigantic sea kraken, deep bubbling gurgling monstrous voice from the abyss, slow and ominous, native Korean speaker, clear pronunciation",
+  "tts": "[ominous] 깊은 바다가... 너희를 삼킨다."
+ },
+ {
+  "spr": "wb1_ice_titan",
+  "w": "60",
+  "desc": "A giant ice titan, cold slow heavy deep male voice, emotionless and freezing, native Korean speaker, clear pronunciation",
+  "tts": "[cold, slow] 얼어붙어라. 영원히."
+ },
+ {
+  "spr": "lb1_hell_carrier",
+  "w": "40",
+  "desc": "A demonic hell ferry carrier boss, very deep echoing infernal male voice, mocking and terrifying, native Korean speaker, clear pronunciation",
+  "tts": "[evil laugh] 지옥행이다! 모두 탑승해라!"
  }
 ]
