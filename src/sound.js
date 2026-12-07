@@ -122,7 +122,7 @@ setInterval(sfxCalm,100);document.addEventListener("visibilitychange",sfxCalm);
    VOX_PICK = the take chosen for a hero (else one of the two at random) */
 /* 12-03 GPT 2: LV9 reveal = inward charge (0.28s) → short gap with the battle sounds dipped → triad → the voice 0.12s later (game.js passes that delay to voice) */
 function sfxReveal(){if(sfxHid())return;sfx("reveal_charge");const c=SND.ctx,g=SND.sfx.gain,t=c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.25,t+.2,.04);g.setTargetAtTime(.42,t+.5,.08);setTimeout(()=>sfx("reveal_lv9"),450)}
-const VOX_PICK={906:2,909:2}; /* 12-03 GPT review 2 */
+const VOX_PICK={906:2,909:2,1001:1,1002:1,1003:1,1004:1,1005:1,1006:1}; /* 12-03 GPT review 2 */
 const VOX={b:{},src:null,gen:0,at:-99,S:null,seen:new Set()};
 function stopVoice(){const s=VOX.src;VOX.src=null;if(s){try{s.onended=null;s.stop()}catch(e){}}if(SND.ctx&&SND.music){const m=SND.music.gain,t=SND.ctx.currentTime;m.cancelScheduledValues(t);m.setTargetAtTime(.5,t,.3)}}
 function voiceGet(k){if(!VOX.b[k])VOX.b[k]=fetch("sounds/voice/"+k+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>SND.ctx.decodeAudioData(a)).then(b=>{const t=sfxTrim(b);if(!t)throw 0;const d=t.getChannelData(0);let q=0,n=0;for(let i=0;i<d.length;i+=4){if(Math.abs(d[i])>.02){q+=d[i]*d[i];n++}}const r=Math.sqrt(q/Math.max(1,n));return{b:t,g:Math.max(.3,Math.min(4,.32/Math.max(r,1e-3)))}}).catch(()=>{delete VOX.b[k];return null});return VOX.b[k]}

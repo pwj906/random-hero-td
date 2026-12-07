@@ -255,3 +255,4 @@
 - 요청서: ../캐릭터_리디자인_GPT/LV10_신규6/GPT_요청서_2단계_새대화.md (한 명씩 zip → 확인 후 "다음").
 - 1번 태린(uid 913, 근거리 지정, sprites/s10_taerin): 청록 날 금빛 창 찌르기, 단휘(901) 본뜸. 512칸 원본을 256칸으로(hit 192·aura 384), diag·mz = contact.json/2. 크기 k 2.13 = LV9 6명 평균 화면 키 ×1.02 ÷ 태린 키(머리 끝 75~발 233). icon·impact.png는 안 씀.
 - 시험판 design.js가 지워진 crateTick을 참조해 오류 나던 것 → typeof 검사로 감쌈.
+- LV10 편입(12-07): GRADE 10칸·GOD=9(LV9+LV9→LV10 계열 무관 랜덤, LV10끼리 농축). GPT lv10_heroes_01-06.zip 6명 uid 1001~1006 = 태린(근지, 청록 창)·둔렉(근범, 남색 망치)·로엔(중지, 초록 기운탄)·자련(중범, 분홍 불꽃 부채)·퀸벨(원지, 금빛 저격총)·뮤제트(원범, 별·운석), sprites/lv10_*. 넣는 도구 tools/install_lv10.py(512칸→256칸, 뮤제트 hit는 운석 낙하점을 hy .72로 옮김). game.js KFIX3 다음 줄 add(): 같은 계열 LV8(305·408·428·418·448·438)을 본뜨고 피해 LV_R배·범위 확산, 접점 contact/2, 크기 k = 329÷(233−머리 끝 y) (머리 끝 기준 281×1.02^8). LV9 공개 소리(sfxReveal)는 LV9·LV10 둘 다, 합성 소리는 LV8+ 합성 때 생략. 등장 대사 sounds/voice/100N_1.mp3(기본 목소리 TTS, 받아쓰기로 확인, VOX_PICK 1), 컷은 cut_lv9 재사용. 원본 GPT 전달본은 Downloads/lv10_heroes_01-06.zip.
