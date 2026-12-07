@@ -907,7 +907,8 @@ const STAT_IMG={};for(const k of["status_slow","status_curse","buff_speed","buff
 const BADGE=new Image();BADGE.src="ui/badge_merge.png";
 // themed boards, one per 20 waves (all drawn from 3D at the game angle, same cells and path): 1~20 forest, cave, country, city, sea, snow, desert, volcano, dino, 181~200 Mars, 201~ space (endless). cy: entrance foot, in TS
 const THEMES=[{id:"map_meadow",name:"숲",d3:1,cx:1.0,cy:1.38,goal:1},{id:"map_cave",name:"동굴",d3:1,cy:1.6},{id:"map_country",name:"시골",d3:1,cy:1.66},{id:"map_city",name:"도시",d3:1,cy:1.66},{id:"map_sea",name:"바다",d3:1},{id:"map_snow",name:"설원",d3:1,cy:1.5},{id:"map_desert",name:"사막",d3:1,cy:1.66},{id:"map_volcano",name:"화산",d3:1},{id:"map_dino",name:"공룡시대",d3:1,cy:1.66},{id:"map_mars",name:"화성",d3:1,cy:1.5},{id:"map_space",name:"우주",d3:1,cy:1.66}];
-function themeLoad(k){const th=THEMES[k];if(!th||th.img)return;th.img=new Image();th.img.onload=()=>{if(MAP_TEXTURE===th.img)mapLayer=null};th.img.src=th.d3?`ui/maps/${th.id}/floor.webp`:`ui/maps/${th.id}/board.jpg`;new Image().src=`ui/maps/${th.id}/${th.d3?"bg3d":"bg"}.jpg`;
+const bgOf=th=>`ui/maps/${th.id}/bg3d.${th.id==="map_meadow"?"jpg":"webp"}`; /* 12-07 숲만 jpg(입자 많아 WebP가 뭉갬), 나머지 10맵 WebP */
+function themeLoad(k){const th=THEMES[k];if(!th||th.img)return;th.img=new Image();th.img.onload=()=>{if(MAP_TEXTURE===th.img)mapLayer=null};th.img.src=th.d3?`ui/maps/${th.id}/floor.webp`:`ui/maps/${th.id}/board.jpg`;new Image().src=bgOf(th);
   {th.gim=new Image();th.gim.src=`ui/maps/${th.id}/goal.webp`;if(th.goal){th.gglow=new Image();th.gglow.src=`ui/maps/${th.id}/goal_glow.webp`}}} // d3: drawn from 3D at the game angle (floor with its own height + a standing cave)
 document.body.classList.add("d3");themeLoad(0);themeLoad(1); // later maps load a few waves before they are needed
 let MAP_TEXTURE=THEMES[0].img,themeI=0,oldLayer=null,fadeT=0;
@@ -916,7 +917,7 @@ function setTheme(k,announce){
   themeLoad(k);
   if(k===themeI&&!announce&&MAP_TEXTURE===THEMES[k].img)return;
   if(announce&&mapLayer){oldLayer=mapLayer;fadeT=1}
-  themeI=k;MAP_TEXTURE=THEMES[k].img;mapLayer=null;document.documentElement.style.setProperty("--themeBg",`url(ui/maps/${THEMES[k].id}/${THEMES[k].d3?"bg3d":"bg"}.jpg)`);document.body.classList.toggle("d3",!!THEMES[k].d3);
+  themeI=k;MAP_TEXTURE=THEMES[k].img;mapLayer=null;document.documentElement.style.setProperty("--themeBg",`url(${bgOf(THEMES[k])})`);document.body.classList.toggle("d3",!!THEMES[k].d3);
   if(announce){let el=$("regionBan");if(!el){el=document.createElement("img");el.id="regionBan";el.className="regionBan";el.alt="";document.querySelector(".stage").appendChild(el)}
     el.src=`ui/maps/${THEMES[k].id}/banner.png`;el.alt=THEMES[k].name;el.classList.remove("show");setTimeout(()=>{void el.offsetWidth;el.classList.add("show");sfx("rare")},1700);log(`새 지역 · ${THEMES[k].name}`,"good")}
 }
