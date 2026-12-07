@@ -16,7 +16,7 @@ const _leak=leak;leak=m=>{if(!D.on)return _leak(m);m.d-=PATHLEN};
 /* 디자인 모드의 몹: 체력이 줄어드는 게 보이게 유한 체력, 0이 되면 죽지 않고 다시 꽉 참 */
 const DM_HP=4e6;const _damage=damage;damage=function(m,...a){if(D.on&&m.maxhp!==DM_HP){m.hp=m.maxhp=DM_HP}return _damage(m,...a)};
 const _kill=kill;kill=m=>{if(D.on){m.hp=m.maxhp;return}return _kill(m)};
-const _crate=crateTick;crateTick=()=>{if(!D.on)_crate()};
+if(typeof crateTick==="function"){const _crate=crateTick;crateTick=()=>{if(!D.on)_crate()}} /* 12-04 보급상자 코드가 지워져 없을 수 있음 */
 const _lv=lvText;lvText=(c,tw)=>{if(!D.on||D.tags)_lv(c,tw)};
 const _sfx=sfx;sfx=(...a)=>{if(!D.on||D.snd)_sfx(...a)};
 const _pose0=drawPose,_pose=function(c,t,...r){const s=SPR[t.uid],k=s&&s.aura;if(!D.on||D.aura||!k)return _pose0(c,t,...r);s.aura=null;const v=_pose0(c,t,...r);s.aura=k;return v};drawPose=function(c,t,x,y,R,ang,tw){
