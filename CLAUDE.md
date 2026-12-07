@@ -249,3 +249,9 @@
 - 화성·우주 몹 적용(12-07): a1~a10·ab1(190)·ab2(200), o1~o10·ob1(210)·ob2(220). MAP_SEQ 2~10 전부 GPT 몹, 221~는 우주 순서 반복(보스 ob1·ob2 번갈아). MAP_POOL·옛 몹 11종(b_endless·b_chaos_lord·m_drone 등) 백업 ../rh_bak_ms_1207. 대사 ob2=옛 b_endless 대사 복사, ab1·ab2·ob1은 기본 목소리 TTS.
 - 12-07 사용자: 이현(305) 크기 k 1.888→1.76(−7%), 시린(444) 1.94→2.08·손(447) 1.91→2.05(+7%).
 - 용량 정리 2(12-07): 26.13→24.38MB, 해상도 그대로. 큰 JPG 4장(홈·승리·패배·숲 배경) q88·4:4:4·progressive(2배 확대 비교로 차이 없음 확인), 앱 아이콘 180·512 256색 팔레트 PNG(317→39KB), WebP 115개는 파일마다 재압축 후 품질(알파 반영 PSNR 무손실→손실 44dB+, 손실 42dB+)과 15% 이상 절감일 때만 교체(scratchpad py/shrink.py), 안 쓰던 ui/nav/tag_free.webp 삭제. 원본 백업 ../rh_bak_size_1207. 남은 것은 대부분 이미 q82 WebP라 더 줄이면 화질 손해 — 다음 절감 여지는 몹 그림(4.4MB)·배경음(3.1MB, 이미 56kbps)뿐.
+
+## 12-07 LV10 신규 6명 (시험판만)
+- 본 게임은 아직 LV9가 최고(GOD=8). LV10은 tools/test_lv910.js에서만 GRADE에 "LV10"을 붙이고 add10(uid, 같은 계열 LV9, 이름, 폴더, POSE)로 한 명씩 넣는다(피해 = LV9 ×LV_R, grade 9). LVFX(LV5~9)는 LV10에 LV9 것을 같이 씀. 6명이 다 오면 본 게임 편입(GRADE 10칸·GOD=9) 결정.
+- 요청서: ../캐릭터_리디자인_GPT/LV10_신규6/GPT_요청서_2단계_새대화.md (한 명씩 zip → 확인 후 "다음").
+- 1번 태린(uid 913, 근거리 지정, sprites/s10_taerin): 청록 날 금빛 창 찌르기, 단휘(901) 본뜸. 512칸 원본을 256칸으로(hit 192·aura 384), diag·mz = contact.json/2. 크기 k 2.13 = LV9 6명 평균 화면 키 ×1.02 ÷ 태린 키(머리 끝 75~발 233). icon·impact.png는 안 씀.
+- 시험판 design.js가 지워진 crateTick을 참조해 오류 나던 것 → typeof 검사로 감쌈.
