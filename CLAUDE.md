@@ -259,3 +259,4 @@
 - 레거시 정리·용량 3(12-07): 옛 시험용 태린 폴더(sprites/s10_taerin)·tools/test_lv910.js(→ test_lv10.js: 시험판에 LV9·LV10 12명)·build_sound_page.py 삭제, MON_TITLE/MON_SIZE에서 그림 없는 옛 몹 67개 삭제(202→135), LV10 공용 임팩트는 LV9 것 사용(LVFX.i[min(g,8)-4]). 20KB 넘는 WebP 65개 재압축(q80·PSNR 42+ 또는 q85·40+, 등장 컷 39.5+, 2배 확대 비교로 차이 없음) −0.66MB → 24.8MB(LV10 1.1MB 포함). 백업 ../rh_bak_legacy_1207·../rh_bak_size2_1207. 안 쓰는 파일 검사는 scratchpad py/used.py(동적 이름은 오탐 많음 — 몹·대사·상점·배너는 따로 확인).
 - 용량 4(12-07): 맵 배경 10장 bg3d.jpg→bg3d.webp(q86, PSNR 43~48)·시작 화면 bg_start.webp, 숲 bg3d·홈·승리·패배는 입자가 많아 jpg 유지(game.js bgOf). UI PNG 56개 256색 팔레트(PSNR 38+, time_warp/impact 제외), 무손실 WebP 최대 압축. −0.9MB. 백업 ../rh_bak_size3_1207.
 - 12-08 초반 난이도 완화(사용자: 초반 너무 어려움): HPW 1~22웨이브 ×(.6→1 선형), 11~19웨이브 추가 ×.85. 봇(curve_bot, 32시드) 압박 p75: 이전 7웨이브 .44·11~18웨이브 .51~.87 → 1~20웨이브 .03→.43 고르게. 21~23웨이브는 원래도 높음(.6~.8, 손 안 댐). 판 전체 도달 웨이브(16시드)는 중간 ~57→~56으로 거의 같음.
+- 12-08 기본 배속 x2(사용자 요청): game.js speed=2·spI=1, body.html 버튼 글자 x2.
