@@ -211,7 +211,7 @@ let HPW=[0.414,0.765,1.478,1.485,1.683,1.87,2.297,1.896,1.709,9.052,2.1,1.704,1.
 /* 12-03 (user: 50~60부터 복리가 너무 커서 못 따라잡음): waves 41+ grow by an absolute step instead of a percentage.
    effective HP (HP x speed) = wave-39 level + sum of steps; each step = END_D of the wave-39 level and itself grows only END_R per wave.
    (old: x1.1 x1.04 x HPW tail = ~19%/wave, while a board only gets ~4%/wave stronger by then) */
-let END_D=.12,END_R=1.05,END_BOSS=5.5,END_E0=0; /* bot 24 games: deaths 41~95 (8%·3% → half the bots hit 170~250; 15%·6% → 50~80, less spread) */
+let END_D=.12,END_R=1.08,END_BOSS=5.5,END_E0=0; /* bot 24 games: deaths 41~95 (8%·3% → half the bots hit 170~250; 15%·6% → 50~80, less spread) */
 function endE(i){if(!END_E0)END_E0=waveHP(38,WAVES[38])*WAVES[38].spd/4.5;let e=END_E0;for(let j=39;j<=i;j++)e+=END_E0*END_D*Math.pow(END_R,j-39);return e}
 function waveHP(i,def){if(i>=WAVES.length)return Math.round(endE(i)*4.5/def.spd*(def.boss?END_BOSS:1));const k=HP_A*Math.pow(HP_G,i)*(HPW.length?HPW[Math.min(i,HPW.length-1)]:1)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
 function monR(m){return [0,8,12,16][m.size]||10}
