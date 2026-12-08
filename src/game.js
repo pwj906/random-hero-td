@@ -1426,9 +1426,9 @@ const add=(uid,from,name,dir,top,pose)=>{
   if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
 };
 add(1001,305,"태린","lv10_m_single",76,{diag:{up:[252,63],down:[242.5,203]},mz:[250,135.5],cut:null,shot:null,swing:1,hit:1});
-add(1002,408,"둔렉","lv10_m_area",77.5,{diag:{up:[219,216.5],down:[199,241.5]},mz:[220.5,231.5],reach:1,swing:1,hit:1,dust:null,xfer:null});
-add(1003,428,"로엔","lv10_s_single",76,{diag:{up:[188.5,80.5],down:[179.5,157]},mz:[190.5,115],swing:null,dsw:0,shot:1,hit:1});
-add(1004,418,"자련","lv10_s_area",80,{diag:{up:[196,81.5],down:[223.5,187]},mz:[220,126],swing:null,dsw:0,shot:1,hit:1,hy:.65});
-add(1005,448,"퀸벨","lv10_r_single",76.5,{diag:{up:[187,76.5],down:[196.5,162.5]},mz:[215,121],swing:null,dsw:0,shot:1,hit:1});
-add(1006,438,"뮤제트","lv10_r_area",76.5,{diag:{up:[202.5,83],down:[203,173.5]},mz:[202.5,116],swing:null,dsw:0,shot:1,hit:1,hy:.72});
+add(1002,408,"둔렉","lv10_m_area",77.5,{diag:{up:[182,68],down:[207,211.5]},mz:[204,122.5],reach:1,swing:1,hit:1,dust:null,xfer:null});
+add(1003,428,"로엔","lv10_s_single",76,{diag:{up:[182,72.5],down:[182,200.5]},mz:[196.5,116],swing:null,dsw:0,shot:1,hit:1});
+add(1004,418,"자련","lv10_s_area",80,{diag:{up:[180.5,69.5],down:[178.5,207.5]},mz:[202.5,117],swing:null,dsw:0,shot:1,hit:1,hy:.65});
+add(1005,448,"퀸벨","lv10_r_single",76.5,{diag:{up:[197,66],down:[193,212]},mz:[222,120],swing:null,dsw:0,shot:1,hit:1});
+add(1006,438,"뮤제트","lv10_r_area",76.5,{diag:{up:[196,69],down:[196,210.5]},mz:[207,117],swing:null,dsw:0,shot:1,hit:1,hy:.72});
 })();
