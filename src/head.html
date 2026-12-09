@@ -1267,3 +1267,20 @@ html,body{overflow-x:clip}
 <style>/* 12-09 룰렛 티켓 아이콘 */
 .tkI{width:1.35em;height:1.35em;vertical-align:-.35em;margin-right:2px}
 </style>
+<style>/* 12-09 사용자: 카드 등급이 한눈에 — 위쪽 등급 리본 + 이름띠·설명칸 테두리 등급색 */
+.augCard{--tc:#B8743A;--tc2:#E9A066}
+.augCard.t1{--tc:#7D8DA6;--tc2:#DCE6F5}
+.augCard.t2{--tc:#C98A00;--tc2:#FFD34F}
+.augCard.t3{--tc:#1C8FD6;--tc2:#8FE6FF}
+.augCard .tTag{position:absolute;left:50%;top:-9px;transform:translateX(-50%);z-index:3;padding:3px 12px 4px;border-radius:999px;border:2.5px solid #14284E;background:linear-gradient(180deg,var(--tc2),var(--tc));color:#fff;font:900 calc(var(--cw)*.105)/1 var(--display);letter-spacing:.5px;white-space:nowrap;-webkit-text-stroke:3px #14284E;paint-order:stroke fill;box-shadow:0 2px 0 #14284E}
+.augCard.t3 .tTag{background:linear-gradient(90deg,#8FE6FF,#C59AF0,#8FE6FF);background-size:200% 100%;animation:tTagShine 2s linear infinite}
+@keyframes tTagShine{to{background-position:200% 0}}
+.augCard .ds{background:var(--tc)!important;border-radius:6px}
+.augCard .dsx{border-color:var(--tc)!important;border-width:3px!important}
+</style>
+<style>/* 12-09 룰렛 창 티켓 안내(돌리기 아래) + 티켓 없을 때 버튼은 흐리게(눌러서 규칙 확인 가능) */
+.lwTk{margin:10px 0 0;text-align:center;color:#FFF7E3;font:700 14px/1.45 var(--display);text-shadow:0 2px 0 #14284E}
+.lwTk b{color:#FFD34F}.lwTk small{font-size:12px;opacity:.85}
+#lottoBtn.off{filter:grayscale(1) brightness(.9)}
+#navLotto.off img{filter:grayscale(1)}
+</style>
