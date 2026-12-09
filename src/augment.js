@@ -113,7 +113,7 @@ const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold","diamond"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
 const has=id=>!!(S&&S.aug&&S.aug.includes(id));
 for(const a of AUGS)if(a.cat&&!["fam","sp"].includes(a.cat))a.ic="cat_"+a.cat; /* 12-02 ⑫: one icon per category, tier shown by the card colour */
-const AUG_IMG={};for(const a of AUGS){const im=new Image();im.src=`ui/aug/icons/${a.ic||a.id}.png`;AUG_IMG[a.id]=im}
+const AUG_IMG={};for(const a of AUGS){if(AUG_OFF.has(a.id))continue;const im=new Image();im.src=`ui/aug/icons/${a.ic||a.id}.png`;AUG_IMG[a.id]=im}
 // props art
 const PIMG={};for(const[k,files]of Object.entries({time_warp:["impact"]})){PIMG[k]={};for(const f of files){const im=new Image();im.src=`sprites/props/${k}/${f}.png`;PIMG[k][f]=im}}
 const ok=im=>im&&im.complete&&im.naturalWidth;
@@ -208,7 +208,7 @@ function showAug(again){
 function closeAug(){augOpen=false;if($("augOv")){$("augOv").hidden=true;$("augCards").classList.remove("in")}}
 function augLoopCheck(){if(S&&S.augPending&&!augOpen&&!rewardOpen&&!pickOpen&&running)showAug()}
 function augList(){if(!S||!S.aug||!S.aug.length)return"";
-  return `<div class="augOwn"><b>내 증강</b><div>${S.aug.map(id=>`<span class="ag t${AUG[id].tier}" title="${AUG[id].name}: ${AUG[id].desc.replace(/\{(one|many)\}/g,"")}"><img alt="${AUG[id].name}" src="ui/aug/icons/${AUG[id].ic||id}.png"></span>`).join("")}</div></div>`}
+  return `<div class="augOwn"><b>내 마법</b><div>${S.aug.map(id=>`<span class="ag t${AUG[id].tier}" title="${AUG[id].name}: ${AUG[id].desc.replace(/\{(one|many)\}/g,"")}"><img alt="${AUG[id].name}" src="ui/aug/icons/${AUG[id].ic||id}.png"></span>`).join("")}</div></div>`}
 
 window.__rtd={get S(){return S},start,tick,TOWERS,WAVES,SLOTS,build,merge,addTower,spawn,augTake,augOffer,showAug,AUGS};
 
