@@ -32,7 +32,7 @@ const AUGS=[
   {id:"sum_jack1",tier:1,cat:"sumlv",name:"행운의 손",desc:"소환할 때 LV3이 나올 확률 +1.5%p",fx:{sum_lv3:.015}},
   {id:"sum_jack2",tier:3,cat:"sumlv",name:"대박 소환",desc:"소환할 때 LV3 확률 +5%p, LV4 확률 +1%p",fx:{sum_lv3:.05,sum_lv4:.01}},
   ...[["recruit","인력사무소",2],["effect","마법 상점",2],["forge","영웅진급실",2],["goldcasino","골드카지노",2],["diacasino","다이아카지노",2]] /* 12-04 사용자: 상점 열림 증강은 최대 +2%p */.map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
-  {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05}},
+  {id:"o_all",tier:0,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +2%p",fx:{shop_all:.02}},
   {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1}},
   {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"5웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/5}},
   {id:"r_luck",tier:0,cat:"rec",name:"인재 발굴",desc:"인력사무소 LV3 이상 카드 확률 2배 (지금 바로 열림)",fx:{rec_luck:1},now:{openShop:"recruit"}},
@@ -107,7 +107,7 @@ function M(k){if(typeof S==="undefined"||!S||!S.aug)return 0;let v=0;for(const i
 
 // cards for lines / attack types nobody has yet (and swaps that need a second character per level) are not offered
 const AUG_NEED={};
-const AUG_OFF=new Set(["o_all","f_all_Melee","f_all_Shot","f_all_Sniper","g_wave","d_cheap","s_sell1","s_sell3","s_sell4","summon_bless","u_lv2b","u_lv2d","sum_jack1","m_c1","m_c2","m_c3","t_k1","t_k2","v_5","v_30","n_bank","n_rich","e_lv2","k_p1","r_card","r_one","i_luck2","mrg_luck1","mrg_luck3","w_start","i_dia","i_roll","i_luck1","h_ace","x_one"] /* 12-09 사용자: 같은 종류 카드는 한 장만 (합산 최대치 설명 없앰) · 12-09 2차: 봇 효과 0 근처·마법 상점 자기 참조(다이아 예약·한 번 더·행운 부적)와 약한 에이스·특훈 뺌 */) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
+const AUG_OFF=new Set(["devil_deal","c_sure","c_th","c_hr","last_stand","recycle","h_lone","o_recruit","o_effect","o_forge","o_goldcasino","o_diacasino",/* 12-09c 사용자: 이상하거나 억지인 마법 정리 — 하위호환(악마의 거래)·카지노 전용 난해(승부사·천운·행운 숫자)·거의 안 켜짐(마지막 저항·재활용)·억지 배치(외톨이)·단골 5장→상점가 1장 */"f_all_Melee","f_all_Shot","f_all_Sniper","g_wave","d_cheap","s_sell1","s_sell3","s_sell4","summon_bless","u_lv2b","u_lv2d","sum_jack1","m_c1","m_c2","m_c3","t_k1","t_k2","v_5","v_30","n_bank","n_rich","e_lv2","k_p1","r_card","r_one","i_luck2","mrg_luck1","mrg_luck3","w_start","i_dia","i_roll","i_luck1","h_ace","x_one"] /* 12-09 사용자: 같은 종류 카드는 한 장만 (합산 최대치 설명 없앰) · 12-09 2차: 봇 효과 0 근처·마법 상점 자기 참조(다이아 예약·한 번 더·행운 부적)와 약한 에이스·특훈 뺌 */) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
 const augLive=a=>AUG_OFF.has(a.id)?false:a.need?liveKey(a.need):a.id==="trinity"?["Melee","Shot","Sniper"].every(liveKey):a.id==="junk"||a.id==="fate_dice"?GRADE.every((_,g)=>byGrade(g).length>1):true;
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold","diamond"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
