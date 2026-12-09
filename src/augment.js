@@ -95,6 +95,12 @@ const AUGS=[
   {id:"recycle",tier:2,cat:"sp",name:"재활용",desc:"합성할 때 4% 확률로 재료 영웅 1명이 사라지지 않고 남음",fx:{}},
   {id:"god_call",tier:3,cat:"sp",name:"신의 부름",desc:"다음 LV4 이상 영웅 합성 2번은 두 레벨 위 영웅이 나옴",fx:{}},
   {id:"boss_hunter",tier:2,cat:"sp",name:"보스 사냥꾼",desc:"보스에게 주는 피해 +100%, 일반 적에게 +20%",fx:{}},
+  /* 12-09 핵심 마법(빌드형): 숫자만 올리는 대신 판의 모양을 바꿈. 밸런스는 봇(1웨이브 지급)으로 같은 등급 범위 안에 맞춤 */
+  {id:"c_blast",tier:3,cat:"sp",name:"연쇄 폭발",desc:"{many}범위 공격으로 잡은 적이 터져 주변 적 4마리에게 피해",fx:{},ic:"area_pow"},
+  {id:"c_mark",tier:2,cat:"sp",name:"약점 표식",desc:"{one}지정 공격에 맞은 적은 3초 동안 받는 피해 +30%",fx:{},ic:"single_pow"},
+  {id:"c_pierce",tier:2,cat:"sp",name:"관통 화살",desc:"원거리 영웅 3번째 공격마다 일직선 적을 모두 꿰뚫음",fx:{},ic:"snipe_range"},
+  {id:"c_rage",tier:2,cat:"sp",name:"광전사",desc:"근거리 영웅이 칠수록 빨라짐 (공속 최대 +60%, 웨이브마다 처음부터)",fx:{},ic:"melee_spd"},
+  {id:"c_twin",tier:2,cat:"sp",name:"쌍둥이",desc:"같은 영웅 2명이 붙어 있으면 둘 다 공격력·공속 +40%",fx:{},ic:"trinity"},
   {id:"execute",tier:1,cat:"sp",name:"처형",desc:"체력이 15% 이하로 남은 적을 바로 처치 (보스 제외)",fx:{}},
   {id:"last_stand",tier:1,cat:"sp",name:"마지막 저항",desc:"목숨이 5 이하일 때 모든 영웅 공속 +25%",fx:{}},
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
@@ -133,7 +139,7 @@ function augMult(tw){
   if(N>1){p*=1+.1*N;s*=N} // 농축: N gods -> attack speed xN and damage +N0%
   p*=1+M("atk_"+r)+M("atk_all");s*=1+M("spd_"+r);p*=1+(t.area?M("atk_Area"):M("atk_Single")); /* 12-02 items */
   if(tw.road)p*=1+M("atk_road");if(tw.rowOn)p*=1+M("atk_row");if(tw===S.topTw)p*=1+M("atk_top");if(tw.lone)p*=1+M("atk_lone");p*=1+Math.min(.3,(S.lv5n||0)*M("atk_lv5"));
-  if(S.pureOn){p*=1.25;s*=1.25}if(S.trinOn){p*=1.1;s*=1.1}
+  if(S.pureOn){p*=1.25;s*=1.25}if(S.trinOn){p*=1.1;s*=1.1}if(tw.twin){p*=1+CORE.twin;s*=1+CORE.twin}
   if(has("last_stand")&&S.life<=5)s*=1.25;
   return[p,s]}
 function augAuras(){ // called from applyAuras: board-wide conditions, then each character's multipliers
@@ -141,12 +147,25 @@ function augAuras(){ // called from applyAuras: board-wide conditions, then each
   S.pureOn=has("pure")&&S.towers.length>=5&&Math.max(...Object.values(roles))>=S.towers.length*.6;
   S.trinOn=has("trinity")&&(roles.Melee||0)>=3&&(roles.Shot||0)>=3&&(roles.Sniper||0)>=3;
   {const cnt={},rows={},cx=COLS*WT/2;let top=null;S.lv5n=0;for(const tw of S.towers){cnt[tw.type]=(cnt[tw.type]||0)+1;const ry=Math.round(tw.slot.y);(rows[ry]=rows[ry]||[]).push(tw);const g=TOWERS[tw.type].grade;if(g>=4)S.lv5n++;if(!top||g>TOWERS[top.type].grade)top=tw}
-    S.topTw=top;for(const tw of S.towers){tw.lone=!S.towers.some(o=>o!==tw&&Math.abs(o.slot.x-tw.slot.x)<CELL*1.5&&Math.abs(o.slot.y-tw.slot.y)<CELL*1.5); /* 12-02 (user): "one of a kind" was nearly every hero — now: no hero in the 8 cells around */tw.rowOn=rows[Math.round(tw.slot.y)].length>=3;tw.road=slotInfo(tw.slot).ring===1;tw.rB=Math.min(1,M("rng_all")+(Math.abs(tw.slot.x-cx)<CELL*.4?M("rng_mid"):0))}} /* 12-02 board-shape item flags */
+    S.topTw=top;const tw2=has("c_twin");for(const tw of S.towers){tw.twin=tw2&&S.towers.some(o=>o!==tw&&o.type===tw.type&&Math.abs(o.slot.x-tw.slot.x)<CELL*1.5&&Math.abs(o.slot.y-tw.slot.y)<CELL*1.5);tw.lone=!S.towers.some(o=>o!==tw&&Math.abs(o.slot.x-tw.slot.x)<CELL*1.5&&Math.abs(o.slot.y-tw.slot.y)<CELL*1.5); /* 12-02 (user): "one of a kind" was nearly every hero — now: no hero in the 8 cells around */tw.rowOn=rows[Math.round(tw.slot.y)].length>=3;tw.road=slotInfo(tw.slot).ring===1;tw.rB=Math.min(1,M("rng_all")+(Math.abs(tw.slot.x-cx)<CELL*.4?M("rng_mid"):0))}} /* 12-02 board-shape item flags */
   for(const tw of S.towers){const[p,s]=augMult(tw);tw.aPow=p;tw.aSpd=s;tw.bPow*=p;tw.bSpd*=s}
 }
 function augDamage(m,v){ // final damage multipliers (after armor)
+  if(m.markUntil>S.frame)v*=1+CORE.mark;
   if(has("boss_hunter"))v*=m.def.boss||m.kind==="mission"?2:1.2;
   return v}
+const CORE={blast:.2,blastN:4,mark:.3,markF:72,pierceN:5,rage:.03,rageMax:.6,twin:.4}; /* 12-09 핵심 마법 수치 (봇으로 맞춘 값) */
+function augOnHit(m){if(S.src&&!S.src.area&&has("c_mark"))m.markUntil=S.frame+CORE.markF}
+function augOnKill(m){ // 연쇄 폭발: 범위 공격으로 잡은 일반 적이 터짐(이어 터지지 않음)
+  if(!has("c_blast")||!S.src||!S.src.area||m.kind==="mission"||m.def.boss||(S.blastD||0)>=1)return;
+  const v=m.maxhp*CORE.blast,R=CELL*1.15,near=S.mons.filter(o=>!o.dead&&o!==m&&Math.hypot(o.x-m.x,o.y-m.y)<=R).slice(0,CORE.blastN);
+  S.fx.push({k:"ring",x:m.x,y:m.y,r:R*.8,c:"#ffb35c",life:12,max:12});S.blastD=(S.blastD||0)+1;for(const o of near)damage(o,v,"Normal");S.blastD--}
+function augFire(tw,t,m,raw){ // 광전사 쌓기 · 관통 화살
+  const r=ROLE[t.uid];
+  if(r==="Melee"&&has("c_rage"))tw.rage=Math.min(CORE.rageMax,(tw.rage||0)+CORE.rage);
+  if(r==="Sniper"&&has("c_pierce")){tw.pN=(tw.pN||0)+1;if(tw.pN%3===0){const ang=Math.atan2(m.y-tw.y,m.x-tw.x),L=(rtOf(t)+(tw.rB||0)+1.5)*CELL,ex=tw.x+Math.cos(ang)*L,ey=tw.y+Math.sin(ang)*L;
+    const hs=S.mons.filter(o=>!o.dead&&o!==m&&segDist(o.x,o.y,tw.x,tw.y,ex,ey)<=18+monR(o)).slice(0,CORE.pierceN);for(const o of hs)damage(o,raw,t.dtype);S.fx.push({k:"beam",x:tw.x,y:tw.y,x2:ex,y2:ey,c:"#9fe8ff",w:4,life:10,max:10})}}
+  return raw}
 function augAfterHit(m){if(!m.dead&&has("execute")&&!m.def.boss&&m.kind!=="mission"&&m.hp<=m.maxhp*.15){m.hp=0;kill(m)}}
 
 function drawPropsTop(c,time){ // time warp: frozen monsters show the ice frames

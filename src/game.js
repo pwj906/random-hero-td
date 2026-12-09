@@ -247,6 +247,7 @@ function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind!=="mission"&&typeof M=
 const INTEREST_R=.05,INTEREST_MAX=200;const intRate=()=>Math.min(.25,INTEREST_R+M("int_rate")),intMax=()=>INTEREST_MAX+M("int_cap");const interestNow=()=>S?Math.min(intMax(),Math.floor(S.ore*intRate())):0;
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast(`이자: 웨이브가 끝날 때 가진 골드의 ${Math.round(intRate()*100)}%가 들어와요 (최대 ${intMax()})`)}); // 12-01: tap the interest chip for the rule
 function endWave(){
+  for(const tw of S.towers)tw.rage=0; /* 12-09 광전사: 웨이브마다 초기화 */
   const i=S.wi;let ore=250,cd=35;
   if(i===9){ore=450;cd=70}else if(i>=10&&i<=18)cd=40;else if(i===19){ore=450;cd=80}else if(i>=20&&i<=28)cd=45;else if(i===29)cd=100;else if(i>=30)cd=50;if(i>=40)cd=(i+1)%10===9?60:45;
   ore=Math.round(ore*(1+M("wave_gold_pct")))+M("wave_gold"); /* 12-02 items */
@@ -270,7 +271,7 @@ function leak(m){
   if(pen>0){const g=LEAK_GOLD*pen;S.ore+=g;S.fx.push({k:"txt",t:`+${g}`,x:PADX*WT/2,y:WT*.9,c:"#ffd34f",sc:"#5a3a00",life:30,max:30});log(`하트 보상 +${g} 골드`,"good")} /* 12-02 (user): every heart lost pays 100 gold — a comeback boost after a close wave */
 }
 function kill(m){
-  if(m.dead)return;m.dead=true;S.kills++;sfx("pop");
+  if(m.dead)return;m.dead=true;S.kills++;sfx("pop");augOnKill(m);
   if(m.def.spr&&MSPR[m.def.spr]&&MSPR[m.def.spr].death)S.fx.push({k:"mdie",spr:m.def.spr,x:m.x,y:m.y,fx:monFace(m),z:monR(m)*1.45*(MQ.matches?1.1:1)*(m.def.boss?1.6:1)*(m.kind==="mission"?1.4:1)*2.9*(m.def.boss?.78:1),life:8,max:8});
   else S.fx.push({k:"pop",x:m.x,y:m.y,r:monR(m)*1.6,c:`hsl(${m.hue} 80% 60%)`,life:12,max:12});
   if(m.kind!=="mission"){const kg=M("kill_gold");if(kg){S.kgAcc=(S.kgAcc||0)+kg;const w=Math.floor(S.kgAcc+1e-9);if(w){S.ore+=w;S.kgAcc-=w}}if(m.def.boss){const bd=M("boss_dia");if(bd)S.gas+=bd;S.ore+=M("boss_gold");for(let k=0;k<M("shop_boss");k++)openRandomShop()}} /* 12-02 items */
@@ -306,7 +307,7 @@ function damage(m,raw,dt){
   if(S.src){const bossy=m.def.boss||m.kind==="mission";if(S.src.area){if(!bossy)v*=AREA_MOB_K}else if(bossy)v*=SINGLE_BOSS_K} /* 12-02: 범위 = 일반 몹에 소폭 우위, 지정 = 보스에 소폭 우위 */
   if(Math.random()<CRIT_P+(S.src&&has("snipe_range")&&ROLE[S.src.uid]==="Sniper"?.15:0)){v*=CRIT_X;critFx(m,v);S.crit=1;S.hitC=1}
   sfx(S.hitC?"crit":(m.def.boss||m.kind==="mission")?"bosshit":"hit"); /* 12-02 hit sounds */
-  m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;if(m.hp<=0)kill(m);else augAfterHit(m);
+  m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;augOnHit(m);if(m.hp<=0)kill(m);else augAfterHit(m);
 }
 function splash(t,cx,cy,raw){
   const rk=(has("area_count")?1.3:1)*(S.splK||1),[si,sm,so]=t.splash.map(v=>v*rk);const hits=[];sfx("boom");
@@ -316,7 +317,7 @@ function splash(t,cx,cy,raw){
 }
 function fire(tw,t,m,noFx){
   S.src=t;
-  const raw=hitDmg(t)*t.factor*(tw.bPow||1)*(S.dmK||1);const col=FXCOL[t.uid]||GCOL[t.grade];
+  const raw=augFire(tw,t,m,hitDmg(t)*t.factor*(tw.bPow||1)*(S.dmK||1));const col=FXCOL[t.uid]||GCOL[t.grade];
   if(t.weapon==="Subterranean_Spines"){ // lurker line
     const ang=Math.atan2(m.y-tw.y,m.x-tw.x),L=(rtOf(t)+.7)*CELL,ex=tw.x+Math.cos(ang)*L,ey=tw.y+Math.sin(ang)*L;
     const hs=[];for(const o of S.mons){if(o.dead)continue;const dist=segDist(o.x,o.y,tw.x,tw.y,ex,ey);if(dist<=20+monR(o))hs.push(o)}
@@ -378,7 +379,7 @@ function tick(){
     if(m){const want=Math.atan2(m.y-tw.y,m.x-tw.x);let da=((want-tw.ang+Math.PI*3)%(Math.PI*2))-Math.PI;tw.ang+=Math.max(-.35,Math.min(.35,da))}
     if(tw.atk!=null){tw.atk++;if(!tw.fired&&tw.atk>=tw.relAt){tw.fired=true;ANIM.release(tw,t)}if(tw.atk>=tw.atkDur){tw.atk=null;tw.rec=4}}else if(tw.rec>0)tw.rec--;
     if(tw.cool>0){tw.cool--;continue}
-    if(m){sfx("atk_"+(ROLE[t.uid]||"Shot")+(t.area?"A":""),t.grade);if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1);tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1);tw.kick=4}}
+    if(m){sfx("atk_"+(ROLE[t.uid]||"Shot")+(t.area?"A":""),t.grade);if(ANIM.has(t)){tw.cool=t.cd/(tw.bSpd||1)/(1+(tw.rage||0));tw.atkDur=Math.min(POSE[t.uid]?11:7.2,tw.cool);tw.relAt=tw.atkDur*(POSE[t.uid]?.45:3.5/6);tw.atk=0;tw.fired=false;tw.pend=MODE[t.uid]==="lob"&&POSE[t.uid]&&!POSE[t.uid].stones&&t.area?crowdMob(tw,t,m):m;if(POSE[t.uid]&&POSE[t.uid].diag){tw.dg=dgOf(tw,tw.pend);if(tw.dg&&!POSE[t.uid].diag[tw.dg])tw.dg=null}}else{fire(tw,t,m);tw.cool=t.cd/(tw.bSpd||1)/(1+(tw.rage||0));tw.kick=4}}
   }
   ANIM.stepProj();
   if(S.mons.some(m=>m.dead))S.mons=S.mons.filter(m=>!m.dead);
