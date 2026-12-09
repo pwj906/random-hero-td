@@ -176,7 +176,7 @@ const UID=uid=>TOWERS.findIndex(t=>t.uid===uid);
 let S;
 function fresh(diff){
   SLOTS.forEach(s=>s.tower=null);
-  return {diff,ore:300,gas:0,lotTk:0,gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
+  return {diff,ore:300,gas:0,lotTk:1, /* 12-09 사용자: 룰렛 티켓 1장 들고 시작 */gSlow:0,life:30,kills:0,frame:0,wi:0,phase:"prep",cd:Math.round(50*24*PREP_K),spawnLeft:0,spawnT:0,
     upg:{...Object.fromEntries(UPGS.map(u=>[u[0],3])),Single:0,Area:0},towers:[],mons:[],fx:[],proj:[],picks:[],
     tok:{boss:0,rare:0,unique:0,epic:0},mis:[0,0,0],ach:{},sel:null,over:false,nextId:1,aug:[],augPending:false,augOffer:null,shops:SHOP_TEST?{recruit:true,effect:true,forge:true,goldcasino:true,diacasino:true}:{}};
 }
@@ -547,7 +547,7 @@ function lotto(){
   const maxBet=()=>Math.floor(S.ore/LOT_STEP)*LOT_STEP;
   let bet=Math.max(LOT_STEP,Math.min(S.lotBet||500,maxBet())),busy=false;
   const draw=()=>{bet=Math.max(LOT_STEP,Math.min(bet,maxBet()));amt.innerHTML=`<img alt="" src="ui/nav/ic_gold.webp">${bet.toLocaleString()}`;
-    ctl.forEach(b=>b.disabled=busy);spinB.disabled=busy||S.ore<LOT_STEP||!(S.lotTk>0);if(!busy)spinB.textContent=!(S.lotTk>0)?"티켓 없음":S.ore<LOT_STEP?"골드 부족":"돌리기";const nx=Math.ceil((S.wi+1)/5)*5;tkP.innerHTML=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">남은 티켓 <b>${S.lotTk||0}장</b> · 다음 티켓은 <b>WAVE ${nx}</b> 끝나면<br><small>5웨이브마다 1장 · 1장에 1번</small>`};
+    ctl.forEach(b=>b.disabled=busy);spinB.disabled=busy||S.ore<LOT_STEP||!(S.lotTk>0);if(!busy)spinB.textContent=!(S.lotTk>0)?"티켓 없음":S.ore<LOT_STEP?"골드 부족":"돌리기";const nx=Math.ceil((S.wi+1)/5)*5;tkP.innerHTML=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">남은 티켓 <b>${S.lotTk||0}장</b> · 다음 티켓은 <b>WAVE ${nx}</b> 끝나면<br><small>처음 1장 · 5웨이브마다 1장 · 1장에 1번</small>`};
   ov.querySelector(".rlX").onclick=()=>{if(busy)return;ov.hidden=true;shopOpen=false};
   ov.querySelectorAll(".lwB").forEach(b=>b.onclick=()=>{bet+=LOT_STEP*(+b.dataset.d);draw();sfx("tick")});
   ov.querySelectorAll(".lwQ button").forEach(b=>b.onclick=()=>{const q=b.dataset.q,mx=maxBet();bet=q==="min"?LOT_STEP:q==="all"?mx:Math.max(LOT_STEP,Math.floor(mx/2/LOT_STEP)*LOT_STEP);draw();sfx("tick")});
