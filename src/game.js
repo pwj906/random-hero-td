@@ -488,7 +488,7 @@ const upgStep=k=>isType(k)?UPG_TYPE_K:UPG_LINE_K;
 const POW_MAX=()=>SLOTS.length,powCost=()=>Math.round(1000*Math.pow(1.6,(S.powSlots||[]).length)/50)*50;
 function buyPow(){const n=(S.powSlots||[]).length,cost=powCost();if(n>=POW_MAX())return;if(S.gas<cost){log("보석이 부족해요","warn");return}
   const cand=SLOTS.map((s,i)=>i).filter(i=>!(S.powSlots||[]).includes(i));if(!cand.length)return;S.gas-=cost;const i=cand[Math.floor(Math.random()*cand.length)],sl=SLOTS[i];(S.powSlots=S.powSlots||[]).push(i);
-  sfx("up");S.fx.push({k:"pop",x:sl.x,y:sl.y,r:60,c:"#ffd34f",life:20,max:20});banner("강화 칸! 이 칸 영웅 공격력 ×2","#ffd34f");if(typeof toast==="function")toast("강화 칸이 생겼어요! 센 영웅을 올려 보세요");applyAuras();renderPanels()}
+  sfx("up");S.fx.push({k:"pop",x:sl.x,y:sl.y,r:60,c:"#ffd34f",life:20,max:20});banner("강화 칸 ×2!","#ffd34f");if(typeof toast==="function")toast("강화 칸이 생겼어요! 센 영웅을 올려 보세요");applyAuras();renderPanels()}
 function buyUpg(key){
   const lv=S.upg[key],cost=upgCostOf(key);
   if(S.gas<cost){log("보석이 부족해요","warn");return}
