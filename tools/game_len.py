@@ -12,7 +12,7 @@ window.GLEN=function(seed,cap){
   const pickCard=()=>{let r=Math.random()*100,g=0;while(g<6&&r>=RECRUIT_W[g]){r-=RECRUIT_W[g];g++}const p=byGrade(g);return p[Math.floor(Math.random()*p.length)]};
   const shops=()=>{const sh=S.shops||{};
     if(sh.recruit){const cs=[pickCard(),pickCard(),pickCard()].sort((a,b)=>b.grade-a.grade);const sl=bestSlot(cs[0]);if(sl){addTower(sl,cs[0].i,false);sh.recruit=Math.random()<.05}}
-    if(sh.effect){const r=Math.random(),tier=r<.45?0:r<.72?1:2,ch=augRoll(3,[],tier);if(ch.length)augTake(ch[Math.floor(Math.random()*ch.length)].id);sh.effect=Math.random()<.05}
+    if(sh.effect){const ch=typeof augDeal==="function"?augDeal(3):augRoll(3,[],0); /* 12-09: real shop deal (diamond included) */if(ch.length)augTake(ch[Math.floor(Math.random()*ch.length)].id);sh.effect=Math.random()<.05}
     if(sh.forge){const tw=[...S.towers].filter(t=>TOWERS[t.type].grade<GOD&&FORGE_P[TOWERS[t.type].grade]>=.4).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade)[0];if(tw){const t=TOWERS[tw.type];if(Math.random()<FORGE_P[t.grade]){const p=byGrade(t.grade+1);const sl=tw.slot;removeTower(tw);addTower(sl,p[Math.floor(Math.random()*p.length)].i,false)}else removeTower(tw)}sh.forge=Math.random()<.05}
     for(const id of["goldcasino","diacasino"])if(sh[id]){const gem=id==="diacasino";if((gem?S.gas:S.ore)>=100){if(gem)S.gas-=100;else S.ore-=100;let r=Math.random()*100,k=0;while(k<CASINO.length-1&&r>=CASINO[k][0]){r-=CASINO[k][0];k++}if(gem)S.gas+=CASINO[k][1];else S.ore+=CASINO[k][1]}sh[id]=Math.random()<.03}};
   const act=()=>{
