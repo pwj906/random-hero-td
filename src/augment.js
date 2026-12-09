@@ -59,10 +59,10 @@ const AUGS=[
   {id:"iron_wall",tier:1,cat:"life",name:"철벽",desc:"목숨 +10",fx:{},now:{life:10}},
   {id:"v_boss",tier:2,cat:"life",name:"성벽 보강",desc:"목숨 +15, 보스를 놓치면 목숨 -5만",fx:{boss_leak:5},now:{life:15}},
   {id:"v_30",tier:3,cat:"life",name:"불굴",desc:"목숨 +25",fx:{},now:{life:25}},
-  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +100 (기본 200)",fx:{int_cap:100}},
-  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +5%p (기본: 가진 골드의 5%)",fx:{int_rate:.05}},
-  {id:"n_bank",tier:2,cat:"int",name:"은행가",desc:"이자율 +5%p, 이자 최대치 +200",fx:{int_rate:.05,int_cap:200}},
-  {id:"n_rich",tier:3,cat:"int",name:"재벌",desc:"이자율 +10%p, 이자 최대치 +400",fx:{int_rate:.1,int_cap:400}},
+  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +50 (기본 200)",fx:{int_cap:50}},
+  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +3%p (기본: 가진 골드의 5%)",fx:{int_rate:.03}},
+  {id:"n_bank",tier:2,cat:"int",name:"은행가",desc:"이자율 +3%p, 이자 최대치 +100",fx:{int_rate:.03,int_cap:100}},
+  {id:"n_rich",tier:3,cat:"int",name:"재벌",desc:"이자율 +5%p, 이자 최대치 +200",fx:{int_rate:.05,int_cap:200}},
   ...[[0,"신병",1],[1,"용병",2],[2,"정예병",3],[3,"영웅 초빙",5]].map(([t,n,g])=>({id:`e_lv${g+1}`,tier:t,cat:"get",name:n,desc:`무작위 LV${g+1} 영웅 ${g>=4?1:g===2?3:2}명`,fx:{},now:{hero:g,heroN:g>=4?1:g===2?3:2},ic:"devil_deal"})),
   {id:"x_one",tier:0,cat:"rnd",name:"특훈",desc:"가장 낮은 레벨 영웅 1명이 한 레벨 위로",fx:{},now:{lowUp:1}},
   {id:"x_dice2",tier:1,cat:"rnd",name:"소환권 묶음",desc:"다음 소환 8번은 LV2 영웅이 나옴",fx:{},now:{sumTok:[1,8]}},
@@ -100,7 +100,8 @@ const AUGS=[
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
 ];
 /* caps on the summed effects (stacking guard) */
-const ITEM_CAP={shop_wave:1,atk_Melee:1.5,atk_Shot:1.5,atk_Sniper:1.5,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:1,atk_Area:1,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,sum_lv3:.1,sum_lv4:.02,mrg2:.15,mrg3:.03,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.15,int_cap:600,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
+/* 12-09 (user: 중반이 너무 쉬움·30분+): 이자 아이템 약 절반, 이자 합산 한도 율 .15→.1·최대치 600→300, 계열 공격력 합산 1.5→1·지정/범위 1→.6 */
+const ITEM_CAP={shop_wave:1,atk_Melee:1,atk_Shot:1,atk_Sniper:1,spd_Melee:1,spd_Shot:1,spd_Sniper:1,atk_Single:.6,atk_Area:.6,atk_road:.5,rng_mid:1,rng_all:1,atk_row:.6,wave_gold_pct:.5,wave_gold:300,wave_dia:150,upg_cost:.6,sell:.8,sum_lv2:.6,sum_lv3:.1,sum_lv4:.02,mrg2:.15,mrg3:.03,shop_all:.2,shop_boss:4,rec_luck:3,rec_cards:2,rec_hi:9,forge_p:.4,ish_luck:.3,ish_gold:.3,ish_roll:3,cas_hr:.2,cas_dbl:.3,cas_th:3,atk_top:1,atk_lone:.8,atk_lv5:.05,boss_leak:7,int_rate:.1,int_cap:300,sum_cost:.4,sum_free:2,kill_gold:3,boss_dia:600,boss_gold:1200,start_slow:2,hp_boss:.4,hp_all:.3,leak_wave:2};
 const SHOP_P_MAX=.5,FORGE_P_MAX=.95,INT_RATE_MAX=.25;
 function M(k){if(typeof S==="undefined"||!S||!S.aug)return 0;let v=0;for(const id of S.aug){const a=AUG[id];if(a&&a.fx&&a.fx[k])v+=a.fx[k]}return ITEM_CAP[k]!=null?Math.min(ITEM_CAP[k],v):v}
 
