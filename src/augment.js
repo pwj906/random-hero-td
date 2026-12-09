@@ -112,7 +112,10 @@ const augLive=a=>AUG_OFF.has(a.id)?false:a.need?liveKey(a.need):a.id==="trinity"
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold","diamond"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
 const has=id=>!!(S&&S.aug&&S.aug.includes(id));
-for(const a of AUGS)if(a.cat&&!["fam","sp"].includes(a.cat))a.ic="cat_"+a.cat; /* 12-02 ⑫: one icon per category, tier shown by the card colour */
+const AUG_OWN_IC=new Set(["p_mid", "p_row", "p_all", "g_pct", "g_rain", "d_wave", "d_cheap2", "sum_jack2", "o_boss", "o_wave", "r_all", "k_save", "k_safe", "h_legend", "v_boss", "n_rate", "e_lv4", "e_lv6", "fate_dice", "x_rise", "t_boss", "w_boss", "time_warp", "z_wave", "z_boss", "z_rev"]); /* 12-09 GPT 개별 아이콘 26장 */
+for(const a of AUGS)if(a.cat&&!["fam","sp"].includes(a.cat)&&!AUG_OWN_IC.has(a.id))a.ic="cat_"+a.cat;
+for(const a of AUGS)if(AUG_OWN_IC.has(a.id))delete a.ic;
+for(const a of AUGS)if(AUG_OFF.has(a.id))a.ic="cat_rnd"; /* 12-09: 이어하기 저장에 뺀 마법이 남아 있어도 아이콘 404 없게 */ /* 12-02 ⑫: one icon per category, tier shown by the card colour */
 const AUG_IMG={};for(const a of AUGS){if(AUG_OFF.has(a.id))continue;const im=new Image();im.src=`ui/aug/icons/${a.ic||a.id}.png`;AUG_IMG[a.id]=im}
 // props art
 const PIMG={};for(const[k,files]of Object.entries({time_warp:["impact"]})){PIMG[k]={};for(const f of files){const im=new Image();im.src=`sprites/props/${k}/${f}.png`;PIMG[k][f]=im}}

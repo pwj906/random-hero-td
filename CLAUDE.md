@@ -276,3 +276,4 @@
 - 12-09c 사용자 플레이 방식 봇(tools/game_len_human.py, window.HUMAN=2: 직전 웨이브 빠듯(몹 길 절반↑·목숨 잃음)→다 소환, 여유→모음, 이자 한도 넘는 돈만 소환). 다 쓰는 봇보다 +15웨이브(이자는 손해 아님). 그 기준 1~40웨이브 압박 .2라 지루→ HPW 12~32웨이브에 걸쳐 ×2까지, END_D=.08·END_R=1.08(=일정 +8%/웨이브, J커브 없앰). 사용자식 봇 48판: 중간 46.5웨이브·11.4분, 긴 판 압박 .27→.34→.41→.50→.54 꾸준히. 측정: scratch runv.sh/anv.py(cb_h3.py).
 - 12-09c 마법 정리(AUG_OFF): 악마의 거래·승부사·천운·행운 숫자·마지막 저항·재활용·외톨이·상점 단골 5장 → 상점가(o_all) 브론즈 +2%p 1장. 남은 수 다이아15·골드16·실버17·브론즈12.
 - 12-09c 안 쓰는 마법 아이콘 4개 삭제(cat_ish·devil_deal·last_stand·recycle, 백업 ../rh_bak_icons_1209c). GPT 요청서 ../캐릭터_리디자인_GPT/개선디자인_1209: 묶음 아이콘 같이 쓰던 마법 26개 개별 아이콘(<id>.png 128) + 룰렛 티켓 ticket_roulette.png. 받으면 ui/aug/icons/<id>.png에 넣고 그 카드의 ic 지우기.
+- 12-09 GPT 마법 아이콘 26장 설치(ui/aug/icons/<id>.png, augment.js AUG_OWN_IC 세트는 묶음 아이콘 덮어쓰기 제외·ic 지움 — e_lv4/e_lv6는 생성 시 ic:'devil_deal'이 박혀 있어서 지워야 했음). 꺼진 마법은 ic=cat_rnd(이어하기 저장 404 방지). 룰렛 티켓 아이콘 ui/nav/ic_ticket.webp(.tkI) 버튼 '티켓 N장' 앞.
