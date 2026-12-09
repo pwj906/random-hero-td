@@ -286,3 +286,8 @@
 - 12-09 마법 상점 건물·리본(GPT) 적용: ui/shops/effect_open/closed.webp·ui/shops/ui/ribbon_effect.webp 덮어씀(상점 id는 effect 그대로, 옛 천막 백업 ../rh_bak_magicshop).
 - 12-09 룰렛 버튼 티켓 아이콘·글자 세로 정렬: small/span을 inline-flex align-items:center(head.html 끝).
 - 12-09 화성·우주 몹 GPT 2차 완성본으로 교체(7맵 그림체): a1_hopper~a10_strider·ab1_dishcarrier·ab2_terraform, o1_comet~o10_voidbeast·ob1_eclipse·ob2_sunsovereign. 옛 24종 → 같은 번호 자리로 id 치환(MON_TITLE/SIZE/MAP_SEQ·boss_lines.json·sounds/voice/boss_*.mp3 이름도), webp q72. 옛 그림 백업 ../rh_bak_ms_1209.
+- 12-09 영웅 고정: 영웅 정보창 '고정' 버튼(tw.lock). 고정 영웅은 배치(autoArrange)에서 자리 유지·합성(merge/mergeAll/mergeablePairs/sameCount)에서 빠짐, 오른쪽 위 자물쇠(drawLock).
+- 12-09 효과 영웅(HFX, game.js damage 위): 토토 421·비츠 432 독(피해 40%/2초), 이그나 416 화상(50%/2초), 시린 444 둔화 25%·프로스카 434 둔화 20%(2초, 보스 절반), 모르비스 437 저주 +15%/3초, 모스록 404 기절 0.4초(보스 X, 몹당 3초 쿨). 영웅 오른쪽 위 효과 마크, 몹 위 상태 아이콘(ui/status/status_poison·burn·stun.png 새로 그림), 정보창 태그.
+- 12-09 강화 칸: 업글 탭 '강화 칸 뽑기'(다이아 400·800·1600·3200·6400, 최대 5칸) → 무작위 칸 1개 공격력 ×2(augMult, S.powSlots), 칸에 금색 테두리+×2 배지(영웅 위). 배치는 강화 칸에 가장 센 영웅을 둠.
+- 12-09 판에서 가장 높은 레벨 숫자 빨강(S.topG). 업글 딜 = 지난 웨이브 딜 비율(S.dmgPrev, endWave에서 넘김).
+- 12-09 인력사무소 LV3 이상 마법(r_all·r_one·r_luck) AUG_OFF(사용자: 사기). 사요(md4_kunai) 그림 압축 전 원본으로 되돌림.

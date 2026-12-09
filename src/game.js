@@ -247,6 +247,7 @@ function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind!=="mission"&&typeof M=
 const INTEREST_R=.05,INTEREST_MAX=200;const intRate=()=>Math.min(.25,INTEREST_R+M("int_rate")),intMax=()=>INTEREST_MAX+M("int_cap");const interestNow=()=>S?Math.min(intMax(),Math.floor(S.ore*intRate())):0;
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="sInt")toast(`이자: 웨이브가 끝날 때 가진 골드의 ${Math.round(intRate()*100)}%가 들어와요 (최대 ${intMax()})`)}); // 12-01: tap the interest chip for the rule
 function endWave(){
+  S.dmgPrev=S.dmgW||{};S.dmgW={};S.dmgPrevW=S.wi+1; /* 12-09 사용자: 업글 딜 = 지난 웨이브 딜 비율 */
   for(const tw of S.towers)tw.rage=0; /* 12-09 광전사: 웨이브마다 초기화 */
   const i=S.wi;let ore=250,cd=35;
   if(i===9){ore=450;cd=70}else if(i>=10&&i<=18)cd=40;else if(i===19){ore=450;cd=80}else if(i>=20&&i<=28)cd=45;else if(i===29)cd=100;else if(i>=30)cd=50;if(i>=40)cd=(i+1)%10===9?60:45;
@@ -295,6 +296,15 @@ function dmgNum(x,y,d,g,spl){if(typeof DM!=="undefined"&&DM&&DM.nums===false)ret
 const LVFX={a:[],i:[],p:null};function lvfxLoad(){if(LVFX.p)return;const L=s=>{const im=new Image();im.src=s;return im};for(let g=5;g<=9;g++){LVFX.i.push(L(`ui/lvfx/impact_lv${g}.webp`))}LVFX.p=L("ui/lvfx/particles.webp")} /* 12-03 (user: LV5+ only differ by the level label): shared level aura · rising particles · hit overlay, GPT group6 A */
 const lvOk=im=>im&&im.complete&&im.naturalWidth;
 function hitBoom(x,y,g){if(g>=4){lvfxLoad();S.fx.push({k:"boom",x,y,g,c:BOOM[g]||"#bff",life:9+g,max:9+g})}if(g>=6)S.shk=Math.max(S.shk||0,g===7?7:4)} // LV5+ shock ring, LV7-8 screen shake
+/* 12-09 사용자: 디자인에 맞는 몇 명만 특수 효과(둔화·독·화상·저주·기절). 마크는 영웅 오른쪽 위 */
+const HFX={421:{k:"poison",v:.4,f:48},432:{k:"poison",v:.4,f:48},416:{k:"burn",v:.5,f:48},444:{k:"slow",v:.25,f:48},434:{k:"slow",v:.2,f:48},437:{k:"curse",v:.15,f:72},404:{k:"stun",f:10,cd:72}};
+const HFX_IC={slow:"status_slow",poison:"status_poison",burn:"status_burn",curse:"status_curse",stun:"status_stun"};
+function hfxText(e){const s=(e.f/24).toFixed(e.f%24?1:0)+"초",p=v=>Math.round(v*100)+"%";return e.k==="slow"?`둔화: 맞은 적 ${p(e.v)} 느리게 ${s}`:e.k==="poison"?`독: ${s} 동안 피해 ${p(e.v)} 더`:e.k==="burn"?`화상: ${s} 동안 피해 ${p(e.v)} 더`:e.k==="curse"?`저주: 받는 피해 +${p(e.v)} ${s}`:`기절: ${s} 멈춤 (보스 제외)`}
+function heroOnHit(m,v){const e=S.src&&HFX[S.src.uid];if(!e||m.dead)return;const boss=m.def.boss||m.kind==="mission";
+  if(e.k==="slow"){const sv=boss?e.v*.5:e.v;if(!(m.slowT>0)||m.slowV<=sv){m.slowV=sv}m.slowT=Math.max(m.slowT||0,e.f)}
+  else if(e.k==="poison"||e.k==="burn"){const pf=v*e.v/e.f;if(!(m.dotT>0)||pf>=m.dotV){m.dotV=pf;m.dotK=e.k}m.dotT=e.f}
+  else if(e.k==="curse"){if(!(m.curseT>0)||(m.curseV||0)<=e.v)m.curseV=e.v;m.curseT=Math.max(m.curseT||0,e.f)}
+  else if(e.k==="stun"&&!boss&&!(m.stunCd>S.frame)){m.stunT=e.f;m.stunCd=S.frame+e.cd}}
 function damage(m,raw,dt){
   if(m.dead||raw<=0)return;
   let d=raw;
@@ -307,7 +317,7 @@ function damage(m,raw,dt){
   if(S.src){const bossy=m.def.boss||m.kind==="mission";if(S.src.area){if(!bossy)v*=AREA_MOB_K}else if(bossy)v*=SINGLE_BOSS_K} /* 12-02: 범위 = 일반 몹에 소폭 우위, 지정 = 보스에 소폭 우위 */
   if(Math.random()<CRIT_P+(S.src&&has("snipe_range")&&ROLE[S.src.uid]==="Sniper"?.15:0)){v*=CRIT_X;critFx(m,v);S.crit=1;S.hitC=1}
   sfx(S.hitC?"crit":(m.def.boss||m.kind==="mission")?"bosshit":"hit"); /* 12-02 hit sounds */
-  m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;augOnHit(m);if(m.hp<=0)kill(m);else augAfterHit(m);
+  m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl;const dw=S.dmgW||(S.dmgW={});dw[r]=(dw[r]||0)+dl;dw[ty]=(dw[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;augOnHit(m);heroOnHit(m,v);if(m.hp<=0)kill(m);else augAfterHit(m);
 }
 function splash(t,cx,cy,raw){
   const rk=(has("area_count")?1.3:1)*(S.splK||1),[si,sm,so]=t.splash.map(v=>v*rk);const hits=[];sfx("boom");
@@ -369,7 +379,7 @@ function tick(){
     if(S.spawnLeft>0){if(--S.spawnT<=0){const def=waveDef(S.wi);spawn(def,waveHP(S.wi,def),"wave");S.spawnLeft--;S.spawnT=24}}
     else if(S.mons.length===0)endWave();
   }
-  for(const m of S.mons){if(m.dead)continue;if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1)*(1-M("slow_all"));if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
+  for(const m of S.mons){if(m.dead)continue;if(m.dotT>0){m.dotT--;m.hp-=m.dotV;if(m.hp<=0){S.src=null;kill(m);continue}}if(m.stunT>0){m.stunT--;continue}if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1)*(1-M("slow_all"));if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
     if(!m.ew&&m.d>=PATHLEN*.85){m.ew=1;sfx("exit_warn")} /* 12-03 GPT sound review: warn once when a mob nears the exit */if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
   if(S.frame%6===0)applyAuras();
   for(const tw of S.towers){const t=TOWERS[tw.type];
@@ -442,7 +452,8 @@ function settle(tw){if(!tw||!tw.slot)return;const t=TOWERS[tw.type],N=rtOf(t);if
   for(const s of SLOTS){const o=s.tower;if(!o||o===tw)continue;if(reachPath(s,N)&&reachPath(tw.slot,rtOf(TOWERS[o.type]))){moveTower(tw,s);return}}}
 function merge(tw,quiet,noSel){
   const t=TOWERS[tw.type];
-  const partner=S.towers.filter(o=>o!==tw&&o.type===tw.type).sort((a,b)=>(a.conc||0)-(b.conc||0)||a.born-b.born)[0];
+  if(tw.lock){log("고정한 영웅은 합성할 수 없어요","warn");return}
+  const partner=S.towers.filter(o=>o!==tw&&o.type===tw.type&&!o.lock).sort((a,b)=>(a.conc||0)-(b.conc||0)||a.born-b.born)[0];
   if(!partner){log("같은 영웅이 하나 더 필요해요","warn");return}
   // gods concentrate instead: the two become one, keeping both powers. ★ shows how many gods are inside (★3 = 3 gods = attack x3)
   if(t.grade>=GOD){tw.conc=(tw.conc||0)+(partner.conc||0)+1;removeTower(partner);sfx("merge");
@@ -455,10 +466,10 @@ function merge(tw,quiet,noSel){
     const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   done(null);
 }
-function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
+function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD&&!tw.lock)(by[tw.type]=by[tw.type]||[]).push(tw)}
   return Object.values(by).reduce((n,a)=>n+Math.floor(a.length/2),0)}
 function mergeAll(){
-  if(!running||modalUp())return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD)(by[tw.type]=by[tw.type]||[]).push(tw)}
+  if(!running||modalUp())return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD&&!tw.lock)(by[tw.type]=by[tw.type]||[]).push(tw)}
   let n=0;const keep=S.sel;for(const list of Object.values(by)){list.sort((a,b)=>a.born-b.born);for(let i=0;i+1<list.length;i+=2){if(!S.towers.includes(list[i])||!S.towers.includes(list[i+1]))continue;merge(list[i],true);n++}}
   S.sel=null;if(n)log(`합성 ${n}번`,"good");renderPanels()}
 const xCost=g=>50<<g; // 고물상: swap price doubles per grade (견습 50 ... 전설 3200)
@@ -474,6 +485,10 @@ const isType=k=>k==="Single"||k==="Area";
 const upgShown=k=>isType(k)?S.upg[k]:S.upg[k]-3;            // levels shown from 0
 const upgCostOf=k=>upgPrice(upgShown(k)+3);
 const upgStep=k=>isType(k)?UPG_TYPE_K:UPG_LINE_K;
+const POW_MAX=5,powCost=()=>[400,800,1600,3200,6400][(S.powSlots||[]).length]||0;
+function buyPow(){const n=(S.powSlots||[]).length,cost=powCost();if(n>=POW_MAX)return;if(S.gas<cost){log("보석이 부족해요","warn");return}
+  const cand=SLOTS.map((s,i)=>i).filter(i=>!(S.powSlots||[]).includes(i));if(!cand.length)return;S.gas-=cost;const i=cand[Math.floor(Math.random()*cand.length)],sl=SLOTS[i];(S.powSlots=S.powSlots||[]).push(i);
+  sfx("up");S.fx.push({k:"pop",x:sl.x,y:sl.y,r:60,c:"#ffd34f",life:20,max:20});banner("강화 칸! 이 칸 영웅 공격력 ×2","#ffd34f");if(typeof toast==="function")toast("강화 칸이 생겼어요! 센 영웅을 올려 보세요");applyAuras();renderPanels()}
 function buyUpg(key){
   const lv=S.upg[key],cost=upgCostOf(key);
   if(S.gas<cost){log("보석이 부족해요","warn");return}
@@ -726,7 +741,7 @@ function lvText(c,tw){if(tdrag&&tdrag.active&&tdrag.tw===tw)return;const t=TOWER
   c.font=`900 ${f}px ${fam}`;const w1=c.measureText("LV").width;c.font=`900 ${F}px ${fam}`;const w2=c.measureText(n).width,g=TS*.05,M=r*1.6,W=w1+w2+g*2+M*2.3;let x=tw.x*K-W/2;
   c.textAlign="left";c.textBaseline="alphabetic";c.lineJoin="round";c.strokeStyle="rgba(27,36,80,.9)";c.fillStyle="#fff";const bl=y+F*.36;
   c.font=`900 ${f}px ${fam}`;c.lineWidth=f*.28;c.strokeText("LV",x,bl);c.fillText("LV",x,bl);x+=w1+TS*.01;
-  c.font=`900 ${F}px ${fam}`;c.lineWidth=F*.24;c.strokeText(n,x,bl);c.fillStyle="#ffd34f";c.fillText(n,x,bl);x+=w2+g*2+M;
+  const top=S&&S.towers.length>1&&t.grade>=S.topG;c.font=`900 ${F}px ${fam}`;c.lineWidth=F*.24;c.strokeStyle=top?"#5a0000":"rgba(27,36,80,.9)";c.strokeText(n,x,bl);c.fillStyle=top?"#ff3b3b":"#ffd34f";c.fillText(n,x,bl);c.strokeStyle="rgba(27,36,80,.9)"; /* 12-09 사용자: 판에서 가장 높은 레벨은 빨간 숫자 */x+=w2+g*2+M;
   if(!mark(c,t,x,y,M)){badge(c,t.upg,x-M+r,y,r);badge(c,typeKey(t),x+M-r+g,y,r)}}
 // world position of the weapon tip in the fire frame: every hit effect starts here
 function tipOf(tw,t){const P=POSE[t.uid],R0=TS*HERO_R/K,dd=tw.dg&&P.diag,u=R0*P.k/256*(dd&&P.dsz?P.dsz[tw.dg]||1:1),mz=dd?(P.doff&&P.doff[tw.dg]?[P.diag[tw.dg][0]+P.doff[tw.dg][0],P.diag[tw.dg][1]+P.doff[tw.dg][1]]:P.diag[tw.dg]):(P.foff?[P.mz[0]+P.foff[2][0],P.mz[1]+P.foff[2][1]]:P.mz);return[tw.x+faceOf(tw,tw.ang)*((mz[0]-128)*u+R0*(P.dx||0)),tw.y+(R0*(POSE_FOOT+(P.dy||0))+(mz[1]-232)*u)/TILT]}
@@ -904,7 +919,7 @@ const bb=(c,x,y,f)=>{c.save();c.translate(x,y);c.scale(1,1/TILT);c.translate(-x,
 let TS=36,K=TS/WT; // canvas px per tile, world→canvas
 let mapLayer=null;
 const UPG_IMG={};for(const[k,v]of Object.entries(UPG_ICON)){UPG_IMG[k]=new Image();UPG_IMG[k].src=`ui/icons/icon_${v}.svg`}
-const STAT_IMG={};for(const k of["status_slow","status_curse","buff_speed","buff_power"]){STAT_IMG[k]=new Image();STAT_IMG[k].src=`ui/status/${k}.png`}
+const STAT_IMG={};for(const k of["status_slow","status_curse","status_poison","status_burn","status_stun","buff_speed","buff_power"]){STAT_IMG[k]=new Image();STAT_IMG[k].src=`ui/status/${k}.png`}
 const BADGE=new Image();BADGE.src="ui/badge_merge.png";
 // themed boards, one per 20 waves (all drawn from 3D at the game angle, same cells and path): 1~20 forest, cave, country, city, sea, snow, desert, volcano, dino, 181~200 Mars, 201~ space (endless). cy: entrance foot, in TS
 const THEMES=[{id:"map_meadow",name:"숲",d3:1,cx:1.0,cy:1.38,goal:1},{id:"map_cave",name:"동굴",d3:1,cy:1.6},{id:"map_country",name:"시골",d3:1,cy:1.66},{id:"map_city",name:"도시",d3:1,cy:1.66},{id:"map_sea",name:"바다",d3:1},{id:"map_snow",name:"설원",d3:1,cy:1.5},{id:"map_desert",name:"사막",d3:1,cy:1.66},{id:"map_volcano",name:"화산",d3:1},{id:"map_dino",name:"공룡시대",d3:1,cy:1.66},{id:"map_mars",name:"화성",d3:1,cy:1.5},{id:"map_space",name:"우주",d3:1,cy:1.66}];
@@ -995,7 +1010,8 @@ function render0(){
     c.fillStyle=mg?"rgba(43,196,138,.22)":"rgba(40,130,255,.24)";c.fillRect(x0,y0,x1-x0,y1-y0);c.strokeStyle=mg?"rgba(20,140,95,.9)":"rgba(28,58,96,.85)";c.setLineDash([TS*.25,TS*.18]);c.lineWidth=Math.max(2,TS*.08);c.strokeRect(x0+1,y0+1,x1-x0-2,y1-y0-2);c.setLineDash([]);c.restore()};
   if(tdrag&&tdrag.active){const o=tdrag.over||tdrag.tw.slot;{const tt=TOWERS[tdrag.tw.type];drawRange(o.x,o.y,tt.aura?tt.aura.r:rtOf(tt),!!tt.aura)}}
   else if(S.sel){const tt=TOWERS[S.sel.type];drawRange(S.sel.x,S.sel.y,tt.aura?tt.aura.r:rtOf(tt),!!tt.aura)}
-  const tc={};for(const tw of S.towers)tc[tw.type]=(tc[tw.type]||0)+1;
+  if(S.powSlots&&S.powSlots.length){const pz=.55+.25*Math.sin(time*.12);for(const i of S.powSlots){const sl=SLOTS[i];if(!sl)continue;const x=sl.x*K-TS+3,y=sl.y*K-TS+3,w=TS*2-6;c.save();c.fillStyle=`rgba(255,200,40,${.22*pz+.08})`;c.fillRect(x,y,w,w);c.strokeStyle=`rgba(255,215,60,${pz})`;c.lineWidth=Math.max(2,TS*.09);c.strokeRect(x,y,w,w);c.restore()}} /* 12-09 강화 칸: 이 칸 영웅 공격력 2배 */
+  const tc={};for(const tw of S.towers)if(!tw.lock)tc[tw.type]=(tc[tw.type]||0)+1;
   const far=m=>TILT<1&&m.y<WT*2,near=S.mons.filter(m=>!far(m)).sort((a,b)=>a.y-b.y),tws=TILT<1?[...S.towers].sort((a,b)=>a.y-b.y):S.towers;
   if(TILT<1){drawStart(c);for(const m of S.mons)if(far(m)&&m.d<WT*1.6)drawMon(c,m,time);for(const m of S.mons)if(far(m)&&m.d>=WT*1.6)drawMon(c,m,time)}
   for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>{const dragging=tdrag&&tdrag.active&&tdrag.tw===tw;if(dragging)c.globalAlpha=.35;drawTower(c,TOWERS[tw.type],tw.x*K,tw.y*K,TS*HERO_R*(POSE[TOWERS[tw.type].uid]?1:TOWER_K),tw.ang,time,tw.kick,tw);c.globalAlpha=1});
@@ -1003,7 +1019,8 @@ function render0(){
     c.globalAlpha=.9;bb(c,tdrag.cx,tdrag.cy/TILT,()=>drawTower(c,TOWERS[tdrag.tw.type],tdrag.cx,tdrag.cy/TILT-TS*.4,TS*HERO_R,tdrag.tw.ang,time,0,null));c.globalAlpha=1}
   // small upgrade-line badge under each character (sword = 근접, gun = 사격, cannon = 범위)
   for(const tw of S.towers){if(tw.conc)bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.7,by=tw.y*K-TS*.72;c.font=`900 ${TS*.38}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.lineWidth=TS*.1;c.strokeStyle="#5a2a6e";c.strokeText("★"+(tw.conc+1),bx,by);c.fillStyle="#ffe45a";c.fillText("★"+(tw.conc+1),bx,by);c.textBaseline="alphabetic"})}
-  for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>lvText(c,tw)); /* 12-03 사용자: LV 라벨은 맨 앞(모든 영웅 위) */
+  if(S.powSlots&&S.powSlots.length)for(const i of S.powSlots){const sl=SLOTS[i];if(!sl)continue;const x=sl.x*K-TS+5,y=sl.y*K-TS+5,f=TS*.5;c.save();c.font=`900 ${f}px "Pretendard Variable",sans-serif`;const w=c.measureText("×2").width+TS*.18;c.fillStyle="#ffd34f";c.strokeStyle="#5a3a00";c.lineWidth=TS*.06;c.beginPath();c.roundRect?c.roundRect(x,y,w,f*1.15,f*.3):c.rect(x,y,w,f*1.15);c.fill();c.stroke();c.fillStyle="#5a3a00";c.textAlign="center";c.textBaseline="middle";c.fillText("×2",x+w/2,y+f*.62);c.restore()} /* 12-09 사용자: 강화 칸에 ×2 표시(영웅 위로) */
+  S.topG=S.towers.reduce((a,o)=>Math.max(a,TOWERS[o.type].grade),0);for(const tw of tws)bb(c,tw.x*K,tw.y*K,()=>lvText(c,tw)); /* 12-03 사용자: LV 라벨은 맨 앞(모든 영웅 위) */
   for(const tw of tws){const t=TOWERS[tw.type];if(t.aura||(tdrag&&tdrag.active&&tdrag.tw===tw)||reachPath(tw.slot,rtOf(t)))continue; // red "!" over a hero whose range never touches the path
     bb(c,tw.x*K,tw.y*K,()=>{const bx=tw.x*K-TS*.72,by=tw.y*K-TS*1.0+Math.sin(time*.2+tw.id)*TS*.04,br=TS*.24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ff3b3b";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a0d0d";c.stroke();
       c.font=`900 ${TS*.36}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#fff";c.fillText("!",bx,by+TS*.02);c.textBaseline="alphabetic"})}
@@ -1017,7 +1034,9 @@ function render0(){
   drawPropsTop(c,time);
   // status icons: slowed (storm) and cursed monsters, buffed characters
   const si=(k,x,y,z)=>{const im=STAT_IMG[k];if(im&&im.complete&&im.naturalWidth)c.drawImage(im,x-z/2,y-z/2,z,z)};
-  for(const m of S.mons){let n=0;if(!(m.slowT>0||m.curseT>0))continue;bb(c,m.x*K,m.y*K,()=>{const z=TS*.5,y=m.y*K-monR(m)*K-TS*.55;if(m.slowT>0)si("status_slow",m.x*K-z*.55+n++*z*1.1,y,z);if(m.curseT>0)si("status_curse",m.x*K-z*.55+n++*z*1.1,y,z)})}
+  for(const m of S.mons){let n=0;if(!(m.slowT>0||m.curseT>0||m.dotT>0||m.stunT>0))continue;bb(c,m.x*K,m.y*K,()=>{const z=TS*.5,y=m.y*K-monR(m)*K-TS*.55;if(m.stunT>0)si("status_stun",m.x*K-z*.55+n++*z*1.1,y,z);if(m.slowT>0)si("status_slow",m.x*K-z*.55+n++*z*1.1,y,z);if(m.dotT>0)si(m.dotK==="burn"?"status_burn":"status_poison",m.x*K-z*.55+n++*z*1.1,y,z);if(m.curseT>0)si("status_curse",m.x*K-z*.55+n++*z*1.1,y,z)})}
+  for(const tw of S.towers){const e=HFX[TOWERS[tw.type].uid];if(e)bb(c,tw.x*K,tw.y*K,()=>{const z=TS*.46,x=tw.x*K+TS*.74,y=tw.y*K-TS*.34;c.beginPath();c.arc(x,y,z*.62,0,7);c.fillStyle="rgba(20,30,60,.78)";c.fill();si(HFX_IC[e.k],x,y,z)})} /* 12-09 효과 영웅 마크 */
+  for(const tw of S.towers){if(tw.lock)bb(c,tw.x*K,tw.y*K,()=>drawLock(c,tw.x*K+TS*.74,tw.y*K-TS*.86,TS*.3))}
   for(const tw of S.towers)bb(c,tw.x*K,tw.y*K,()=>{let n=0;const z=TS*.42,x=tw.x*K-TS*.72,y=tw.y*K-TS*.7;if(tw.bSpd/(tw.aSpd||1)>1)si("buff_speed",x,y+n++*z*1.05,z);if(tw.bPow/(tw.aPow||1)>1)si("buff_power",x,y+n++*z*1.05,z)});
   for(const p of S.proj){if(p.delay>0)continue;if(p.xfer==="dust"){const P2=POSE[p.t.uid],col=P2.xc||"#fff",ex=p.ex??p.o.x,ey=(p.ey??p.o.y)-TS*.35/K,Q=Math.min(1,p.age/p.n),H=TS*.55/K,pt=q=>[p.sx+(ex-p.sx)*q,p.sy+(ey-p.sy)*q-Math.sin(q*Math.PI)*H];const dim=SPR[p.t.uid]&&SPR[p.t.uid].dust;if(dim){const[hx,hy]=pt(Q),[px,py]=pt(Math.max(0,Q-.08)),z=TS*.95;c.save();c.translate(hx*K,hy*K);c.rotate(Math.atan2((hy-py)*K,(hx-px)*K||1e-6));c.drawImage(dim,-z*.6,-z/2,z,z);c.restore();continue} // flying chunk art (sand / ember / sun spark)
 
@@ -1139,25 +1158,28 @@ function desc(t){
   else{const sp=t.cd<=10?"아주 빠르게 ":t.cd<=17?"빠르게 ":t.cd>=40?"느리지만 세게 ":"";const rg=t.rt<=1?"바로 옆 ":t.rt>=4?"멀리 있는 ":"";
     s=t.splash[2]>0?`${rg}적 ${t.maxHit}명을 ${sp}한 번에 공격`:`${rg}적 1명을 ${sp}공격`}
   if(t.dtype==="Ignore_Armor")s+=" · 방어 무시";return s}
-function sameCount(tw){return S.towers.filter(o=>o.type===tw.type).length}
+function sameCount(tw){return S.towers.filter(o=>o.type===tw.type&&!o.lock).length}
+function drawLock(c,x,y,r){c.save();c.lineWidth=r*.32;c.strokeStyle="#14284E";c.beginPath();c.arc(x,y-r*.35,r*.5,Math.PI,0);c.stroke();c.lineWidth=r*.18;c.strokeStyle="#ffd34f";c.stroke();c.fillStyle="#ffd34f";c.strokeStyle="#14284E";c.lineWidth=r*.16;c.beginPath();c.roundRect?c.roundRect(x-r*.75,y-r*.35,r*1.5,r*1.15,r*.2):c.rect(x-r*.75,y-r*.35,r*1.5,r*1.15);c.fill();c.stroke();c.fillStyle="#14284E";c.beginPath();c.arc(x,y+r*.15,r*.18,0,7);c.fill();c.restore()}
+function toggleLock(tw){tw.lock=!tw.lock;sfx("tick");log(tw.lock?"고정했어요. 배치·합성에서 빠져요":"고정을 풀었어요","good");renderPanels();renderBubble()}
 // character card: four numbers + at most two short trait tags, then 판매 / 합성
 function traitTags(t){const tags=[];if(t.area)tags.push("범위 공격");const a=t.aura,pc=v=>Math.round(v*100)+"%";
   if(a){const w=a.r>9?"판 전체":`주변 ${a.r}칸`;if(a.spd)tags.push(`${w} 아군 공격 속도 +${pc(a.spd)}`);if(a.pow)tags.push(`${w} 아군 공격력 +${pc(a.pow)}`);if(a.slowAll)tags.push(`모든 적 ${pc(a.slowAll)} 느리게`)}
   if(t.curse)tags.push(`저주: 받는 피해 +${pc(t.curse.v)}`);if(t.slow)tags.push(`맞은 적 ${pc(t.slow.v)} 느리게`);
   if(t.weapon.startsWith("Glave"))tags.push("튕김");else if(t.weapon==="Subterranean_Spines")tags.push("일직선 관통");else if(t.shots>1)tags.push(`벌떼 ${t.shots}마리`);
+  if(HFX[t.uid])tags.push(`<img class="hfxI" alt="" src="ui/status/${HFX_IC[HFX[t.uid].k]}.png">${hfxText(HFX[t.uid])}`);
   if(t.dtype==="Ignore_Armor")tags.push("방어 무시");if(t.exp==="Corrosive_Acid")tags.push("방어 녹임");
   return tags}
 function renderBubble(){
   const bb=$("bubble"),tw=S&&S.sel;if(!tw){bb.hidden=true;bb.dataset.id="";return}
-  const t=TOWERS[tw.type],key=[tw.id,sameCount(tw),lvl(t),tw.bSpd,tw.bPow,tw.conc||0,S.ore>=xCost(t.grade)].join(":");
+  const t=TOWERS[tw.type],key=[tw.id,tw.lock?1:0,sameCount(tw),lvl(t),tw.bSpd,tw.bPow,tw.conc||0,S.ore>=xCost(t.grade)].join(":");
   if(bb.dataset.id!==key){
-    bb.dataset.id=key;const can=sameCount(tw)>=2,sv=t.uid===81?1000:sellVal(tw);
+    bb.dataset.id=key;const can=!tw.lock&&sameCount(tw)>=2,sv=t.uid===81?1000:sellVal(tw);
     const area=`${mh(t)}명`;
     bb.innerHTML=`<div class="ip"><div class="ipHead"><b class="ipLv" style="color:${GCOL[t.grade]}">LV${t.grade+1}</b><b class="ipName">${t.name}${tw.conc?` <span class="conc">★${tw.conc+1}</span>`:""}</b></div><img class="ipMk" alt="" src="${typeof markSrc==="function"?markSrc(t):""}">
     <div class="ipStats"><div><small>공격력</small><b>${fmt(hitDmg(t)*t.factor*(tw.bPow||1))}</b></div><div><small>공격 속도</small><b>${(t.cd/24/(tw.bSpd||1)).toFixed(1)}초</b></div><div><small>사거리</small><b>${rtOf(t)}칸</b></div><div><small><img alt="" src="ui/icons/type_${t.area?"many":"one"}.webp">${t.area?"범위":"지정"}</small><b>${area}</b></div></div></div>
     ${traitTags(t).map(x=>`<span class="tag">${x}</span>`).join("")}
-    <div class="bb"><button type="button" class="btn ipSell" id="bbS" ${sv?"":"disabled"}>판매${sv?" +"+sv:""}</button>${has("junk")&&t.grade<GOD?`<button type="button" class="btn" id="bbX" ${S.ore<xCost(t.grade)?"disabled":""}>교환 -${xCost(t.grade)}</button>`:""}<button type="button" class="btn primary ipMerge" id="bbM" ${can?"":"disabled"}>${t.grade>=GOD?"농축":"합성"}</button></div>`;
-    $("bbM").onclick=()=>{merge(tw)};if($("bbX"))$("bbX").onclick=()=>{exchange(tw)};$("bbS").onclick=()=>{sell(tw)};
+    <div class="bb"><button type="button" class="btn ipLock${tw.lock?" on":""}" id="bbL">${tw.lock?"고정 해제":"고정"}</button><button type="button" class="btn ipSell" id="bbS" ${sv?"":"disabled"}>판매${sv?" +"+sv:""}</button>${has("junk")&&t.grade<GOD?`<button type="button" class="btn" id="bbX" ${S.ore<xCost(t.grade)?"disabled":""}>교환 -${xCost(t.grade)}</button>`:""}<button type="button" class="btn primary ipMerge" id="bbM" ${can?"":"disabled"}>${t.grade>=GOD?"농축":"합성"}</button></div>`;
+    $("bbM").onclick=()=>{merge(tw)};$("bbL").onclick=()=>toggleLock(tw);if($("bbX"))$("bbX").onclick=()=>{exchange(tw)};$("bbS").onclick=()=>{sell(tw)};
   }
   bb.hidden=false;placeBubble();
 }
@@ -1188,8 +1210,8 @@ function renderPanels(){
   const row=([k,n])=>{const lv=upgShown(k),cost=upgCostOf(k),st=Math.round(upgStep(k)*100),cur=Math.round(upgStep(k)*lv*100);
     const mine=TOWERS.filter(t=>(isType(k)?typeKey(t)===k:t.upg===k)&&ownTypes.has(t.i));
     return `<div class="row up ${mine.length?"":"dim"}">${({Melee:1,Shot:1,Sniper:1})[k]?`<img class="gi" alt="" src="ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[k]}_one.webp">`:`<img class="gi" alt="" src="ui/icons/type_${k==="Area"?"many":"one"}.webp">`}<div><b class="un" style="color:${UPG_COL[k]}">${n}</b><small class="ud">공격력 +${cur}% → <b class="nx">+${cur+st}%</b></small><small class="udm" data-dk="${k}">${dmgTxt(k)}</small><span class="ui">${mine.length?mine.slice(0,4).map(t=>`<img alt="${t.name}" src="${ICON0[t.i]}">`).join("")+(mine.length>4?`<small>+${mine.length-4}</small>`:""):`<small>보유 영웅 없음</small>`}</span></div><span class="lv">Lv${lv}</span><button class="btn gem" data-u="${k}" ${S.gas<cost?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${cost}</button></div>`};
-  $("pUpg").innerHTML=`<p class="upH">계열별 <small>레벨당 공격력 +${Math.round(UPG_LINE_K*100)}%</small></p><div class="rows">${order.map(row).join("")}</div><p class="upH">공격 방식별 <small>레벨당 공격력 +${Math.round(UPG_TYPE_K*100)}%</small></p><div class="rows">${UPGS_T.filter(u=>liveKey(u[0])).map(row).join("")}</div>`;
-  $("pUpg").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.u));
+  $("pUpg").innerHTML=`<p class="upH">계열별 <small>레벨당 공격력 +${Math.round(UPG_LINE_K*100)}%</small></p><div class="rows">${order.map(row).join("")}</div><p class="upH">공격 방식별 <small>레벨당 공격력 +${Math.round(UPG_TYPE_K*100)}%</small></p><div class="rows">${UPGS_T.filter(u=>liveKey(u[0])).map(row).join("")}</div><p class="upH">강화 칸 <small>판의 칸 하나가 무작위로 강화돼요 · 그 칸 영웅 공격력 ×2</small></p><div class="rows"><div class="row up powRow"><span class="powI">×2</span><div><b class="un" style="color:#C98A00">강화 칸 뽑기</b><small class="ud">${(S.powSlots||[]).length}/${POW_MAX}칸 · 어느 칸이 될지는 무작위</small></div><span class="lv">${(S.powSlots||[]).length}칸</span><button class="btn gem" id="powBuy" ${(S.powSlots||[]).length>=POW_MAX||S.gas<powCost()?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${(S.powSlots||[]).length>=POW_MAX?"완료":powCost()}</button></div></div>`;
+  $("pUpg").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.u));{const pb=$("powBuy");if(pb)pb.onclick=buyPow}
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
   $("pMis").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mission(+b.dataset.m));
@@ -1364,7 +1386,7 @@ function lottoRun(pr){
 }
 
 /* 12-02 upgrade sheet: damage dealt so far per family (근거리·중거리·원거리) and attack type (지정·범위), share within its group */
-function dmgTxt(k){const d=(S&&S.dmgBy)||{},grp=({Melee:1,Shot:1,Sniper:1})[k]?["Melee","Shot","Sniper"]:["Single","Area"],tot=grp.reduce((a,x)=>a+(d[x]||0),0),v=d[k]||0;return `넣은 딜 ${fmt(v)}${tot>0?` · ${Math.round(v/tot*100)}%`:""}`}
+function dmgTxt(k){const d=(S&&S.dmgPrev)||{},grp=({Melee:1,Shot:1,Sniper:1})[k]?["Melee","Shot","Sniper"]:["Single","Area"],tot=grp.reduce((a,x)=>a+(d[x]||0),0),v=d[k]||0;return S&&S.dmgPrevW?`지난 웨이브(${S.dmgPrevW}) 딜 ${tot>0?Math.round(v/tot*100):0}%`:"지난 웨이브 딜: 웨이브가 끝나면 보여요"}
 setInterval(()=>{const el=$("pUpg");if(!el||!el.offsetParent)return;el.querySelectorAll("[data-dk]").forEach(e=>{const t=dmgTxt(e.dataset.dk);if(e.textContent!==t)e.textContent=t})},500);
 /* 12-02 최적 배치 (rule from the user): strongest hero first. Each takes a slot with no damage loss (road time in range ≥ 97% of the best
    it can get), and among those the one that starts hitting earliest on the road (the entrance side, then keeps hitting).
@@ -1374,12 +1396,13 @@ function firstHitOf(sl,N){coverOf(sl,N);return COVER[SLOTS.indexOf(sl)+"/"+N].f}
 function heroPower(tw){const t=TOWERS[tw.type];return DPS_BASE[Math.min(t.grade,DPS_BASE.length-1)]*(1+(tw.conc||0))*(tw.bPow||1)*(tw.bSpd||1)}
 function autoArrange(){if(!S||!running||!S.towers.length||modalUp())return;applyAuras();
   const isM=tw=>ROLE[TOWERS[tw.type].uid]==="Melee",road=sl=>slotInfo(sl).ring===1;
-  const T=[...S.towers].sort((a,b)=>heroPower(b)-heroPower(a)||(isM(b)-isM(a)));const free=new Set(SLOTS),plan=new Map();let meleeLeft=T.filter(isM).length;
+  const T=[...S.towers].filter(tw=>!tw.lock).sort((a,b)=>heroPower(b)-heroPower(a)||(isM(b)-isM(a)));const free=new Set(SLOTS.filter(s=>!(s.tower&&s.tower.lock))),plan=new Map();let meleeLeft=T.filter(isM).length;
   for(const tw of T){const t=TOWERS[tw.type],N=rtOf(t)+(tw.rB||0),m=isM(tw);if(m)meleeLeft--;
     let cand=[...free];if(!m){const spareRoad=cand.filter(road).length-meleeLeft;if(spareRoad<=0){const off=cand.filter(sl=>!road(sl));if(off.length)cand=off}}
     const best=Math.max(...cand.map(sl=>coverOf(sl,N)));const cv=cand.map(sl=>coverOf(sl,N)).sort((a,b)=>a-b),med=cv[Math.floor(cv.length/2)],thr=m?Math.min(best*.97,med*.9):best*.97,ok=cand.filter(sl=>coverOf(sl,N)>=thr); /* melee (user rule 12-02): any road-side cell already hits its 3 cells all wave long, so corners do not outrank the entrance side — fill from the entrance */
     ok.sort((a,b)=>firstHitOf(a,N)-firstHitOf(b,N)||coverOf(b,N)-coverOf(a,N));const sl=ok[0];free.delete(sl);plan.set(tw,sl)}
-  let moved=0;for(const s of SLOTS)s.tower=null;
+  {const ps=(S.powSlots||[]).map(i=>SLOTS[i]).filter(s=>s&&!(s.tower&&s.tower.lock)),onP=new Set();for(const p of ps){const cur=[...plan].find(([,s])=>s===p);const h=T.find(tw=>!onP.has(tw)&&reachPath(p,rtOf(TOWERS[tw.type])+(tw.rB||0)));if(!h){if(cur)onP.add(cur[0]);continue}const hs=plan.get(h);plan.set(h,p);if(cur&&cur[0]!==h)plan.set(cur[0],hs);onP.add(h)}} /* 12-09 강화 칸에는 가장 센 영웅 */
+  let moved=0;for(const s of SLOTS)if(!(s.tower&&s.tower.lock))s.tower=null;
   for(const[tw,sl]of plan){const mv=tw.slot!==sl;if(mv)moved++;tw.slot=sl;tw.x=sl.x;tw.y=sl.y;sl.tower=tw;if(mv)S.fx.push({k:"pop",x:sl.x,y:sl.y,r:36,c:GCOL[TOWERS[tw.type].grade],life:10,max:10})}
   S.sel=null;applyAuras();renderPanels();sfx(moved?"build":"tick");log(moved?`최적 배치 완료 (${moved}명 이동)`:"이미 최적 배치예요","good");if(typeof toast==="function")toast(moved?`최적 배치! ${moved}명 이동`:"이미 최적 배치예요")}
 document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#navArrange"))autoArrange()});
