@@ -162,25 +162,25 @@
   "tts": "[evil laugh] 지옥행이다! 모두 탑승해라!"
  },
  {
-  "spr": "ab1_harvester",
+  "spr": "ab1_dishcarrier",
   "w": "190 화성",
   "voice": "onwK4e9ZLuTAKqWW03F9",
   "tts": "[robotic, flat] 표본 수집 개시. 모두 수확한다."
  },
  {
-  "spr": "ab2_overseer",
+  "spr": "ab2_terraform",
   "w": "200 화성",
   "voice": "N2lVS1w4EtoT3dr4eOWO",
   "tts": "[hissing, menacing] 이 별은 우리 군체의 것이다. 하나도 남기지 마라."
  },
  {
-  "spr": "ob1_devourer",
+  "spr": "ob1_eclipse",
   "w": "210 우주",
   "voice": "pNInz6obpgDQGcFmaJgB",
   "tts": "[deep, hungry] 별도 행성도... 전부 삼켜 주마!"
  },
  {
-  "spr": "ob2_starwarden",
+  "spr": "ob2_sunsovereign",
   "w": "220 우주·이후 반복",
   "desc": "An endless cosmic void entity, layered whispering deep otherworldly voice, eerie and vast, native Korean speaker, clear pronunciation",
   "tts": "[eerie whisper] 끝은 없다. 너희가 쓰러질 때까지."

@@ -285,3 +285,4 @@
 - 12-09 마법 카드 아이콘 세로 위치: --iy 34%→40.4%(하얀 칸 정중앙, 360·412px 모두 ±1px). 작게 그려진 아이콘 16개는 png 안에서 크기를 다른 아이콘과 같게(칸의 86%) 키움(백업 ../rh_bak_icons_center).
 - 12-09 마법 상점 건물·리본(GPT) 적용: ui/shops/effect_open/closed.webp·ui/shops/ui/ribbon_effect.webp 덮어씀(상점 id는 effect 그대로, 옛 천막 백업 ../rh_bak_magicshop).
 - 12-09 룰렛 버튼 티켓 아이콘·글자 세로 정렬: small/span을 inline-flex align-items:center(head.html 끝).
+- 12-09 화성·우주 몹 GPT 2차 완성본으로 교체(7맵 그림체): a1_hopper~a10_strider·ab1_dishcarrier·ab2_terraform, o1_comet~o10_voidbeast·ob1_eclipse·ob2_sunsovereign. 옛 24종 → 같은 번호 자리로 id 치환(MON_TITLE/SIZE/MAP_SEQ·boss_lines.json·sounds/voice/boss_*.mp3 이름도), webp q72. 옛 그림 백업 ../rh_bak_ms_1209.
