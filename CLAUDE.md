@@ -284,3 +284,4 @@
 - 12-09 핵심 마법 아이콘 5개(GPT) ui/aug/icons/c_*.png 적용.
 - 12-09 마법 카드 아이콘 세로 위치: --iy 34%→40.4%(하얀 칸 정중앙, 360·412px 모두 ±1px). 작게 그려진 아이콘 16개는 png 안에서 크기를 다른 아이콘과 같게(칸의 86%) 키움(백업 ../rh_bak_icons_center).
 - 12-09 마법 상점 건물·리본(GPT) 적용: ui/shops/effect_open/closed.webp·ui/shops/ui/ribbon_effect.webp 덮어씀(상점 id는 effect 그대로, 옛 천막 백업 ../rh_bak_magicshop).
+- 12-09 룰렛 버튼 티켓 아이콘·글자 세로 정렬: small/span을 inline-flex align-items:center(head.html 끝).
