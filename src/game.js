@@ -31,7 +31,7 @@ const UPG_DESC={Shot:"공격력 올리기",Sniper:"공격력 올리기",Area:"�
 const UPG_COL={Single:"#12A594",Shot:"#3D8BFF",Sniper:"#1FA855",Area:"#FF8A1E",Melee:"#FF5A5F",Magic:"#2BC48A"};
 const UPGS=[["Melee","근거리"],["Shot","중거리"],["Sniper","원거리"]];
 // second kind of upgrade, by attack type. each covers ~15 of the 30 characters (1.5x a line), so a level is weaker
-const UPGS_T=[["Single","지정"],["Area","범위"]];const UPG_LINE_K=.10,UPG_TYPE_K=.07;
+const UPGS_T=[["Single","지정 공격"],["Area","범위 공격"]];const UPG_LINE_K=.10,UPG_TYPE_K=.07;
 const UPG_K=12 /* 12-01: diamonds ×10 (income and prices). 12-02: 15→12, upgrades a fifth cheaper (first 150→120). bot median wave 30.5→~41 (12 seeds) */;const upgCost=lv=>Math.round(UPG_K*(7+lv));
 // monster size no longer changes damage (the StarCraft concussive/explosive table was too hard to read)
 const MULT={Normal:[1,1,1,1],Ignore_Armor:[1,1,1,1],Concussive:[1,1,1,1],Explosive:[1,1,1,1],Independent:[1,1,1,1]};

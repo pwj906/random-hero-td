@@ -8,7 +8,7 @@ JS=r"""
 window.GLEN=function(seed,cap){
   let rs=seed;Math.random=()=>{rs=(rs*16807)%2147483647;return (rs-1)/2147483646};
   const PRI={int:9,weak:8,fam:7,hero:6,gold:6,kill:5,scost:5,sumlv:4,sp:4,dia:4,pos:3,get:3,rnd:3,life:2,ins:2,ish:1,shop:2,rec:1,forge:1,cas:0,sell:0};const best=ch=>ch.slice().sort((a,b)=>(b.tier*3+(PRI[b.cat]||0))-(a.tier*3+(PRI[a.cat]||0)))[0];window.AUG_AUTO=ch=>best(ch);
-  start("normal");running=true;S.shops={};
+  start("normal");running=true;S.shops={};if(window.GIVE){for(const id of window.GIVE){S.aug.push(id);augEffect(id)}}window.SPENT=0;if(!window._smw){window._smw=1;const _sm=summon;summon=function(){const o=S.ore;_sm();if(S.ore<o)window.SPENT+=o-S.ore}}
   const pickCard=()=>{let r=Math.random()*100,g=0;while(g<6&&r>=RECRUIT_W[g]){r-=RECRUIT_W[g];g++}const p=byGrade(g);return p[Math.floor(Math.random()*p.length)]};
   const shops=()=>{const sh=S.shops||{};
     if(sh.recruit){const cs=[pickCard(),pickCard(),pickCard()].sort((a,b)=>b.grade-a.grade);const sl=bestSlot(cs[0]);if(sl){addTower(sl,cs[0].i,false);sh.recruit=Math.random()<.05}}
@@ -28,7 +28,7 @@ window.GLEN=function(seed,cap){
   while(!S.over&&S.wi<cap&&n<4e6){
     if(S.phase==="prep"){if(lastPrep!==S.wi){prep+=S.cd;lastPrep=S.wi}act();S.cd=1}
     tick();n++}
-  return {wave:S.wi+1,ticks:n,prep,life:S.life,top:Math.max(...S.towers.map(t=>TOWERS[t.type].grade+1))};
+  return {spent:window.SPENT,wave:S.wi+1,ticks:n,prep,life:S.life,top:Math.max(...S.towers.map(t=>TOWERS[t.type].grade+1))};
 };0
 """
 with sync_playwright() as p:
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     pg.evaluate(JS);rows=[]
     for sd in range(1,NS+1):
         r=pg.evaluate("([s])=>GLEN(s,250)",[sd*7919+int(__import__("os").environ.get("SEED0","0"))]);m=r["ticks"]/24/5/60;mp=(r["ticks"]+r["prep"])/24/5/60
-        rows.append((r["wave"],m,mp));print(f"seed{sd:2d} wave {r['wave']:3d}  fight {m:5.1f}m  +prep {mp:5.1f}m  topLV {r['top']}",flush=True)
+        rows.append((r["wave"],m,mp));print(f"spent {r['spent']} seed{sd:2d} wave {r['wave']:3d}  fight {m:5.1f}m  +prep {mp:5.1f}m  topLV {r['top']}",flush=True)
     ws=sorted(x[0] for x in rows);ms=sorted(x[1] for x in rows);mps=sorted(x[2] for x in rows)
     q=lambda a,f:a[min(len(a)-1,int(len(a)*f))]
     print(f"WAVE p10 {q(ws,.1)} med {statistics.median(ws)} p90 {q(ws,.9)} | FIGHT min p10 {q(ms,.1):.1f} med {statistics.median(ms):.1f} p90 {q(ms,.9):.1f} | +PREP p10 {q(mps,.1):.1f} med {statistics.median(mps):.1f} p90 {q(mps,.9):.1f}")

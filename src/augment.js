@@ -7,12 +7,12 @@ const AUGS=[
     {id:`f_pow_${r}`,tier:0,cat:"fam",name:`${FAMN[r]} 강타`,desc:`${FAMN[r]} 영웅 공격력 +25%`,fx:{[`atk_${r}`]:.25},need:r,ic:`${FAMIC[r]}_pow`},
     {id:`f_spd_${r}`,tier:1,cat:"fam",name:`${FAMN[r]} 연타`,desc:`${FAMN[r]} 영웅 공속 +25%`,fx:{[`spd_${r}`]:.25},need:r,ic:`${FAMIC[r]}_spd`},
     {id:`f_all_${r}`,tier:3,cat:"fam",name:`${FAMN[r]} 군단`,desc:`${FAMN[r]} 영웅 공격력·공속 +50%`,fx:{[`atk_${r}`]:.5,[`spd_${r}`]:.5},need:r,ic:`${FAMIC[r]}_pow`}]),
-  {id:"f_single",tier:2,cat:"fam",name:"일점사",desc:"지정(한 명 공격) 영웅 공격력 +50%",fx:{atk_Single:.5},need:"Single",ic:"single_pow"},
-  {id:"f_area",tier:2,cat:"fam",name:"광역 폭격",desc:"범위 영웅 공격력 +25%",fx:{atk_Area:.25},need:"Area",ic:"area_pow"},
+  {id:"f_single",tier:2,cat:"fam",name:"일점사",desc:"{one}지정 공격 영웅 공격력 +50%",fx:{atk_Single:.5},need:"Single",ic:"single_pow"},
+  {id:"f_area",tier:2,cat:"fam",name:"광역 폭격",desc:"{many}범위 공격 영웅 공격력 +25%",fx:{atk_Area:.25},need:"Area",ic:"area_pow"},
   {id:"p_road",tier:0,cat:"pos",name:"길목 수비",desc:"길 옆 칸 영웅 공격력 +15%",fx:{atk_road:.15}},
   {id:"p_mid",tier:1,cat:"pos",name:"중앙 망루",desc:"가운데 세로줄(길에서 가장 먼 줄) 영웅 사거리 +1칸",fx:{rng_mid:1}},
   {id:"p_row",tier:2,cat:"pos",name:"일렬 진형",desc:"같은 가로줄에 3명 이상이면 그 줄 공격력 +20%",fx:{atk_row:.2}},
-  {id:"p_all",tier:3,cat:"pos",name:"천리안",desc:"모든 영웅 사거리 +1칸, 공격력 +15%",fx:{rng_all:1,atk_all:.15}},
+  {id:"p_all",tier:3,cat:"pos",name:"천리안",desc:"모든 영웅 사거리 +1칸, 공격력 +10%",fx:{rng_all:1,atk_all:.1}},
   {id:"g_now",tier:0,cat:"gold",name:"금화 주머니",desc:"지금 바로 골드 +200",fx:{},now:{gold:200}},
   {id:"g_pct",tier:1,cat:"gold",name:"현상금",desc:"웨이브 보상 골드 +20%",fx:{wave_gold_pct:.2}},
   {id:"g_wave",tier:2,cat:"gold",name:"금광",desc:"웨이브 끝마다 골드 +40",fx:{wave_gold:40}},
@@ -53,7 +53,7 @@ const AUGS=[
   {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"카지노 2배 뽑기 첫 번은 실패해도 원래 금액을 받음",fx:{cas_sure:1}},
   {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15}},
   {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2}},
-  {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +5% (최대 +40%)",fx:{atk_lv5:.05}},
+  {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +4% (최대 +30%)",fx:{atk_lv5:.04}},
   {id:"h_up",tier:3,cat:"hero",name:"전설 소환권",desc:"다음 소환 2번은 LV5 영웅이 나옴",fx:{},now:{sumTok:[4,2]}},
   {id:"v_5",tier:0,cat:"life",name:"응급 처치",desc:"목숨 +5",fx:{},now:{life:5}},
   {id:"iron_wall",tier:1,cat:"life",name:"철벽",desc:"목숨 +10",fx:{},now:{life:10}},
@@ -74,18 +74,18 @@ const AUGS=[
   {id:"m_free",tier:3,cat:"scost",name:"대량 구매",desc:"소환 비용 -15%",fx:{sum_cost:.15}},
   {id:"t_k1",tier:0,cat:"kill",name:"전리품",desc:"적 2마리를 잡을 때마다 골드 +1",fx:{kill_gold:1/2}},
   {id:"t_k2",tier:1,cat:"kill",name:"약탈",desc:"적 3마리를 잡을 때마다 골드 +2",fx:{kill_gold:2/3}},
-  {id:"t_boss",tier:2,cat:"kill",name:"보스 현상금",desc:"보스를 잡으면 골드 +400, 다이아 +200",fx:{boss_dia:200,boss_gold:400}},
+  {id:"t_boss",tier:2,cat:"kill",name:"보스 현상금",desc:"보스를 잡으면 골드 +300, 다이아 +150",fx:{boss_dia:150,boss_gold:300}},
   {id:"t_k3",tier:3,cat:"kill",name:"싹쓸이",desc:"적 1마리를 잡을 때마다 골드 +2",fx:{kill_gold:2}},
   {id:"w_start",tier:0,cat:"weak",name:"진흙길",desc:"모든 적 이동 속도 -6%",fx:{slow_all:.06}},
   {id:"w_boss",tier:1,cat:"weak",name:"보스 약화",desc:"보스 체력 -35%",fx:{hp_boss:.35}},
-  {id:"w_all",tier:2,cat:"weak",name:"쇠약",desc:"모든 적 체력 -15%",fx:{hp_all:.15}},
+  {id:"w_all",tier:2,cat:"weak",name:"쇠약",desc:"모든 적 체력 -12%",fx:{hp_all:.12}},
   {id:"time_warp",tier:3,cat:"weak",name:"시간 왜곡",desc:"모든 적이 영구히 35% 느려짐",fx:{}},
   {id:"z_once",tier:0,cat:"ins",name:"액땜",desc:"처음 놓치는 적 1마리는 목숨이 안 줆",fx:{},now:{leakTok:1}},
   {id:"z_wave",tier:1,cat:"ins",name:"수호 결계",desc:"웨이브마다 처음 놓치는 적 2마리는 목숨이 안 줆 (보스 제외)",fx:{leak_wave:2}},
   {id:"z_boss",tier:2,cat:"ins",name:"보스 방패",desc:"보스를 놓쳐도 목숨이 안 줆 (3번까지)",fx:{},now:{bossTok:3}},
   {id:"z_rev",tier:3,cat:"ins",name:"부활",desc:"목숨이 0이 되면 1번 목숨 20으로 부활",fx:{},now:{revive:1}},
   /* kept specials */
-  {id:"area_count",tier:2,cat:"sp",name:"파편 탄",desc:"범위 공격 크기 +30%, 한 번에 때리는 적 +2마리",fx:{},need:"Area"},
+  {id:"area_count",tier:2,cat:"sp",name:"파편 탄",desc:"{many}범위 공격 영웅의 공격 크기 +30%, 한 번에 때리는 적 +2마리",fx:{},need:"Area"},
   {id:"snipe_range",tier:1,cat:"sp",name:"매의 눈",desc:"원거리 영웅 치명타 확률 +15%p (치명타 = 2.5배 피해)",fx:{},need:"Sniper"},
   {id:"pure",tier:0,cat:"sp",name:"순수 혈통",desc:"근거리·중거리·원거리 중 하나가 판의 60% 이상이면 모든 영웅 공격력·공속 +25%",fx:{}},
   {id:"trinity",tier:2,cat:"sp",name:"삼위일체",desc:"세 계열이 각각 3명 이상이면 공격력·공속 +10%",fx:{}},
@@ -126,7 +126,7 @@ function augMult(tw){
   const t=TOWERS[tw.type],r=ROLE[t.uid],N=(tw.conc||0)+1;let p=1,s=1;
   if(N>1){p*=1+.1*N;s*=N} // 농축: N gods -> attack speed xN and damage +N0%
   p*=1+M("atk_"+r)+M("atk_all");s*=1+M("spd_"+r);p*=1+(t.area?M("atk_Area"):M("atk_Single")); /* 12-02 items */
-  if(tw.road)p*=1+M("atk_road");if(tw.rowOn)p*=1+M("atk_row");if(tw===S.topTw)p*=1+M("atk_top");if(tw.lone)p*=1+M("atk_lone");p*=1+Math.min(.4,(S.lv5n||0)*M("atk_lv5"));
+  if(tw.road)p*=1+M("atk_road");if(tw.rowOn)p*=1+M("atk_row");if(tw===S.topTw)p*=1+M("atk_top");if(tw.lone)p*=1+M("atk_lone");p*=1+Math.min(.3,(S.lv5n||0)*M("atk_lv5"));
   if(S.pureOn){p*=1.25;s*=1.25}if(S.trinOn){p*=1.1;s*=1.1}
   if(has("last_stand")&&S.life<=5)s*=1.25;
   return[p,s]}
@@ -192,7 +192,8 @@ function ensureAugDom(){
 // the main number of an augment (+20%, 3배…) shown big in the card's lower box; the full text sits under the card
 const AUG_KEY={sum_jack1:"LV3",sum_jack2:"LV3·4",mrg_luck1:"+2단",double_up:"+2단",mrg_luck3:"+3단",devil_deal:"LV6!",god_call:"LV +2",free_ticket:"30%",fate_dice:"LV3 ×6",x_dice2:"LV2 ×8",h_up:"LV5 ×2",junk:"교환",all_in:"×3",time_warp:"-35%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
-function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier>=2?`<img class="glow" alt="" src="${A(a.tier===3?"ui/aug/diamond_glow.webp":"ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.ic||a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${String(a.desc).replace(/([+\-×x]?\d[\d,.]*%?)/g,"<b>$1</b>")}</small></button>`}
+const augDesc=d=>String(d).replace(/\{(one|many)\}/g,(_,k)=>`<img class="mk" alt="" src="ui/icons/type_${k}.webp">`); /* 12-09 사용자: 지정 공격·범위 공격 마크 */
+function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier>=2?`<img class="glow" alt="" src="${A(a.tier===3?"ui/aug/diamond_glow.webp":"ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.ic||a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${augDesc(String(a.desc).replace(/([+\-×x]?\d[\d,.]*%?)/g,"<b>$1</b>"))}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
@@ -207,14 +208,14 @@ function showAug(again){
 function closeAug(){augOpen=false;if($("augOv")){$("augOv").hidden=true;$("augCards").classList.remove("in")}}
 function augLoopCheck(){if(S&&S.augPending&&!augOpen&&!rewardOpen&&!pickOpen&&running)showAug()}
 function augList(){if(!S||!S.aug||!S.aug.length)return"";
-  return `<div class="augOwn"><b>내 증강</b><div>${S.aug.map(id=>`<span class="ag t${AUG[id].tier}" title="${AUG[id].name}: ${AUG[id].desc}"><img alt="${AUG[id].name}" src="ui/aug/icons/${AUG[id].ic||id}.png"></span>`).join("")}</div></div>`}
+  return `<div class="augOwn"><b>내 증강</b><div>${S.aug.map(id=>`<span class="ag t${AUG[id].tier}" title="${AUG[id].name}: ${AUG[id].desc.replace(/\{(one|many)\}/g,"")}"><img alt="${AUG[id].name}" src="ui/aug/icons/${AUG[id].ic||id}.png"></span>`).join("")}</div></div>`}
 
 window.__rtd={get S(){return S},start,tick,TOWERS,WAVES,SLOTS,build,merge,addTower,spawn,augTake,augOffer,showAug,AUGS};
 
 // every augment by tier, for the codex
-function augAllHTML(){return [3,2,1,0].map(t=>`<p class="augT t${t}">${AUG_TNAME[t]}</p><div class="augDet">${AUGS.filter(a=>a.tier===t&&augLive(a)).map(a=>`<div class="ad t${t}"><img alt="" src="ui/aug/icons/${a.ic||a.id}.png"><div><b>${a.name}</b><small>${a.desc}</small></div></div>`).join("")}</div>`).join("")}
+function augAllHTML(){return [3,2,1,0].map(t=>`<p class="augT t${t}">${AUG_TNAME[t]}</p><div class="augDet">${AUGS.filter(a=>a.tier===t&&augLive(a)).map(a=>`<div class="ad t${t}"><img alt="" src="ui/aug/icons/${a.ic||a.id}.png"><div><b>${a.name}</b><small>${augDesc(a.desc)}</small></div></div>`).join("")}</div>`).join("")}
 function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 마법이 없어요.</p>`;
-  return `<div class="augDet">${S.aug.map(id=>`<div class="ad t${AUG[id].tier}"><img alt="" src="ui/aug/icons/${AUG[id].ic||id}.png"><div><b>${AUG[id].name}</b><small>${AUG[id].desc}</small></div></div>`).join("")}</div>`}
+  return `<div class="augDet">${S.aug.map(id=>`<div class="ad t${AUG[id].tier}"><img alt="" src="ui/aug/icons/${AUG[id].ic||id}.png"><div><b>${AUG[id].name}</b><small>${augDesc(AUG[id].desc)}</small></div></div>`).join("")}</div>`}
 
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
 const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"마법 상점",p:.06},{id:"forge",name:"영웅진급실",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·진급실 ~0) */
@@ -245,7 +246,7 @@ function showRewardAd(done){if(window.PLATFORM_AD&&typeof window.PLATFORM_AD.rew
   const d=document.createElement("div");d.className="adStub";d.innerHTML="<b>광고 시청 중…</b><small>(플랫폼 광고가 붙으면 여기서 광고가 나와요)</small>";document.body.append(d);setTimeout(()=>{d.remove();done()},1800)}
 function shopClose(){if(shopBusy)return;const ov=$("shopOv");if(ov)ov.hidden=true;shopOpen=false}
 function shopDone(ov,txt,cls){const b=ov.querySelector(".sBtns");if(b)b.innerHTML=`<button type="button" class="sBtn ok">닫기</button>`,b.classList.add("one"),b.querySelector(".ok").onclick=shopClose;const x=ov.querySelector(".sRes");if(x){x.textContent=txt;x.className="sRes "+(cls||"")}}
-const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[t.uid]]||"")+(t.area?" 범위":" 지정");
+const lineName=t=>({Melee:"근거리",Shot:"중거리",Sniper:"원거리"}[ROLE[t.uid]]||"")+(t.area?" 범위 공격":" 지정 공격");
 const HCROP={};function heroCrop(uid){if(uid in HCROP)return HCROP[uid];const im=SPR[uid]&&SPR[uid].pose,P=POSE[uid];if(!im||!im.naturalWidth||!P)return null;
   try{const fw=Math.round(im.naturalWidth/4),fh=im.naturalHeight,c=document.createElement("canvas");c.width=fw;c.height=fh;const g=c.getContext("2d");g.drawImage(im,0,0,fw,fh,0,0,fw,fh);
     const d=g.getImageData(0,0,fw,fh).data;let x0=fw,y0=fh,x1=0,y1=0;for(let y=0;y<fh;y++)for(let x=0;x<fw;x++)if(d[(y*fw+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
