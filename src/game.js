@@ -309,7 +309,7 @@ function damage(m,raw,dt){
   m.hitT=Math.max(m.hitT||0,4);S.hitV=(S.hitV||0)+v;if(S.hitL)S.hitL.push([m,v,S.hitC]);S.hitC=0;if(S.src){const dl=Math.min(v,Math.max(0,m.hp)),db=S.dmgBy||(S.dmgBy={}),r=ROLE[S.src.uid],ty=S.src.area?"Area":"Single";db[r]=(db[r]||0)+dl;db[ty]=(db[ty]||0)+dl} /* 12-02: damage dealt per family / attack type, shown in the upgrade sheet */m.hp-=v;if(m.hp<=0)kill(m);else augAfterHit(m);
 }
 function splash(t,cx,cy,raw){
-  const rk=(has("area_count")?1.5:1)*(S.splK||1),[si,sm,so]=t.splash.map(v=>v*rk);const hits=[];sfx("boom");
+  const rk=(has("area_count")?1.3:1)*(S.splK||1),[si,sm,so]=t.splash.map(v=>v*rk);const hits=[];sfx("boom");
   for(const m of S.mons){if(m.dead||(S.splF&&!S.splF(m)))continue;const dd=Math.hypot(m.x-cx,m.y-cy)-monR(m)*.5;if(dd<=so)hits.push([dd,m])}
   hits.sort((a,b)=>a[0]-b[0]);
   for(const[dd,m]of hits.slice(0,mh(t))){const f=dd<=si?1:dd<=sm?.8:.6;damage(m,raw*f,t.dtype)}
@@ -449,7 +449,7 @@ function merge(tw,quiet,noSel){
   if(t.grade<7)sfx("merge"); /* LV8+LV8: the LV9 reveal has its own charge sound */
   const done=line=>{
     const slot=tw.slot,bs=SELL[t.grade]*2;let pd=(tw.paid!=null?tw.paid:bs);if(!(has("recycle")&&Math.random()<.04)){pd+=partner.paid!=null?partner.paid:bs;removeTower(partner)}else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
-    let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall=0}else{const [j2,j3]=mrgOdds(),r=Math.random();if(r<j3&&t.grade+3<=LEGEND)g=t.grade+3;else if(r<j3+j2&&t.grade+2<=LEGEND)g=t.grade+2;if(g>t.grade+1){log(`대박! ${g-t.grade}단계 합성 · LV${g+1}`,"good");banner(`${g-t.grade}단계 합성 · LV${g+1}`,GCOL[g])}}
+    let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall--}else{const [j2,j3]=mrgOdds(),r=Math.random();if(r<j3&&t.grade+3<=LEGEND)g=t.grade+3;else if(r<j3+j2&&t.grade+2<=LEGEND)g=t.grade+2;if(g>t.grade+1){log(`대박! ${g-t.grade}단계 합성 · LV${g+1}`,"good");banner(`${g-t.grade}단계 합성 · LV${g+1}`,GCOL[g])}}
     let pool=byGrade(g);if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
     const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   done(null);
@@ -794,7 +794,7 @@ function drawSprite(c,t,x,y,R,ang,kick,tw){
 }
 const ANIM={
   has:t=>!!(SPR[t.uid]&&(SPR[t.uid].attack||SPR[t.uid].pose)),
-  impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*.85*(has("area_count")?1.5:1)*(S.splK||1),life:9,max:9});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.5:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
+  impact(t,x,y,scale,ang){const sp=SPR[t.uid];if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].blast){S.fx.push({k:"blast",im:sp.hit,x,y,hy:POSE[t.uid].hy||.66,r:t.splash[1]*.85*(has("area_count")?1.3:1)*(S.splK||1),life:9,max:9});return}if(POSE[t.uid]&&POSE[t.uid].noGround)return;if(sp&&sp.hit&&POSE[t.uid]&&POSE[t.uid].ground&&!POSE[t.uid].hit1){S.fx.push({k:"ground",im:sp.hit,x,y,r:t.splash[0]*1.25*(has("area_count")?1.3:1),life:6,max:6});return}if(sp&&sp.hit&&POSE[t.uid]){S.fx.push({k:"hit1",im:sp.hit,x,y,s:scale||1,ang:(ang||0)-(POSE[t.uid].flat?.26:0),life:6,max:6});return}if(!sp||!sp.impact)return;S.fx.push({k:"imp",im:sp.impact,x,y,s:scale,life:7,max:7})},
   release(tw,t){
     let m=tw.pend;if(!m||m.dead||!inRange(t,tw,m)){m=tw.target;if(m&&(m.dead||!inRange(t,tw,m)))m=null;if(!m)m=nearMob(tw,t);}if(!m||m.dead)return; // 준비 동작 중 사거리 밖으로 나간 몹은 안 쏘고, 사거리 안의 다른 몹을 쏜다
     if(t.aura){fire(tw,t,m);ANIM.impact(t,m.x,m.y,.7);return} // magic bolt
