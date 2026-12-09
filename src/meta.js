@@ -24,7 +24,7 @@ showHome();
 const TIPS={
   summon:{t:"소환을 눌러 보세요!",d:"빈 칸을 눌러도 나와요",at:()=>MQ.matches?$("navSummon"):$("summonBtn"),when:()=>S.towers.length===0&&S.frame>10},
   merge:{t:"같은 영웅 2명! 합성해 보세요",d:"영웅을 두 번 톡톡 눌러도 돼요",at:()=>MQ.matches?$("navMerge"):$("mergeAll"),when:()=>S.towers.some(tw=>TOWERS[tw.type].grade<GOD&&sameCount(tw)>=2)},
-  aug:{t:"아이템 하나를 골라 보세요!",d:"골드 등급이 가장 세요",at:null,when:()=>augOpen&&$("augCards")&&$("augCards").classList.contains("in")},
+  aug:{t:"마법 하나를 골라 보세요!",d:"다이아 등급이 가장 세요",at:null,when:()=>augOpen&&$("augCards")&&$("augCards").classList.contains("in")},
   upg:{t:"업글을 눌러 강화해 보세요!",d:"다이아로 공격력을 올려요",at:()=>MQ.matches?document.querySelector('[data-sheet="pUpg"]'):$("pUpg"),when:()=>S.wi>=6&&S.phase==="prep"},
   boss:{t:"받을까, 2배에 걸까?",d:"실패하면 0골드!",at:null,when:()=>rewardOpen&&$("rewardBox").classList.contains("bossP")},
 };

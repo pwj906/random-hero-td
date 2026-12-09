@@ -4,7 +4,7 @@
 const FAMN={Melee:"근거리",Shot:"중거리",Sniper:"원거리"},FAMIC={Melee:"melee",Shot:"shot",Sniper:"snipe"};
 const AUGS=[
   ...["Melee","Shot","Sniper"].flatMap(r=>[
-    {id:`f_pow_${r}`,tier:0,cat:"fam",name:`${FAMN[r]} 강타`,desc:`${FAMN[r]} 영웅 공격력 +20%`,fx:{[`atk_${r}`]:.2},need:r,ic:`${FAMIC[r]}_pow`},
+    {id:`f_pow_${r}`,tier:0,cat:"fam",name:`${FAMN[r]} 강타`,desc:`${FAMN[r]} 영웅 공격력 +25%`,fx:{[`atk_${r}`]:.25},need:r,ic:`${FAMIC[r]}_pow`},
     {id:`f_spd_${r}`,tier:1,cat:"fam",name:`${FAMN[r]} 연타`,desc:`${FAMN[r]} 영웅 공속 +25%`,fx:{[`spd_${r}`]:.25},need:r,ic:`${FAMIC[r]}_spd`},
     {id:`f_all_${r}`,tier:3,cat:"fam",name:`${FAMN[r]} 군단`,desc:`${FAMN[r]} 영웅 공격력·공속 +50%`,fx:{[`atk_${r}`]:.5,[`spd_${r}`]:.5},need:r,ic:`${FAMIC[r]}_pow`}]),
   {id:"f_single",tier:2,cat:"fam",name:"일점사",desc:"지정(한 명 공격) 영웅 공격력 +50%",fx:{atk_Single:.5},need:"Single",ic:"single_pow"},
@@ -21,17 +21,17 @@ const AUGS=[
   {id:"d_wave",tier:1,cat:"dia",name:"다이아 광맥",desc:"웨이브 끝마다 다이아 +50",fx:{wave_dia:50}},
   {id:"d_cheap",tier:2,cat:"dia",name:"짠돌이",desc:"업그레이드 비용 -20%",fx:{upg_cost:.2}},
   {id:"d_cheap2",tier:3,cat:"dia",name:"절약왕",desc:"업그레이드 비용 -30%",fx:{upg_cost:.3}},
-  {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.2}},
-  {id:"s_sell2",tier:1,cat:"sell",name:"단골",desc:"영웅 판매가 +40% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.4}},
-  {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.6}},
-  {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80% (판매 아이템 합쳐 최대 +80%)",fx:{sell:.8}},
+  {id:"s_sell1",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +20%",fx:{sell:.2}},
+  {id:"s_sell2",tier:0,cat:"sell",name:"흥정",desc:"영웅 판매가 +50%",fx:{sell:.5}},
+  {id:"s_sell3",tier:2,cat:"sell",name:"수완가",desc:"영웅 판매가 +60%",fx:{sell:.6}},
+  {id:"s_sell4",tier:3,cat:"sell",name:"거상",desc:"영웅 판매가 +80%",fx:{sell:.8}},
   {id:"summon_bless",tier:0,cat:"sumlv",name:"소환 축복",desc:"소환할 때 LV2가 나올 확률 +5%p",fx:{sum_lv2:.05}},
   {id:"u_lv2b",tier:1,cat:"sumlv",name:"소환 은총",desc:"소환할 때 LV2가 나올 확률 +8%p",fx:{sum_lv2:.08}},
-  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 LV2가 나올 확률 +10%p",fx:{sum_lv2:.1}},
+  {id:"u_lv2c",tier:2,cat:"sumlv",name:"소환 기적",desc:"소환할 때 LV2가 나올 확률 +12%p",fx:{sum_lv2:.12}},
   {id:"u_lv2d",tier:3,cat:"sumlv",name:"소환 신탁",desc:"소환할 때 LV2가 나올 확률 +20%p",fx:{sum_lv2:.2}},
   {id:"sum_jack1",tier:1,cat:"sumlv",name:"행운의 손",desc:"소환할 때 LV3이 나올 확률 +1.5%p",fx:{sum_lv3:.015}},
   {id:"sum_jack2",tier:3,cat:"sumlv",name:"대박 소환",desc:"소환할 때 LV3 확률 +5%p, LV4 확률 +1%p",fx:{sum_lv3:.05,sum_lv4:.01}},
-  ...[["recruit","인력사무소",2],["effect","아이템상점",2],["forge","영웅진급실",2],["goldcasino","골드카지노",2],["diacasino","다이아카지노",2]] /* 12-04 사용자: 상점 열림 증강은 최대 +2%p */.map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
+  ...[["recruit","인력사무소",2],["effect","마법 상점",2],["forge","영웅진급실",2],["goldcasino","골드카지노",2],["diacasino","다이아카지노",2]] /* 12-04 사용자: 상점 열림 증강은 최대 +2%p */.map(([k,n,v])=>({id:`o_${k}`,tier:0,cat:"shop",name:`${n} 단골`,desc:`${n} 열림 확률 +${v}%p`,fx:{[`shop_${k}`]:v/100},ic:"lucky_coin"})),
   {id:"o_all",tier:1,cat:"shop",name:"상점가",desc:"모든 상점 열림 확률 +5%p",fx:{shop_all:.05}},
   {id:"o_boss",tier:2,cat:"shop",name:"보스 축제",desc:"보스를 잡으면 닫힌 상점 1개가 열림",fx:{shop_boss:1}},
   {id:"o_wave",tier:3,cat:"shop",name:"상점 개방",desc:"5웨이브마다 닫힌 상점 하나가 열림",fx:{shop_wave:1/5}},
@@ -41,12 +41,12 @@ const AUGS=[
   {id:"r_all",tier:3,cat:"rec",name:"드림팀",desc:"인력사무소 카드 +1장, 모두 LV3 이상 (지금 바로 열림)",fx:{rec_hi:9,rec_cards:1},now:{openShop:"recruit"}},
   {id:"k_p1",tier:0,cat:"forge",name:"숙련공",desc:"영웅진급실 성공 확률 +10%p (지금 바로 열림)",fx:{forge_p:.1},now:{openShop:"forge"}},
   {id:"k_save",tier:1,cat:"forge",name:"보험 증서",desc:"진급에 실패해도 1번은 영웅이 남음 (지금 바로 열림)",fx:{},now:{forgeTok:1,openShop:"forge"}},
-  {id:"k_p2",tier:2,cat:"forge",name:"명장",desc:"영웅진급실 성공 확률 +20%p",fx:{forge_p:.2}},
-  {id:"k_safe",tier:3,cat:"forge",name:"불멸의 망치",desc:"진급에 실패해도 영웅이 사라지지 않음, 성공 확률 +20%p (지금 바로 열림)",fx:{forge_safe:1,forge_p:.2},now:{openShop:"forge"}},
-  {id:"i_luck1",tier:0,cat:"ish",name:"행운 부적",desc:"아이템상점 실버 이상 확률 +15%p",fx:{ish_luck:.15}},
+  {id:"k_p2",tier:1,cat:"forge",name:"명장",desc:"영웅진급실 성공 확률 +20%p (지금 바로 열림)",fx:{forge_p:.2},now:{openShop:"forge"}},
+  {id:"k_safe",tier:3,cat:"forge",name:"불멸의 망치",desc:"진급에 실패해도 영웅이 사라지지 않음 (지금 바로 열림)",fx:{forge_safe:1},now:{openShop:"forge"}},
+  {id:"i_luck1",tier:0,cat:"ish",name:"행운 부적",desc:"마법 상점 카드가 실버 이상으로 나올 확률 +15%p",fx:{ish_luck:.15}},
   {id:"i_luck2",tier:1,cat:"ish",name:"황금 부적",desc:"아이템상점 골드 이상 확률 +15%p",fx:{ish_gold:.15}},
-  {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"아이템상점 무료 다시 뽑기 +1회",fx:{ish_roll:1}},
-  {id:"i_dia",tier:3,cat:"ish",name:"다이아 예약",desc:"다음 아이템상점 1번은 다이아 등급",fx:{},now:{diaNext:1}},
+  {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"마법 상점 무료 다시 뽑기 +1회",fx:{ish_roll:1}},
+  {id:"i_dia",tier:3,cat:"ish",name:"다이아 예약",desc:"다음 마법 상점 카드 1장은 다이아 등급",fx:{},now:{diaNext:1}},
   {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"카지노 백의 자리에 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1}},
   {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"카지노 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1}},
   {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"카지노 천의 자리 1 이상 확률 2배",fx:{cas_th:1}},
@@ -59,8 +59,8 @@ const AUGS=[
   {id:"iron_wall",tier:1,cat:"life",name:"철벽",desc:"목숨 +10",fx:{},now:{life:10}},
   {id:"v_boss",tier:2,cat:"life",name:"성벽 보강",desc:"목숨 +15, 보스를 놓치면 목숨 -5만",fx:{boss_leak:5},now:{life:15}},
   {id:"v_30",tier:3,cat:"life",name:"불굴",desc:"목숨 +25",fx:{},now:{life:25}},
-  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +50 (기본 200)",fx:{int_cap:50}},
-  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +3%p (기본: 가진 골드의 5%)",fx:{int_rate:.03}},
+  {id:"n_cap",tier:0,cat:"int",name:"금고 확장",desc:"이자 최대치 +100 (기본 200)",fx:{int_cap:100}},
+  {id:"n_rate",tier:1,cat:"int",name:"복리",desc:"이자율 +4%p (기본: 가진 골드의 5%)",fx:{int_rate:.04}},
   {id:"n_bank",tier:2,cat:"int",name:"은행가",desc:"이자율 +3%p, 이자 최대치 +100",fx:{int_rate:.03,int_cap:100}},
   {id:"n_rich",tier:3,cat:"int",name:"재벌",desc:"이자율 +5%p, 이자 최대치 +200",fx:{int_rate:.05,int_cap:200}},
   ...[[0,"신병",1],[1,"용병",2],[2,"정예병",3],[3,"영웅 초빙",5]].map(([t,n,g])=>({id:`e_lv${g+1}`,tier:t,cat:"get",name:n,desc:`무작위 LV${g+1} 영웅 ${g>=4?1:g===2?3:2}명`,fx:{},now:{hero:g,heroN:g>=4?1:g===2?3:2},ic:"devil_deal"})),
@@ -90,13 +90,13 @@ const AUGS=[
   {id:"pure",tier:0,cat:"sp",name:"순수 혈통",desc:"근거리·중거리·원거리 중 하나가 판의 60% 이상이면 모든 영웅 공격력·공속 +25%",fx:{}},
   {id:"trinity",tier:2,cat:"sp",name:"삼위일체",desc:"세 계열이 각각 3명 이상이면 공격력·공속 +10%",fx:{}},
   {id:"mrg_luck1",tier:1,cat:"sp",name:"합성 운",desc:"합성할 때 두 레벨 위 영웅이 나올 확률 +1.5%p",fx:{mrg2:.015},ic:"double_up"},
-  {id:"double_up",tier:2,cat:"sp",name:"겹경사",desc:"합성할 때 두 레벨 위 영웅이 나올 확률 +3%p",fx:{mrg2:.03}},
+  {id:"double_up",tier:2,cat:"sp",name:"겹경사",desc:"합성할 때 두 레벨 위 영웅이 나올 확률 +3.5%p",fx:{mrg2:.035}},
   {id:"mrg_luck3",tier:3,cat:"sp",name:"대박 합성",desc:"합성할 때 두 레벨 위 확률 +5%p, 세 레벨 위 확률 +1%p",fx:{mrg2:.05,mrg3:.01},ic:"double_up"},
   {id:"recycle",tier:2,cat:"sp",name:"재활용",desc:"합성할 때 4% 확률로 재료 영웅 1명이 사라지지 않고 남음",fx:{}},
   {id:"god_call",tier:3,cat:"sp",name:"신의 부름",desc:"다음 LV4 이상 영웅 합성 2번은 두 레벨 위 영웅이 나옴",fx:{}},
   {id:"boss_hunter",tier:2,cat:"sp",name:"보스 사냥꾼",desc:"보스에게 주는 피해 +100%, 일반 적에게 +20%",fx:{}},
   {id:"execute",tier:1,cat:"sp",name:"처형",desc:"체력이 15% 이하로 남은 적을 바로 처치 (보스 제외)",fx:{}},
-  {id:"last_stand",tier:0,cat:"sp",name:"마지막 저항",desc:"목숨이 5 이하일 때 모든 영웅 공속 +25%",fx:{}},
+  {id:"last_stand",tier:1,cat:"sp",name:"마지막 저항",desc:"목숨이 5 이하일 때 모든 영웅 공속 +25%",fx:{}},
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
 ];
 /* caps on the summed effects (stacking guard) */
@@ -107,7 +107,7 @@ function M(k){if(typeof S==="undefined"||!S||!S.aug)return 0;let v=0;for(const i
 
 // cards for lines / attack types nobody has yet (and swaps that need a second character per level) are not offered
 const AUG_NEED={};
-const AUG_OFF=new Set(["o_all"]) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
+const AUG_OFF=new Set(["o_all","f_all_Melee","f_all_Shot","f_all_Sniper","g_wave","d_cheap","s_sell1","s_sell3","s_sell4","summon_bless","u_lv2b","u_lv2d","sum_jack1","m_c1","m_c2","m_c3","t_k1","t_k2","v_5","v_30","n_bank","n_rich","e_lv2","k_p1","r_card","r_one","i_luck2","mrg_luck1","mrg_luck3","w_start"] /* 12-09 사용자: 같은 종류 카드는 한 장만 (합산 최대치 설명 없앰) */) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
 const augLive=a=>AUG_OFF.has(a.id)?false:a.need?liveKey(a.need):a.id==="trinity"?["Melee","Shot","Sniper"].every(liveKey):a.id==="junk"||a.id==="fate_dice"?GRADE.every((_,g)=>byGrade(g).length>1):true;
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold","diamond"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
@@ -158,6 +158,9 @@ function augRoll(n,excl,tier){
     for(let k=1;!cand.length&&k<4;k++)cand=pool.filter(a=>a.tier===tier+k&&!out.includes(a));
     if(!cand.length)break;out.push(pick(cand))}
   return out}
+function augDeal(n,excl){ /* 12-09 사용자: 원판 없이 카드마다 등급을 따로 뽑음 (브론즈~다이아가 섞여 나옴) */
+  excl=excl||[];const out=[];for(let i=0;i<n;i++){const c=augRoll(1,excl.concat(out.map(a=>a.id)),itemTierRoll());if(c.length)out.push(c[0])}
+  return out.sort((a,b)=>a.tier-b.tier)}
 function augOffer(){
   const tier=augTierRoll(),ch=augRoll(3,[],tier);if(!ch.length)return;
   S.augOffer={ch,tier,rerolled:false,spun:false};
@@ -178,46 +181,22 @@ function augEffect(id){
     if(n.randUp)for(let k=0;k<n.randUp;k++){const up=S.towers.filter(tw=>TOWERS[tw.type].grade<LEGEND);if(!up.length)break;itemUp(pick(up))}}
   if(id==="god_call")S.godCall=2;
   if(id==="devil_deal"){S.life=Math.max(1,S.life-10);placePrize(pick(byGrade(5)).i)}
-  log(`아이템 획득 · ${a.name}`,"good");renderPanels();
+  log(`마법 획득 · ${a.name}`,"good");renderPanels();
 }
 function ensureAugDom(){
   if($("augOv"))return;const ov=document.createElement("div");ov.id="augOv";ov.className="augOv";ov.hidden=true;
-  ov.innerHTML=`<div class="augBanner2"><span>아이템상점</span></div><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(i===3?"ui/aug/aug_card_prism.png":`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}<small>${[45,27,18,9][i]}%</small></b></div>`).join("")}</div><p class="augDia" id="augDia" hidden>다이아 등급! 골드 아이템을 <b>2개</b> 골라요</p><div class="augCards" id="augCards"></div><button type="button" class="sReroll augAd" id="augReroll"><i></i>광고 보고 다시 뽑기</button><p class="augHint">하나를 골라요</p>`;
+  ov.innerHTML=`<div class="augBanner2"><span>마법 상점</span></div><p class="augTier" id="augTier"></p><div class="augSpin" id="augSpin">${AUG_TNAME.map((n,i)=>`<div class="tp t${i}"><img class="pg" alt="" src="${A("ui/aug/plate_glow.webp")}"><img class="pl" alt="" src="${A(i===3?"ui/aug/aug_card_prism.png":`ui/aug/plate_${AUG_TIER[i]}.webp`)}"><i class="fx"></i><b>${n}<small>${[45,27,18,9][i]}%</small></b></div>`).join("")}</div><p class="augDia" id="augDia" hidden>마법을 <b>2개</b> 골라요</p><div class="augCards" id="augCards"></div><button type="button" class="sReroll augAd" id="augReroll"><i></i>광고 보고 다시 뽑기</button><p class="augHint">하나를 골라요</p>`;
   document.querySelector(".stage").appendChild(ov);
-  $("augReroll").onclick=()=>{const o=S.augOffer;if(!o)return;if(o.free>0){o.free--;o.ch=augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=augRoll(3,[],o.tier);showAug(true);return}if(o.rerolled)return;showRewardAd(()=>{o.rerolled=true;const t=o.tier;o.ch=augRoll(3,o.ch.map(a=>a.id),t);if(!o.ch.length)o.ch=augRoll(3,[],t);showAug(true)})}; // 12-01: one re-roll per visit, by watching an ad
+  $("augReroll").onclick=()=>{const o=S.augOffer;if(!o)return;if(o.free>0){o.free--;o.ch=o.tier==null?augDeal(3,o.ch.map(a=>a.id)):augRoll(3,o.ch.map(a=>a.id),o.tier);if(!o.ch.length)o.ch=o.tier==null?augDeal(3):augRoll(3,[],o.tier);showAug(true);return}if(o.rerolled)return;showRewardAd(()=>{o.rerolled=true;const t=o.tier;o.ch=t==null?augDeal(3,o.ch.map(a=>a.id)):augRoll(3,o.ch.map(a=>a.id),t);if(!o.ch.length)o.ch=t==null?augDeal(3):augRoll(3,[],t);showAug(true)})}; // 12-01: one re-roll per visit, by watching an ad
 }
 // the main number of an augment (+20%, 3배…) shown big in the card's lower box; the full text sits under the card
 const AUG_KEY={sum_jack1:"LV3",sum_jack2:"LV3·4",mrg_luck1:"+2단",double_up:"+2단",mrg_luck3:"+3단",devil_deal:"LV6!",god_call:"LV +2",free_ticket:"30%",fate_dice:"LV3 ×6",x_dice2:"LV2 ×8",h_up:"LV5 ×2",junk:"교환",all_in:"×3",time_warp:"-35%",trap_frost:"-40%",pure:"+25%",iron_wall:"❤ +10",gem_mine:"+15",execute:"즉사",trap_spike:"4%"};
 function augKey(d,id){if(id&&AUG_KEY[id])return AUG_KEY[id];const m=d.match(/[+\-]\d+(?:\.\d+)?%|\d+(?:\.\d+)?배|\d+(?:\.\d+)?%|[+\-]\d+/);return m?m[0]:"★"}
 function cardHTML(a,i){return `<button type="button" class="augCard t${a.tier}" data-a="${a.id}" style="--d:${i*140}ms"><span class="flip"><span class="face back"><img alt="" src="ui/aug/aug_card_back.png"></span><span class="face front">${a.tier>=2?`<img class="glow" alt="" src="${A(a.tier===3?"ui/aug/diamond_glow.webp":"ui/aug/gold_glow.webp")}">`:""}<img class="frame" alt="" src="${A(`ui/aug/card_${AUG_TIER[a.tier]}.webp`)}"><img class="ic" alt="" src="ui/aug/icons/${a.ic||a.id}.png"><i class="ds tn2" style="--n:${Math.max(3,a.name.length+.3)}">${a.name}</i></span></span><small class="dsx">${String(a.desc).replace(/([+\-×x]?\d[\d,.]*%?)/g,"<b>$1</b>")}</small></button>`}
 // before the cards: bronze / silver / gold light up in turn, slow down and stop on this offer's tier
-function augSpin(o,done){ // 12-02: prize wheel like other games - SVG sectors with equal divider lines, rim bulbs the needle flicks over, ease-out with a small settle, odds in a legend below
-  const ov=$("augOv"),sp=$("augSpin");ov.classList.add("spinning");ov.hidden=false;sp.className="augSpin wheelMode";
-  const P=itemTierW().map(x=>Math.round(x)),C=["#CC9870","#C6DCEA","#FFDF78","#88E6EE"],ICON=["ui/aug/wbadge0.png","ui/aug/wbadge1.png","ui/aug/wbadge2.png","ui/nav/ic_gem.webp"];
-  const pt=(a,r)=>[(100+r*Math.sin(a*Math.PI/180)).toFixed(2),(100-r*Math.cos(a*Math.PI/180)).toFixed(2)];
-  let acc=0;const seg=P.map(p=>{const a=acc;acc+=p*3.6;return[a,acc]});const RS=82;
-  const sec=seg.map(([a,b],k)=>{const[x0,y0]=pt(a,RS),[x1,y1]=pt(b,RS);return `<path class="wSec s${k}" d="M100 100L${x0} ${y0}A${RS} ${RS} 0 ${b-a>180?1:0} 1 ${x1} ${y1}Z" fill="${C[k]}"/>`}).join("");
-  const lines=seg.map(([a])=>{const[x,y]=pt(a,RS);return `<line x1="100" y1="100" x2="${x}" y2="${y}"/>`}).join("");
-  const badges=seg.map(([a,b],k)=>{const m=(a+b)/2,[x,y]=pt(m,k===3?60:52),s=k===3?26:Math.min(40,(b-a)*.62+12);return `<image href="${ICON[k]}" x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}"/>`}).join("");
-  const NB=16,bulbs=[...Array(NB)].map((_,k)=>{const[x,y]=pt(k*360/NB,90.5);return `<circle class="wBulb" cx="${x}" cy="${y}" r="3.2"/>`}).join("");
-  const svg=`<svg class="wSvg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#14284E"/><circle cx="100" cy="100" r="94" fill="#FFF7E3"/><circle cx="100" cy="100" r="86" fill="#14284E"/><g class="wRot">${sec}<g stroke="#14284E" stroke-width="3" stroke-linecap="round">${lines}</g>${badges}<circle cx="100" cy="100" r="${RS}" fill="none" stroke="#14284E" stroke-width="3"/></g><g class="wBulbs">${bulbs}</g><circle cx="100" cy="100" r="15" fill="#FFF7E3" stroke="#14284E" stroke-width="4"/><circle cx="96" cy="96" r="4" fill="#fff"/></svg>`;
-  const leg=P.map((p,k)=>`<span class="wLg t${k}"><i style="background:${C[k]}"></i>${AUG_TNAME[k]} ${p}%</span>`).join("");
-  sp.innerHTML=`<div class="wWrap2">${svg}<i class="wNdl"></i></div><p class="wRes"></p><div class="wLeg">${leg}</div>`;
-  const g=sp.querySelector(".wRot"),nd=sp.querySelector(".wNdl"),[a0,a1]=seg[o.tier],th=a0+(a1-a0)*(.2+.6*Math.random()),R=360*6+(360-th),T=3600,OV=Math.min(6,(a1-th)*.6);
-  const t0=performance.now();let lastPeg=0,kick=0,lastTk=0;
-  const ang=t=>{if(t<T){const u=t/T;return (R+OV)*(1-Math.pow(1-u,4))}const u=Math.min(1,(t-T)/350);return R+OV-OV*(1-Math.pow(1-u,2))};
-  const step=now=>{const t=now-t0,a=ang(t);g.setAttribute("transform",`rotate(${a.toFixed(2)} 100 100)`);
-    const peg=Math.floor(a/(360/NB));if(peg!==lastPeg){lastPeg=peg;kick=1;if(now-lastTk>45){sfx("tick");lastTk=now}}
-    kick*=.82;nd.style.transform=`rotate(${(-22*kick).toFixed(1)}deg)`;
-    if(t<T+350)requestAnimationFrame(step);else{nd.style.transform="";fin()}};
-  requestAnimationFrame(step);
-  function fin(){sp.classList.add("done","t"+o.tier);sp.querySelector(".wSec.s"+o.tier).classList.add("win");sp.querySelector(".wLg.t"+o.tier).classList.add("on");
-    sp.querySelector(".wRes").textContent=AUG_TNAME[o.tier]+"!";sfx(o.tier>=2?"jackpot":o.tier===1?"win":"pick");
-    setTimeout(()=>{ov.classList.remove("spinning");done()},o.tier>=2?1300:1000)}}
 function showAug(again){
   ensureAugDom();const o=S.augOffer;if(!o)return;augOpen=true;if(S.sel){S.sel=null;renderBubble()}
-  if(!o.spun&&o.tier!=null){o.spun=true;augSpin(o,()=>showAug(true));return}
-  $("augCards").innerHTML=o.ch.map(cardHTML).join("");{const t=$("augTier"),tr=o.tier!=null?o.tier:(o.ch[0]&&o.ch[0].tier)||0;t.textContent=AUG_TNAME[tr]+" 아이템";t.className="augTier t"+tr}
+  $("augCards").innerHTML=o.ch.map(cardHTML).join("");{const t=$("augTier");if(o.tier==null){t.textContent="마법 하나를 골라요";t.className="augTier"}else{t.textContent=AUG_TNAME[o.tier]+" 마법";t.className="augTier t"+o.tier}}
   const rr=$("augReroll");rr.disabled=!!o.rerolled&&!(o.free>0);rr.innerHTML=o.free>0?`무료 다시 뽑기 (${o.free})`:o.rerolled?"다시 뽑기 끝":"<i></i>광고 보고 다시 뽑기";$("augDia").hidden=!(o.picks>1);
   sfx("flip");$("augOv").hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>$("augCards").classList.add("in")));
   if(again)$("augCards").classList.remove("in"),setTimeout(()=>$("augCards").classList.add("in"),30);
@@ -234,11 +213,11 @@ window.__rtd={get S(){return S},start,tick,TOWERS,WAVES,SLOTS,build,merge,addTow
 
 // every augment by tier, for the codex
 function augAllHTML(){return [3,2,1,0].map(t=>`<p class="augT t${t}">${AUG_TNAME[t]}</p><div class="augDet">${AUGS.filter(a=>a.tier===t&&augLive(a)).map(a=>`<div class="ad t${t}"><img alt="" src="ui/aug/icons/${a.ic||a.id}.png"><div><b>${a.name}</b><small>${a.desc}</small></div></div>`).join("")}</div>`).join("")}
-function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 아이템이 없어요.</p>`;
+function augDetail(){if(!S||!S.aug.length)return `<p class="hint">아직 고른 마법이 없어요.</p>`;
   return `<div class="augDet">${S.aug.map(id=>`<div class="ad t${AUG[id].tier}"><img alt="" src="ui/aug/icons/${AUG[id].ic||id}.png"><div><b>${AUG[id].name}</b><small>${AUG[id].desc}</small></div></div>`).join("")}</div>`}
 
 // ---------- chance shops under the board (2026-12-01): each wave end, every closed shop may open ("띠링") ----------
-const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"아이템상점",p:.06},{id:"forge",name:"영웅진급실",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·진급실 ~0) */
+const SHOPS=[{id:"recruit",name:"인력사무소",p:.03},{id:"effect",name:"마법 상점",p:.06},{id:"forge",name:"영웅진급실",p:.07},{id:"goldcasino",name:"골드카지노",p:.03},{id:"diacasino",name:"다이아카지노",p:.06}]; /* 12-02: odds inverse to impact (bot, one shop at 6%: 인력 +2.1 waves, 골드카지노 +1.5, 아이템 +0.7, 다이아카지노·진급실 ~0) */
 const RECRUIT_W=[40,30,18,8,3,.8,.2]; // 12-04 사용자: LV1↑ 전체↓ (3장 중 LV7 0.6%·LV6+ 3%·LV5+ 12%·LV4+ 32%) · 그전 25/30/25/13/5/1.5/.5 · card level odds (%), LV1..LV7 (12-03: was 70/20/7/2.4/.5/.08/.02; rare shop, so the best of 3 cards is LV3+ ~84%, LV4+ ~49%)
 const FORGE_P=[.85,.7,.5,.3,.15,.08,.04,.02,.01]; // 진급 success LV1→2 … LV9→10 (12-02: every step has a real chance; high steps are a big gamble)
 const CASINO=[[62,50],[22,150],[10,300],[4.5,1000],[1.2,3000],[.3,10000]]; // (chance %, prize) for a stake of 100
@@ -279,12 +258,12 @@ const heroPic0=(t,zoom)=>POSE[t.uid]?`<span class="pic${zoom?" zoom":""}" style=
 function freeSlot(t){return bestSlot(t)}
 const markSrc=t=>`ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[t.upg]||"near"}_${t.area?"many":"one"}.webp`; // the class mark (distance + single/area)
 function shopMsg(m){log(m,"warn")}
-function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm=`상점이 열려야 이용 가능해요! 라운드 끝날때마다 ${Math.round(shopP(id)*100)}% 확률로 열려요`;if(id==="effect"){shopModal("effect","내 아이템",`<div class="myItems">${augDetail()}</div><p class="sHint">${cm}</p>`,{noBtns:false}).querySelector(".later").textContent="닫기";return}shopMsg(cm);return} // closed item shop: show the items picked so far (the codex is gone)
+function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm=`상점이 열려야 이용 가능해요! 라운드 끝날때마다 ${Math.round(shopP(id)*100)}% 확률로 열려요`;if(id==="effect"){shopModal("effect","내 마법",`<div class="myItems">${augDetail()}</div><p class="sHint">${cm}</p>`,{noBtns:false}).querySelector(".later").textContent="닫기";return}shopMsg(cm);return} // closed item shop: show the items picked so far (the codex is gone)
   const name=SHOPS.find(s=>s.id===id).name;
   if(id==="recruit"){const RW=RECRUIT_W.map((w,g)=>g>=2?w*Math.pow(2,M("rec_luck")):w),NC=3+M("rec_cards"),NH=Math.min(NC,M("rec_hi"));let dealt=0;const card=()=>{const hi=dealt++<NH,W=RW.map((w,g)=>hi&&g<2?0:w),T=W.reduce((a,b)=>a+b,0);let r=Math.random()*T,g=0;while(g<W.length-1&&r>=W[g]){r-=W[g];g++}const pool=byGrade(g);return pick(pool.length?pool:byGrade(0))};
     const deal=()=>{dealt=0;const out=[];for(let n=0;out.length<NC&&n<80;n++){const c=card();if(!out.includes(c))out.push(c);else if(dealt<=NH)dealt--}while(out.length<NC)out.push(card());return out}; // no two of the same hero
     let cs=deal(),sel=-1,ad=false;
-    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<span class="rTag"><img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></span></i></button>`).join("")}</div><div class="sRes"></div>`,{ok:"영입"});
+    const ov=shopModal(id,name,`<p class="sHint">한 명을 골라 무료로 영입해요</p><div class="rCards">${cs.map((t,i)=>`<button type="button" class="rCard" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<span class="rTag"><img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></span></i></button>`).join("")}</div>${(()=>{const T=RW.reduce((a,b)=>a+b,0),f=v=>{const p=v/T*100;return p>=10?Math.round(p):p>=1?p.toFixed(1).replace(/\.0$/,""):p.toFixed(2).replace(/0$/,"")};return `<div class="rOdds"><span class="rOt">카드 1장 확률</span>${RW.map((w,g)=>`<span class="rO${g>=4?" hi":""}"><b style="color:${GCOL[g]}">LV${g+1}</b>${f(w)}%</span>`).join("")}</div>`})()}<div class="sRes"></div>`,{ok:"영입"});
     const okb=ov.querySelector(".ok"),wrap=ov.querySelector(".rCards"),cardHTML=(t,i)=>`<button type="button" class="rCard${t.grade>=4?" rare":""}" data-i="${i}"><i class="back"></i><i class="front">${heroPic(t,1)}<span class="rTag"><img alt="" src="${markSrc(t)}"><b style="color:${GCOL[t.grade]}">LV${t.grade+1}</b></span></i></button>`;
     const showCards=()=>{wrap.innerHTML=cs.map(cardHTML).join("");sel=-1;okb.disabled=true;const cards=[...wrap.querySelectorAll(".rCard")];
       cards.forEach((b,i)=>{setTimeout(()=>{b.classList.add("flip");sfx("flip");if(cs[i].grade>=4){setTimeout(()=>{fxPlay(b,"fx_recruit_rare_8",8,170,"cen");sfx("rare")},250)}},350+i*280);
@@ -292,8 +271,8 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
     const rr=document.createElement("button");rr.type="button";rr.className="sReroll";rr.innerHTML="<i></i>광고 보고 다시 뽑기";ov.querySelector(".sBody").append(rr);
     rr.onclick=()=>{if(ad)return;showRewardAd(()=>{ad=true;rr.disabled=true;rr.innerHTML="다시 뽑기 끝";cs=deal();showCards()})}; // one ad re-roll per visit
     okb.onclick=()=>{if(sel<0)return;const t=cs[sel],sl=freeSlot(t);if(!sl){shopMsg("빈 칸이 없어요. 합성하거나 팔아 주세요");return}shopClose();addTower(sl,t.i);shopUsed("recruit");renderPanels()};return}
-  if(id==="effect"){const tier=itemTierRoll(); // bronze 45 · silver 27 · gold 18 · diamond 9 (no diamond augments yet → gold)
-    const ch=augRoll(3,[],tier);if(!ch.length){shopMsg("고를 아이템이 없어요");return}S.augOffer={ch,tier,rerolled:false,spun:false,picks:1,free:M("ish_roll")};S.augPending=true;shopUsed("effect");return}
+  if(id==="effect"){ // 12-09: no wheel - each of the 3 cards rolls its own tier
+    const ch=augDeal(3);if(!ch.length){shopMsg("고를 마법이 없어요");return}S.augOffer={ch,tier:null,rerolled:false,spun:true,picks:1,free:M("ish_roll")};S.augPending=true;shopUsed("effect");return}
   if(id==="forge"){const seen=new Set(),list=[...S.towers].filter(tw=>TOWERS[tw.type].grade<GOD).sort((a,b)=>TOWERS[b.type].grade-TOWERS[a.type].grade).filter(tw=>{if(seen.has(tw.type))return false;seen.add(tw.type);return true});
     if(!list.length){shopMsg("진급할 영웅이 없어요");return}
     let sel=0,busy=false,nF=0;const FMAX=3; /* 12-02: at most 3 forges per visit; a failure ends the visit */const pct=t=>{const p=forgeP(t.grade)*100;return p<1?p.toFixed(1):Math.round(p)};
@@ -343,7 +322,7 @@ function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
   let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
 
 // 12-02 "확률" window: every random table in the game, read from the live constants
-const ODDS_TABS=[["summon","소환"],["merge","합성"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","아이템상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","룰렛"],["shops","상점 열림"]];
+const ODDS_TABS=[["summon","소환"],["merge","합성"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","마법 상점"],["goldcasino","골드카지노"],["diacasino","다이아카지노"],["lotto","룰렛"],["shops","상점 열림"]];
 const pctS=v=>{v*=100;return (v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2)).replace(/\.?0+$/,"")+"%"};
 function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((c,i)=>`<${i?"td":"th"}>${c}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table>`}
 function oddsBody(tab){
@@ -353,7 +332,7 @@ function oddsBody(tab){
   if(tab==="merge"){const [j2,j3]=mrgOdds();return `<p class="oNote">같은 영웅 둘을 합치면 보통 한 레벨 위 영웅이 나와요. 운이 좋으면 두세 레벨을 건너뛰어요. 건너뛴 결과는 LV7까지라서 LV5는 두 레벨까지만, LV6 이상은 건너뛰지 않아요(LV8·LV9는 꼭 합성으로). 아래 확률은 LV4 이하 기준이에요.</p>`+oddsRows([["한 레벨 위",pctS(1-j2-j3)],["두 레벨 위",pctS(j2)],["세 레벨 위",pctS(j3)]])}
   if(tab==="recruit"){const RW=RECRUIT_W.map((w,g)=>g>=2?w*Math.pow(2,M("rec_luck")):w),T=RW.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 ${3+M("rec_cards")}장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RW.map((w,g)=>[lvB(g),pctS(w/T)]))}
   if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라지고 바로 끝나요. 한 번 열릴 때 최대 3번까지 진급할 수 있어요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(forgeP(g))]));
-  if(tab==="effect")return `<p class="oNote">원판으로 등급을 정하고 그 등급 아이템 3장 중 1장을 골라요.</p>`+(()=>{const w=itemTierW(),T=w.reduce((a,b)=>a+b,0);return oddsRows(["브론즈","실버","골드","다이아"].map((n,k)=>[n,pctS(w[k]/T)]))})();
+  if(tab==="effect")return `<p class="oNote">마법 카드 3장이 나오고, 카드마다 등급이 따로 정해져요. 그중 1장을 골라요.</p>`+(()=>{const w=itemTierW(),T=w.reduce((a,b)=>a+b,0);return oddsRows(["브론즈","실버","골드","다이아"].map((n,k)=>[n,pctS(w[k]/T)]))})();
   if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key].map((x,d)=>d?x*(1+M("cas_th")):x):k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key]+M("cas_hr"),d-1))]:[1,1,1,1,1,1,1,1,1,1];
     const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;
     for(let d=0;d<10;d++)h+=`<tr><th>${d}</th>${P.map(r=>`<td>${pctS(r[d])}</td>`).join("")}</tr>`;h+=`</table><p class="oSub">받는 금액</p>`;const p0=P[0][0],p00=p0*P[1][0];const sum=[["1,000 이상",1-p0],["100 ~ 999",p0-p00],["100 미만",p00]];h+=oddsRows(sum.map(([n,q])=>[n,pctS(q)]));return h}
