@@ -1419,7 +1419,7 @@ const add=(uid,from,name,grade,dir,pose)=>{
   if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
 };
 /* 발사점·대각선 접점은 전달본 v2 contact.json(512칸)을 256칸으로. kr = 같은 계열 LV8 대비 크기(보이는 키 기준, 레벨당 +2%). 효과 설정은 같은 계열 LV8을 본뜸 */
-add(901,305,"단휘",8,"s9_dark",{"diag": {"up": [232, 26], "down": [238, 230]}, "mz": [248, 128], "kr": 1.07, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": null, "shot": null}); // 12-02 s9_new.zip: new design (thrust; old 월식 검황 dropped)
+add(901,305,"단휘",8,"s9_dark",{"diag": {"up": [225.5, 58], "down": [234, 219.5]}, "mz": [252, 139], "kr": 1.07, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": null, "shot": null}); // 12-02 s9_new.zip: new design (thrust; old 월식 검황 dropped)
 // off: needs fix · add(902,305,"천벌 무제",9,"s10_asura",{"swb": 1, "diag": {"up": [206.0, 76.5], "down": [206.5, 193.5]}, "mz": [206.0, 139.0], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "cut": 0});
 add(903,408,"이솔",8,"a9_new",{"diag": {"up": [238, 83], "down": [238, 209]}, "mz": [239, 195], "kr": 1.067, "foff": [[0,0],[0,0],[0,0],[0,0]], "doff": {"up": [0,0], "down": [0,0]}, "dsz": {"up": 1, "down": 1}, "reach": 1, "swing": 1, "dust": null, "xfer": null}); // 12-03b heroes-425-903-dev.zip: 초승달 도끼 새 그림 / 이전 a9_new_windup.zip: new design (spiked mace slam; old 빙하 파쇄왕 dropped)
 // off: needs fix · add(904,408,"진동 패왕",9,"a10_quake",{"diag": {"up": [193.5, 41.0], "down": [193.0, 238.5]}, "mz": [217.0, 230.5], "kr": 1.12, "foff": [[0, 0], [0, 0], [0, 0], [0, 0]], "doff": {"up": [0, 0], "down": [0, 0]}, "dsz": {"up": 1, "down": 1}, "dust": 0, "xfer": null, "reach": 1, "swing": 1});
@@ -1450,9 +1450,9 @@ const add=(uid,from,name,dir,top,pose)=>{
   if(typeof heroSprites==="function"&&typeof sprLoad==="function")sprLoad(heroSprites(uid,POSE[uid]));
 };
 add(1001,305,"태린","lv10_m_single",76,{diag:{up:[252,63],down:[242.5,203]},mz:[250,135.5],cut:null,shot:null,swing:1,hit:1});
-add(1002,408,"둔렉","lv10_m_area",77.5,{diag:{up:[182,68],down:[207,211.5]},mz:[204,122.5],reach:1,swing:1,hit:1,dust:null,xfer:null});
-add(1003,428,"로엔","lv10_s_single",76,{diag:{up:[182,72.5],down:[182,200.5]},mz:[196.5,116],swing:null,dsw:0,shot:1,hit:1});
-add(1004,418,"자련","lv10_s_area",80,{diag:{up:[180.5,69.5],down:[178.5,207.5]},mz:[202.5,117],swing:null,dsw:0,shot:1,hit:1,hy:.65});
-add(1005,448,"퀸벨","lv10_r_single",76.5,{diag:{up:[197,66],down:[193,212]},mz:[222,120],swing:null,dsw:0,shot:1,hit:1});
-add(1006,438,"뮤제트","lv10_r_area",76.5,{diag:{up:[196,69],down:[196,210.5]},mz:[207,117],swing:null,dsw:0,shot:1,hit:1,hy:.72});
+add(1002,408,"둔렉","lv10_m_area",76,{diag:{up:[218,62.5],down:[223,222.5]},mz:[251,142],reach:1,swing:1,hit:1,dust:null,xfer:null});
+add(1003,428,"로엔","lv10_s_single",74,{diag:{up:[181,81.5],down:[201,182]},mz:[227,128],swing:null,dsw:0,shot:1,hit:1});
+add(1004,418,"자련","lv10_s_area",74,{diag:{up:[179,76],down:[207,186]},mz:[215.5,127.5],swing:null,dsw:0,shot:1,hit:1,hy:.65});
+add(1005,448,"퀸벨","lv10_r_single",76.5,{diag:{up:[193,56],down:[196.5,172]},mz:[238.5,114],swing:null,dsw:0,shot:1,hit:1});
+add(1006,438,"뮤제트","lv10_r_area",75,{diag:{up:[192.5,69.5],down:[184.5,155]},mz:[202,121],swing:null,dsw:0,shot:1,hit:1,hy:.72});
 })();
