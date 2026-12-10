@@ -236,7 +236,7 @@ function waveDef(i){
 function startWave(){
   const def=waveDef(S.wi);S.phase="wave";themeLoad(themeOf(S.wi+5));if(themeOf(S.wi)!==themeI)setTheme(themeOf(S.wi),true);sfx(def.boss?"boss":"wave");if(def.boss&&typeof bossVoice==="function")bossVoice(def.spr||WAVE_SPR[S.wi]);bgmMode(def.boss?"boss":"calm");
   S.spawnLeft=def.boss?1:30;S.spawnT=0;
-  S.waveF0=S.frame;S.waveShield=M("leak_wave");S.freeSum=M("sum_free"); /* 12-02 items: per-wave counters */
+  S.waveF0=S.frame;S.waveShield=M("leak_wave");if(typeof emgWaveStart==="function")emgWaveStart();S.freeSum=M("sum_free"); /* 12-02 items: per-wave counters */
   banner((def.boss===2?"HELL BOSS · ":def.boss?"BOSS · ":S.wi>=30&&S.wi<40?"HELL MODE · ":"")+"WAVE "+(S.wi+1),def.boss?"var(--life)":"var(--fg)");
   log("Wave "+(S.wi+1)+" · "+def.name+" (HP "+fmt(waveHP(S.wi,def))+(def.ar?", 방어 "+def.ar:"")+")","hi");
 }
@@ -256,6 +256,7 @@ function endWave(){
   {const wd=M("wave_dia");if(wd){S.gas+=wd;extra+=` · 다이아 +${wd}`}}
   const gem=(i+1)%10===0?300:100;S.gas+=gem;extra=` · 보석 +${gem}`+extra;if((i+1)%5===0){S.lotTk=(S.lotTk||0)+1;extra+=" · 돌림판 티켓 +1";S.fx.push({k:"txt",t:"돌림판 티켓 +1",x:COLS*WT/2,y:ROWS*WT*.42+WT*2.2,c:"#ffcf4a",sc:"#5a3a00",big:true,life:40,max:40})} /* 12-09: roulette ticket every 5 waves */
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초"); /* 12-01: no toast at wave end (the +gold / +interest float on the board already) */
+  if(typeof emgWaveEnd==="function")emgWaveEnd(i);
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
   monPreload(S.wi);shopRoll();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
@@ -269,6 +270,7 @@ function leak(m){
   S.life=Math.max(0,S.life-pen);S.goalFlash=14;log(msg,"warn");sfx("hurt");
   if(S.life<=0&&S.revive>0){S.revive--;S.life=20;banner("부활!","var(--ore)");log("부활! 목숨 20으로 다시 일어났어요","good")}
   if(S.life<=0){finish(false);return}
+  if(pen>0&&typeof emgLeak==="function")emgLeak();
   if(pen>0){const g=LEAK_GOLD*pen;S.ore+=g;S.fx.push({k:"txt",t:`+${g}`,x:PADX*WT/2,y:WT*.9,c:"#ffd34f",sc:"#5a3a00",life:30,max:30});log(`하트 보상 +${g} 골드`,"good")} /* 12-02 (user): every heart lost pays 100 gold — a comeback boost after a close wave */
 }
 function kill(m){
@@ -409,7 +411,7 @@ function addTower(slot,type,msg){
   return tw;
 }
 // the 소환 button: same draw as tapping a cell, the game picks the cell (melee beside the road, the rest inside first)
-function summon(){if(modalUp())return; /* 12-03 검토: 창이 떠 있으면 하단 버튼 무시 */
+function summon(){if(modalUp()||emgBlock())return; /* 12-03 검토: 창이 떠 있으면 하단 버튼 무시 */
   if(!S||!running)return;const empty=SLOTS.filter(s=>!s.tower);
   if(!empty.length){log("빈 칸이 없어요. 합성하거나 팔아 주세요","warn");return}
   const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
@@ -438,9 +440,11 @@ function mrgOdds(){return [MRG_JUMP[0]+M("mrg2"),MRG_JUMP[1]+M("mrg3")]}
 function sumTokNext(){const q=S.sumTok;if(!Array.isArray(q))return null;while(q.length&&!(q[0].n>0))q.shift();if(!q.length)return null;q[0].n--;return q[0].g} /* 12-03 리뷰: 소환권이 겹치면 덮어쓰지 않고 쌓음(높은 레벨부터) */
 function sumTokLabel(){const q=Array.isArray(S.sumTok)?S.sumTok.filter(o=>o.n>0):[];return q.length?` · LV${q[0].g+1}권 ${q[0].n}`:""}
 function sumGrade(){const p=sumOdds();let r=Math.random();for(let g=3;g>0;g--){if(r<p[g])return g;r-=p[g]}return 0}
-const drawType=()=>{if(S.picks.length)return S.picks.shift();const tk=sumTokNext();if(tk!=null)return pick(byGrade(tk)).i;const g=sumGrade();if(g>=2){log(`대박! LV${g+1} 소환`,"good");if(typeof banner==="function")banner(`대박 소환 · LV${g+1}`,GCOL[g])}return pick(byGrade(g)).i}; /* 12-03 아이템 소환권: 다음 소환 N번은 LV g+1 */
+/* 12-10 계열 계약: 고른 계열 비중 ×PACT_W, 한 번 쓸 때마다 1회 줄어듦 */
+function pactPick(L){const P=S.pact;if(!P||!(P.n>0)||!L.length)return pick(L);P.n--;const w=L.map(t=>ROLE[t.uid]===P.r?PACT_W:1),T=w.reduce((a,b)=>a+b,0);let r=Math.random()*T;for(let i=0;i<L.length;i++){if(r<w[i])return L[i];r-=w[i]}return L[L.length-1]}
+const drawType=()=>{if(S.picks.length)return S.picks.shift();const tk=sumTokNext();if(tk!=null)return pactPick(byGrade(tk)).i;const g=sumGrade();if(g>=2){log(`대박! LV${g+1} 소환`,"good");if(typeof banner==="function")banner(`대박 소환 · LV${g+1}`,GCOL[g])}return pactPick(byGrade(g)).i}; /* 12-03 아이템 소환권: 다음 소환 N번은 LV g+1 */
 function build(slot){
-  if(!running||slot.tower)return;
+  if(!running||slot.tower)return;if(emgBlock())return;
   const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
   S.ore-=cost;if(!cost)S.freeSum--;
   addTower(slot,drawType()).paid=cost;renderPanels(); // a new character is not auto-selected
@@ -450,7 +454,7 @@ function build(slot){
 function settle(tw){if(!tw||!tw.slot)return;const t=TOWERS[tw.type],N=rtOf(t);if(reachPath(tw.slot,N))return;
   const e=bestSlot(t);if(e&&reachPath(e,N)){moveTower(tw,e);return}
   for(const s of SLOTS){const o=s.tower;if(!o||o===tw)continue;if(reachPath(s,N)&&reachPath(tw.slot,rtOf(TOWERS[o.type]))){moveTower(tw,s);return}}}
-function merge(tw,quiet,noSel){
+function merge(tw,quiet,noSel){if(emgBlock(quiet))return;
   const t=TOWERS[tw.type];
   if(tw.lock){log("고정한 영웅은 합성할 수 없어요","warn");return}
   const partner=S.towers.filter(o=>o!==tw&&o.type===tw.type&&!o.lock).sort((a,b)=>(a.conc||0)-(b.conc||0)||a.born-b.born)[0];
@@ -468,7 +472,7 @@ function merge(tw,quiet,noSel){
 }
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD&&!tw.lock)(by[tw.type]=by[tw.type]||[]).push(tw)}
   return Object.values(by).reduce((n,a)=>n+Math.floor(a.length/2),0)}
-function mergeAll(){
+function mergeAll(){if(emgBlock())return;
   if(!running||modalUp())return;const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD&&!tw.lock)(by[tw.type]=by[tw.type]||[]).push(tw)}
   let n=0;const keep=S.sel;for(const list of Object.values(by)){list.sort((a,b)=>a.born-b.born);for(let i=0;i+1<list.length;i+=2){if(!S.towers.includes(list[i])||!S.towers.includes(list[i+1]))continue;merge(list[i],true);n++}}
   S.sel=null;if(n)log(`합성 ${n}번`,"good");renderPanels()}
@@ -1215,7 +1219,7 @@ function renderPanels(){
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
   $("pMis").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mission(+b.dataset.m));
-  {const dis=lottoBusy||!S.towers.length,lof=!(S.lotTk>0)||S.ore<LOT_STEP;$("lottoBtn").classList.toggle("off",lof);$("navLotto").classList.toggle("off",lof);$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">티켓 ${S.lotTk||0}장`;if(S._lbH!==lb){S._lbH=lb;$("lottoBtn").querySelector("span").innerHTML=lb;$("navLotto").querySelector("small").innerHTML=lb}const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료")+sumTokLabel():"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=(sc?`골드 ${sc}`:"무료")+sumTokLabel()}}
+  {const dis=lottoBusy||!S.towers.length,lof=!(S.lotTk>0)||S.ore<LOT_STEP;$("lottoBtn").classList.toggle("off",lof);$("navLotto").classList.toggle("off",lof);$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">티켓 ${S.lotTk||0}장`;if(S._lbH!==lb){S._lbH=lb;$("lottoBtn").querySelector("span").innerHTML=lb;$("navLotto").querySelector("small").innerHTML=lb}const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료")+sumTokLabel()+(pactChip(),""):"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=(sc?`골드 ${sc}`:"무료")+sumTokLabel()+(pactChip(),"")}}
   {const n=mergeablePairs();$("mergeAll").disabled=!n||!running;$("mergeAllN").textContent=n;$("navMerge").disabled=!n||!running;$("navMergeN").textContent=n;$("navMergeN").hidden=!n}
   if(rail.dataset.view==="sel"&&!S.sel&&viewType==null)closeSheet();
   {const el=$("lottoOdds");if(el)el.innerHTML=`<p class="cxH">돌림판 확률</p>`+oddsBody("lotto")}
@@ -1403,8 +1407,8 @@ function autoArrange(){if(!S||!running||!S.towers.length||modalUp())return;apply
     ok.sort((a,b)=>firstHitOf(a,N)-firstHitOf(b,N)||coverOf(b,N)-coverOf(a,N));const sl=ok[0];free.delete(sl);plan.set(tw,sl)}
   {const ps=(S.powSlots||[]).map(i=>SLOTS[i]).filter(s=>s&&!(s.tower&&s.tower.lock)),onP=new Set();for(const p of ps){const cur=[...plan].find(([,s])=>s===p);const rN=tw=>rtOf(TOWERS[tw.type])+(tw.rB||0),h=T.find(tw=>!onP.has(tw)&&reachPath(p,rN(tw))&&(!cur||cur[0]===tw||reachPath(plan.get(tw),rN(cur[0]))));if(!h){if(cur)onP.add(cur[0]);continue}const hs=plan.get(h);plan.set(h,p);if(cur&&cur[0]!==h)plan.set(cur[0],hs);onP.add(h)}} /* 12-09 강화 칸에는 가장 센 영웅 · 밀려난 영웅이 길에 닿는 자리일 때만 맞바꿈(스콜라 안쪽 갇힘) */
   let moved=0;for(const s of SLOTS)if(!(s.tower&&s.tower.lock))s.tower=null;
-  for(const[tw,sl]of plan){const mv=tw.slot!==sl;if(mv)moved++;tw.slot=sl;tw.x=sl.x;tw.y=sl.y;sl.tower=tw;if(mv)S.fx.push({k:"pop",x:sl.x,y:sl.y,r:36,c:GCOL[TOWERS[tw.type].grade],life:10,max:10})}
-  S.sel=null;applyAuras();renderPanels();sfx(moved?"build":"tick");log(moved?`최적 배치 완료 (${moved}명 이동)`:"이미 최적 배치예요","good");if(typeof toast==="function")toast(moved?`최적 배치! ${moved}명 이동`:"이미 최적 배치예요")}
+  for(const[tw,sl]of plan){const mv=tw.slot!==sl;if(mv)moved++;tw.slot=sl;tw.x=sl.x;tw.y=sl.y;sl.tower=tw;if(mv){S.fx.push({k:"pop",x:sl.x,y:sl.y,r:44,c:"#ffd34f",life:30,max:30});S.fx.push({k:"txt",t:"이동",x:sl.x,y:sl.y-WT*.75,c:"#ffd34f",sc:"#14284E",life:40,max:40})}}
+  S.sel=null;applyAuras();renderPanels();sfx(moved?"build":"tick");log(moved?`자동 배치 완료 (${moved}명 이동)`:"현재 배치 유지","good");if(typeof toast==="function")toast(moved?`자동 배치 · ${moved}명 이동`:"현재 배치 유지")}
 document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("#navArrange"))autoArrange()});
 
 /* 12-02 LV9·LV10 heroes (lv9-10-developer v2, uid 901~912): each copies its family LV8 (effects, mode, range) and scales damage by LV_R per level;

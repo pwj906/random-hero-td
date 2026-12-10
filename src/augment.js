@@ -101,6 +101,7 @@ const AUGS=[
   {id:"c_pierce",tier:2,cat:"sp",name:"관통 화살",desc:"원거리 영웅 3번째 공격마다 일직선 적을 모두 꿰뚫음",fx:{}},
   {id:"c_rage",tier:2,cat:"sp",name:"광전사",desc:"근거리 영웅이 칠수록 빨라짐 (공속 최대 +60%, 웨이브마다 처음부터)",fx:{}},
   {id:"c_twin",tier:2,cat:"sp",name:"쌍둥이",desc:"같은 영웅 2명이 붙어 있으면 둘 다 공격력·공속 +40%",fx:{}},
+{id:"c_pact",tier:1,cat:"sp",name:"계열 계약",desc:"근거리·중거리·원거리 중 하나를 골라요. 다음 소환 3번은 그 계열이 더 자주 나와요(레벨·영웅은 무작위)",fx:{},rep:1,ic:"cat_sumlv"},
   {id:"execute",tier:1,cat:"sp",name:"처형",desc:"체력이 15% 이하로 남은 적을 바로 처치 (보스 제외)",fx:{}},
   {id:"last_stand",tier:1,cat:"sp",name:"마지막 저항",desc:"목숨이 5 이하일 때 모든 영웅 공속 +25%",fx:{}},
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
@@ -178,7 +179,7 @@ let augOpen=false,pickOpen=false;
 function augTierRoll(){const r=Math.random();return r<AUG_TW[2]?2:r<AUG_TW[2]+AUG_TW[1]?1:0}
 function augRoll(n,excl,tier){
   if(tier==null)tier=augTierRoll();
-  const pool=AUGS.filter(a=>augLive(a)&&!S.aug.includes(a.id)&&!excl.includes(a.id));const out=[];
+  const pool=AUGS.filter(a=>augLive(a)&&(a.rep||!S.aug.includes(a.id))&&!excl.includes(a.id));const out=[];
   for(let i=0;i<n&&pool.length;i++){
     let cand=pool.filter(a=>a.tier===tier&&!out.includes(a));for(let k=1;!cand.length&&k<4;k++)cand=pool.filter(a=>a.tier===tier-k&&!out.includes(a)); // tier ran dry: next lower tier
     for(let k=1;!cand.length&&k<4;k++)cand=pool.filter(a=>a.tier===tier+k&&!out.includes(a));
@@ -195,6 +196,7 @@ function augOffer(){
 function augTake(id){S.aug.push(id);sfx("pick");S.augOffer=null;S.augPending=false;augEffect(id);if(!window.AUG_AUTO){closeAug();renderPanels()}}
 function augEffect(id){
   const a=AUG[id];
+  if(id==="c_pact"){if(window.AUG_AUTO){pactSet(pick(["Melee","Shot","Sniper"]))}else setTimeout(pactAsk,0);return}
   {const n=a.now||{};if(n.gold)S.ore+=n.gold;if(n.gem)S.gas+=n.gem;if(n.life)S.life+=n.life;for(const k of["forgeTok","diaNext","leakTok","bossTok","revive"])if(n[k])S[k]=(S[k]||0)+n[k];if(n.openShop){S.shops=S.shops||{};S.shops[n.openShop]=true;if(typeof shopRender==="function")shopRender();if(typeof shopBurst==="function")shopBurst(n.openShop)} /* 12-09: shop-bound items open their shop now */
     if(n.hero!=null)for(let q=0;q<(n.heroN||1);q++)placePrize(pick(byGrade(n.hero)).i);
     if(n.topUp){const ts=[...S.towers].filter(q=>TOWERS[q.type].grade<GOD-1).sort((x,y)=>TOWERS[y.type].grade-TOWERS[x.type].grade).slice(0,n.topUp);for(const tw of ts)itemUp(tw)}
@@ -358,7 +360,7 @@ function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((
 function oddsBody(tab){
   const lvB=g=>`<b style="color:${GCOL[g]}">LV${g+1}</b>`;
   if(tab==="summon"){const P=sumOdds();let h=`<p class="oNote">소환하면 대부분 LV1이 나오지만, 운이 좋으면 높은 레벨이 바로 나와요. 같은 레벨 안에서는 영웅마다 같은 확률이에요.</p>`+oddsRows(P.map((p,g)=>[lvB(g),pctS(p)]).filter(r=>r[1]!=="0%"));
-    const L1=byGrade(0);return h+`<p class="oSub">LV1 영웅별</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(P[0]/L1.length)]))}
+    const L1=byGrade(0),Pa=S&&S.pact&&S.pact.n>0?S.pact:null,wv=t=>Pa&&ROLE[t.uid]===Pa.r?PACT_W:1,WT1=L1.reduce((a,t)=>a+wv(t),0);return h+(Pa?`<p class="oNote">계열 계약 적용 중: ${PACT_NAME[Pa.r]} 비중 ×${PACT_W} (남은 소환 ${Pa.n}번) · 아래 확률에 반영됨</p>`:"")+`<p class="oSub">LV1 영웅별</p>`+oddsRows(L1.map(t=>[`<img class="oMk" alt="" src="${markSrc(t)}">${t.name}`,pctS(P[0]*wv(t)/WT1)]))}
   if(tab==="merge"){const [j2,j3]=mrgOdds();return `<p class="oNote">같은 영웅 둘을 합치면 보통 한 레벨 위 영웅이 나와요. 운이 좋으면 두세 레벨을 건너뛰어요. 건너뛴 결과는 LV7까지라서 LV5는 두 레벨까지만, LV6 이상은 건너뛰지 않아요(LV8·LV9는 꼭 합성으로). 아래 확률은 LV4 이하 기준이에요.</p>`+oddsRows([["한 레벨 위",pctS(1-j2-j3)],["두 레벨 위",pctS(j2)],["세 레벨 위",pctS(j3)]])}
   if(tab==="recruit"){const RW=RECRUIT_W.map((w,g)=>g>=2?w*Math.pow(2,M("rec_luck")):w),T=RW.reduce((a,b)=>a+b,0);return `<p class="oNote">카드 ${3+M("rec_cards")}장, 카드마다 이 확률로 레벨이 정해져요.</p>`+oddsRows(RW.map((w,g)=>[lvB(g),pctS(w/T)]))}
   if(tab==="forge")return `<p class="oNote">성공하면 한 레벨 위, 실패하면 영웅이 사라지고 바로 끝나요. 한 번 열릴 때 최대 3번까지 진급할 수 있어요.</p>`+oddsRows(FORGE_P.map((p,g)=>[`${lvB(g)} → ${lvB(g+1)}`,pctS(forgeP(g))]));
@@ -389,3 +391,37 @@ const forgeP=g=>Math.min(FORGE_P_MAX,(FORGE_P[g]||0)+M("forge_p"));
 function sumCost(){return S&&S.freeSum>0?0:Math.round(100*(1-M("sum_cost")))}
 /* sell: never 100% of what you paid. A hero you did not pay for counts as worth twice its base sell price */
 function sellVal(tw){const t=TOWERS[tw.type],base=SELL[t.grade]||0,paid=tw.paid!=null?tw.paid:base*2;return Math.max(0,Math.min(Math.round(base*(1+M("sell"))),Math.floor(paid*.9)))}
+
+/* 12-10 계열 계약: 고른 계열이 다음 소환 PACT_N번 동안 PACT_W배 비중으로 나온다(레벨·영웅은 그대로 무작위) */
+const PACT_N=3,PACT_W=3,PACT_NAME={Melee:"근거리",Shot:"중거리",Sniper:"원거리"},PACT_IC={Melee:"near",Shot:"mid",Sniper:"far"};
+function pactSet(r){S.pact={r,n:PACT_N};renderPanels();if(typeof banner==="function"&&!window.AUG_AUTO)banner(`계열 계약 · ${PACT_NAME[r]}`,"#ffd34f")}
+function pactAsk(){const ov=shopModal("effect","계열 계약",`<p class="sHint">어느 계열이 더 자주 나오게 할까요?</p><p class="pactSub">다음 소환 ${PACT_N}번 동안 · 레벨과 영웅은 무작위</p><div class="pactPick">${["Melee","Shot","Sniper"].map(r=>`<button type="button" class="pactB" data-r="${r}"><img alt="" src="ui/icons/line_${PACT_IC[r]}_one.webp"><b>${PACT_NAME[r]}</b></button>`).join("")}</div>`,{noBtns:true,cls:"pactP"});
+  const x=ov.querySelector(".sX");if(x)x.style.display="none";
+  ov.querySelectorAll(".pactB").forEach(b=>b.onclick=()=>{sfx("pick");shopClose();pactSet(b.dataset.r)})}
+const pactLabel=()=>S&&S.pact&&S.pact.n>0?` · ${PACT_NAME[S.pact.r]}↑${S.pact.n}`:"";
+function pactChip(){const b=document.getElementById(innerWidth<=700&&document.getElementById("navSummon")?"navSummon":"summonBtn");if(!b)return;let c=document.getElementById("pactChip");if(c&&c.parentElement!==b){c.remove();c=null};const on=S&&S.pact&&S.pact.n>0;
+  if(!on){if(c)c.remove();return}if(!c){c=document.createElement("b");c.id="pactChip";b.appendChild(c)}c.textContent=`${PACT_NAME[S.pact.r]}↑${S.pact.n}`}
+/* 12-10 긴급 도전(봉인 계약, 사용자+GPT 안): 웨이브마다 처음 목숨을 잃는 순간 EMG_P 확률로 하늘에서 계약서가 떨어짐(판당 1번).
+   다음 준비 시간에 '도전 수락'을 누르면 소환·합성이 봉인되고, 다음 웨이브 끝까지 살아남으면 EMG_GOLD. 안 누르고 웨이브를 시작하면 사라짐. 배치·업글은 그대로 가능 */
+const EMG_P=.1,EMG_GOLD=1000;
+const emgOn=()=>!!(S&&S.emg&&S.emg.st==="on");
+function emgBlock(quiet){if(!emgOn())return false;if(!quiet){sfx("gold_short");log("봉인 중이에요. 이번 웨이브를 버티면 풀려요","warn");if(typeof toast==="function")toast("봉인 중 · 소환·합성은 이번 웨이브 뒤에 풀려요")}return true}
+function emgLeak(){if(!S||S.emgUsed||S.emgLeakW===S.wi)return;S.emgLeakW=S.wi;if(window.EMG_FORCE?false:Math.random()>=EMG_P)return;
+  S.emgUsed=true;S.emg={st:"offer"};sfx("boss");log("긴급 도전! 하늘에서 계약서가 떨어졌어요","hi");emgRender(true)}
+function emgWaveStart(){if(S.emg&&S.emg.st==="offer"){S.emg=null;log("긴급 도전 계약서가 사라졌어요");emgRender()}}
+function emgWaveEnd(i){if(!emgOn()||S.emg.w!==i)return;S.emg=null;S.ore+=EMG_GOLD;sfx("victory");
+  if(typeof banner==="function")banner(`도전 성공 +${EMG_GOLD.toLocaleString()}G`,"#ffd34f");
+  log(`긴급 도전 성공! 골드 +${EMG_GOLD}, 소환·합성 봉인이 풀렸어요`,"good");emgRender(false,true)}
+function emgAccept(){if(!S||!S.emg||S.emg.st!=="offer"||S.phase!=="prep")return;S.emg={st:"on",w:S.wi};sfx("pick");log(`도전 수락! WAVE ${S.wi+1} 끝까지 소환·합성 봉인`,"hi");renderPanels()}
+function emgRender(drop,burst){let c=document.getElementById("emgCard");const E=S&&S.emg;
+  document.body.classList.toggle("emgSeal",emgOn());if(emgOn())for(const id of["navSummon","summonBtn"]){const q=document.getElementById(id),sm=q&&q.querySelector("small");if(sm)sm.textContent="봉인 중"}
+  if(!E||!running){if(c){if(burst){c.classList.add("boom");setTimeout(()=>c.remove(),600)}else c.remove()}return}
+  if(!c){c=document.createElement("div");c.id="emgCard";c.className="emgCard";document.body.appendChild(c);c.addEventListener("click",e=>{if(e.target.closest(".emgGo"))emgAccept()})}
+  if(drop){c.classList.remove("fall");void c.offsetWidth;c.classList.add("fall")}
+  const vp=document.getElementById("vp");if(vp){const r=vp.getBoundingClientRect();c.style.left=(r.left+r.width/2)+"px";c.style.top=(r.bottom-8)+"px"}
+  const prep=S.phase==="prep",on=E.st==="on";
+  const html=on?`<b class="emgT">봉인 계약 · 진행 중</b><span class="emgD">WAVE ${E.w+1} 끝까지 버티면 <em>+${EMG_GOLD.toLocaleString()}G</em></span>`
+    :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환과 합성을 봉인하고 다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${EMG_GOLD.toLocaleString()}골드</em></span>${prep?`<button type="button" class="emgGo">도전 수락</button>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>`}`;
+  const key=(on?"on":"of")+(prep?1:0)+(E.w||0);if(c.dataset.k!==key){c.dataset.k=key;c.innerHTML=`<i class="emgSl" aria-hidden="true"></i>`+html}
+  c.classList.toggle("on",on)}
+{const _rp=renderPanels;renderPanels=function(){const r=_rp.apply(this,arguments);try{emgRender()}catch(e){}return r}}
