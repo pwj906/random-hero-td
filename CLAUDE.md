@@ -298,3 +298,4 @@
 - 12-10 비율 수정 6명(GPT hero_ratio_6heroes.zip): 단휘 901·둔렉 1002·로엔 1003·자련 1004·퀸벨 1005·뮤제트 1006 몸 그림(pose·fire_up·fire_down) 교체 — 머리를 아델·이솔 수준으로 키움. 효과 그림은 그대로. diag·mz = contact.json/2, add() 머리 끝 y 재측정(74~76). webp q72. 이전본 ../rh_bak_ratio_1210.
 - 12-10 단휘·둔렉 휘두르기(swing·swing_up·swing_down) 새 몸에 맞춘 GPT melee_swing_fx_v2.zip(2차: 크고 밝게)으로 교체(256칸 webp q72). 이전본 ../rh_bak_ratio_1210.
 - 12-10 상점 보장: 3웨이브 끝까지 상점이 한 번도 안 열렸으면 그 판정 때 닫힌 상점 하나를 무작위로 연다(shopRoll, S.shopEver — 열림·이용·아이템으로 연 것 모두 기록).
+- 12-10 강화 칸 아이콘(GPT pow_slot_assets.zip) ui/icons/pow_slot.webp(128px) 적용, 업글 줄 .powI는 img 44px.
