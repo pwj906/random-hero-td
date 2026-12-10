@@ -258,7 +258,7 @@ function endWave(){
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초"); /* 12-01: no toast at wave end (the +gold / +interest float on the board already) */
   if(typeof emgWaveEnd==="function")emgWaveEnd(i);
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
-  monPreload(S.wi);shopRoll();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
+  monPreload(S.wi);shopRoll();if(typeof emgPrep==="function")emgPrep();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
 const LEAK_GOLD=100;
 function leak(m){
@@ -277,6 +277,7 @@ function kill(m){
   if(m.dead)return;m.dead=true;S.kills++;sfx("pop");augOnKill(m);
   if(m.def.spr&&MSPR[m.def.spr]&&MSPR[m.def.spr].death)S.fx.push({k:"mdie",spr:m.def.spr,x:m.x,y:m.y,fx:monFace(m),z:monR(m)*1.45*(MQ.matches?1.1:1)*(m.def.boss?1.6:1)*(m.kind==="mission"?1.4:1)*2.9*(m.def.boss?.78:1),life:8,max:8});
   else S.fx.push({k:"pop",x:m.x,y:m.y,r:monR(m)*1.6,c:`hsl(${m.hue} 80% 60%)`,life:12,max:12});
+  if(m.gold&&typeof emgGoldKill==="function")emgGoldKill(m);if(m.def.boss&&typeof emgBossKill==="function"){emgBossKill(m);if(m.reinf)return}
   if(m.kind!=="mission"){const kg=M("kill_gold");if(kg){S.kgAcc=(S.kgAcc||0)+kg;const w=Math.floor(S.kgAcc+1e-9);if(w){S.ore+=w;S.kgAcc-=w}}if(m.def.boss){const bd=M("boss_dia");if(bd)S.gas+=bd;S.ore+=M("boss_gold");for(let k=0;k<M("shop_boss");k++)openRandomShop()}} /* 12-02 items */
   if(m.kind==="mission"){S.ore+=m.def.reward;log("도전 미션 클리어! 골드 +"+m.def.reward,"good");return}
   if(m.def.boss===1){S.tok.boss++;const r=(m.def.idx!=null?m.def.idx:WAVES.indexOf(m.def))+1;S.bossRound=r;if(r===ENDLESS_WAVE)banner("무한 모드 시작!","var(--ore)");if(r===ENDLESS_WAVE)log("200웨이브 클리어! 이제부터 끝없는 웨이브가 몰려와요","good");showReward()}
@@ -378,11 +379,12 @@ function tick(){
   S.frame++;
   if(S.phase==="prep"){if(--S.cd<=0)startWave()}
   else if(S.phase==="wave"){
-    if(S.spawnLeft>0){if(--S.spawnT<=0){const def=waveDef(S.wi);spawn(def,waveHP(S.wi,def),"wave");S.spawnLeft--;S.spawnT=24}}
+    if(S.spawnLeft>0){if(--S.spawnT<=0){const def=waveDef(S.wi);spawn(def,waveHP(S.wi,def),"wave");S.spawnLeft--;S.spawnT=24;if(S.emg&&typeof emgSpawned==="function")emgSpawned(def)}}
     else if(S.mons.length===0)endWave();
   }
   for(const m of S.mons){if(m.dead)continue;if(m.dotT>0){m.dotT--;m.hp-=m.dotV;if(m.hp<=0){S.src=null;kill(m);continue}}if(m.stunT>0){m.stunT--;continue}if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1)*(1-M("slow_all"));if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
     if(!m.ew&&m.d>=PATHLEN*.85){m.ew=1;sfx("exit_warn")} /* 12-03 GPT sound review: warn once when a mob nears the exit */if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
+  if(S.emg&&typeof emgTick==="function")emgTick();
   if(S.frame%6===0)applyAuras();
   for(const tw of S.towers){const t=TOWERS[tw.type];
     if(t.aura&&(tw.acool=(tw.acool||1)-1)<=0){tw.acool=72;ANIM.impact(t,tw.x,tw.y,t.aura.r>9?7:(t.aura.r*2+1)*2/1.5)} // buff ring every 3s; magic also attacks
@@ -1035,6 +1037,7 @@ function render0(){
   if(S.sel){c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(S.sel.x*K-TS+3,S.sel.y*K-TS+3,TS*2-6,TS*2-6)}
   for(const f of S.fx)if(f.k==="blast"||f.k==="ground")bb(c,f.x*K,f.y*K,()=>drawFx(c,f,1)); // area blasts: the full picture goes UNDER the monsters, so the monster that was hit (white flash, squash) stays visible
   for(const m of TILT<1?near:S.mons)drawMon(c,m,time);
+  if(S.emg&&typeof emgDraw==="function")emgDraw(c,time);
   drawPropsTop(c,time);
   // status icons: slowed (storm) and cursed monsters, buffed characters
   const si=(k,x,y,z)=>{const im=STAT_IMG[k];if(im&&im.complete&&im.naturalWidth)c.drawImage(im,x-z/2,y-z/2,z,z)};

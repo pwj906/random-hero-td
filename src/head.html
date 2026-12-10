@@ -1340,3 +1340,23 @@ html,body{overflow-x:clip}
 body.atHome .emgCard{display:none}
 .emgSeal :is(#navSummon,#summonBtn,#navMerge){filter:grayscale(.85) brightness(.9);position:relative}
 </style>
+<style>/* 12-10 긴급 이벤트 3종 */
+.emgCard .emgBtns{display:flex;gap:6px;margin-top:3px}
+.emgCard .emgBtns.col{flex-direction:column;gap:5px}
+.emgCard .emgBtns.col .emgGo{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;margin:0}
+.emgCard .emgGo b{font-size:13px;white-space:nowrap}
+.emgCard .emgGo small{font:800 11px/1.2 Pretendard Variable,Pretendard,sans-serif;opacity:.95;white-space:nowrap}
+.emgCard .emgGo.alt{background:#fff;color:#5a1010}
+.emgCard[data-k=boss]{width:min(280px,82vw)}
+.emgCard[data-k=boss]:not(.on){transform:translate(-50%,-100%)}
+.emgCard .emgSl.gold{background:radial-gradient(circle at 40% 35%,#ffe48a,#d9940a 70%)}
+.emgCard .emgSl.gold::after{content:"$";color:#5a3a00;font-family:Pretendard Variable,sans-serif}
+.emgCard .emgSl.boss::after{content:"☠";font-family:sans-serif}
+.emgCard .emgSl{top:22px;margin-top:0}
+</style>
+<style>.emgCard.mini{transform:translate(-50%,0);width:auto;max-width:80vw;padding:4px 10px 4px 34px;border-width:2px;box-shadow:0 2px 0 #5a1010}
+.emgCard.mini .emgSl{left:5px;top:50%;width:22px;height:22px;margin-top:-11px}
+.emgCard.mini .emgSl::after{font-size:11px}
+.emgCard.mini :is(.emgD,.emgR,.emgW){display:none}
+.emgCard.mini .emgT{font-size:12px;white-space:nowrap}
+.emgCard .emgBtns.col .emgGo small{font-size:11px}</style>

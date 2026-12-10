@@ -1341,6 +1341,26 @@ html,body{overflow-x:clip}
 body.atHome .emgCard{display:none}
 .emgSeal :is(#navSummon,#summonBtn,#navMerge){filter:grayscale(.85) brightness(.9);position:relative}
 </style>
+<style>/* 12-10 긴급 이벤트 3종 */
+.emgCard .emgBtns{display:flex;gap:6px;margin-top:3px}
+.emgCard .emgBtns.col{flex-direction:column;gap:5px}
+.emgCard .emgBtns.col .emgGo{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;margin:0}
+.emgCard .emgGo b{font-size:13px;white-space:nowrap}
+.emgCard .emgGo small{font:800 11px/1.2 Pretendard Variable,Pretendard,sans-serif;opacity:.95;white-space:nowrap}
+.emgCard .emgGo.alt{background:#fff;color:#5a1010}
+.emgCard[data-k=boss]{width:min(280px,82vw)}
+.emgCard[data-k=boss]:not(.on){transform:translate(-50%,-100%)}
+.emgCard .emgSl.gold{background:radial-gradient(circle at 40% 35%,#ffe48a,#d9940a 70%)}
+.emgCard .emgSl.gold::after{content:"$";color:#5a3a00;font-family:Pretendard Variable,sans-serif}
+.emgCard .emgSl.boss::after{content:"☠";font-family:sans-serif}
+.emgCard .emgSl{top:22px;margin-top:0}
+</style>
+<style>.emgCard.mini{transform:translate(-50%,0);width:auto;max-width:80vw;padding:4px 10px 4px 34px;border-width:2px;box-shadow:0 2px 0 #5a1010}
+.emgCard.mini .emgSl{left:5px;top:50%;width:22px;height:22px;margin-top:-11px}
+.emgCard.mini .emgSl::after{font-size:11px}
+.emgCard.mini :is(.emgD,.emgR,.emgW){display:none}
+.emgCard.mini .emgT{font-size:12px;white-space:nowrap}
+.emgCard .emgBtns.col .emgGo small{font-size:11px}</style>
 <div class="app">
   <header class="hud">
     <div class="brand"><img alt="랜덤 히어로 디펜스" src="ui/logo_horizontal.png"></div>
@@ -1439,7 +1459,7 @@ body.atHome .emgCard{display:none}
   <button type="button" class="sub" id="navMerge" aria-label="합성"><img alt="" src="ui/nav/ic_merge.webp">합성<span class="dot" id="navMergeN" hidden>0</span></button>
   <button type="button" class="sub" data-sheet="codex" aria-pressed="false"><img alt="" src="ui/nav/ic_codex.webp">도감</button>
 </nav>
-<script>const BUILD="1796893583";
+<script>const BUILD="1796894073";
 if(window.__SHELL)throw "shell";
 const TOWERS=[{"uid": 39, "unit": "Zerg Ultralisk", "name": "대검타워", "grade": 0, "weapon": "Kaiser_Blades", "dmg": 46, "bonus": 8, "cd": 15, "range": 96, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 38, "unit": "Zerg Hydralisk", "name": "독침 타워", "grade": 0, "weapon": "Needle_Spines", "dmg": 34, "bonus": 5, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMissile"}, {"uid": 8, "unit": "Terran Wraith", "name": "레이저 타워", "grade": 0, "weapon": "Burst_Lasers", "dmg": 35, "bonus": 5, "cd": 30, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 2, "unit": "Terran Vulture", "name": "바이클 타워", "grade": 0, "weapon": "Fragmentation_Grenade", "dmg": 50, "bonus": 8, "cd": 30, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Concussive", "factor": 1, "upg": "TVeh"}, {"uid": 70, "unit": "Protoss Scout", "name": "스카웃 타워", "grade": 0, "weapon": "Dual_Photon_Blasters", "dmg": 30, "bonus": 7, "cd": 10, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PAir"}, {"uid": 66, "unit": "Protoss Dragoon", "name": "캐논 타워", "grade": 0, "weapon": "Phase_Disruptor", "dmg": 34, "bonus": 9, "cd": 30, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PGround"}, {"uid": 43, "unit": "Zerg Mutalisk", "name": "표창 타워", "grade": 0, "weapon": "Glave_Wurm", "dmg": 63, "bonus": 16, "cd": 30, "range": 96, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 0, "unit": "Terran Marine", "name": "피스톨 타워", "grade": 0, "weapon": "Gauss_Rifle", "dmg": 27, "bonus": 4, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 16, "unit": "Sarah Kerrigan (Ghost)", "name": "EMP 타워", "grade": 1, "weapon": "EMP_Shockwave", "dmg": 49, "bonus": 7, "cd": 30, "range": 224, "splash": [64, 64, 64], "exp": "Radial_Splash", "dtype": "Concussive", "factor": 1, "upg": "TShip"}, {"uid": 30, "unit": "Terran Siege Tank (Siege Mode)", "name": "대포 타워", "grade": 1, "weapon": "Arclite_Shock_Cannon", "dmg": 50, "bonus": 11, "cd": 30, "range": 160, "splash": [10, 25, 40], "exp": "Radial_Splash", "dtype": "Explosive", "factor": 1, "upg": "TVeh"}, {"uid": 61, "unit": "Protoss Dark Templar", "name": "블레이드 타워", "grade": 1, "weapon": "Warp_Blades", "dmg": 100, "bonus": 11, "cd": 15, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 88, "unit": "Artanis (Scout)", "name": "빔 타워", "grade": 1, "weapon": "Neutron_Flare", "dmg": 28, "bonus": 4, "cd": 8, "range": 160, "splash": [5, 50, 100], "exp": "Air_Splash", "dtype": "Explosive", "factor": 1, "upg": "PAir"}, {"uid": 68, "unit": "Protoss Archon", "name": "쇼크 타워", "grade": 1, "weapon": "Psionic_Shockwave", "dmg": 160, "bonus": 25, "cd": 20, "range": 64, "splash": [3, 15, 30], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 1, "unit": "Terran Ghost", "name": "스나이퍼 타워", "grade": 1, "weapon": "C_10_Canister_Rifle", "dmg": 120, "bonus": 9, "cd": 22, "range": 224, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Concussive", "factor": 1, "upg": "TInf"}, {"uid": 46, "unit": "Zerg Defiler", "name": "포이즌 타워", "grade": 1, "weapon": "", "dmg": 70, "bonus": 10, "cd": 22, "range": 160, "splash": [10, 20, 30], "exp": "Radial_Splash", "dtype": "Concussive", "factor": 1, "upg": "ZMissile"}, {"uid": 32, "unit": "Terran Firebat", "name": "폭발 타워", "grade": 1, "weapon": "Arclite_Shock_Cannon", "dmg": 50, "bonus": 11, "cd": 30, "range": 160, "splash": [10, 25, 40], "exp": "Radial_Splash", "dtype": "Explosive", "factor": 1, "upg": "TVeh"}, {"uid": 3, "unit": "Terran Goliath", "name": "고철 타워", "grade": 2, "weapon": "Twin_Autocannons", "dmg": 50, "bonus": 3, "cd": 10, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TVeh"}, {"uid": 71, "unit": "Protoss Arbiter", "name": "광폭 타워", "grade": 2, "weapon": "Phase_Disruptor_Cannon", "dmg": 280, "bonus": 46, "cd": 45, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PAir"}, {"uid": 62, "unit": "Zerg Devourer", "name": "맹독 타워", "grade": 2, "weapon": "Corrosive_Acid", "dmg": 150, "bonus": 14, "cd": 22, "range": 192, "splash": [0, 0, 0], "exp": "Corrosive_Acid", "dtype": "Explosive", "factor": 1, "upg": "ZFlyer"}, {"uid": 52, "unit": "Unclean One (Defiler)", "name": "블러드 타워", "grade": 2, "weapon": "Plague", "dmg": 63, "bonus": 9, "cd": 15, "range": 128, "splash": [52, 52, 52], "exp": "Radial_Splash", "dtype": "Normal", "factor": 1, "upg": "ZMissile"}, {"uid": 21, "unit": "Tom Kazansky (Wraith)", "name": "빔소드 타워", "grade": 2, "weapon": "ATS_Laser_Battery", "dmg": 224, "bonus": 32, "cd": 30, "range": 192, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 104, "unit": "Infested Duran", "name": "촉수 타워", "grade": 2, "weapon": "Subterranean_Tentacle", "dmg": 105, "bonus": 15, "cd": 15, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMelee"}, {"uid": 78, "unit": "Fenix (Dragoon)", "name": "포토캐논 타워", "grade": 2, "weapon": "Phase_Disruptor_Fenix", "dmg": 200, "bonus": 17, "cd": 22, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "PGround"}, {"uid": 10, "unit": "Gui Montag (Firebat)", "name": "플레임 타워", "grade": 2, "weapon": "Flame_Thrower_Gui_Montag", "dmg": 130, "bonus": 9, "cd": 15, "range": 160, "splash": [15, 20, 25], "exp": "Enemy_Splash", "dtype": "Concussive", "factor": 1, "upg": "TInf"}, {"uid": 54, "unit": "Devouring One (Zergling)", "name": "학살 타워", "grade": 3, "weapon": "Claws_Devouring_One", "dmg": 140, "bonus": 35, "cd": 8, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 44, "unit": "Zerg Guardian", "name": "저격 타워", "grade": 3, "weapon": "Acid_Spore", "dmg": 500, "bonus": 68, "cd": 30, "range": 256, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 20, "unit": "Jim Raynor (Marine)", "name": "불릿 타워", "grade": 3, "weapon": "Gauss_Rifle_Jim_Raynor", "dmg": 250, "bonus": 42, "cd": 9, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 58, "unit": "Terran Valkyrie", "name": "폭격 타워", "grade": 3, "weapon": "Halo_Rockets", "dmg": 108, "bonus": 19, "cd": 8, "range": 192, "splash": [5, 50, 100], "exp": "Air_Splash", "dtype": "Explosive", "factor": 2, "upg": "TShip"}, {"uid": 76, "unit": "Tassadar/Zeratul (Archon)", "name": "미사일 타워", "grade": 3, "weapon": "Gemini_Missiles_Tom_Kazansky", "dmg": 120, "bonus": 69, "cd": 22, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "TShip"}, {"uid": 53, "unit": "Hunter Killer (Hydralisk)", "name": "니들 타워", "grade": 3, "weapon": "Needle_Spines_Hunter_Killer", "dmg": 380, "bonus": 55, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Explosive", "factor": 1, "upg": "ZMissile"}, {"uid": 81, "unit": "Warbringer (Reaver)", "name": "복 주머니", "grade": 3, "weapon": "Scarab", "dmg": 200, "bonus": 200, "cd": 60, "range": 256, "splash": [20, 40, 60], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "Scarab"}, {"uid": 67, "unit": "Protoss High Templar", "name": "폭풍 타워", "grade": 3, "weapon": "Psionic_Storm", "dmg": 112, "bonus": 16, "cd": 30, "range": 128, "splash": [48, 48, 48], "exp": "Radial_Splash", "dtype": "Ignore_Armor", "factor": 1, "upg": "PGround"}, {"uid": 82, "unit": "Gantrithor (Carrier)", "name": "거인 타워", "grade": 4, "weapon": "Pulse_Cannon", "dmg": 31, "bonus": 5, "cd": 30, "range": 256, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "PAir", "shots": 8}, {"uid": 19, "unit": "Jim Raynor (Vulture)", "name": "래피드 타워", "grade": 4, "weapon": "Fragmentation_Grenade_Jim_Raynor", "dmg": 500, "bonus": 68, "cd": 6, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TVeh"}, {"uid": 79, "unit": "Tassadar (Templar)", "name": "핵 타워", "grade": 4, "weapon": "Psi_Assault", "dmg": 1500, "bonus": 168, "cd": 15, "range": 128, "splash": [64, 64, 64], "exp": "Radial_Splash", "dtype": "Normal", "factor": 1, "upg": "PGround"}, {"uid": 55, "unit": "Kukulza (Mutalisk)", "name": "수리검 타워", "grade": 4, "weapon": "Glave_Wurm_Kukulza", "dmg": 350, "bonus": 26, "cd": 30, "range": 128, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZFlyer"}, {"uid": 100, "unit": "Alexei Stukov (Ghost)", "name": "야마토 타워", "grade": 4, "weapon": "Yamato_Gun", "dmg": 448, "bonus": 64, "cd": 15, "range": 320, "splash": [0, 0, 0], "exp": "Yamato_Gun", "dtype": "Normal", "factor": 1, "upg": "TShip"}, {"uid": 51, "unit": "Infested Kerrigan", "name": "여왕 타워", "grade": 4, "weapon": "Claws_Infested_Kerrigan", "dmg": 818, "bonus": 180, "cd": 15, "range": 160, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "ZMelee"}, {"uid": 99, "unit": "Samir Duran (Ghost)", "name": "유령 타워", "grade": 4, "weapon": "C_10_Canister_Rifle_Samir_Duran", "dmg": 200, "bonus": 29, "cd": 15, "range": 224, "splash": [0, 0, 0], "exp": "Normal", "dtype": "Normal", "factor": 1, "upg": "TInf"}, {"uid": 103, "unit": "Zerg Lurker", "name": "지옥불 타워", "grade": 4, "weapon": "Subterranean_Spines", "dmg": 700, "bonus": 220, "cd": 37, "range": 192, "splash": [20, 20, 20], "exp": "Enemy_Splash", "dtype": "Normal", "factor": 1, "upg": "ZMissile"}];
 const WAVES=[{"u": 90, "name": "벵갈라스", "hp": 100.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 34, "name": "메딕", "hp": 290.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 50, "name": "감염된 테란", "hp": 300.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.82}, {"u": 48, "name": "토라스크", "hp": 380.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.12}, {"u": 37, "name": "저글링", "hp": 680.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.49}, {"u": 23, "name": "에드먼드 듀크", "hp": 800.0, "sh": 0, "ar": 0, "size": 3, "spd": 4.0}, {"u": 64, "name": "프로브", "hp": 777.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 74, "name": "다크 템플러", "hp": 1400.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 40, "name": "브루들링", "hp": 1200.0, "sh": 0, "ar": 0, "size": 1, "spd": 6.0}, {"u": 57, "name": "이그드라실", "hp": 14000.0, "sh": 0, "ar": 0, "size": 3, "spd": 0.83, "boss": 1}, {"u": 11, "name": "드랍쉽", "hp": 2800.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.47}, {"u": 96, "name": "우르사돈", "hp": 3880.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 86, "name": "다니모스", "hp": 5300.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.0}, {"u": 45, "name": "퀸", "hp": 3900.0, "sh": 0, "ar": 0, "size": 2, "spd": 6.67}, {"u": 41, "name": "드론", "hp": 7000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 56, "name": "쿠쿨자", "hp": 13900.0, "sh": 0, "ar": 0, "size": 3, "spd": 2.5}, {"u": 75, "name": "제라툴", "hp": 9200.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.92}, {"u": 84, "name": "옵저버", "hp": 11500.0, "sh": 0, "ar": 0, "size": 1, "spd": 3.33}, {"u": 47, "name": "스커지", "hp": 10000.0, "sh": 0, "ar": 0, "size": 1, "spd": 6.67}, {"u": 12, "name": "배틀크루저", "hp": 120000.0, "sh": 0, "ar": 70, "size": 3, "spd": 2.5, "boss": 1}, {"u": 9, "name": "사이언스 베슬", "hp": 19000.0, "sh": 0, "ar": 0, "size": 3, "spd": 5.0}, {"u": 69, "name": "셔틀", "hp": 19500.0, "sh": 0, "ar": 10, "size": 3, "spd": 4.43}, {"u": 89, "name": "라이나돈", "hp": 24500.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 22, "name": "마젤란", "hp": 24000.0, "sh": 0, "ar": 20, "size": 3, "spd": 5.0}, {"u": 93, "name": "스캔티드", "hp": 27000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 49, "name": "마트리아크", "hp": 27000.0, "sh": 0, "ar": 0, "size": 2, "spd": 6.67}, {"u": 94, "name": "카카루", "hp": 30500.0, "sh": 0, "ar": 0, "size": 1, "spd": 5.0}, {"u": 77, "name": "페닉스", "hp": 31000.0, "sh": 0, "ar": 0, "size": 1, "spd": 4.0}, {"u": 80, "name": "모조", "hp": 37500.0, "sh": 0, "ar": 10, "size": 3, "spd": 5.0}, {"u": 83, "name": "리버", "hp": 705555.0, "sh": 1, "ar": 55, "size": 3, "spd": 1.78, "boss": 1}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 29, "name": "노라드 II", "hp": 63500.0, "sh": 0, "ar": 110, "size": 2, "spd": 4.69}, {"u": 72, "name": "캐리어", "hp": 4988888.0, "sh": 50000, "ar": 200, "size": 3, "spd": 1.66, "boss": 2}];
@@ -1704,7 +1724,7 @@ function endWave(){
   sfx("clear");bgmMode("calm");S.ore+=ore;S.fx.push({k:"txt",t:`+${ore} 골드`,x:COLS*WT/2,y:ROWS*WT*.42,c:"#ffd34f",sc:"#5a3a00",big:true,life:30,max:30});log("Wave "+(i+1)+" 종료 · 골드 +"+ore+extra+" · 준비 "+cd+"초"); /* 12-01: no toast at wave end (the +gold / +interest float on the board already) */
   if(typeof emgWaveEnd==="function")emgWaveEnd(i);
   S.wi++;S.phase="prep";S.cd=Math.round(cd*24*PREP_K);
-  monPreload(S.wi);shopRoll();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
+  monPreload(S.wi);shopRoll();if(typeof emgPrep==="function")emgPrep();{S.shAcc=(S.shAcc||0)+M("shop_wave");while(S.shAcc>=1-1e-9){S.shAcc-=1;openRandomShop()}} // chance shops replace the fixed augment waves (특수효과 상점 = augments)
 }
 const LEAK_GOLD=100;
 function leak(m){
@@ -1723,6 +1743,7 @@ function kill(m){
   if(m.dead)return;m.dead=true;S.kills++;sfx("pop");augOnKill(m);
   if(m.def.spr&&MSPR[m.def.spr]&&MSPR[m.def.spr].death)S.fx.push({k:"mdie",spr:m.def.spr,x:m.x,y:m.y,fx:monFace(m),z:monR(m)*1.45*(MQ.matches?1.1:1)*(m.def.boss?1.6:1)*(m.kind==="mission"?1.4:1)*2.9*(m.def.boss?.78:1),life:8,max:8});
   else S.fx.push({k:"pop",x:m.x,y:m.y,r:monR(m)*1.6,c:`hsl(${m.hue} 80% 60%)`,life:12,max:12});
+  if(m.gold&&typeof emgGoldKill==="function")emgGoldKill(m);if(m.def.boss&&typeof emgBossKill==="function"){emgBossKill(m);if(m.reinf)return}
   if(m.kind!=="mission"){const kg=M("kill_gold");if(kg){S.kgAcc=(S.kgAcc||0)+kg;const w=Math.floor(S.kgAcc+1e-9);if(w){S.ore+=w;S.kgAcc-=w}}if(m.def.boss){const bd=M("boss_dia");if(bd)S.gas+=bd;S.ore+=M("boss_gold");for(let k=0;k<M("shop_boss");k++)openRandomShop()}} /* 12-02 items */
   if(m.kind==="mission"){S.ore+=m.def.reward;log("도전 미션 클리어! 골드 +"+m.def.reward,"good");return}
   if(m.def.boss===1){S.tok.boss++;const r=(m.def.idx!=null?m.def.idx:WAVES.indexOf(m.def))+1;S.bossRound=r;if(r===ENDLESS_WAVE)banner("무한 모드 시작!","var(--ore)");if(r===ENDLESS_WAVE)log("200웨이브 클리어! 이제부터 끝없는 웨이브가 몰려와요","good");showReward()}
@@ -1824,11 +1845,12 @@ function tick(){
   S.frame++;
   if(S.phase==="prep"){if(--S.cd<=0)startWave()}
   else if(S.phase==="wave"){
-    if(S.spawnLeft>0){if(--S.spawnT<=0){const def=waveDef(S.wi);spawn(def,waveHP(S.wi,def),"wave");S.spawnLeft--;S.spawnT=24}}
+    if(S.spawnLeft>0){if(--S.spawnT<=0){const def=waveDef(S.wi);spawn(def,waveHP(S.wi,def),"wave");S.spawnLeft--;S.spawnT=24;if(S.emg&&typeof emgSpawned==="function")emgSpawned(def)}}
     else if(S.mons.length===0)endWave();
   }
   for(const m of S.mons){if(m.dead)continue;if(m.dotT>0){m.dotT--;m.hp-=m.dotV;if(m.hp<=0){S.src=null;kill(m);continue}}if(m.stunT>0){m.stunT--;continue}if(m.frozen>0){m.frozen--;continue}if(m.stopT>0){m.stopT--;if(m.hitT>0)m.hitT--;continue}m.d+=m.spd*SPEED_K*(m.slowT>0?1-m.slowV:1)*(1-S.gSlow)*(S.aug.includes("time_warp")?.65:1)*(1-M("slow_all"));if(m.slowT>0)m.slowT--;if(m.hitT>0&&--m.hitT===0)m.kx=m.ky=0;if(m.curseT>0)m.curseT--;if(m.acidT>0&&--m.acidT===0)m.acid=0;
     if(!m.ew&&m.d>=PATHLEN*.85){m.ew=1;sfx("exit_warn")} /* 12-03 GPT sound review: warn once when a mob nears the exit */if(m.d>=PATHLEN){leak(m);continue}const p=pathAt(m.d);m.x=p[0];m.y=p[1];m.a=p[2]}
+  if(S.emg&&typeof emgTick==="function")emgTick();
   if(S.frame%6===0)applyAuras();
   for(const tw of S.towers){const t=TOWERS[tw.type];
     if(t.aura&&(tw.acool=(tw.acool||1)-1)<=0){tw.acool=72;ANIM.impact(t,tw.x,tw.y,t.aura.r>9?7:(t.aura.r*2+1)*2/1.5)} // buff ring every 3s; magic also attacks
@@ -2481,6 +2503,7 @@ function render0(){
   if(S.sel){c.strokeStyle="#fff";c.lineWidth=2;c.strokeRect(S.sel.x*K-TS+3,S.sel.y*K-TS+3,TS*2-6,TS*2-6)}
   for(const f of S.fx)if(f.k==="blast"||f.k==="ground")bb(c,f.x*K,f.y*K,()=>drawFx(c,f,1)); // area blasts: the full picture goes UNDER the monsters, so the monster that was hit (white flash, squash) stays visible
   for(const m of TILT<1?near:S.mons)drawMon(c,m,time);
+  if(S.emg&&typeof emgDraw==="function")emgDraw(c,time);
   drawPropsTop(c,time);
   // status icons: slowed (storm) and cursed monsters, buffed characters
   const si=(k,x,y,z)=>{const im=STAT_IMG[k];if(im&&im.complete&&im.naturalWidth)c.drawImage(im,x-z/2,y-z/2,z,z)};
@@ -3310,29 +3333,68 @@ function pactAsk(){const ov=shopModal("effect","계열 계약",`<p class="sHint"
 const pactLabel=()=>S&&S.pact&&S.pact.n>0?` · ${PACT_NAME[S.pact.r]}↑${S.pact.n}`:"";
 function pactChip(){const b=document.getElementById(innerWidth<=700&&document.getElementById("navSummon")?"navSummon":"summonBtn");if(!b)return;let c=document.getElementById("pactChip");if(c&&c.parentElement!==b){c.remove();c=null};const on=S&&S.pact&&S.pact.n>0;
   if(!on){if(c)c.remove();return}if(!c){c=document.createElement("b");c.id="pactChip";b.appendChild(c)}c.textContent=`${PACT_NAME[S.pact.r]}↑${S.pact.n}`}
-/* 12-10 긴급 도전(봉인 계약, 사용자+GPT 안): 웨이브마다 처음 목숨을 잃는 순간 EMG_P 확률로 하늘에서 계약서가 떨어짐(판당 1번).
-   다음 준비 시간에 '도전 수락'을 누르면 소환·합성이 봉인되고, 다음 웨이브 끝까지 살아남으면 EMG_GOLD. 안 누르고 웨이브를 시작하면 사라짐. 배치·업글은 그대로 가능 */
-const EMG_P=.1,EMG_GOLD=1000;
-const emgOn=()=>!!(S&&S.emg&&S.emg.st==="on");
+/* 12-10 긴급 이벤트(사용자+GPT 안) — S.emg={k,st,...}, 한 번에 하나만.
+   ① 목숨을 잃은 웨이브의 첫 누수 때 EMG_P 확률(판당 1번, S.emgUsed)로 둘 중 하나가 하늘에서 떨어짐:
+     · 봉인 계약(seal): 다음 준비 시간에 '도전 수락' → 그 웨이브 끝까지 소환·합성 봉인, 버티면 +EMG_GOLD.
+     · 황금 표적(gold): 다음 일반 웨이브 중간에 금화 주머니 적 1마리(체력 ×EMG_GHP·빠름) — 길 절반 깃발 전에 잡으면 +EMG_TGOLD.
+   ② 보스 증원(boss): 보스 웨이브 직전 준비 시간에 EMG_BP 확률. 평소대로/2배/3배(보스 2·3마리, 같은 체력, EMG_BGAP 간격) — 다 잡으면 기본 클리어 골드·보석 × 배수. 보상 창은 첫 보스만. */
+const EMG_P=.1,EMG_GOLD=1000,EMG_TGOLD=500,EMG_GHP=6,EMG_GSPD=1.15,EMG_BP=.2,EMG_BGAP=60;
+const emgOn=()=>!!(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="on");
+const fmtN=n=>n.toLocaleString();
 function emgBlock(quiet){if(!emgOn())return false;if(!quiet){sfx("gold_short");log("봉인 중이에요. 이번 웨이브를 버티면 풀려요","warn");if(typeof toast==="function")toast("봉인 중 · 소환·합성은 이번 웨이브 뒤에 풀려요")}return true}
-function emgLeak(){if(!S||S.emgUsed||S.emgLeakW===S.wi)return;S.emgLeakW=S.wi;if(window.EMG_FORCE?false:Math.random()>=EMG_P)return;
-  S.emgUsed=true;S.emg={st:"offer"};sfx("boss");log("긴급 도전! 하늘에서 계약서가 떨어졌어요","hi");emgRender(true)}
-function emgWaveStart(){if(S.emg&&S.emg.st==="offer"){S.emg=null;log("긴급 도전 계약서가 사라졌어요");emgRender()}}
-function emgWaveEnd(i){if(!emgOn()||S.emg.w!==i)return;S.emg=null;S.ore+=EMG_GOLD;sfx("victory");
-  if(typeof banner==="function")banner(`도전 성공 +${EMG_GOLD.toLocaleString()}G`,"#ffd34f");
-  log(`긴급 도전 성공! 골드 +${EMG_GOLD}, 소환·합성 봉인이 풀렸어요`,"good");emgRender(false,true)}
-function emgAccept(){if(!S||!S.emg||S.emg.st!=="offer"||S.phase!=="prep")return;S.emg={st:"on",w:S.wi};sfx("pick");log(`도전 수락! WAVE ${S.wi+1} 끝까지 소환·합성 봉인`,"hi");renderPanels()}
+function emgNextNormal(i){let w=i+1;while(waveDef(w).boss)w++;return w}
+function emgLeak(){if(!S||S.emgUsed||S.emg||S.emgLeakW===S.wi)return;S.emgLeakW=S.wi;if(!window.EMG_FORCE&&Math.random()>=EMG_P)return;
+  const k=window.EMG_FORCE==="gold"||(window.EMG_FORCE!=="seal"&&Math.random()<.5)?"gold":"seal";S.emgUsed=true;
+  S.emg=k==="gold"?{k,st:"on",w:emgNextNormal(S.wi)}:{k,st:"offer"};
+  sfx("boss");log(k==="gold"?"긴급 도전! 황금 표적이 예고됐어요":"긴급 도전! 하늘에서 계약서가 떨어졌어요","hi");emgRender(true)}
+function emgBossBase(i){const ore=Math.round(((i===9||i===19)?450:250)*(1+M("wave_gold_pct")))+M("wave_gold"),gem=(i+1)%10===0?300:100;return{ore,gem}}
+function emgPrep(){if(!S||S.emg)return;const d=waveDef(S.wi);if(!d.boss||d.boss===2&&false)return;if(!window.EMG_FORCE_BOSS&&Math.random()>=EMG_BP)return;
+  S.emg={k:"boss",st:"offer",w:S.wi};sfx("boss");log("긴급 미션! 보스 증원 계약이 떨어졌어요","hi");emgRender(true)}
+function emgWaveStart(){const E=S.emg;if(!E)return;
+  if(E.st==="offer"){S.emg=null;log(E.k==="boss"?"보스 증원 없이 평소대로 싸워요":"긴급 도전 계약서가 사라졌어요");emgRender();return}
+  if(E.k==="boss"&&E.w===S.wi){S.spawnLeft=E.n;E.sp=0;E.killed=0}
+  if(E.k==="gold"&&E.w===S.wi)E.out=0}
+function emgSpawned(def){const E=S.emg;if(!E||E.st!=="on"||E.w!==S.wi)return;
+  if(E.k==="boss"){const m=S.mons[S.mons.length-1];if(m&&m.def.boss){if(E.sp++>0)m.reinf=1;S.spawnT=EMG_BGAP}renderPanels()}
+  if(E.k==="gold"&&!E.out&&S.spawnLeft===15){spawn(def,waveHP(S.wi,def)*EMG_GHP,"wave");const m=S.mons[S.mons.length-1];m.gold=1;m.spd*=EMG_GSPD;E.out=1;
+    if(typeof banner==="function")banner("황금 표적 등장!","#ffd34f");sfx("boss");renderPanels()}}
+function emgTick(){const E=S.emg;if(!E||E.k!=="gold"||!E.out)return;for(const m of S.mons)if(m.gold&&!m.dead&&m.d>=PATHLEN/2){m.gold=0;S.emg=null;sfx("gold_short");log("황금 표적이 깃발을 지나갔어요. 이번엔 놓쳤어요","warn");if(typeof toast==="function")toast("황금 표적을 놓쳤어요");emgRender();return}}
+function emgGoldKill(m){m.gold=0;if(!S.emg||S.emg.k!=="gold")return;S.emg=null;S.ore+=EMG_TGOLD;sfx("victory");
+  for(let q=0;q<10;q++)S.fx.push({k:"pop",x:m.x+(Math.random()-.5)*WT,y:m.y+(Math.random()-.5)*WT,r:WT*.25,c:"#ffd34f",life:14+q,max:14+q});
+  S.fx.push({k:"txt",t:`+${EMG_TGOLD}`,x:m.x,y:m.y-WT*.6,c:"#ffd34f",sc:"#5a3a00",big:true,life:40,max:40});
+  if(typeof banner==="function")banner(`표적 처치 +${EMG_TGOLD}G`,"#ffd34f");log(`황금 표적 처치! 골드 +${EMG_TGOLD}`,"good");emgRender(false,true)}
+function emgBossKill(m){const E=S.emg;if(!E||E.k!=="boss"||E.st!=="on"||E.w!==S.wi)return;E.killed=(E.killed||0)+1;renderPanels()}
+function emgWaveEnd(i){const E=S.emg;if(!E||E.st!=="on"||E.w!==i)return;
+  if(E.k==="seal"){S.emg=null;S.ore+=EMG_GOLD;sfx("victory");if(typeof banner==="function")banner(`도전 성공 +${fmtN(EMG_GOLD)}G`,"#ffd34f");log(`긴급 도전 성공! 골드 +${EMG_GOLD}, 소환·합성 봉인이 풀렸어요`,"good");emgRender(false,true);return}
+  if(E.k==="boss"){S.emg=null;if((E.killed||0)>=E.n){const b=emgBossBase(i),g=b.ore*(E.n-1),d=b.gem*(E.n-1);S.ore+=g;S.gas+=d;sfx("victory");if(typeof banner==="function")banner(`증원 격파 +${fmtN(g)}G`,"#ffd34f");log(`보스 증원 ${E.n}마리 모두 처치! 골드 +${g} · 보석 +${d}`,"good");emgRender(false,true)}else{log(`보스 증원 실패 (${E.killed||0}/${E.n} 처치)`,"warn");emgRender()}return}
+  if(E.k==="gold"){S.emg=null;emgRender()}}
+function emgAccept(n){const E=S&&S.emg;if(!E||E.st!=="offer"||S.phase!=="prep")return;
+  if(E.k==="seal"){S.emg={k:"seal",st:"on",w:S.wi};sfx("pick");log(`도전 수락! WAVE ${S.wi+1} 끝까지 소환·합성 봉인`,"hi")}
+  else if(E.k==="boss"){if(!(n>1)){S.emg=null;log("평소대로 보스 1마리와 싸워요");emgRender();return}S.emg={k:"boss",st:"on",w:S.wi,n};sfx("pick");log(`보스 증원 ${n}배 도전! 보스 ${n}마리가 와요`,"hi")}
+  renderPanels()}
+function emgDraw(c,time){const E=S.emg;if(!E||E.k!=="gold"||E.st!=="on"||S.wi>E.w)return;
+  const p=pathAt(PATHLEN/2),x=p[0]*K,y=p[1]*K;bb(c,x,y,()=>{const h=TS*2.1,w=TS*1.05,wv=Math.sin(time*.2)*TS*.06;c.save();c.lineWidth=TS*.09;c.strokeStyle="#5a3a00";c.beginPath();c.moveTo(x,y);c.lineTo(x,y-h);c.stroke();
+    c.beginPath();c.moveTo(x,y-h);c.quadraticCurveTo(x+w*.5,y-h+wv,x+w,y-h+TS*.2+wv);c.lineTo(x,y-h+TS*.45);c.closePath();c.fillStyle="#ffcf2e";c.fill();c.lineWidth=TS*.05;c.stroke();
+    c.beginPath();c.ellipse(x,y,TS*.25,TS*.1,0,0,7);c.fillStyle="rgba(90,58,0,.35)";c.fill();c.restore()});
+  for(const m of S.mons)if(m.gold&&!m.dead)bb(c,m.x*K,m.y*K,()=>{const r=monR(m)*K*1.5,pz=.6+.4*Math.sin(time*.3);c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.5*pz;c.fillStyle="#ffcf2e";c.beginPath();c.arc(m.x*K,m.y*K,r,0,7);c.fill();c.restore();
+    const bx=m.x*K,by=m.y*K-r*1.25,br=TS*.28;c.save();c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ffcf2e";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a3a00";c.stroke();c.font=`900 ${TS*.34}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#5a3a00";c.fillText("$",bx,by+TS*.02);c.restore()})}
+function emgCardHTML(E){const prep=S.phase==="prep",on=E.st==="on";
+  if(E.k==="seal")return on?`<b class="emgT">봉인 계약 · 진행 중</b><span class="emgD">WAVE ${E.w+1} 끝까지 버티면 <em>+${fmtN(EMG_GOLD)}G</em></span>`
+    :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환과 합성을 봉인하고 다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${fmtN(EMG_GOLD)}골드</em></span>${prep?`<div class="emgBtns"><button type="button" class="emgGo" data-n="1">도전 수락</button></div>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>`}`;
+  if(E.k==="gold")return E.out&&E.w===S.wi?`<b class="emgT">황금 표적 등장!</b><span class="emgD">깃발을 지나기 전에 잡으면 <em>+${EMG_TGOLD}G</em></span>`
+    :`<b class="emgT">긴급 도전 · 황금 표적</b><span class="emgD">WAVE ${E.w+1} 중간에 금화 주머니 적이 나와요. 길 가운데 깃발을 지나기 전에 잡으세요</span><span class="emgR">성공 보상 <em>${EMG_TGOLD}골드</em></span>`;
+  if(on)return `<b class="emgT">보스 증원 · ${E.n}배 도전</b><span class="emgD">증원 보스 처치 <em>${E.killed||0}/${E.n}</em></span>`;
+  const b=emgBossBase(E.w),pen=Math.max(3,10-M("boss_leak")),die=Math.ceil(S.life/pen),row=n=>`<button type="button" class="emgGo${n>1?"":" alt"}" data-n="${n}"><b>${n>1?n+"배 도전":"평소대로"}</b><small>${fmtN(b.ore*n)}G · 보석 ${fmtN(b.gem*n)}</small></button>`;
+  return `<b class="emgT">긴급 미션 · 보스 증원</b><span class="emgD">보스를 2·3마리로 늘리고, 다 잡으면 클리어 보상도 배로</span><div class="emgBtns col">${row(1)}${row(2)}${row(3)}</div><span class="emgW">보스 1마리 놓칠 때마다 목숨 −${pen} · 지금 목숨으로는 ${die}마리 놓치면 패배</span>`}
 function emgRender(drop,burst){let c=document.getElementById("emgCard");const E=S&&S.emg;
   document.body.classList.toggle("emgSeal",emgOn());if(emgOn())for(const id of["navSummon","summonBtn"]){const q=document.getElementById(id),sm=q&&q.querySelector("small");if(sm)sm.textContent="봉인 중"}
-  if(!E||!running){if(c){if(burst){c.classList.add("boom");setTimeout(()=>c.remove(),600)}else c.remove()}return}
-  if(!c){c=document.createElement("div");c.id="emgCard";c.className="emgCard";document.body.appendChild(c);c.addEventListener("click",e=>{if(e.target.closest(".emgGo"))emgAccept()})}
-  if(drop){c.classList.remove("fall");void c.offsetWidth;c.classList.add("fall")}
-  const vp=document.getElementById("vp");if(vp){const r=vp.getBoundingClientRect();c.style.left=(r.left+r.width/2)+"px";c.style.top=(r.bottom-8)+"px"}
-  const prep=S.phase==="prep",on=E.st==="on";
-  const html=on?`<b class="emgT">봉인 계약 · 진행 중</b><span class="emgD">WAVE ${E.w+1} 끝까지 버티면 <em>+${EMG_GOLD.toLocaleString()}G</em></span>`
-    :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환과 합성을 봉인하고 다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${EMG_GOLD.toLocaleString()}골드</em></span>${prep?`<button type="button" class="emgGo">도전 수락</button>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>`}`;
-  const key=(on?"on":"of")+(prep?1:0)+(E.w||0);if(c.dataset.k!==key){c.dataset.k=key;c.innerHTML=`<i class="emgSl" aria-hidden="true"></i>`+html}
-  c.classList.toggle("on",on)}
+  if(!E||!running){if(c){if(burst){c.classList.add("boom");c.id="";setTimeout(()=>c.remove(),600)}else c.remove()}return}
+  if(!c){c=document.createElement("div");c.id="emgCard";c.className="emgCard";document.body.appendChild(c);c.addEventListener("click",e=>{const g=e.target.closest(".emgGo");if(g)emgAccept(+g.dataset.n)})}
+  if(drop){c.classList.remove("fall","mini");void c.offsetWidth;c.classList.add("fall");c._t=Date.now();if(E.k==="gold")setTimeout(()=>emgRender(),4200)}
+  const mini=E.k==="gold"&&Date.now()-(c._t||0)>4000;c.classList.toggle("mini",mini);
+  const vp=document.getElementById("vp");if(vp){const r=vp.getBoundingClientRect();c.style.left=(r.left+r.width/2)+"px";c.style.top=(mini?r.top+32:r.bottom-8)+"px"}
+  const h=emgCardHTML(E);if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=`<i class="emgSl ${E.k}" aria-hidden="true"></i>`+h}
+  c.classList.toggle("on",E.st==="on");c.dataset.k=E.k}
 {const _rp=renderPanels;renderPanels=function(){const r=_rp.apply(this,arguments);try{emgRender()}catch(e){}return r}}
 
 // ---------- sound: every effect and the music are synthesized with Web Audio (no audio files) ----------
