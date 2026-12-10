@@ -432,7 +432,10 @@ function emgGoldKill(m){m.gold=0;if(!S.emg||S.emg.k!=="gold")return;S.emg=null;S
   for(let q=0;q<10;q++)S.fx.push({k:"pop",x:m.x+(Math.random()-.5)*WT,y:m.y+(Math.random()-.5)*WT,r:WT*.25,c:"#ffd34f",life:14+q,max:14+q});
   S.fx.push({k:"txt",t:`+${EMG_TGOLD}`,x:m.x,y:m.y-WT*.6,c:"#ffd34f",sc:"#5a3a00",big:true,life:40,max:40});
   if(typeof banner==="function")banner(`표적 처치 +${EMG_TGOLD}G`,"#ffd34f");log(`황금 표적 처치! 골드 +${EMG_TGOLD}`,"good");emgRender(false,true)}
-function emgBossKill(m){const E=S.emg;if(!E||E.k!=="boss"||E.st!=="on"||E.w!==S.wi)return;E.killed=(E.killed||0)+1;renderPanels()}
+/* 보스 증원 중엔 보상 창·보스 아이템을 마지막 보스가 끝날 때 한 번만: 남은 보스가 있으면 true(미룸). 마지막이 새면 그때까지 한 마리라도 잡았으면 보상 */
+const emgBossLeft=m=>S.spawnLeft>0||S.mons.some(x=>x!==m&&!x.dead&&x.def.boss);
+function emgBossKill(m){const E=S.emg;if(!E||E.k!=="boss"||E.st!=="on"||E.w!==S.wi)return false;E.killed=(E.killed||0)+1;renderPanels();if(E.rw||emgBossLeft(m))return true;E.rw=1;return false}
+function emgBossLeak(m){const E=S.emg;if(!E||E.k!=="boss"||E.st!=="on"||E.w!==S.wi||E.rw||S.over)return;if(emgBossLeft(m))return;E.rw=1;if((E.killed||0)>0)bossTail(m)}
 function emgWaveEnd(i){const E=S.emg;if(!E||E.st!=="on"||E.w!==i)return;
   if(E.k==="seal"){S.emg=null;S.ore+=EMG_GOLD;sfx("victory");if(typeof banner==="function")banner(`도전 성공 +${fmtN(EMG_GOLD)}G`,"#ffd34f");log(`긴급 도전 성공! 골드 +${EMG_GOLD}, 소환·합성 봉인이 풀렸어요`,"good");emgRender(false,true);return}
   if(E.k==="boss"){S.emg=null;if((E.killed||0)>=E.n){const b=emgBossBase(i),g=b.ore*(E.n-1),d=b.gem*(E.n-1);S.ore+=g;S.gas+=d;sfx("victory");if(typeof banner==="function")banner(`증원 격파 +${fmtN(g)}G`,"#ffd34f");log(`보스 증원 ${E.n}마리 모두 처치! 골드 +${g} · 보석 +${d}`,"good");emgRender(false,true)}else{log(`보스 증원 실패 (${E.killed||0}/${E.n} 처치)`,"warn");emgRender()}return}

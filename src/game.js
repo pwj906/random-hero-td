@@ -271,13 +271,16 @@ function leak(m){
   if(S.life<=0&&S.revive>0){S.revive--;S.life=20;banner("부활!","var(--ore)");log("부활! 목숨 20으로 다시 일어났어요","good")}
   if(S.life<=0){finish(false);return}
   if(pen>0&&typeof emgLeak==="function")emgLeak();
+  if(m.def.boss&&typeof emgBossLeak==="function")emgBossLeak(m);
   if(pen>0){const g=LEAK_GOLD*pen;S.ore+=g;S.fx.push({k:"txt",t:`+${g}`,x:PADX*WT/2,y:WT*.9,c:"#ffd34f",sc:"#5a3a00",life:30,max:30});log(`하트 보상 +${g} 골드`,"good")} /* 12-02 (user): every heart lost pays 100 gold — a comeback boost after a close wave */
 }
 function kill(m){
   if(m.dead)return;m.dead=true;S.kills++;sfx("pop");augOnKill(m);
   if(m.def.spr&&MSPR[m.def.spr]&&MSPR[m.def.spr].death)S.fx.push({k:"mdie",spr:m.def.spr,x:m.x,y:m.y,fx:monFace(m),z:monR(m)*1.45*(MQ.matches?1.1:1)*(m.def.boss?1.6:1)*(m.kind==="mission"?1.4:1)*2.9*(m.def.boss?.78:1),life:8,max:8});
   else S.fx.push({k:"pop",x:m.x,y:m.y,r:monR(m)*1.6,c:`hsl(${m.hue} 80% 60%)`,life:12,max:12});
-  if(m.gold&&typeof emgGoldKill==="function")emgGoldKill(m);if(m.def.boss&&typeof emgBossKill==="function"){emgBossKill(m);if(m.reinf)return}
+  if(m.gold&&typeof emgGoldKill==="function")emgGoldKill(m);if(m.def.boss&&typeof emgBossKill==="function"){if(emgBossKill(m))return}
+  bossTail(m)}
+function bossTail(m){ /* 12-11: 보스 증원이면 마지막 보스가 끝날 때 한 번만(kill 또는 emgBossLeak) */
   if(m.kind!=="mission"){const kg=M("kill_gold");if(kg){S.kgAcc=(S.kgAcc||0)+kg;const w=Math.floor(S.kgAcc+1e-9);if(w){S.ore+=w;S.kgAcc-=w}}if(m.def.boss){const bd=M("boss_dia");if(bd)S.gas+=bd;S.ore+=M("boss_gold");for(let k=0;k<M("shop_boss");k++)openRandomShop()}} /* 12-02 items */
   if(m.kind==="mission"){S.ore+=m.def.reward;log("도전 미션 클리어! 골드 +"+m.def.reward,"good");return}
   if(m.def.boss===1){S.tok.boss++;const r=(m.def.idx!=null?m.def.idx:WAVES.indexOf(m.def))+1;S.bossRound=r;if(r===ENDLESS_WAVE)banner("무한 모드 시작!","var(--ore)");if(r===ENDLESS_WAVE)log("200웨이브 클리어! 이제부터 끝없는 웨이브가 몰려와요","good");showReward()}
