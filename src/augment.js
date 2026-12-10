@@ -256,12 +256,15 @@ function shopEl(){let r=$("shopRow");if(r)return r;r=document.createElement("div
 function shopPlace(){const r=$("shopRow"),v=$("vp");if(!r||!v)return;if(MQ.matches&&v.style.marginTop!==SHOP_STRIP+"px")v.style.marginTop=SHOP_STRIP+"px";r.style.width=v.offsetWidth+"px";r.style.left=v.offsetLeft+"px";const c=$("spP"),free=c&&c.offsetParent?c.getBoundingClientRect().top-v.getBoundingClientRect().bottom:0;r.style.top=Math.max(0,v.offsetTop-r.offsetHeight-4)+"px"} // the shops stand in a row above the board (fitVp leaves SHOP_STRIP of room there)
 function shopRender(){if(!S)return;const r=shopEl();for(const b of r.children){if(b.dataset.rolling)continue;const id=b.dataset.id,o=!!(S.shops&&S.shops[id]),st=o?"open":"closed";{const pe=b.querySelector(".pct"),pt=Math.round(shopP(id)*100)+"%";if(pe&&pe.textContent!==pt)pe.textContent=pt} /* 12-03: 아이템(상점가 등)으로 확률이 바뀌면 건물 위 숫자도 갱신 */if(b.dataset.st===st)continue;b.dataset.st=st;b.classList.toggle("on",o);b.querySelector(".bld").src=`ui/shops/${id}_${st}.webp`;b.querySelector(".lbl i").textContent=o?"OPEN":"CLOSED";b.setAttribute("aria-label",SHOPS.find(s=>s.id===id).name+(o?" 열림":" 닫힘"))}}
 function shopRoll(){S.shops=S.shops||{};const r=shopEl(),todo=[];for(const s of SHOPS){if(S.shops[s.id])continue;const win=Math.random()<shopP(s.id);S.shops[s.id]=win;todo.push([s.id,win])}
+  /* 12-10 사용자: 3웨이브 끝까지 상점이 한 번도 안 열렸으면 하나를 무작위로 연다(초반 재미) */
+  if(!S.shopEver&&S.wi>=3&&!SHOPS.some(s=>S.shops[s.id])&&todo.length){const t=pick(todo);t[1]=true;S.shops[t[0]]=true}
+  if(SHOPS.some(s=>S.shops[s.id]))S.shopEver=true;
   todo.forEach(([id,win],k)=>{const b=r.querySelector(`.shop[data-id="${id}"]`);if(!b)return;b.dataset.rolling="1";b.classList.add("rolling");const tg=b.querySelector(".lbl i"),im=b.querySelector(".bld");let f=0; // roulette: OPEN/CLOSED flicker, then each shop stops in turn, left to right
     const iv=setInterval(()=>{f^=1;tg.textContent=f?"OPEN":"CLOSED";b.classList.toggle("on",!!f);im.src=`ui/shops/${id}_${f?"open":"closed"}.webp`;sfx("tick")},80);
     setTimeout(()=>{clearInterval(iv);delete b.dataset.rolling;b.classList.remove("rolling");b.dataset.st="";shopRender();if(win){shopBurst(id);sfx("ding");log(`${SHOPS.find(s=>s.id===id).name}이(가) 열렸어요!`,"good")}else sfx("reel")},650+k*260)})}
 function shopBurst(id){const b=document.querySelector(`#shopRow .shop[data-id="${id}"] .burst`);if(!b)return;b.classList.remove("pop1");void b.offsetWidth;b.classList.add("pop1")}
 const SHOP_TEST=false; // true = every shop starts open and stays open (UI check only). Off since 12-02
-function shopUsed(id){S.shops[id]=SHOP_TEST||Math.random()<shopP(id);shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again
+function shopUsed(id){S.shopEver=true;S.shops[id]=SHOP_TEST||Math.random()<shopP(id);shopRender();if(S.shops[id])shopBurst(id)} // after use the shop rolls again
 const SUI="ui/shops/ui/";
 function fxPlay(host,img,frames,size,cls){const e=document.createElement("i");e.className="sfx "+(cls||"");e.style.cssText=`width:${size}px;height:${size}px;background-image:url(${SUI}${img}.webp);background-size:${frames*100}% 100%;--st:${frames-1};animation:sfxRun ${frames*.09}s steps(${frames-1}) 1 forwards`;host.append(e);setTimeout(()=>e.remove(),frames*90+120);return e}
 function shopModal(id,title,html,opts){opts=opts||{};let ov=$("shopOv");if(!ov){ov=document.createElement("div");ov.id="shopOv";ov.className="shopOv";document.body.append(ov)}
@@ -378,7 +381,7 @@ function showOdds(tab){if(modalUp())return;tab=tab||"summon";
 /* 12-02 item helpers */
 function itemUp(tw){const t=TOWERS[tw.type],g=t.grade+1;let pool=byGrade(g).filter(o=>ROLE[o.uid]===ROLE[t.uid]&&!!o.area===!!t.area);if(!pool.length)pool=byGrade(g);if(!pool.length)return tw;const sl=tw.slot,pd=tw.paid;removeTower(tw);const nw=addTower(sl,pick(pool).i,false);nw.paid=pd;return nw}
 function shopP(id){const s=SHOPS.find(q=>q.id===id);return Math.min(SHOP_P_MAX,s.p+M("shop_"+id)+M("shop_all"))}
-function openRandomShop(){const c=SHOPS.filter(s=>!S.shops[s.id]);if(!c.length)return;const s=pick(c);S.shops[s.id]=true;if(typeof shopRender==="function")shopRender();if(typeof shopBurst==="function")shopBurst(s.id)}
+function openRandomShop(){const c=SHOPS.filter(s=>!S.shops[s.id]);if(!c.length)return;const s=pick(c);S.shops[s.id]=true;S.shopEver=true;if(typeof shopRender==="function")shopRender();if(typeof shopBurst==="function")shopBurst(s.id)}
 function itemTierW(){const w=[45,27,18,9];let L=Math.min(w[0]-5,M("ish_luck")*100);w[0]-=L;w[1]+=L*27/54;w[2]+=L*18/54;w[3]+=L*9/54;
   let Gd=Math.min(w[0]+w[1]-10,M("ish_gold")*100),fb=Math.min(w[0]-5,Gd*w[0]/(w[0]+w[1]));w[0]-=fb;w[1]-=Gd-fb;w[2]+=Gd*2/3;w[3]+=Gd/3;return w}
 function itemTierRoll(){if(S.diaNext>0){S.diaNext--;return 3}const w=itemTierW(),T=w.reduce((a,b)=>a+b,0);let r=Math.random()*T;for(let k=0;k<4;k++){if(r<w[k])return k;r-=w[k]}return 0}
