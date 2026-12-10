@@ -101,7 +101,7 @@ const AUGS=[
   {id:"c_pierce",tier:2,cat:"sp",name:"관통 화살",desc:"원거리 영웅 3번째 공격마다 일직선 적을 모두 꿰뚫음",fx:{}},
   {id:"c_rage",tier:2,cat:"sp",name:"광전사",desc:"근거리 영웅이 칠수록 빨라짐 (공속 최대 +60%, 웨이브마다 처음부터)",fx:{}},
   {id:"c_twin",tier:2,cat:"sp",name:"쌍둥이",desc:"같은 영웅 2명이 붙어 있으면 둘 다 공격력·공속 +40%",fx:{}},
-{id:"c_pact",tier:1,cat:"sp",name:"계열 계약",desc:"근거리·중거리·원거리 중 하나를 골라요. 다음 소환 3번은 그 계열이 더 자주 나와요(레벨·영웅은 무작위)",fx:{},rep:1,ic:"cat_sumlv"},
+{id:"c_pact",tier:1,cat:"sp",name:"계열 계약",desc:"근거리·중거리·원거리 중 하나를 골라요. 다음 소환 3번은 그 계열이 더 자주 나와요(레벨·영웅은 무작위)",fx:{},rep:1},
   {id:"execute",tier:1,cat:"sp",name:"처형",desc:"체력이 15% 이하로 남은 적을 바로 처치 (보스 제외)",fx:{}},
   {id:"last_stand",tier:1,cat:"sp",name:"마지막 저항",desc:"목숨이 5 이하일 때 모든 영웅 공속 +25%",fx:{}},
   {id:"devil_deal",tier:3,cat:"sp",name:"악마의 거래",desc:"목숨 -10, 대신 무작위 LV6 영웅 1명",fx:{}},
@@ -446,10 +446,11 @@ function emgAccept(n){const E=S&&S.emg;if(!E)return;if(n===-1){E.hold=0;emgRende
   else if(E.k==="boss"){if(!(n>1)){S.emg=null;log("평소대로 보스 1마리와 싸워요");emgRender();return}S.emg={k:"boss",st:"on",w:S.wi,n};sfx("pick");log(`보스 증원 ${n}배 도전! 보스 ${n}마리가 와요`,"hi")}
   renderPanels()}
 function emgDraw(c,time){const E=S.emg;if(!E||E.k!=="gold"||E.st!=="on"||S.wi>E.w)return;
-  const p=pathAt(PATHLEN/2),x=p[0]*K,y=p[1]*K;bb(c,x,y,()=>{const h=TS*2.1,w=TS*1.05,wv=Math.sin(time*.2)*TS*.06;c.save();c.lineWidth=TS*.09;c.strokeStyle="#5a3a00";c.beginPath();c.moveTo(x,y);c.lineTo(x,y-h);c.stroke();
+  const p=pathAt(PATHLEN/2),x=p[0]*K,y=p[1]*K;const fi=emgImg("gold_flag");if(fi)bb(c,x,y,()=>{const z=TS*2.1*256/152,sw=1+Math.sin(time*.2)*.03;c.save();c.beginPath();c.ellipse(x,y,TS*.25,TS*.1,0,0,7);c.fillStyle="rgba(90,58,0,.35)";c.fill();c.translate(x,y);c.scale(sw,1);c.drawImage(fi,-z*128/256,-z*232/256,z,z);c.restore()});else bb(c,x,y,()=>{const h=TS*2.1,w=TS*1.05,wv=Math.sin(time*.2)*TS*.06;c.save();c.lineWidth=TS*.09;c.strokeStyle="#5a3a00";c.beginPath();c.moveTo(x,y);c.lineTo(x,y-h);c.stroke();
     c.beginPath();c.moveTo(x,y-h);c.quadraticCurveTo(x+w*.5,y-h+wv,x+w,y-h+TS*.2+wv);c.lineTo(x,y-h+TS*.45);c.closePath();c.fillStyle="#ffcf2e";c.fill();c.lineWidth=TS*.05;c.stroke();
     c.beginPath();c.ellipse(x,y,TS*.25,TS*.1,0,0,7);c.fillStyle="rgba(90,58,0,.35)";c.fill();c.restore()});
-  for(const m of S.mons)if(m.gold&&!m.dead)bb(c,m.x*K,m.y*K,()=>{const r=monR(m)*K*1.5,pz=.6+.4*Math.sin(time*.3);c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.5*pz;c.fillStyle="#ffcf2e";c.beginPath();c.arc(m.x*K,m.y*K,r,0,7);c.fill();c.restore();
+  for(const m of S.mons)if(m.gold&&!m.dead)bb(c,m.x*K,m.y*K,()=>{const r=monR(m)*K*1.5,pz=.6+.4*Math.sin(time*.3),ri=emgImg("gold_ring"),bi=emgImg("gold_bag_mark");
+    if(ri&&bi){const rw=Math.max(r*3,TS*1.3);c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.35*pz;c.fillStyle="#ffcf2e";c.beginPath();c.arc(m.x*K,m.y*K,r,0,7);c.fill();c.restore();c.save();c.globalAlpha=.8+.2*pz;c.drawImage(ri,m.x*K-rw/2,m.y*K+r*.35-rw/2,rw,rw);c.restore();const bz=TS*.9*(1+.06*pz);c.drawImage(bi,m.x*K-bz/2,m.y*K-r*1.25-bz/2,bz,bz);return}c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.5*pz;c.fillStyle="#ffcf2e";c.beginPath();c.arc(m.x*K,m.y*K,r,0,7);c.fill();c.restore();
     const bx=m.x*K,by=m.y*K-r*1.25,br=TS*.28;c.save();c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ffcf2e";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a3a00";c.stroke();c.font=`900 ${TS*.34}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#5a3a00";c.fillText("$",bx,by+TS*.02);c.restore()})}
 function emgCardHTML(E){const prep=S.phase==="prep",on=E.st==="on";
   if(E.k==="seal")return on?`<b class="emgT">봉인 계약 · 진행 중</b><span class="emgD">WAVE ${E.w+1} 끝까지 버티면 <em>+${fmtN(EMG_GOLD)}G</em></span>`
@@ -459,9 +460,13 @@ function emgCardHTML(E){const prep=S.phase==="prep",on=E.st==="on";
   if(on)return `<b class="emgT">보스 증원 · ${E.n}배 도전</b><span class="emgD">보스 등장 <em>${E.sp||0}/${E.n}</em> · 처치 <em>${E.killed||0}/${E.n}</em></span>`;
   const b=emgBossBase(E.w),pen=Math.max(3,10-M("boss_leak")),die=Math.ceil(S.life/pen),row=n=>`<button type="button" class="emgGo${n>1?"":" alt"}" data-n="${n}"><b>${n>1?n+"배 도전":"평소대로"}</b><small>${fmtN(b.ore*n)}G · 보석 ${fmtN(b.gem*n)}</small></button>`;
   return `<b class="emgT">긴급 미션 · 보스 증원</b><span class="emgD">보스를 2·3마리로 늘리고, 다 잡으면 클리어 보상도 배로</span><div class="emgBtns col">${row(1)}${row(2)}${row(3)}</div><span class="emgW">보스 1마리 놓칠 때마다 목숨 −${pen} · 지금 목숨으로는 ${die}마리 놓치면 패배</span>`}
+/* 터지는 효과: 봉인 성공은 도장 깨짐, 나머지는 금화 (카드의 도장 자리) */
+function emgFx(c){const sl=c.querySelector(".emgSl"),r=(sl||c).getBoundingClientRect(),f=document.createElement("i");f.className="emgFx"+(c.dataset.k==="seal"?" seal":"");f.style.left=(r.left+r.width/2)+"px";f.style.top=(r.top+r.height/2)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),700)}
+const EMG_IMG={};for(const k of["gold_flag","gold_bag_mark","gold_ring"]){const i=new Image();i.src="ui/emg/"+k+".webp";EMG_IMG[k]=i}
+const emgImg=k=>{const i=EMG_IMG[k];return i&&i.complete&&i.naturalWidth?i:null};
 function emgRender(drop,burst){let c=document.getElementById("emgCard");const E=S&&S.emg;
   document.body.classList.toggle("emgSeal",emgOn());if(emgOn())for(const id of["navSummon","summonBtn"]){const q=document.getElementById(id),sm=q&&q.querySelector("small");if(sm)sm.textContent="봉인 중"}
-  if(!E||!running){document.body.classList.remove("emgHold");if(c){if(burst){c.classList.add("boom");c.id="";setTimeout(()=>c.remove(),600)}else c.remove()}return}
+  if(!E||!running){document.body.classList.remove("emgHold");if(c){if(burst){emgFx(c);c.classList.add("boom");c.id="";setTimeout(()=>c.remove(),600)}else c.remove()}return}
   if(!c){c=document.createElement("div");c.id="emgCard";c.className="emgCard";document.body.appendChild(c);c.addEventListener("click",e=>{const g=e.target.closest(".emgGo");if(g)emgAccept(+g.dataset.n)})}
   if(drop){c.classList.remove("fall","mini");void c.offsetWidth;c.classList.add("fall");}
   const mini=E.k==="gold"&&!E.hold;document.body.classList.toggle("emgHold",!!E.hold);c.classList.toggle("mini",mini);

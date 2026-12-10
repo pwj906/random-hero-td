@@ -1360,3 +1360,18 @@ body.atHome .emgCard{display:none}
 .emgCard.mini :is(.emgD,.emgR,.emgW){display:none}
 .emgCard.mini .emgT{font-size:12px;white-space:nowrap}
 .emgCard .emgBtns.col .emgGo small{font-size:11px}</style>
+<style>/* 12-11 GPT 긴급 이벤트 그림 */
+.emgCard{border:0;border-image:url(ui/emg/contract_paper.webp) 16 16 16 16 fill/8px 8px stretch;background:none;box-shadow:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));padding-top:12px;padding-bottom:12px;padding-left:52px}
+.emgCard[data-k=boss]:not(.on){border-image-source:url(ui/emg/contract_paper_tall.webp)}
+.emgCard .emgSl{left:6px;top:14px;width:42px;height:42px;border:0;border-radius:0;box-shadow:none;background:url(ui/emg/seal_lock.webp) center/contain no-repeat}
+.emgCard .emgSl.gold{background:url(ui/emg/seal_gold.webp) center/contain no-repeat}
+.emgCard .emgSl.boss{background:url(ui/emg/seal_boss.webp) center/contain no-repeat}
+.emgCard .emgSl::after,.emgCard .emgSl.gold::after,.emgCard .emgSl.boss::after{content:none}
+.emgCard .emgGo{border:0;border-radius:0;background:none;border-image:url(ui/emg/btn_contract_red.webp) 30 30 30 30 fill/10px 10px stretch;box-shadow:none;filter:drop-shadow(0 2px 0 rgba(90,16,16,.6));padding:7px 14px;text-shadow:0 1px 0 rgba(90,16,16,.7)}
+.emgCard .emgGo.alt{background:none;border-image-source:url(ui/emg/btn_contract_white.webp);color:#5a1010;text-shadow:none}
+.emgCard .emgGo:active{transform:translateY(2px);filter:none}
+.emgCard.mini{padding:5px 12px 5px 34px;box-shadow:none}
+.emgCard.mini .emgSl{left:4px;top:50%;width:28px;height:28px;margin-top:-14px}
+.emgFx{position:fixed;z-index:41;width:150px;height:150px;margin:-75px 0 0 -75px;pointer-events:none;background:url(ui/emg/fx_coin_burst_6.webp) 0 0/600% 100% no-repeat;animation:emgFxA .6s steps(5) forwards}
+.emgFx.seal{background-image:url(ui/emg/fx_seal_break_6.webp)}
+@keyframes emgFxA{to{background-position:100% 0}}</style>
