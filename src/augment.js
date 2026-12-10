@@ -406,7 +406,7 @@ function pactChip(){const b=document.getElementById(innerWidth<=700&&document.ge
      · 봉인 계약(seal): 다음 준비 시간에 '도전 수락' → 그 웨이브 끝까지 소환·합성 봉인, 버티면 +EMG_GOLD.
      · 황금 표적(gold): 다음 일반 웨이브 중간에 금화 주머니 적 1마리(체력 ×EMG_GHP·빠름) — 길 절반 깃발 전에 잡으면 +EMG_TGOLD.
    ② 보스 증원(boss): 보스 웨이브 직전 준비 시간에 EMG_BP 확률. 평소대로/2배/3배(보스 2·3마리, 같은 체력, EMG_BGAP 간격) — 다 잡으면 기본 클리어 골드·보석 × 배수. 보상 창은 첫 보스만. */
-const EMG_P=.1,EMG_GOLD=1000,EMG_TGOLD=500,EMG_GHP=6,EMG_GSPD=1.15,EMG_BP=.2,EMG_BGAP=60;
+const EMG_P=.1,EMG_GOLD=1000,EMG_TGOLD=500,EMG_GHP=6,EMG_GSPD=1.15,EMG_BP=.2,EMG_BGAP=170;
 const emgHeld=()=>!!(S&&S.emg&&S.emg.hold);
 const emgOn=()=>!!(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="on");
 const fmtN=n=>n.toLocaleString();
@@ -424,7 +424,7 @@ function emgWaveStart(){const E=S.emg;if(!E)return;
   if(E.k==="boss"&&E.w===S.wi){S.spawnLeft=E.n;E.sp=0;E.killed=0}
   if(E.k==="gold"&&E.w===S.wi)E.out=0}
 function emgSpawned(def){const E=S.emg;if(!E||E.st!=="on"||E.w!==S.wi)return;
-  if(E.k==="boss"){const m=S.mons[S.mons.length-1];if(m&&m.def.boss){if(E.sp++>0)m.reinf=1;S.spawnT=EMG_BGAP}renderPanels()}
+  if(E.k==="boss"){const m=S.mons[S.mons.length-1];if(m&&m.def.boss){if(E.sp++>0){m.reinf=1;if(typeof banner==="function")banner(`증원 보스 ${E.sp}/${E.n} 등장!`,"var(--life)");sfx("boss")}S.spawnT=EMG_BGAP}renderPanels()}
   if(E.k==="gold"&&!E.out&&S.spawnLeft===15){spawn(def,waveHP(S.wi,def)*EMG_GHP,"wave");const m=S.mons[S.mons.length-1];m.gold=1;m.spd*=EMG_GSPD;E.out=1;
     if(typeof banner==="function")banner("황금 표적 등장!","#ffd34f");sfx("boss");renderPanels()}}
 function emgTick(){const E=S.emg;if(!E||E.k!=="gold"||!E.out)return;for(const m of S.mons)if(m.gold&&!m.dead&&m.d>=PATHLEN/2){m.gold=0;S.emg=null;sfx("gold_short");log("황금 표적이 깃발을 지나갔어요. 이번엔 놓쳤어요","warn");if(typeof toast==="function")toast("황금 표적을 놓쳤어요");emgRender();return}}
@@ -453,7 +453,7 @@ function emgCardHTML(E){const prep=S.phase==="prep",on=E.st==="on";
     :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환과 합성을 봉인하고 다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${fmtN(EMG_GOLD)}골드</em></span>${prep?`<div class="emgBtns"><button type="button" class="emgGo alt" data-n="0">넘기기</button><button type="button" class="emgGo" data-n="1">도전 수락</button></div>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>${E.hold?`<div class="emgBtns"><button type="button" class="emgGo" data-n="-1">확인</button></div>`:""}`}`;
   if(E.k==="gold")return E.out&&E.w===S.wi?`<b class="emgT">황금 표적 등장!</b><span class="emgD">깃발을 지나기 전에 잡으면 <em>+${EMG_TGOLD}G</em></span>`
     :`<b class="emgT">긴급 도전 · 황금 표적</b><span class="emgD">WAVE ${E.w+1} 중간에 금화 주머니 적이 나와요. 길 가운데 깃발을 지나기 전에 잡으세요</span><span class="emgR">성공 보상 <em>${EMG_TGOLD}골드</em></span>${E.hold?`<div class="emgBtns"><button type="button" class="emgGo" data-n="-1">확인</button></div>`:""}`;
-  if(on)return `<b class="emgT">보스 증원 · ${E.n}배 도전</b><span class="emgD">증원 보스 처치 <em>${E.killed||0}/${E.n}</em></span>`;
+  if(on)return `<b class="emgT">보스 증원 · ${E.n}배 도전</b><span class="emgD">보스 등장 <em>${E.sp||0}/${E.n}</em> · 처치 <em>${E.killed||0}/${E.n}</em></span>`;
   const b=emgBossBase(E.w),pen=Math.max(3,10-M("boss_leak")),die=Math.ceil(S.life/pen),row=n=>`<button type="button" class="emgGo${n>1?"":" alt"}" data-n="${n}"><b>${n>1?n+"배 도전":"평소대로"}</b><small>${fmtN(b.ore*n)}G · 보석 ${fmtN(b.gem*n)}</small></button>`;
   return `<b class="emgT">긴급 미션 · 보스 증원</b><span class="emgD">보스를 2·3마리로 늘리고, 다 잡으면 클리어 보상도 배로</span><div class="emgBtns col">${row(1)}${row(2)}${row(3)}</div><span class="emgW">보스 1마리 놓칠 때마다 목숨 −${pen} · 지금 목숨으로는 ${die}마리 놓치면 패배</span>`}
 function emgRender(drop,burst){let c=document.getElementById("emgCard");const E=S&&S.emg;
