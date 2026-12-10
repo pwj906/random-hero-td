@@ -1296,3 +1296,19 @@ html,body{overflow-x:clip}
 .hfxI{width:1.3em;height:1.3em;vertical-align:-.3em;margin-right:3px}
 .powRow .powI{width:44px;height:44px;object-fit:contain;flex:none}
 </style>
+<style>/* 12-10 화면 점검: 잘림·겹침 정리 */
+@media (max-width:700px){.mnav{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:350px){.mnav .sub{font-size:13px!important;gap:3px!important;border-width:0 10px!important}.mnav .sub img{width:22px!important;height:22px!important}}
+.row.up .udm{white-space:normal!important;word-break:keep-all}
+.row.up>div{min-width:0}
+.lwTk:has(.tkI){display:block!important;line-height:1.45!important}
+.lwTk .tkI{vertical-align:-4px;margin-right:3px}
+.lwTk small{display:block}
+.rlOv .wWrap2{width:min(218px,56vw,28vh)!important}
+.rlOv .augBanner2{width:min(64%,360px)!important}
+@media (max-height:700px){.rlOv{gap:4px!important;padding-top:8px!important;padding-bottom:8px!important}.rlOv .wWrap2{margin-top:6px!important;width:min(218px,56vw,25vh)!important}.rlOv .wRes{min-height:22px!important;margin-top:4px!important}.rCards{width:90%!important}}
+@media (max-height:760px){.sBody{gap:4px!important}.sReroll{margin-top:2px!important}.rOdds{margin-top:3px!important}}
+</style>
+<style>.row.up .ui .icPh{display:inline-block;width:26px;height:26px;border-radius:6px;background:#e6e9f2}</style>
+<style>.stage:has(> .augOv:not([hidden])) :is(#waveChip,#skipBtn){visibility:hidden}</style>
+<style>@media (max-width:350px){.mnav .sub .dot,#navMergeN{left:auto!important;right:-6px!important;top:-14px!important;transform:scale(.85)}}</style>
