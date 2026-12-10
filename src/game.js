@@ -1351,7 +1351,7 @@ function loop(now){
   if(S&&S.sel)placeBubble();
   augLoopCheck();shopRender();
   const menuHold=S&&running&&(S.sel||(MQ.matches&&rail.classList.contains("open")));document.body.classList.toggle("menuHold",!!menuHold&&!paused);
-  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold&&!lottoBusy){ /* 12-02: the field stops while the lotto spins */acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!lottoBusy){tick();acc-=1;n++}if(acc>=1)acc=0} /* 12-03 검토: 틱 도중 보상창이 뜨면 남은 틱 멈춤 */
+  if(S&&running&&!paused&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!menuHold&&!introHold&&!lottoBusy&&!(typeof emgHeld==="function"&&emgHeld())){ /* 12-02: the field stops while the lotto spins */acc+=dt*24*speed;let n=0;while(acc>=1&&n<300&&running&&!rewardOpen&&!augOpen&&!pickOpen&&!shopOpen&&!lottoBusy&&!emgHeld()){tick();acc-=1;n++}if(acc>=1)acc=0} /* 12-03 검토: 틱 도중 보상창이 뜨면 남은 틱 멈춤 */
   render();uiT+=dt;if(uiT>.25){uiT=0;hud();if(S&&tab)refreshLive()}
   requestAnimationFrame(loop);
 }

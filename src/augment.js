@@ -407,17 +407,18 @@ function pactChip(){const b=document.getElementById(innerWidth<=700&&document.ge
      · 황금 표적(gold): 다음 일반 웨이브 중간에 금화 주머니 적 1마리(체력 ×EMG_GHP·빠름) — 길 절반 깃발 전에 잡으면 +EMG_TGOLD.
    ② 보스 증원(boss): 보스 웨이브 직전 준비 시간에 EMG_BP 확률. 평소대로/2배/3배(보스 2·3마리, 같은 체력, EMG_BGAP 간격) — 다 잡으면 기본 클리어 골드·보석 × 배수. 보상 창은 첫 보스만. */
 const EMG_P=.1,EMG_GOLD=1000,EMG_TGOLD=500,EMG_GHP=6,EMG_GSPD=1.15,EMG_BP=.2,EMG_BGAP=60;
+const emgHeld=()=>!!(S&&S.emg&&S.emg.hold);
 const emgOn=()=>!!(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="on");
 const fmtN=n=>n.toLocaleString();
 function emgBlock(quiet){if(!emgOn())return false;if(!quiet){sfx("gold_short");log("봉인 중이에요. 이번 웨이브를 버티면 풀려요","warn");if(typeof toast==="function")toast("봉인 중 · 소환·합성은 이번 웨이브 뒤에 풀려요")}return true}
 function emgNextNormal(i){let w=i+1;while(waveDef(w).boss)w++;return w}
 function emgLeak(){if(!S||S.emgUsed||S.emg||S.emgLeakW===S.wi)return;S.emgLeakW=S.wi;if(!window.EMG_FORCE&&Math.random()>=EMG_P)return;
   const k=window.EMG_FORCE==="gold"||(window.EMG_FORCE!=="seal"&&Math.random()<.5)?"gold":"seal";S.emgUsed=true;
-  S.emg=k==="gold"?{k,st:"on",w:emgNextNormal(S.wi)}:{k,st:"offer"};
+  S.emg=k==="gold"?{k,st:"on",w:emgNextNormal(S.wi),hold:1}:{k,st:"offer",hold:1};
   sfx("boss");log(k==="gold"?"긴급 도전! 황금 표적이 예고됐어요":"긴급 도전! 하늘에서 계약서가 떨어졌어요","hi");emgRender(true)}
 function emgBossBase(i){const ore=Math.round(((i===9||i===19)?450:250)*(1+M("wave_gold_pct")))+M("wave_gold"),gem=(i+1)%10===0?300:100;return{ore,gem}}
-function emgPrep(){if(!S||S.emg)return;const d=waveDef(S.wi);if(!d.boss||d.boss===2&&false)return;if(!window.EMG_FORCE_BOSS&&Math.random()>=EMG_BP)return;
-  S.emg={k:"boss",st:"offer",w:S.wi};sfx("boss");log("긴급 미션! 보스 증원 계약이 떨어졌어요","hi");emgRender(true)}
+function emgPrep(){if(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="offer"){S.emg.hold=1;emgRender(true);return}if(!S||S.emg)return;const d=waveDef(S.wi);if(!d.boss||d.boss===2&&false)return;if(!window.EMG_FORCE_BOSS&&Math.random()>=EMG_BP)return;
+  S.emg={k:"boss",st:"offer",w:S.wi,hold:1};sfx("boss");log("긴급 미션! 보스 증원 계약이 떨어졌어요","hi");emgRender(true)}
 function emgWaveStart(){const E=S.emg;if(!E)return;
   if(E.st==="offer"){S.emg=null;log(E.k==="boss"?"보스 증원 없이 평소대로 싸워요":"긴급 도전 계약서가 사라졌어요");emgRender();return}
   if(E.k==="boss"&&E.w===S.wi){S.spawnLeft=E.n;E.sp=0;E.killed=0}
@@ -436,7 +437,8 @@ function emgWaveEnd(i){const E=S.emg;if(!E||E.st!=="on"||E.w!==i)return;
   if(E.k==="seal"){S.emg=null;S.ore+=EMG_GOLD;sfx("victory");if(typeof banner==="function")banner(`도전 성공 +${fmtN(EMG_GOLD)}G`,"#ffd34f");log(`긴급 도전 성공! 골드 +${EMG_GOLD}, 소환·합성 봉인이 풀렸어요`,"good");emgRender(false,true);return}
   if(E.k==="boss"){S.emg=null;if((E.killed||0)>=E.n){const b=emgBossBase(i),g=b.ore*(E.n-1),d=b.gem*(E.n-1);S.ore+=g;S.gas+=d;sfx("victory");if(typeof banner==="function")banner(`증원 격파 +${fmtN(g)}G`,"#ffd34f");log(`보스 증원 ${E.n}마리 모두 처치! 골드 +${g} · 보석 +${d}`,"good");emgRender(false,true)}else{log(`보스 증원 실패 (${E.killed||0}/${E.n} 처치)`,"warn");emgRender()}return}
   if(E.k==="gold"){S.emg=null;emgRender()}}
-function emgAccept(n){const E=S&&S.emg;if(!E||E.st!=="offer"||S.phase!=="prep")return;
+function emgAccept(n){const E=S&&S.emg;if(!E)return;if(n===-1){E.hold=0;emgRender();return}if(E.st!=="offer"||S.phase!=="prep")return;
+  if(E.k==="seal"&&n===0){S.emg=null;log("긴급 도전을 넘겼어요");emgRender();return}
   if(E.k==="seal"){S.emg={k:"seal",st:"on",w:S.wi};sfx("pick");log(`도전 수락! WAVE ${S.wi+1} 끝까지 소환·합성 봉인`,"hi")}
   else if(E.k==="boss"){if(!(n>1)){S.emg=null;log("평소대로 보스 1마리와 싸워요");emgRender();return}S.emg={k:"boss",st:"on",w:S.wi,n};sfx("pick");log(`보스 증원 ${n}배 도전! 보스 ${n}마리가 와요`,"hi")}
   renderPanels()}
@@ -448,18 +450,18 @@ function emgDraw(c,time){const E=S.emg;if(!E||E.k!=="gold"||E.st!=="on"||S.wi>E.
     const bx=m.x*K,by=m.y*K-r*1.25,br=TS*.28;c.save();c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle="#ffcf2e";c.fill();c.lineWidth=TS*.06;c.strokeStyle="#5a3a00";c.stroke();c.font=`900 ${TS*.34}px "Pretendard Variable",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#5a3a00";c.fillText("$",bx,by+TS*.02);c.restore()})}
 function emgCardHTML(E){const prep=S.phase==="prep",on=E.st==="on";
   if(E.k==="seal")return on?`<b class="emgT">봉인 계약 · 진행 중</b><span class="emgD">WAVE ${E.w+1} 끝까지 버티면 <em>+${fmtN(EMG_GOLD)}G</em></span>`
-    :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환과 합성을 봉인하고 다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${fmtN(EMG_GOLD)}골드</em></span>${prep?`<div class="emgBtns"><button type="button" class="emgGo" data-n="1">도전 수락</button></div>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>`}`;
+    :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환과 합성을 봉인하고 다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${fmtN(EMG_GOLD)}골드</em></span>${prep?`<div class="emgBtns"><button type="button" class="emgGo alt" data-n="0">넘기기</button><button type="button" class="emgGo" data-n="1">도전 수락</button></div>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>${E.hold?`<div class="emgBtns"><button type="button" class="emgGo" data-n="-1">확인</button></div>`:""}`}`;
   if(E.k==="gold")return E.out&&E.w===S.wi?`<b class="emgT">황금 표적 등장!</b><span class="emgD">깃발을 지나기 전에 잡으면 <em>+${EMG_TGOLD}G</em></span>`
-    :`<b class="emgT">긴급 도전 · 황금 표적</b><span class="emgD">WAVE ${E.w+1} 중간에 금화 주머니 적이 나와요. 길 가운데 깃발을 지나기 전에 잡으세요</span><span class="emgR">성공 보상 <em>${EMG_TGOLD}골드</em></span>`;
+    :`<b class="emgT">긴급 도전 · 황금 표적</b><span class="emgD">WAVE ${E.w+1} 중간에 금화 주머니 적이 나와요. 길 가운데 깃발을 지나기 전에 잡으세요</span><span class="emgR">성공 보상 <em>${EMG_TGOLD}골드</em></span>${E.hold?`<div class="emgBtns"><button type="button" class="emgGo" data-n="-1">확인</button></div>`:""}`;
   if(on)return `<b class="emgT">보스 증원 · ${E.n}배 도전</b><span class="emgD">증원 보스 처치 <em>${E.killed||0}/${E.n}</em></span>`;
   const b=emgBossBase(E.w),pen=Math.max(3,10-M("boss_leak")),die=Math.ceil(S.life/pen),row=n=>`<button type="button" class="emgGo${n>1?"":" alt"}" data-n="${n}"><b>${n>1?n+"배 도전":"평소대로"}</b><small>${fmtN(b.ore*n)}G · 보석 ${fmtN(b.gem*n)}</small></button>`;
   return `<b class="emgT">긴급 미션 · 보스 증원</b><span class="emgD">보스를 2·3마리로 늘리고, 다 잡으면 클리어 보상도 배로</span><div class="emgBtns col">${row(1)}${row(2)}${row(3)}</div><span class="emgW">보스 1마리 놓칠 때마다 목숨 −${pen} · 지금 목숨으로는 ${die}마리 놓치면 패배</span>`}
 function emgRender(drop,burst){let c=document.getElementById("emgCard");const E=S&&S.emg;
   document.body.classList.toggle("emgSeal",emgOn());if(emgOn())for(const id of["navSummon","summonBtn"]){const q=document.getElementById(id),sm=q&&q.querySelector("small");if(sm)sm.textContent="봉인 중"}
-  if(!E||!running){if(c){if(burst){c.classList.add("boom");c.id="";setTimeout(()=>c.remove(),600)}else c.remove()}return}
+  if(!E||!running){document.body.classList.remove("emgHold");if(c){if(burst){c.classList.add("boom");c.id="";setTimeout(()=>c.remove(),600)}else c.remove()}return}
   if(!c){c=document.createElement("div");c.id="emgCard";c.className="emgCard";document.body.appendChild(c);c.addEventListener("click",e=>{const g=e.target.closest(".emgGo");if(g)emgAccept(+g.dataset.n)})}
-  if(drop){c.classList.remove("fall","mini");void c.offsetWidth;c.classList.add("fall");c._t=Date.now();if(E.k==="gold")setTimeout(()=>emgRender(),4200)}
-  const mini=E.k==="gold"&&Date.now()-(c._t||0)>4000;c.classList.toggle("mini",mini);
+  if(drop){c.classList.remove("fall","mini");void c.offsetWidth;c.classList.add("fall");}
+  const mini=E.k==="gold"&&!E.hold;document.body.classList.toggle("emgHold",!!E.hold);c.classList.toggle("mini",mini);
   const vp=document.getElementById("vp");if(vp){const r=vp.getBoundingClientRect();c.style.left=(r.left+r.width/2)+"px";c.style.top=(mini?r.top+32:r.bottom-8)+"px"}
   const h=emgCardHTML(E);if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=`<i class="emgSl ${E.k}" aria-hidden="true"></i>`+h}
   c.classList.toggle("on",E.st==="on");c.dataset.k=E.k}
