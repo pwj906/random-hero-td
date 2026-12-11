@@ -161,7 +161,7 @@ const MAX_HIT=[4,5,6,7,8,9,10,12,13,14];
 TOWERS.forEach(t=>{t.maxHit=t.area?MAX_HIT[t.grade]:1});{const w=TOWERS.find(t=>t.uid===406);if(w)w.maxHit=3;const sl=TOWERS.find(t=>t.uid===411);if(sl)sl.maxHit=3} // wind mage throws exactly three swords
 {const t=TOWERS.find(t=>t.uid===403);if(t){t.dmg=Math.round(t.dmg*.82);t.bonus=Math.round(t.bonus*.82)}} // axeman measured 1.62x its 지정 pair on normal waves (others ~1.3x)
 const MID_K=.7;for(const t of TOWERS)if(MID_UIDS.includes(t.uid)||MID1_UIDS.includes(t.uid)){t.dmg=Math.max(1,Math.round(t.dmg*MID_K));t.bonus=Math.round(t.bonus*MID_K)} // 중거리 can stand on many more cells than 근거리 (which must hug the road), so it hits a little lighter
-const AREA_MOB_K=1.1,SINGLE_BOSS_K=1.2;
+const AREA_MOB_K=1.1,SINGLE_BOSS_K=1.2;let BOSS_HPK=1.6; /* 12-11 사용자: 보스가 주변 웨이브보다 쉬움 → 1~40웨이브 보스 체력 배율 */
 let FAM_K={401:.78,402:.78,403:.78,404:.78,405:.78,406:.78,407:.78,408:.78,421:1.35,422:1.2,423:1.2,424:1.2,425:1.2,426:1.2,427:1.2,428:1.2,411:1.4,412:1,413:1,414:1,415:1,416:1,417:1,418:1,441:.68,442:.68,443:.68,444:.68,445:.68,446:.68,447:.68,448:.68,431:.52,432:.52,433:.52,434:.52,435:.52,436:.52,437:.52,438:.52}; // 12-01 family balance from real damage dealt per hero-wave (40 bot games): 원거리 hit 1.4~2.2× 근거리 지정 because 4 cells cover the whole road, so it is cut most; 근거리 지정 = 1
 for(const t of TOWERS){const k=FAM_K[t.uid];if(k){t.dmg=Math.max(1,Math.round(t.dmg*k));t.bonus=Math.round(t.bonus*k)}}
 /* 12-02 family pass 2 (one-family bot games, enemy HP x2.2 so no wave wall hides the gap): area was ~3-4 waves ahead of single, 원거리 범위 most */
@@ -213,7 +213,7 @@ let HPW=[0.414,0.765,1.478,1.485,1.683,1.87,2.297,1.896,1.709,9.052,2.1,1.704,1.
    (old: x1.1 x1.04 x HPW tail = ~19%/wave, while a board only gets ~4%/wave stronger by then) */
 let END_D=.08,END_R=1.08, /* 12-09c: END_D=END_R-1 → 41웨이브부터 매 웨이브 +8% 일정(가팔라지지 않음) */END_BOSS=5.5,END_E0=0; /* bot 24 games: deaths 41~95 (8%·3% → half the bots hit 170~250; 15%·6% → 50~80, less spread) */
 function endE(i){if(!END_E0)END_E0=waveHP(38,WAVES[38])*WAVES[38].spd/4.5;let e=END_E0;for(let j=39;j<=i;j++)e+=END_E0*END_D*Math.pow(END_R,j-39);return e}
-function waveHP(i,def){if(i>=WAVES.length)return Math.round(endE(i)*4.5/def.spd*(def.boss?END_BOSS:1));const k=HP_A*Math.pow(HP_G,i)*(HPW.length?HPW[Math.min(i,HPW.length-1)]:1)*(def.boss&&i<30?.75:1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
+function waveHP(i,def){if(i>=WAVES.length)return Math.round(endE(i)*4.5/def.spd*(def.boss?END_BOSS:1));const k=HP_A*Math.pow(HP_G,i)*(HPW.length?HPW[Math.min(i,HPW.length-1)]:1)*(def.boss?(i<30?.75*BOSS_HPK:1):1)*(1+(HP_EARLY-1)*Math.exp(-i/HP_EARLY_W));/* early bosses a little softer: one bad board should not end at wave 10 */if(!def.boss&&i<WAVES.length)return Math.round(smoothE(i+1)*4.5/def.spd*k);let hp=def.hp;if(i>=30&&i<=38)hp+=(i-30)*4000;return Math.round(hp*ease(i)*k)}
 function monR(m){return [0,8,12,16][m.size]||10}
 
 // ---------- waves ----------

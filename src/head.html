@@ -1375,3 +1375,18 @@ body.atHome .emgCard{display:none}
 .emgFx{position:fixed;z-index:41;width:150px;height:150px;margin:-75px 0 0 -75px;pointer-events:none;background:url(ui/emg/fx_coin_burst_6.webp) 0 0/600% 100% no-repeat;animation:emgFxA .6s steps(5) forwards}
 .emgFx.seal{background-image:url(ui/emg/fx_seal_break_6.webp)}
 @keyframes emgFxA{to{background-position:100% 0}}</style>
+<style>/* 12-11 긴급 카드 레이아웃 정리: 도장은 종이 위 가운데에 걸치고, 글·버튼은 가운데 정렬 */
+.emgCard{padding:30px 16px 14px;align-items:center;text-align:center;gap:4px;margin-top:0}
+.emgCard .emgSl{left:50%;top:-22px;width:50px;height:50px;margin:0 0 0 -25px}
+.emgCard .emgT{font-size:15px;line-height:1.2}
+.emgCard .emgD{font-size:12.5px;line-height:1.4;max-width:100%}
+.emgCard .emgR{margin-top:1px;padding:3px 12px;border-radius:99px;background:rgba(176,64,10,.1)}
+.emgCard .emgW{font-size:11px;line-height:1.35;margin-top:2px}
+.emgCard .emgBtns{align-self:stretch;justify-content:center;gap:8px;margin-top:6px}
+.emgCard .emgBtns:not(.col) .emgGo{flex:1 1 0;max-width:130px;margin:0;padding:8px 6px;display:flex;justify-content:center}
+.emgCard .emgBtns.col .emgGo{padding:8px 12px}
+.emgCard.on{padding:26px 14px 10px}
+.emgCard.on .emgD{font-size:12px}
+.emgCard.mini{flex-direction:row;align-items:center;gap:6px;padding:6px 14px 6px 10px;text-align:left}
+.emgCard.mini .emgSl{position:static;flex:0 0 26px;width:26px;height:26px;margin:0}
+</style>
