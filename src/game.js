@@ -439,7 +439,7 @@ function meleeToEdge(tw){
   if(to)moveTower(tw,to)}
 function removeTower(tw){tw.slot.tower=null;S.towers=S.towers.filter(o=>o!==tw);if(S.sel===tw)S.sel=null}
 /* 12-03 사용자: 소환은 운 좋으면 높은 레벨, 합성은 가끔 두세 단계 위. 아이템(sum_lv2·sum_lv3·sum_lv4·mrg2·mrg3)이 더해짐 */
-let MRG_MUT=.15;const SUM_HI=[.03,.004,.0005],MRG_JUMP=[.02,.003]; /* 12-09b 운 폭 키움(대박 소환 LV2 3%·LV3 0.4%·LV4 0.05%, 합성 두 단계 2%·세 단계 0.3%) · 그전 1.5/.15/.015, .5/.05 */ /* 기본: 소환 LV2 1.5%·LV3 0.15%·LV4 0.015%, 합성 두 단계 0.5%·세 단계 0.05%. (0.6% 때 기본만으로 봇 +19%±10) 결과는 LV7까지(첫 측정 3%/0.3%·LV8까지는 기본만으로 봇 +32% → 낮춤) */
+let MRG_MUT=.2;const SUM_HI=[.03,.004,.0005],MRG_JUMP=[.02,.003]; /* 12-09b 운 폭 키움(대박 소환 LV2 3%·LV3 0.4%·LV4 0.05%, 합성 두 단계 2%·세 단계 0.3%) · 그전 1.5/.15/.015, .5/.05 */ /* 기본: 소환 LV2 1.5%·LV3 0.15%·LV4 0.015%, 합성 두 단계 0.5%·세 단계 0.05%. (0.6% 때 기본만으로 봇 +19%±10) 결과는 LV7까지(첫 측정 3%/0.3%·LV8까지는 기본만으로 봇 +32% → 낮춤) */
 function sumOdds(){const p=[0,SUM_HI[0]+M("sum_lv2"),SUM_HI[1]+M("sum_lv3"),SUM_HI[2]+M("sum_lv4")];p[0]=1-p[1]-p[2]-p[3];return p}
 function mrgOdds(){return [MRG_JUMP[0]+M("mrg2"),MRG_JUMP[1]+M("mrg3")]}
 function sumTokNext(){const q=S.sumTok;if(!Array.isArray(q))return null;while(q.length&&!(q[0].n>0))q.shift();if(!q.length)return null;q[0].n--;return q[0].g} /* 12-03 리뷰: 소환권이 겹치면 덮어쓰지 않고 쌓음(높은 레벨부터) */
@@ -474,8 +474,8 @@ function merge(tw,quiet,noSel){if(emgBlock(quiet))return;
     let pool=byGrade(g),mut=0;if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
     else{const same=pool.filter(o=>ROLE[o.uid]===ROLE[t.uid]&&!!o.area===!!t.area),oth=pool.filter(o=>!same.includes(o)); /* 12-11 사용자: 합성은 계열(거리+지정/범위) 유지, MRG_MUT 확률로 돌연변이(나머지 계열) */
       if(same.length){if(oth.length&&Math.random()<MRG_MUT){pool=oth;mut=1}else pool=same}}
-    if(mut){S.mutN=(S.mutN||0)+1;if(g>=4)S.mutHi=(S.mutHi||0)+1;log(`돌연변이! 다른 계열 LV${g+1}로 진화`,"hi");if(typeof banner==="function"&&g>=3&&g<=t.grade+1)banner(`돌연변이 · LV${g+1}`,"#c77dff")}
-    const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;if(mut)S.fx.push({k:"pop",x:nt.x,y:nt.y,r:56,c:"#c77dff",life:26,max:26},{k:"txt",t:"돌연변이",x:nt.x,y:nt.y-WT*.7,c:"#e3b5ff",sc:"#3a1060",life:36,max:36});settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
+    if(mut){S.mutN=(S.mutN||0)+1;if(g>=4)S.mutHi=(S.mutHi||0)+1;log(`돌연변이! 다른 계열 LV${g+1}로 진화`,"hi");}
+    const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);if(mut)S.fx.push({k:"pop",x:nt.x,y:nt.y,r:56,c:"#c77dff",life:30,max:30},{k:"txt",t:"돌연변이!",x:nt.x,y:nt.y-WT*.75,c:"#f0d0ff",sc:"#3a1060",life:48,max:48});S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   done(null);
 }
 function mergeablePairs(){const by={};for(const tw of S.towers){const t=TOWERS[tw.type];if(t.grade<GOD&&!tw.lock)(by[tw.type]=by[tw.type]||[]).push(tw)}
