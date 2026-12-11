@@ -240,7 +240,7 @@ function startWave(){
   banner((def.boss===2?"HELL BOSS · ":def.boss?"BOSS · ":S.wi>=30&&S.wi<40?"HELL MODE · ":"")+"WAVE "+(S.wi+1),def.boss?"var(--life)":"var(--fg)");
   log("Wave "+(S.wi+1)+" · "+def.name+" (HP "+fmt(waveHP(S.wi,def))+(def.ar?", 방어 "+def.ar:"")+")","hi");
 }
-function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind!=="mission"&&typeof M==="function"){hp*=(1-M("hp_all"))*(def&&def.boss?1-M("hp_boss"):1)} /* 12-02 items */
+function spawn(def,hp,kind){monLoad(def&&def.spr);if(kind==="wave"&&typeof emgHpK==="function")hp*=emgHpK();if(kind!=="mission"&&typeof M==="function"){hp*=(1-M("hp_all"))*(def&&def.boss?1-M("hp_boss"):1)} /* 12-02 items */
   const p=pathAt(0);
   S.mons.push({id:S.nextId++,def,kind,hp,maxhp:hp,sh:def.sh,maxsh:def.sh,ar:def.ar,size:def.size,spd:def.spd,d:0,x:p[0],y:p[1],a:p[2],acid:0,acidT:0,hue:kind==="mission"?40:(S.wi*37)%360});{const ss=typeof M==="function"?M("start_slow"):0;if(ss&&S.frame-(S.waveF0||0)<72*ss){const mm=S.mons[S.mons.length-1];mm.slowT=72;mm.slowV=.3}}
 }

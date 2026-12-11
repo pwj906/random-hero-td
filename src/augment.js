@@ -406,23 +406,32 @@ function pactChip(){const b=document.getElementById(innerWidth<=700&&document.ge
      · 봉인 계약(seal): 다음 준비 시간에 '도전 수락' → 그 웨이브 끝까지 소환·합성 봉인, 버티면 +EMG_GOLD.
      · 황금 표적(gold): 다음 일반 웨이브 중간에 금화 주머니 적 1마리(체력 ×EMG_GHP·빠름) — 길 절반 깃발 전에 잡으면 +EMG_TGOLD.
    ② 보스 증원(boss): 보스 웨이브 직전 준비 시간에 EMG_BP 확률. 평소대로/2배/3배(보스 2·3마리, 같은 체력, EMG_BGAP 간격) — 다 잡으면 기본 클리어 골드·보석 × 배수. 보상 창은 첫 보스만. */
+const EMG_NP=.08,EMG_BLIND=[1.1,1.25,1.4,1.6,1.8],EMG_SHUF=500;/* 12-11 일반 웨이브 준비 시간(6웨이브부터) 8%: 무손실 계약(blind)·운명 뒤섞기(shuffle), 각각 판당 1번 */
 const EMG_P=.1,EMG_GOLD=1000,EMG_TGOLD=500,EMG_GHP=6,EMG_GSPD=1.15,EMG_BP=.2,EMG_BGAP=170;
 const emgHeld=()=>!!(S&&S.emg&&S.emg.hold);
 const emgOn=()=>!!(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="on");
 const fmtN=n=>n.toLocaleString();
 function emgBlock(quiet){if(!emgOn())return false;if(!quiet){sfx("gold_short");log("봉인 중이에요. 이번 웨이브를 버티면 풀려요","warn");if(typeof toast==="function")toast("봉인 중 · 소환·합성은 이번 웨이브 뒤에 풀려요")}return true}
 function emgNextNormal(i){let w=i+1;while(waveDef(w).boss)w++;return w}
-function emgLeak(){if(!S||S.emgUsed||S.emg||S.emgLeakW===S.wi)return;S.emgLeakW=S.wi;if(!window.EMG_FORCE&&Math.random()>=EMG_P)return;
+function emgLeak(){{const E=S&&S.emg;if(E&&E.k==="blind"&&E.st==="on"&&E.w===S.wi&&!E.fail){E.fail=1;sfx("gold_short");log("무손실 계약 실패 — 목숨을 잃었어요","warn");if(typeof toast==="function")toast("무손실 계약 실패");renderPanels()}}if(!S||S.emgUsed||S.emg||S.emgLeakW===S.wi)return;S.emgLeakW=S.wi;if(!window.EMG_FORCE&&Math.random()>=EMG_P)return;
   const k=window.EMG_FORCE==="gold"||(window.EMG_FORCE!=="seal"&&Math.random()<.5)?"gold":"seal";S.emgUsed=true;
   S.emg=k==="gold"?{k,st:"on",w:emgNextNormal(S.wi),hold:1}:{k,st:"offer",hold:1};
   sfx("boss");log(k==="gold"?"긴급 도전! 황금 표적이 예고됐어요":"긴급 도전! 하늘에서 계약서가 떨어졌어요","hi");emgRender(true)}
 function emgBossBase(i){const ore=Math.round(((i===9||i===19)?450:250)*(1+M("wave_gold_pct")))+M("wave_gold"),gem=(i+1)%10===0?300:100;return{ore,gem}}
-function emgPrep(){if(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="offer"){S.emg.hold=1;emgRender(true);return}if(!S||S.emg)return;const d=waveDef(S.wi);if(!d.boss||d.boss===2&&false)return;if(!window.EMG_FORCE_BOSS&&Math.random()>=EMG_BP)return;
+function emgPrep(){if(S&&S.emg&&S.emg.k==="seal"&&S.emg.st==="offer"){S.emg.hold=1;emgRender(true);return}if(!S||S.emg)return;const d=waveDef(S.wi);if(!d.boss){emgPrepNormal();return}if(!window.EMG_FORCE_BOSS&&Math.random()>=EMG_BP)return;
   S.emg={k:"boss",st:"offer",w:S.wi,hold:1};sfx("boss");log("긴급 미션! 보스 증원 계약이 떨어졌어요","hi");emgRender(true)}
 function emgWaveStart(){const E=S.emg;if(!E)return;
   if(E.st==="offer"){S.emg=null;log(E.k==="boss"?"보스 증원 없이 평소대로 싸워요":"긴급 도전 계약서가 사라졌어요");emgRender();return}
   if(E.k==="boss"&&E.w===S.wi){S.spawnLeft=E.n;E.sp=0;E.killed=0}
-  if(E.k==="gold"&&E.w===S.wi)E.out=0}
+  if(E.k==="gold"&&E.w===S.wi)E.out=0;
+  if(E.k==="blind"&&E.w===S.wi){E.rev=1;if(typeof banner==="function")banner(`난이도 ×${E.mult}!`,E.mult>=1.6?"var(--life)":"#ffd34f");log(`무손실 계약: 이번 웨이브 적 체력 ×${E.mult}`,"hi");renderPanels()}}
+const emgHpK=()=>{const E=S&&S.emg;return E&&E.k==="blind"&&E.st==="on"&&E.w===S.wi?E.mult:1};
+const emgBlindPay=E=>Math.round(500*E.mult/50)*50;
+function emgPrepNormal(){if(S.wi<5)return;S.emgDone=S.emgDone||{};const ks=["blind","shuffle"].filter(k=>!S.emgDone[k]&&(k!=="shuffle"||S.towers.filter(t=>!t.lock).length>=4));const f=window.EMG_FORCE_N;if(f&&ks.includes(f)){}else if(!ks.length||Math.random()>=EMG_NP)return;const k=f&&ks.includes(f)?f:pick(ks);S.emgDone[k]=1;
+  S.emg={k,st:"offer",w:S.wi,hold:1};sfx("boss");log(k==="blind"?"긴급 미션! 무손실 계약서가 떨어졌어요":"긴급 미션! 운명 뒤섞기 계약서가 떨어졌어요","hi");emgRender(true)}
+/* 운명 뒤섞기: 고정 안 한 영웅 모두 같은 레벨의 무작위 영웅으로 (농축 ★ 유지), 그다음 자동 배치 */
+function emgShuffle(){let n=0;for(const tw of S.towers){if(tw.lock)continue;const t=TOWERS[tw.type],L=byGrade(t.grade);if(!L.length)continue;const ty=pick(L).i;tw.type=ty;tw.target=null;tw.cool=0;n++;if(typeof heroFx==="function")heroFx(TOWERS[ty].uid);S.fx.push({k:"pop",x:tw.x,y:tw.y,r:44,c:"#c77dff",life:22,max:22})}
+  S.ore+=EMG_SHUF;applyAuras();sfx("merge");if(typeof banner==="function")banner(`뒤섞기 +${EMG_SHUF}G`,"#c77dff");log(`운명 뒤섞기! 영웅 ${n}명이 같은 레벨 다른 영웅으로 바뀌었어요 · 골드 +${EMG_SHUF}`,"good");S.emg=null;emgRender(false,true);if(typeof autoArrange==="function")autoArrange();renderPanels()}
 function emgSpawned(def){const E=S.emg;if(!E||E.st!=="on"||E.w!==S.wi)return;
   if(E.k==="boss"){const m=S.mons[S.mons.length-1];if(m&&m.def.boss){if(E.sp++>0){m.reinf=1;if(typeof banner==="function")banner(`증원 보스 ${E.sp}/${E.n} 등장!`,"var(--life)");sfx("boss")}S.spawnT=EMG_BGAP}renderPanels()}
   if(E.k==="gold"&&!E.out&&S.spawnLeft===15){spawn(def,waveHP(S.wi,def)*EMG_GHP,"wave");const m=S.mons[S.mons.length-1];m.gold=1;m.spd*=EMG_GSPD;E.out=1;
@@ -439,9 +448,13 @@ function emgBossLeak(m){const E=S.emg;if(!E||E.k!=="boss"||E.st!=="on"||E.w!==S.
 function emgWaveEnd(i){const E=S.emg;if(!E||E.st!=="on"||E.w!==i)return;
   if(E.k==="seal"){S.emg=null;S.ore+=EMG_GOLD;sfx("victory");if(typeof banner==="function")banner(`도전 성공 +${fmtN(EMG_GOLD)}G`,"#ffd34f");log(`긴급 도전 성공! 골드 +${EMG_GOLD}, 소환·합성 봉인이 풀렸어요`,"good");emgRender(false,true);return}
   if(E.k==="boss"){S.emg=null;if((E.killed||0)>=E.n){const b=emgBossBase(i),g=b.ore*(E.n-1),d=b.gem*(E.n-1);S.ore+=g;S.gas+=d;sfx("victory");if(typeof banner==="function")banner(`증원 격파 +${fmtN(g)}G`,"#ffd34f");log(`보스 증원 ${E.n}마리 모두 처치! 골드 +${g} · 보석 +${d}`,"good");emgRender(false,true)}else{log(`보스 증원 실패 (${E.killed||0}/${E.n} 처치)`,"warn");emgRender()}return}
-  if(E.k==="gold"){S.emg=null;emgRender()}}
+  if(E.k==="gold"){S.emg=null;emgRender()}
+  if(E.k==="blind"){S.emg=null;if(!E.fail){const g=emgBlindPay(E);S.ore+=g;sfx("victory");if(typeof banner==="function")banner(`무손실 성공 +${fmtN(g)}G`,"#ffd34f");log(`무손실 계약 성공! (체력 ×${E.mult}) 골드 +${g}`,"good");emgRender(false,true)}else emgRender()}}
 function emgAccept(n){const E=S&&S.emg;if(!E)return;if(n===-1){E.hold=0;emgRender();return}if(E.st!=="offer"||S.phase!=="prep")return;
   if(E.k==="seal"&&n===0){S.emg=null;log("긴급 도전을 넘겼어요");emgRender();return}
+  if((E.k==="blind"||E.k==="shuffle")&&n===0){S.emg=null;log("계약을 넘겼어요");emgRender();return}
+  if(E.k==="shuffle"){emgShuffle();return}
+  if(E.k==="blind"){S.emg={k:"blind",st:"on",w:S.wi,mult:pick(EMG_BLIND)};sfx("pick");log(`무손실 계약 수락! WAVE ${S.wi+1} 난이도는 시작할 때 공개`,"hi")}
   if(E.k==="seal"){S.emg={k:"seal",st:"on",w:S.wi};sfx("pick");log(`도전 수락! WAVE ${S.wi+1} 끝까지 소환·합성 봉인`,"hi")}
   else if(E.k==="boss"){if(!(n>1)){S.emg=null;log("평소대로 보스 1마리와 싸워요");emgRender();return}S.emg={k:"boss",st:"on",w:S.wi,n};sfx("pick");log(`보스 증원 ${n}배 도전! 보스 ${n}마리가 와요`,"hi")}
   renderPanels()}
@@ -457,6 +470,10 @@ function emgCardHTML(E){const prep=S.phase==="prep",on=E.st==="on";
     :`<b class="emgT">긴급 도전 · 봉인 계약</b><span class="emgD">소환·합성을 봉인하고<br>다음 웨이브를 버티세요</span><span class="emgR">성공 보상 <em>${fmtN(EMG_GOLD)}골드</em></span>${prep?`<div class="emgBtns"><button type="button" class="emgGo alt" data-n="0">넘기기</button><button type="button" class="emgGo" data-n="1">도전 수락</button></div>`:`<span class="emgW">준비 시간에 수락할 수 있어요</span>${E.hold?`<div class="emgBtns"><button type="button" class="emgGo" data-n="-1">확인</button></div>`:""}`}`;
   if(E.k==="gold")return E.out&&E.w===S.wi?`<b class="emgT">황금 표적 등장!</b><span class="emgD">깃발을 지나기 전에 잡으면 <em>+${EMG_TGOLD}G</em></span>`
     :`<b class="emgT">긴급 도전 · 황금 표적</b><span class="emgD">WAVE ${E.w+1} 중간에 금화 주머니 적이 나와요.<br>길 가운데 깃발 전에 잡으세요</span><span class="emgR">성공 보상 <em>${EMG_TGOLD}골드</em></span>${E.hold?`<div class="emgBtns"><button type="button" class="emgGo" data-n="-1">확인</button></div>`:""}`;
+  const two=(y)=>`<div class="emgBtns"><button type="button" class="emgGo alt" data-n="0">넘기기</button><button type="button" class="emgGo" data-n="1">${y}</button></div>`;
+  if(E.k==="blind")return on?`<b class="emgT">무손실 계약 · ${E.rev?"체력 ×"+E.mult:"진행 중"}</b><span class="emgD">${E.fail?"목숨을 잃어서 실패했어요":E.rev?`목숨을 하나도 안 잃으면 <em>+${fmtN(emgBlindPay(E))}G</em>`:"난이도는 웨이브가 시작될 때 공개"}</span>`
+    :`<b class="emgT">긴급 미션 · 무손실 계약</b><span class="emgD">다음 웨이브 적 체력이 <em>×1.1~1.8</em> 중 무작위(시작할 때 공개).<br>목숨을 하나도 안 잃으면 성공!</span><span class="emgR">성공 보상 <em>${fmtN(emgBlindPay({mult:EMG_BLIND[0]}))}~${fmtN(emgBlindPay({mult:EMG_BLIND[EMG_BLIND.length-1]}))}골드</em></span>${two("계약 수락")}`;
+  if(E.k==="shuffle")return `<b class="emgT">긴급 미션 · 운명 뒤섞기</b><span class="emgD">고정 안 한 영웅 모두를<br>같은 레벨의 다른 영웅으로 바꿔요</span><span class="emgR">수락 보상 <em>${fmtN(EMG_SHUF)}골드</em></span>${two("뒤섞기")}`;
   if(on)return `<b class="emgT">보스 증원 · ${E.n}배 도전</b><span class="emgD">보스 등장 <em>${E.sp||0}/${E.n}</em> · 처치 <em>${E.killed||0}/${E.n}</em></span>`;
   const b=emgBossBase(E.w),pen=Math.max(3,10-M("boss_leak")),die=Math.ceil(S.life/pen),row=n=>`<button type="button" class="emgGo${n>1?"":" alt"}" data-n="${n}"><b>${n>1?n+"배 도전":"평소대로"}</b><small>${fmtN(b.ore*n)}G · 보석 ${fmtN(b.gem*n)}</small></button>`;
   return `<b class="emgT">긴급 미션 · 보스 증원</b><span class="emgD">보스를 2·3마리로 늘려요.<br>다 잡으면 클리어 보상도 배로!</span><div class="emgBtns col">${row(1)}${row(2)}${row(3)}</div><span class="emgW">보스 1마리 놓칠 때마다 목숨 −${pen}<br>지금 목숨으로는 ${die}마리 놓치면 패배</span>`}
