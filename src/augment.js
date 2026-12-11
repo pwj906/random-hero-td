@@ -364,9 +364,9 @@ function oddsBody(tab){
   if(tab==="goldcasino"||tab==="diacasino"){const key=tab==="diacasino"?"dia":"gold",W=k=>k===0?CASINO_TH[key].map((x,d)=>d?x*(1+M("cas_th")):x):k===1?[key==="dia"?.18:.215,...[1,2,3,4,5,6,7,8,9].map(d=>Math.pow(CASINO_HR[key]+M("cas_hr"),d-1))]:[1,1,1,1,1,1,1,1,1,1];
     const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;
     for(let d=0;d<10;d++)h+=`<tr><th>${d}</th>${P.map(r=>`<td>${pctS(r[d])}</td>`).join("")}</tr>`;h+=`</table><p class="oSub">받는 금액</p>`;const p0=P[0][0],p00=p0*P[1][0];const sum=[["1,000 이상",1-p0],["100 ~ 999",p0-p00],["100 미만",p00]];h+=oddsRows(sum.map(([n,q])=>[n,pctS(q)]));return h}
-  if(tab==="lotto"){const P=lotMultP();
-    return `<p class="oNote">돌림판 티켓은 처음에 1장, 그 뒤 5웨이브마다 1장 받아요. 티켓 1장으로 1번 돌리고, 바늘이 멈춘 칸의 상품을 받아요(골드를 걸지 않아요). 칸 넓이가 곧 확률이에요.</p>`
-      +oddsRows(LOT_PRIZE.map((o,m)=>[`<i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:${o.c};border:1px solid #14284E"></i>${o.nm}`,pctS(P[m])]))+`<p class="oNote">LV3 영웅은 LV3 영웅 6명 중 하나가 같은 확률로 나와요. 빈 칸이 없으면 골드 800으로 바뀌어요.</p>`}
+  if(tab==="lotto"){const P=lotMultP(),ev=LOT_PRIZE.reduce((a,o,m)=>a+o.v*P[m],0);
+    return `<p class="oNote">돌림판 티켓은 처음에 1장, 그 뒤 5웨이브마다 1장 받아요. 티켓 1장으로 1번 돌려요(골드를 걸지 않아요). 기본 ${LOT_BASE}골드에 바늘이 멈춘 칸의 배율을 곱해 받고, 꽝이면 아무것도 받지 않아요. 칸 넓이가 곧 확률이에요.</p>`
+      +oddsRows(LOT_PRIZE.map((o,m)=>[`<i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:${o.c};border:1px solid #14284E"></i>${o.m?`${o.nm} (골드 ${o.v})`:"꽝 (0)"}`,pctS(P[m])]))+`<p class="oNote">평균으로는 티켓 1장에 골드 ${Math.round(ev)}이에요.</p>`}
   if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(shopP(o.id))]));
   return ""}
 function showOdds(tab){if(modalUp())return;tab=tab||"summon";

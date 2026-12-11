@@ -323,3 +323,4 @@
   · 옛 복권(슬롯) 죽은 코드 전부 삭제(LOTTO·lottoPool·lottoOddsHTML·givePrize·slotSpin·lottoShow·lottoRun 등, lottoBusy만 남김). 원본 scratchpad game_before_lotdel.js.
   · 확률: 마법 상점 실제 뽑기 9000장 = 표시 45/27/18/9%(합 99라 45.5/27.3/18.2/9.1로 표시) 일치 확인. 뽑기 창마다 '확률 보기'(oddsLink → #oPop 팝업, oddsBody 재사용): 인력사무소·영웅진급실·황금/보석 금고(shopModal 왼쪽 위), 마법 상점(제목 옆), 돌림판(아래). 하단 '확률' 버튼은 그대로.
   · 제목: 게임 안은 모두 '랜덤 히어로 디펜스'(apple-mobile-web-app-title도 맞춤). 'TD'는 레포에 없음 → 외부 게임 설명서·플랫폼 등록 쪽 수정 필요. 실행파일 10MB는 사용자가 안 하기로.
+- 12-11 사용자: 돌림판에 꽝·x2·x3·x5 필요 → 칸을 배율로 되돌리되 골드는 걸지 않음(심의용 무베팅 유지). 티켓 1장 = 기본 LOT_BASE 200골드 × 배율(꽝45·x5 5·x2 40·x3 10%, 꽝이면 0·잃는 것 없음, 평균 270골드). game.js LOT_PRIZE {k,m,w,v}.

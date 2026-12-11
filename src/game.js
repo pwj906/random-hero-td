@@ -516,7 +516,7 @@ function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(
 /* 12-03 lotto = bet roulette: bet any amount in steps of 100, the wheel shows the multipliers and their real widths.
    (12-03 v7, user: x5 slice must be smaller than x3) 0x 62% · 2x 31% · 3x 4% · 5x 3% → average payback 0.89x of the bet. A free ticket spins a 500 bet at no cost. */
 /* 12-11 심의(사행성 제거): 돌림판 = 티켓 1장으로 상품 하나(골드를 걸지 않음·꽝 없음). 칸 넓이 = 확률 */
-const LOT_PRIZE=[{k:"gold",v:150,w:35,lab:"150",nm:"골드 150",c:"#FFD86B"},{k:"gem",v:200,w:15,lab:"◆200",nm:"보석 200",c:"#8FD3F4"},{k:"gold",v:300,w:30,lab:"300",nm:"골드 300",c:"#FFB648"},{k:"hero",v:2,w:3,lab:"LV3",nm:"LV3 영웅",c:"#C59AF0"},{k:"gold",v:600,w:12,lab:"600",nm:"골드 600",c:"#7FD67A"},{k:"gem",v:500,w:5,lab:"◆500",nm:"보석 500",c:"#7DB8F2"}],
+const LOT_BASE=200,LOT_PRIZE=[{k:"miss",m:0,w:45,lab:"꽝",nm:"꽝",c:"#9AA3B5"},{k:"gold",m:5,w:5,lab:"x5",nm:"x5",c:"#7FD67A"},{k:"gold",m:2,w:40,lab:"x2",nm:"x2",c:"#FFD86B"},{k:"gold",m:3,w:10,lab:"x3",nm:"x3",c:"#FFB648"}].map(o=>(o.v=LOT_BASE*o.m,o)) /* 12-11 사용자: 꽝·x2·x3·x5 필요 — 골드는 걸지 않고 티켓 1장 = 기본 200골드 × 배율(꽝은 0, 잃는 것 없음). 평균 270골드 */
   LOT_WHEEL=LOT_PRIZE.map((o,i)=>[i,o.w]),LOT_COL=Object.fromEntries(LOT_PRIZE.map((o,i)=>[i,o.c]));
 const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;return o};
 let lotRot=0;
@@ -555,10 +555,11 @@ function lotto(){
     requestAnimationFrame(step);
     function fin(){const m=s.m,o=LOT_PRIZE[m];let txt;sfx("reel");
       sp.classList.add("done");ov.querySelector(".wSec.s"+k).classList.add("win");const lg=ov.querySelector(".wLg."+mk(m));if(lg)lg.classList.add("on");
-      if(o.k==="gold"){S.ore+=o.v;txt=`골드 +${o.v.toLocaleString()}`}
+      if(o.k==="miss"){txt="꽝! 다음엔 될 거야";sfx("miss")}
+      else if(o.k==="gold"){S.ore+=o.v;txt=`x${o.m}! 골드 +${o.v.toLocaleString()}`}
       else if(o.k==="gem"){S.gas+=o.v;txt=`보석 +${o.v.toLocaleString()}`}
       else{const sl=bestSlot(byGrade(o.v)[0]);if(sl){const ty=pick(byGrade(o.v)).i;addTower(bestSlot(TOWERS[ty])||sl,ty).paid=SELL[o.v]*2;txt=`LV${o.v+1} 영웅 등장!`}else{S.ore+=800;txt="빈 칸이 없어 골드 +800"}}
-      sfx(o.w<=5?"jackpot":"win");res.textContent=txt;res.style.color=o.c;log(`돌림판: ${txt}`,"good");
+      if(o.k!=="miss")sfx(o.m>=3?"jackpot":"win");res.textContent=txt;res.style.color=o.k==="miss"?"#C9D0E0":o.c;log(`돌림판: ${txt}`,o.k==="miss"?"warn":"good");
       busy=false;lottoBusy=false;draw();renderPanels()}};
   draw();
 }
