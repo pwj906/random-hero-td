@@ -447,7 +447,7 @@ function sumTokLabel(){const q=Array.isArray(S.sumTok)?S.sumTok.filter(o=>o.n>0)
 function sumGrade(){const p=sumOdds();let r=Math.random();for(let g=3;g>0;g--){if(r<p[g])return g;r-=p[g]}return 0}
 /* 12-10 계열 계약: 고른 계열 비중 ×PACT_W, 한 번 쓸 때마다 1회 줄어듦 */
 function pactPick(L){const P=S.pact;if(!P||!(P.n>0)||!L.length)return pick(L);P.n--;const w=L.map(t=>ROLE[t.uid]===P.r?PACT_W:1),T=w.reduce((a,b)=>a+b,0);let r=Math.random()*T;for(let i=0;i<L.length;i++){if(r<w[i])return L[i];r-=w[i]}return L[L.length-1]}
-const drawType=()=>{if(S.picks.length)return S.picks.shift();const tk=sumTokNext();if(tk!=null)return pactPick(byGrade(tk)).i;const g=sumGrade();if(g>=2){log(`대박! LV${g+1} 소환`,"good");if(typeof banner==="function")banner(`대박 소환 · LV${g+1}`,GCOL[g])}return pactPick(byGrade(g)).i}; /* 12-03 아이템 소환권: 다음 소환 N번은 LV g+1 */
+const drawType=()=>{if(S.picks.length)return S.picks.shift();const tk=sumTokNext();if(tk!=null)return pactPick(byGrade(tk)).i;const g=sumGrade();if(g>=2){log(`행운! LV${g+1} 소환`,"good");if(typeof banner==="function")banner(`행운 소환 · LV${g+1}`,GCOL[g])}return pactPick(byGrade(g)).i}; /* 12-03 아이템 소환권: 다음 소환 N번은 LV g+1 */
 function build(slot){
   if(!running||slot.tower)return;if(emgBlock())return;
   const cost=sumCost();if(S.ore<cost){sfx("gold_short");log(`골드가 부족해요 (소환 ${cost})`,"warn");return}
@@ -470,7 +470,7 @@ function merge(tw,quiet,noSel){if(emgBlock(quiet))return;
   if(t.grade<7)sfx("merge"); /* LV8+LV8: the LV9 reveal has its own charge sound */
   const done=line=>{
     const slot=tw.slot,bs=SELL[t.grade]*2;let pd=(tw.paid!=null?tw.paid:bs);if(!(has("recycle")&&Math.random()<.04)){pd+=partner.paid!=null?partner.paid:bs;removeTower(partner)}else log("재활용! 재료 1명이 남았어요","good");removeTower(tw);
-    let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall--}else{const [j2,j3]=mrgOdds(),r=Math.random();if(r<j3&&t.grade+3<=LEGEND)g=t.grade+3;else if(r<j3+j2&&t.grade+2<=LEGEND)g=t.grade+2;if(g>t.grade+1){log(`대박! ${g-t.grade}단계 합성 · LV${g+1}`,"good");banner(`${g-t.grade}단계 합성 · LV${g+1}`,GCOL[g])}}
+    let g=t.grade+1;if(S.godCall&&t.grade>=3){g=Math.min(GOD,t.grade+2);S.godCall--}else{const [j2,j3]=mrgOdds(),r=Math.random();if(r<j3&&t.grade+3<=LEGEND)g=t.grade+3;else if(r<j3+j2&&t.grade+2<=LEGEND)g=t.grade+2;if(g>t.grade+1){log(`행운! ${g-t.grade}단계 합성 · LV${g+1}`,"good");banner(`${g-t.grade}단계 합성 · LV${g+1}`,GCOL[g])}}
     let pool=byGrade(g);if(line&&g<GOD){const f=pool.filter(o=>ROLE[o.uid]===line);if(f.length)pool=f}
     const ty=pick(pool).i,nt=addTower(bestSlot(TOWERS[ty])||slot,ty);nt.paid=pd;settle(nt);S.sel=quiet||noSel?null:nt;renderPanels()}; /* 12-01: the merged hero takes the best free slot for its family (both merged slots are free by now) */
   done(null);
@@ -507,36 +507,7 @@ function buyUpg(key){
 // weights per 1000 draws. average payback is about the price (the old table: ~105 gems, never lost),
 // but the spread is huge: 48% nothing, 0.6% a legend, 0.2% a miracle that wipes the field.
 // tuned with bots that spend ~1/3 of their gold here: same median play time, much wider luck spread.
-const LOTTO=[
-  {k:"miss",w:783}, // ~60% miss
-  {k:"gold",w:130,v:120},
-  {k:"gem",w:220},
-  {k:"char",w:90},
-  {k:"big",w:50},
-  {k:"hero",w:14},{k:"elite",w:10},
-  {k:"legend",w:6},
-  {k:"miracle",w:2}];
-const PITY=4; // after 4 misses in a row the next draw always wins something
 let lottoBusy=false;
-function lottoPool(pity){let pool=pity?LOTTO.filter(o=>o.k!=="miss"):LOTTO;
-  return pool.map(o=>["hero","legend","miracle"].includes(o.k)&&has("jackpot")?{...o,w:o.w*3}:o)}
-// odds table for the codex: what one ticket can give right now (augments included)
-const LOTTO_NAME={miss:"꽝",gold:"골드 +120",gem:"보석 60~160",char:"LV1·LV2 영웅",big:"대박 (골드 400 또는 보석 300)",elite:"LV3 영웅",hero:"LV4 영웅",legend:"LV5 영웅",miracle:"신의 기적 (적 전멸 + LV5 + 보석 500)"};
-const ODDS_ORDER=["miss","gold","gem","char","big","elite","hero","legend","miracle"];
-function lottoOddsHTML(){const pool=lottoPool(false).sort((a,b)=>ODDS_ORDER.indexOf(a.k)-ODDS_ORDER.indexOf(b.k)),tot=pool.reduce((a,o)=>a+o.w,0);
-  const pc=w=>{const v=w/tot*100;return v>=1?v.toFixed(1)+"%":v.toFixed(2)+"%"};
-  return `<div class="oddsH">복권 확률 <small>지금 기준${S&&has("jackpot")?" · 마법 적용":""}</small></div><table class="odds">${pool.map(o=>`<tr class="${o.k}"><td>${LOTTO_NAME[o.k]}</td><td>${pc(o.w)}</td></tr>`).join("")}</table>`}
-function rollLotto(){
-  const pool=lottoPool(false);const tot=pool.reduce((a,o)=>a+o.w,0);
-  let r=Math.random()*tot;for(const o of pool){if((r-=o.w)<0)return o}return pool[0]}
-/* 12-01 lottery: 50 gold a ticket, worth 50 gold on average but anything from 0 to 1,000 (any whole number).
-   5% blank · 91% log-even 5~120 (half the tickets 24 or less) · 4.35% log-even 120~1000 (1 in ~70 is 500+).
-   30% of the prizes come as diamonds at the fixed game-average rate GEM_GOLD. */
-const LOT_COST=500,LOT_LO=150,LOT_HI=999,GEM_GOLD=1.3,LOT_KIND=[["miss",.2],["gold",.4],["gem",.2],["hero",.2]],LOT_HERO=[[2,.4],[3,.4],[4,.17],[5,.03]]; /* 12-02 lotto 500: 꽝 20 · 골드 40 · 다이아 20 · 영웅 20(LV3 40·LV4 40·LV5 17·LV6 3%). numbers log-even 150~999 (mean ~448). EV ~465 gold (93%), so buying many loses; it is the way to jump to an LV3~6 hero when in danger */
-const LOT_MISS=LOT_KIND[0][1];
-function lotNum(){return Math.min(LOT_HI,Math.round(Math.exp(Math.log(LOT_LO)+Math.random()*Math.log(LOT_HI/LOT_LO))))}
-function lotDraw(){if(Math.random()<LOT_MISS)return 0;return lotNum()}
-function lotTop(v){if(v<=LOT_LO)return 100;return 100*Math.log(LOT_HI/v)/Math.log(LOT_HI/LOT_LO)} // chance (%) of this number or more, among number prizes
 /* gold per diamond, from what each buys now: 100 gold → a summon that joins the board (its share ≈ 100 / gold sunk into the board),
    1 diamond → the best upgrade's share of team damage per diamond (dearer and smaller as levels go up). measured 12-01: wave 5 ≈4, 10 ≈8, 20 ≈16, 30 ≈21, 40 ≈27 */
 function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(const tw of S.towers){const t=TOWERS[tw.type],b=DPS_BASE[t.grade]*upgMul(t);D+=b;G+=100*Math.pow(2,t.grade);for(const k of[t.upg,typeKey(t)])A[k]=(A[k]||0)+b}
@@ -544,8 +515,9 @@ function econRate(){if(!S||!S.towers.length)return 2;let D=0,G=0;const A={};for(
   return Math.max(2,Math.min(60,best*G))}
 /* 12-03 lotto = bet roulette: bet any amount in steps of 100, the wheel shows the multipliers and their real widths.
    (12-03 v7, user: x5 slice must be smaller than x3) 0x 62% · 2x 31% · 3x 4% · 5x 3% → average payback 0.89x of the bet. A free ticket spins a 500 bet at no cost. */
-const LOT_STEP=100,LOT_WHEEL=[[0,65],[5,3],[2,28],[3,4]] /* 12-09 사용자: 꽝 +3%p (62→65, x2 31→28) · 기대값 .89→.83 · 12-03 user: one slice per multiplier, not split */,
-  LOT_COL={0:"#8B93A8",.5:"#C6DCEA",2:"#7FD67A",3:"#7DB8F2",4:"#C59AF0",5:"#FFB648"} /* pastel like the item wheel */;
+/* 12-11 심의(사행성 제거): 돌림판 = 티켓 1장으로 상품 하나(골드를 걸지 않음·꽝 없음). 칸 넓이 = 확률 */
+const LOT_PRIZE=[{k:"gold",v:150,w:35,lab:"150",nm:"골드 150",c:"#FFD86B"},{k:"gem",v:200,w:15,lab:"◆200",nm:"보석 200",c:"#8FD3F4"},{k:"gold",v:300,w:30,lab:"300",nm:"골드 300",c:"#FFB648"},{k:"hero",v:2,w:3,lab:"LV3",nm:"LV3 영웅",c:"#C59AF0"},{k:"gold",v:600,w:12,lab:"600",nm:"골드 600",c:"#7FD67A"},{k:"gem",v:500,w:5,lab:"◆500",nm:"보석 500",c:"#7DB8F2"}],
+  LOT_WHEEL=LOT_PRIZE.map((o,i)=>[i,o.w]),LOT_COL=Object.fromEntries(LOT_PRIZE.map((o,i)=>[i,o.c]));
 const lotMultP=()=>{const o={};for(const[m,w]of LOT_WHEEL)o[m]=(o[m]||0)+w/100;return o};
 let lotRot=0;
 /* 12-03 v2: the roulette uses the item shop wheel's look (same rim, bulbs, red pin, hub, odds legend) on the same dark overlay; bet controls under it */
@@ -559,26 +531,19 @@ function lotto(){
   const sec=seg.map((s,k)=>{const[x0,y0]=pt(s.a0,RS),[x1,y1]=pt(s.a1,RS);return `<path class="wSec s${k}" d="M100 100L${x0} ${y0}A${RS} ${RS} 0 ${s.a1-s.a0>180?1:0} 1 ${x1} ${y1}Z" fill="${LOT_COL[s.m]}"/>`}).join("");
   const lines=seg.map(s=>{const[x,y]=pt(s.a0,RS);return `<line x1="100" y1="100" x2="${x}" y2="${y}"/>`}).join("");
   const labs=seg.map(s=>{const c=(s.a0+s.a1)/2,thin=s.a1-s.a0<30,[x,y]=pt(c,thin?67:s.a1-s.a0>120?50:56),r0=-(lotRot%360);
-    return `<text class="wTx${thin?" thin":""}" x="${x}" y="${y}" data-x="${x}" data-y="${y}" transform="rotate(${r0} ${x} ${y})">${s.m?"x"+s.m:"꽝"}</text>`}).join(""); /* labels stay upright: counter-rotated every frame */
+    return `<text class="wTx${thin?" thin":""}" x="${x}" y="${y}" data-x="${x}" data-y="${y}" transform="rotate(${r0} ${x} ${y})">${LOT_PRIZE[s.m].lab}</text>`}).join(""); /* labels stay upright: counter-rotated every frame */
   const bulbs=[...Array(NB)].map((_,k)=>{const[x,y]=pt(k*360/NB,90.5);return `<circle class="wBulb" cx="${x}" cy="${y}" r="3.2"/>`}).join("");
   const svg=`<svg class="wSvg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#14284E"/><circle cx="100" cy="100" r="94" fill="#FFF7E3"/><circle cx="100" cy="100" r="86" fill="#14284E"/><g class="wRot" transform="rotate(${lotRot%360} 100 100)">${sec}<g stroke="#14284E" stroke-width="3" stroke-linecap="round">${lines}</g>${labs}<circle cx="100" cy="100" r="${RS}" fill="none" stroke="#14284E" stroke-width="3"/></g><g class="wBulbs">${bulbs}</g><circle cx="100" cy="100" r="15" fill="#FFF7E3" stroke="#14284E" stroke-width="4"/><circle cx="96" cy="96" r="4" fill="#fff"/></svg>`;
-  const P=lotMultP(),mk=m=>"m"+String(m).replace(".","_"),leg=Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>`<span class="wLg ${mk(m)}"><i style="background:${LOT_COL[m]}"></i>${m?"x"+m:"꽝"} ${Math.round(P[m]*1000)/10}%</span>`).join("");
+  const P=lotMultP(),mk=m=>"m"+String(m).replace(".","_"),leg=LOT_PRIZE.map((o,m)=>`<span class="wLg ${mk(m)}"><i style="background:${o.c}"></i>${o.nm} ${Math.round(P[m]*1000)/10}%</span>`).join("");
   ov.innerHTML=`<button type="button" class="sX rlX" aria-label="닫기"></button><div class="augBanner2 rlBan"><span>돌림판</span></div><div class="augSpin wheelMode rlSpin"><div class="wWrap2">${svg}<i class="wNdl"></i></div><p class="wRes"></p><div class="wLeg">${leg}</div></div>
-    <div class="lwBet"><button type="button" class="lwB" data-d="-1">−</button><b class="lwAmt"></b><button type="button" class="lwB" data-d="1">+</button></div>
-    <div class="lwQ"><button type="button" data-q="min">최소</button><button type="button" data-q="half">절반</button><button type="button" data-q="all">전부</button></div>
-    <button type="button" class="sBtn ok lwSpin">돌리기</button><p class="lwTk"></p>`;
+    <button type="button" class="sBtn ok lwSpin">돌리기</button><p class="lwTk"></p>${oddsLink("lotto")}`;
   ov.hidden=false;shopOpen=true;if(S.sel){S.sel=null;renderPanels()}
-  const tx=[...ov.querySelectorAll(".wTx")],sp=ov.querySelector(".rlSpin"),g=ov.querySelector(".wRot"),nd=ov.querySelector(".wNdl"),res=ov.querySelector(".wRes"),amt=ov.querySelector(".lwAmt"),spinB=ov.querySelector(".lwSpin"),tkP=ov.querySelector(".lwTk"),ctl=[...ov.querySelectorAll(".lwB,.lwQ button")];
-  const maxBet=()=>Math.floor(S.ore/LOT_STEP)*LOT_STEP;
-  let bet=Math.max(LOT_STEP,Math.min(S.lotBet||500,maxBet())),busy=false;
-  const draw=()=>{bet=Math.max(LOT_STEP,Math.min(bet,maxBet()));amt.innerHTML=`<img alt="" src="ui/nav/ic_gold.webp">${bet.toLocaleString()}`;
-    ctl.forEach(b=>b.disabled=busy);spinB.disabled=busy||S.ore<LOT_STEP||!(S.lotTk>0);if(!busy)spinB.textContent=!(S.lotTk>0)?"티켓 없음":S.ore<LOT_STEP?"골드 부족":"돌리기";const nx=Math.ceil((S.wi+1)/5)*5;tkP.innerHTML=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">남은 티켓 <b>${S.lotTk||0}장</b> · 다음 티켓은 <b>WAVE ${nx}</b> 끝나면<br><small>처음 1장 · 5웨이브마다 1장 · 1장에 1번</small>`};
+  const tx=[...ov.querySelectorAll(".wTx")],sp=ov.querySelector(".rlSpin"),g=ov.querySelector(".wRot"),nd=ov.querySelector(".wNdl"),res=ov.querySelector(".wRes"),spinB=ov.querySelector(".lwSpin"),tkP=ov.querySelector(".lwTk");
+  let busy=false;
+  const draw=()=>{spinB.disabled=busy||!(S.lotTk>0);if(!busy)spinB.textContent=!(S.lotTk>0)?"티켓 없음":"돌리기";const nx=Math.ceil((S.wi+1)/5)*5;tkP.innerHTML=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">남은 티켓 <b>${S.lotTk||0}장</b> · 다음 티켓은 <b>WAVE ${nx}</b> 끝나면<br><small>처음 1장 · 5웨이브마다 1장 · 1장에 1번</small>`};
   ov.querySelector(".rlX").onclick=()=>{if(busy)return;ov.hidden=true;shopOpen=false};
-  ov.querySelectorAll(".lwB").forEach(b=>b.onclick=()=>{bet+=LOT_STEP*(+b.dataset.d);draw();sfx("tick")});
-  ov.querySelectorAll(".lwQ button").forEach(b=>b.onclick=()=>{const q=b.dataset.q,mx=maxBet();bet=q==="min"?LOT_STEP:q==="all"?mx:Math.max(LOT_STEP,Math.floor(mx/2/LOT_STEP)*LOT_STEP);draw();sfx("tick")});
-  spinB.onclick=()=>{if(busy)return;let stake;
-    if(S.ore<bet){draw();if(S.ore<LOT_STEP)return}if(bet<LOT_STEP||!(S.lotTk>0))return;S.lotTk--;S.ore-=bet;stake=bet;S.lotBet=bet;
-    busy=true;lottoBusy=true;draw();spinB.textContent="두근두근…";sp.className="augSpin wheelMode rlSpin";res.textContent="";ov.querySelectorAll(".wSec.win,.wLg.on").forEach(e=>e.classList.remove("win","on"));renderPanels();
+  spinB.onclick=()=>{if(busy)return;if(!(S.lotTk>0))return;S.lotTk--;
+    busy=true;lottoBusy=true;draw();spinB.textContent="돌아가는 중…";sp.className="augSpin wheelMode rlSpin";res.textContent="";ov.querySelectorAll(".wSec.win,.wLg.on").forEach(e=>e.classList.remove("win","on"));renderPanels();
     let r=Math.random()*100,k=0;for(;k<seg.length-1;k++){if((r-=seg[k].w)<0)break}
     const s=seg[k],th=s.a0+(s.a1-s.a0)*(.2+.6*Math.random()),cur=lotRot,R=cur+360*5+(((360-th-cur)%360)+360)%360,OV=Math.min(6,(s.a1-th)*.6),T=3400,D=R-cur;
     const t0=performance.now();let lastPeg=Math.floor(cur/(360/NB)),kick=0,lastTk=0;
@@ -588,12 +553,12 @@ function lotto(){
       kick*=.82;nd.style.transform=`rotate(${(-22*kick).toFixed(1)}deg)`;
       if(t<T+350)requestAnimationFrame(step);else{nd.style.transform="";lotRot=R;fin()}};
     requestAnimationFrame(step);
-    function fin(){const m=s.m;let pay=Math.round(stake*m),txt;sfx("reel");
+    function fin(){const m=s.m,o=LOT_PRIZE[m];let txt;sfx("reel");
       sp.classList.add("done");ov.querySelector(".wSec.s"+k).classList.add("win");const lg=ov.querySelector(".wLg."+mk(m));if(lg)lg.classList.add("on");
-      if(m===0){txt="꽝!";sfx("miss")} /* 12-04 사용자: 돌림판 증강(꽝 보험·안전 베팅권) 뺌 */
-      else{txt=`x${m}! 골드 +${pay.toLocaleString()}`;sfx(m>=3?"jackpot":"win");if(m>=5)banner(`x${m} 대박!`,LOT_COL[m])}
-      res.textContent=txt;res.style.color=m?LOT_COL[m]:"#C9D0E0";
-      if(pay)S.ore+=pay;log(`돌림판 ${m?"x"+m:"꽝"} (${stake.toLocaleString()} 걸고 ${pay.toLocaleString()})`,m>=2?"good":"warn");
+      if(o.k==="gold"){S.ore+=o.v;txt=`골드 +${o.v.toLocaleString()}`}
+      else if(o.k==="gem"){S.gas+=o.v;txt=`보석 +${o.v.toLocaleString()}`}
+      else{const sl=bestSlot(byGrade(o.v)[0]);if(sl){const ty=pick(byGrade(o.v)).i;addTower(bestSlot(TOWERS[ty])||sl,ty).paid=SELL[o.v]*2;txt=`LV${o.v+1} 영웅 등장!`}else{S.ore+=800;txt="빈 칸이 없어 골드 +800"}}
+      sfx(o.w<=5?"jackpot":"win");res.textContent=txt;res.style.color=o.c;log(`돌림판: ${txt}`,"good");
       busy=false;lottoBusy=false;draw();renderPanels()}};
   draw();
 }
@@ -604,68 +569,6 @@ function placePrize(type){
   const weakest=[...S.towers].sort((a,b)=>TOWERS[a.type].grade-TOWERS[b.type].grade||a.born-b.born)[0];
   if(weakest&&TOWERS[weakest.type].grade<t.grade){const sl=weakest.slot;removeTower(weakest);addTower(sl,type);log(`${TOWERS[weakest.type].name} 자리에 ${t.name} 등장!`,"good")}
   else{S.picks.unshift(type);log(`${t.name}: 다음 빈 칸에 나와요`,"good")}
-}
-function givePrize(pr){
-  if(pr.gold)S.ore+=pr.gold;
-  if(pr.gem)S.gas+=pr.gem;
-  if(pr.k==="miracle"){for(const m of S.mons)if(!m.dead&&m.kind!=="mission"){if(m.def.boss){m.hp*=.5;continue}m.sh=0;m.hp=0;kill(m)}S.gas+=500} // bosses only lose half
-  if(pr.type!=null)placePrize(pr.type);
-  const t=pr.type!=null?TOWERS[pr.type]:null;
-  const msg={miss:"꽝!",gold:`${pr.big?"대박! ":""}골드 +${pr.gold}`,gem:`${pr.big?"대박! ":""}다이아 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,
-    char:t&&`영웅 당첨! ${t.name}`,elite:t&&`초대박! LV3 ${t.name}`,hero:t&&`초대박! LV4 ${t.name}`,legend:t&&`기적! LV5 ${t.name}`,miracle:t&&`신의 기적! 적 전멸 + LV5 ${t.name} + 보석 500`}[pr.k];
-  log(msg,pr.k==="miss"?"warn":"good");
-  if(["legend","miracle","hero"].includes(pr.k))banner(pr.k==="miracle"?"신의 기적!":pr.k==="legend"?"기적!":"초대박!",pr.k==="hero"?GCOL[3]:GCOL[4]);
-  renderPanels();
-}
-// reel symbols: what each kind of prize looks like on a reel
-function symHTML(kind,type){
-  if(kind==="miss")return `<span class="sx">꽝</span>`;
-  if(kind==="gold")return `<img alt="" src="ui/icons/icon_gold.svg">`;
-  if(kind==="gem")return `<img alt="" src="ui/icons/icon_gem.svg">`;
-  if(kind==="big")return `<span class="s7">7</span>`;
-  if(kind==="miracle")return `<span class="sm">神</span>`;
-  const sp=type!=null&&SPR[TOWERS[type].uid];const g=type!=null?TOWERS[type].grade:0;
-  return sp&&ICON0[type]?`<span class="sc" style="border-color:${GCOL[g]};background-image:url(${ICON0[type]})"></span>`:`<span class="s7">★</span>`;
-}
-const REEL_KINDS=["miss","gold","gem","big","char","hero","legend"];
-function randSym(){const k=REEL_KINDS[Math.floor(Math.random()*REEL_KINDS.length)];const g={char:0,hero:3,legend:4}[k];return symHTML(k,g!=null?pick(byGrade(g)).i:null)}
-// the result shows at once (no spinning); tapping again right away is fine
-let lottoHide=0;
-function lottoShow(pr){
-  let box=$("slotM");if(!box){box=document.createElement("div");box.id="slotM";box.className="slotm";document.body.appendChild(box)}
-  const rare=pr.big||["elite","hero","legend","miracle","big"].includes(pr.k),t=pr.type!=null?TOWERS[pr.type]:null;
-  const face=pr.k==="miss"?null:symHTML(pr.k==="elite"?"char":pr.k,pr.type);
-  const faces=face?[face,face,face]:[symHTML("gem"),symHTML("miss"),symHTML("gold")];
-  box.innerHTML=`<div class="res"></div>${faces.map(f=>`<div class="reel hit">${f}</div>`).join("")}`;
-  const txt={miss:"꽝",gold:`${pr.big?"대박! ":""}골드 +${pr.gold}`,gem:`${pr.big?"대박! ":""}다이아 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:t&&`신의 기적! ${t.name}`}[pr.k];
-  box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:"");box.className="slotm show "+(pr.k==="miss"?"lose":rare?"jackpot":"win");
-  sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
-  if(pr.k==="legend"||pr.k==="miracle"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
-  if(S)givePrize(pr);
-  clearTimeout(lottoHide);lottoHide=setTimeout(()=>{box.className="slotm"},rare?1600:900);
-}
-function slotSpin(pr){
-  lottoBusy=true;let box=$("slotM");if(!box){box=document.createElement("div");box.id="slotM";box.className="slotm";document.body.appendChild(box)}
-  box.className="slotm show";box.innerHTML=`<div class="res"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div>`;
-  const reels=[...box.querySelectorAll(".reel")];const rare=["elite","hero","legend","miracle","big"].includes(pr.k);
-  const kindOf=k=>k==="elite"||k==="hero"||k==="legend"?k:k;
-  // final faces: three of a kind for a win; a miss shows a mixed line, often a painful near miss
-  let faces;const win=symHTML(kindOf(pr.k)==="elite"?"char":pr.k,pr.type);
-  if(pr.k==="miss"){if(Math.random()<.45){const tease=Math.random()<.5?"legend":"big";const ty=tease==="legend"?pick(byGrade(4)).i:null;const s=symHTML(tease,ty);faces=[s,s,symHTML("miss")];box.dataset.tease="1"}
-    else{faces=[symHTML("gem"),symHTML("miss"),symHTML("gold")];box.dataset.tease=""}}
-  else faces=[win,win,win];
-  const stops=pr.k==="miss"&&box.dataset.tease?[420,760,1700]:rare?[420,760,pr.k==="miracle"||pr.k==="legend"?2300:1700]:[380,620,860];
-  if(stops[2]>1000)setTimeout(()=>box.classList.add("tension"),stops[1]+40);
-  sfx("tick");const iv=setInterval(()=>{sfx("tick");reels.forEach((r,i)=>{if(!r.dataset.stop)r.innerHTML=randSym()})},70);
-  stops.forEach((ms,i)=>setTimeout(()=>{reels[i].dataset.stop="1";sfx("reel");reels[i].innerHTML=faces[i];reels[i].classList.add("hit")},ms));
-  setTimeout(()=>{clearInterval(iv);box.classList.remove("tension");
-    const t=pr.type!=null?TOWERS[pr.type]:null;
-    const txt={miss:box.dataset.tease?"아깝다! 꽝":"꽝",gold:`골드 +${pr.gold}`,gem:`보석 +${pr.gem}`,big:pr.gold?`대박! 골드 +${pr.gold}`:`대박! 보석 +${pr.gem}`,char:t&&`${t.name} 당첨!`,elite:t&&`초대박! ${t.name}`,hero:t&&`초대박! ${t.name}`,legend:t&&`기적! ${t.name}`,miracle:"신의 기적! 적 전멸"}[pr.k];
-    box.querySelector(".res").textContent=txt+(pr.k!=="miss"&&pr.pct!=null?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:"");box.classList.add(pr.k==="miss"?"lose":rare?"jackpot":"win");sfx(pr.k==="miss"?"miss":rare?"jackpot":"win");
-    if(pr.k==="legend"||pr.k==="miracle"){const f=document.createElement("div");f.className="miracleFx";document.body.appendChild(f);setTimeout(()=>f.remove(),1600)}
-    if(S)givePrize(pr);
-    setTimeout(()=>{box.className="slotm";lottoBusy=false;if(S)hud()},rare?1500:650);
-  },stops[2]+80);
 }
 function gachaFx(kind){const btn=MQ.matches?$("navLotto"):$("lottoBtn");const r=btn.getBoundingClientRect();
   const d=document.createElement("div");d.className="gfx";d.style.backgroundImage=`url(ui/gacha/lotto_${kind}_4.png)`;
@@ -683,13 +586,9 @@ const BOSS_GOLD=200;let bossSpin=false;
 const pcTxt=p=>{const v=p*100;return (v>=10?Math.round(v):v>=1?+v.toFixed(1):+v.toFixed(2))+"%"};
 function bossGambleHTML(bx,msg,fx){
   bx.classList.add("bossP");const st=Math.min(5,1+(S.bN||0));
-  bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A(`ui/boss/gold_${st}.webp`)}"><i class="bgFx${fx?" "+fx:""}"></i></div><b class="bgAmt" id="bgAmt">${S.bPot.toLocaleString()}</b><p class="bgMsg">${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p>
-  <div class="bgBtns"><button type="button" class="bgTake" id="bgTake">받기<small>골드 +${S.bPot.toLocaleString()}</small></button><button type="button" class="bgDbl" id="bgDbl">2배 뽑기<small>성공 확률 ${pcTxt(S.bP)}</small></button></div>`;
-  $("bgTake").onclick=()=>{if(bossSpin)return;S.ore+=S.bPot;log(`보스 보상 골드 +${S.bPot}`,"good");sfx("coin");bossDone()};
-  $("bgDbl").onclick=()=>{if(bossSpin)return;bossSpin=true;const win=Math.random()<S.bP,el=$("bgAmt"),a=S.bPot,b=a*2;let n=0;bx.classList.add("rolling");
-    const t=setInterval(()=>{el.textContent=(n%2?b:0).toLocaleString();sfx("tick");if(++n<14)return;clearInterval(t);bx.classList.remove("rolling");bossSpin=false;
-      if(win){S.bPot=b;S.bP/=2;S.bN=(S.bN||0)+1;sfx("jackpot");bossGambleHTML(bx,`성공! 다음 2배는 ${pcTxt(S.bP)}`,"win")}
-      else{sfx("miss");bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A("ui/boss/gold_lost.webp")}"><i class="bgFx lose"></i></div><b class="bgAmt lose">0</b><p class="bgMsg">꽝! ${a.toLocaleString()}골드가 날아갔어요…</p><div class="bgBtns one"><button type="button" class="bgTake" id="bgOk">확인</button></div>`;log(`보스 보상 2배 뽑기 실패 (${a}골드 잃음)`,"warn");$("bgOk").onclick=bossDone}},70)}}
+  bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A(`ui/boss/gold_${st}.webp`)}"><i class="bgFx${fx?" "+fx:""}"></i></div><b class="bgAmt" id="bgAmt">${S.bPot.toLocaleString()}</b><p class="bgMsg">${msg||"보스를 물리쳤어요! 보상을 받으세요"}</p>
+  <div class="bgBtns one"><button type="button" class="bgTake" id="bgTake">받기<small>골드 +${S.bPot.toLocaleString()}</small></button></div>`; /* 12-11 심의: 2배 뽑기(사행성) 삭제 */
+  $("bgTake").onclick=()=>{if(bossSpin)return;S.ore+=S.bPot;log(`보스 보상 골드 +${S.bPot}`,"good");sfx("coin");bossDone()}}
 function bossDone(){S.tok.boss=Math.max(0,S.tok.boss-1);S.bPot=null;S.bN=0;$("rewardBox").classList.remove("bossP");renderPanels();showReward()}
 function useBoss(kind){
   if(S.tok.boss<1)return;S.tok.boss--;
@@ -1225,7 +1124,7 @@ function renderPanels(){
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
   $("pMis").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>mission(+b.dataset.m));
-  {const dis=lottoBusy||!S.towers.length,lof=!(S.lotTk>0)||S.ore<LOT_STEP;$("lottoBtn").classList.toggle("off",lof);$("navLotto").classList.toggle("off",lof);$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">티켓 ${S.lotTk||0}장`;if(S._lbH!==lb){S._lbH=lb;$("lottoBtn").querySelector("span").innerHTML=lb;$("navLotto").querySelector("small").innerHTML=lb}const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료")+sumTokLabel()+(pactChip(),""):"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=(sc?`골드 ${sc}`:"무료")+sumTokLabel()+(pactChip(),"")}}
+  {const dis=lottoBusy||!S.towers.length,lof=!(S.lotTk>0);$("lottoBtn").classList.toggle("off",lof);$("navLotto").classList.toggle("off",lof);$("lottoBtn").disabled=dis;$("navLotto").disabled=dis;const lb=`<img class="tkI" alt="" src="ui/nav/ic_ticket.webp">티켓 ${S.lotTk||0}장`;if(S._lbH!==lb){S._lbH=lb;$("lottoBtn").querySelector("span").innerHTML=lb;$("navLotto").querySelector("small").innerHTML=lb}const sc=sumCost(),sd=S.ore<sc||!running||!SLOTS.some(s=>!s.tower);$("summonBtn").classList.toggle("off",sd);$("navSummon").classList.toggle("off",sd);$("navSummon").querySelector("small").textContent=SLOTS.some(s=>!s.tower)?(sc?`골드 ${sc}`:"무료")+sumTokLabel()+(pactChip(),""):"빈 칸 없음";{const e=$("summonBtn").querySelector("span");if(e)e.textContent=(sc?`골드 ${sc}`:"무료")+sumTokLabel()+(pactChip(),"")}}
   {const n=mergeablePairs();$("mergeAll").disabled=!n||!running;$("mergeAllN").textContent=n;$("navMerge").disabled=!n||!running;$("navMergeN").textContent=n;$("navMergeN").hidden=!n}
   if(rail.dataset.view==="sel"&&!S.sel&&viewType==null)closeSheet();
   {const el=$("lottoOdds");if(el)el.innerHTML=`<p class="cxH">돌림판 확률</p>`+oddsBody("lotto")}
@@ -1368,32 +1267,6 @@ let hudKey="";function fitHud(){const h=document.querySelector(".hud");if(!h)ret
 setInterval(()=>{const k=["sLife","sOre","sInt","sGas"].map(i=>{const e=$(i);return e?e.textContent:""}).join("|")+innerWidth;if(k!==hudKey){hudKey=k;fitHud()}},400);addEventListener("resize",()=>{hudKey=""});
 /* 12-02 always-visible wave line under the board: current wave + waves left until the boss */
 setInterval(()=>{const e=$("waveChip");if(!e||typeof S==="undefined"||!S||S.wi==null)return;const w=S.wi+1,toB=Math.ceil(w/10)*10-w,h=`<b>WAVE ${w}</b><span>${toB?`보스까지 ${toB}`:"보스 웨이브!"}</span>`;if(e.innerHTML!==h)e.innerHTML=h;e.classList.toggle("boss",!toB)},300);
-
-/* 12-02 lotto animation: the middle box spins the kind (꽝·골드·다이아·영웅) and stops, then three boxes spin digits (stop 일→십→백) or the middle box spins heroes. ~1.3s */
-function lottoRun(pr){
-  lottoBusy=true;let box=$("slotM");if(!box){box=document.createElement("div");box.id="slotM";box.className="slotm";document.body.appendChild(box)}
-  clearTimeout(lottoHide);box.className="slotm show lk";box.innerHTML=`<div class="res"></div><div class="reel"></div><div class="reel"></div><div class="reel"></div>`;
-  const R=[...box.querySelectorAll(".reel")],res=box.querySelector(".res");
-  const KI={miss:`<img class="lkI" alt="" src="ui/gacha/lotto_miss_icon.webp">`,gold:`<img class="lkI" alt="" src="ui/nav/ic_gold.webp">`,gem:`<img class="lkI" alt="" src="ui/nav/ic_gem.webp">`,char:`<img class="lkI" alt="" src="ui/nav/ic_summon.webp">`};
-  const KN={miss:"꽝",gold:"골드",gem:"다이아",char:"영웅"},ks=Object.keys(KI);
-  R[0].innerHTML=R[2].innerHTML=`<span class="lkQ">?</span>`;res.textContent="뭐가 나올까?";
-  let i=0;const iv=setInterval(()=>{R[1].innerHTML=KI[ks[i++%4]];sfx("tick")},55);
-  const T1=520;
-  setTimeout(()=>{clearInterval(iv);R[1].innerHTML=KI[pr.k];R[1].classList.add("hit");sfx("reel");res.textContent=KN[pr.k]+(pr.k==="miss"?"…":"!");
-    if(pr.k==="miss"){R[0].innerHTML=R[2].innerHTML="";return end(380)}
-    if(pr.k==="char"){const L=byGrade(TOWERS[pr.type].grade);let j=0;R[0].innerHTML=R[2].innerHTML=KI.char;R[1].classList.remove("hit");
-      const iv2=setInterval(()=>{R[1].innerHTML=`<span class="lkH">${heroPic(L[j++%L.length],1)}</span>`;sfx("tick")},70);
-      setTimeout(()=>{clearInterval(iv2);R[1].innerHTML=`<span class="lkH">${heroPic(TOWERS[pr.type],1)}</span>`;R[1].classList.add("hit");sfx("reel");end(0)},560);return}
-    const ds=String(pr.num).padStart(3,"0").split(""),stop=[0,0,0];R.forEach(r=>r.classList.remove("hit"));
-    const dg=(d,lead)=>`<b class="lkD${lead?" z":""}">${d}</b>`;
-    const iv3=setInterval(()=>{R.forEach((r,k)=>{if(!stop[k])r.innerHTML=dg(Math.floor(Math.random()*10))});sfx("tick")},50);
-    [[2,180],[1,330],[0,pr.big?640:480]].forEach(([k,ms])=>setTimeout(()=>{stop[k]=1;const lead=k<3-String(pr.num).length;R[k].innerHTML=dg(ds[k],lead);R[k].classList.add("hit");sfx("reel");if(k===0){clearInterval(iv3);end(0)}},ms));
-  },T1);
-  function end(ms){setTimeout(()=>{const t=pr.type!=null?TOWERS[pr.type]:null;
-    res.textContent=pr.k==="miss"?"꽝! 다음엔 될 거야":pr.k==="char"?`${pr.big?"대박! ":""}LV${t.grade+1} 영웅 당첨! ${t.name}`:`${pr.refund?"꽝 보험! ":pr.big?"대박! ":""}${KN[pr.k]} +${pr[pr.k]}${pr.pct<=30?` · 상위 ${pr.pct>=1?pr.pct.toFixed(1):pr.pct.toFixed(2)}%`:""}`;
-    box.classList.add(pr.k==="miss"?"lose":pr.big?"jackpot":"win");sfx(pr.k==="miss"?"miss":pr.big?"jackpot":"win");
-    if(S)givePrize(pr);lottoBusy=false;lottoHide=setTimeout(()=>{box.className="slotm"},pr.big?1500:1000)},ms)}
-}
 
 /* 12-02 upgrade sheet: damage dealt so far per family (근거리·중거리·원거리) and attack type (지정·범위), share within its group */
 function dmgTxt(k){const d=(S&&S.dmgPrev)||{},grp=({Melee:1,Shot:1,Sniper:1})[k]?["Melee","Shot","Sniper"]:["Single","Area"],tot=grp.reduce((a,x)=>a+(d[x]||0),0),v=d[k]||0;return S&&S.dmgPrevW?`지난 웨이브(${S.dmgPrevW}) 딜 ${tot>0?Math.round(v/tot*100):0}%`:"지난 웨이브 딜: 웨이브가 끝나면 보여요"}
