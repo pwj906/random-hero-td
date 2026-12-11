@@ -48,9 +48,9 @@ const AUGS=[
   {id:"i_roll",tier:2,cat:"ish",name:"한 번 더",desc:"마법 상점 무료 다시 뽑기 +1회",fx:{ish_roll:1}},
   {id:"i_dia",tier:3,cat:"ish",name:"다이아 예약",desc:"다음 마법 상점 카드 1장은 다이아 등급",fx:{},now:{diaNext:1}},
   {id:"c_hr",tier:0,cat:"cas",name:"행운 숫자",desc:"금고 백의 자리에 큰 숫자가 더 잘 나옴",fx:{cas_hr:.1}},
-  {id:"c_dbl",tier:1,cat:"cas",name:"배짱",desc:"금고 2배 뽑기 성공 확률 +10%p",fx:{cas_dbl:.1}},
+  {id:"c_dbl",tier:1,cat:"cas",name:"도전 정신",desc:"금고 2배 도전 성공 확률 +10%p",fx:{cas_dbl:.1}},
   {id:"c_th",tier:2,cat:"cas",name:"천운",desc:"금고 천의 자리 1 이상 확률 2배",fx:{cas_th:1}},
-  {id:"c_sure",tier:3,cat:"cas",name:"승부사",desc:"금고 2배 뽑기 첫 번은 실패해도 원래 금액을 받음",fx:{cas_sure:1}},
+  {id:"c_sure",tier:3,cat:"cas",name:"든든한 도전",desc:"금고 2배 도전 첫 번은 실패해도 원래 금액을 받음",fx:{cas_sure:1}},
   {id:"h_ace",tier:0,cat:"hero",name:"에이스",desc:"가장 높은 레벨 영웅 1명 공격력 +15%",fx:{atk_top:.15}},
   {id:"h_lone",tier:1,cat:"hero",name:"외톨이",desc:"주변 8칸에 다른 영웅이 없는 영웅 공격력 +20%",fx:{atk_lone:.2}},
   {id:"h_legend",tier:2,cat:"hero",name:"전설의 무리",desc:"LV5 이상 영웅 1명마다 모두 공격력 +4% (최대 +30%)",fx:{atk_lv5:.04}},
@@ -117,7 +117,7 @@ const AUG_NEED={};
 const AUG_OFF=new Set(["r_all","r_one","r_luck","devil_deal","c_sure","c_th","c_hr","last_stand","recycle","h_lone","o_recruit","o_effect","o_forge","o_goldcasino","o_diacasino",/* 12-09c 사용자: 이상하거나 억지인 마법 정리 — 하위호환(악마의 거래)·금고 전용 난해(승부사·천운·행운 숫자)·거의 안 켜짐(마지막 저항·재활용)·억지 배치(외톨이)·단골 5장→상점가 1장 */"f_all_Melee","f_all_Shot","f_all_Sniper","g_wave","d_cheap","s_sell1","s_sell3","s_sell4","summon_bless","u_lv2b","u_lv2d","sum_jack1","m_c1","m_c2","m_c3","t_k1","t_k2","v_5","v_30","n_bank","n_rich","e_lv2","k_p1","r_card","r_one","i_luck2","mrg_luck1","mrg_luck3","w_start","i_dia","i_roll","i_luck1","h_ace","x_one"] /* 12-09 사용자: 같은 종류 카드는 한 장만 (합산 최대치 설명 없앰) · 12-09 2차: 봇 효과 0 근처·마법 상점 자기 참조(다이아 예약·한 번 더·행운 부적)와 약한 에이스·특훈 뺌 */) /* 12-03 사용자: 상점가(모든 상점 +5%p) 너무 셈 */; /* interest is now a base rule */ // 12-01: nothing gets planted on the monster road
 const augLive=a=>AUG_OFF.has(a.id)?false:a.need?liveKey(a.need):a.id==="trinity"?["Melee","Shot","Sniper"].every(liveKey):a.id==="junk"||a.id==="fate_dice"?GRADE.every((_,g)=>byGrade(g).length>1):true;
 /* 12-09 사용자: 마법 설명은 간명·직관적으로 — 살아 있는 마법 설명을 여기서 한 번에 덮어씀 */
-const AUG_DESC={"c_dbl": "금고 2배 뽑기 성공 확률 +10%p", "p_all": "모든 영웅 사거리 +1칸, 공격력 +10%", "g_rain": "웨이브마다 골드 +60", "d_cheap2": "업그레이드 비용 -30%", "sum_jack2": "소환할 때 LV3 확률 +5%p, LV4 확률 +1%p", "o_wave": "5웨이브마다 닫힌 상점 1곳이 열림", "r_all": "인력사무소 바로 열림. 카드 4장 모두 LV3 이상", "k_safe": "진급실 바로 열림. 진급에 실패해도 영웅이 남음", "h_up": "다음 소환 2번은 LV5 영웅", "e_lv6": "LV6 영웅 1명을 바로 받음", "x_rise": "가장 높은 영웅 3명 레벨 +1 (LV9까지)", "m_free": "소환 비용 -15%", "t_k3": "적을 잡을 때마다 골드 +2", "time_warp": "모든 적 이동 속도 -35%", "z_rev": "목숨이 0이 되면 1번, 목숨 20으로 부활", "god_call": "LV4 이상 합성 2번은 두 레벨 위로", "f_single": "{one}지정 공격 영웅 공격력 +50%", "f_area": "{many}범위 공격 영웅 공격력 +25%", "p_row": "가로줄에 영웅 3명 이상이면 그 줄 공격력 +20%", "u_lv2c": "소환할 때 LV2 확률 +12%p", "o_boss": "보스를 잡으면 닫힌 상점 1곳이 열림", "h_legend": "LV5 이상 1명당 모든 영웅 공격력 +4% (최대 +30%)", "v_boss": "목숨 +15. 보스를 놓쳐도 목숨 -5만", "e_lv4": "LV4 영웅 2명을 바로 받음", "fate_dice": "다음 소환 6번은 LV3 영웅", "t_boss": "보스를 잡으면 골드 +300, 다이아 +150", "w_all": "모든 적 체력 -12%", "z_boss": "보스를 놓쳐도 목숨 유지 (3번까지)", "area_count": "{many}범위 공격 크기 +30%, 맞는 적 +2마리", "trinity": "근·중·원거리 각 3명 이상이면 공격력·공속 +10%", "double_up": "합성할 때 두 레벨 위로 갈 확률 +3.5%p", "boss_hunter": "보스 피해 +100%, 일반 적 피해 +20%", "f_spd_Melee": "근거리 영웅 공속 +25%", "f_spd_Shot": "중거리 영웅 공속 +25%", "f_spd_Sniper": "원거리 영웅 공속 +25%", "p_mid": "가운데 세로줄 영웅 사거리 +1칸", "g_pct": "웨이브 보상 골드 +20%", "d_wave": "웨이브마다 다이아 +50", "k_save": "진급실 바로 열림. 진급 실패 1번은 영웅이 남음", "k_p2": "진급실 바로 열림. 진급 성공 확률 +20%p", "iron_wall": "목숨 +10", "n_rate": "이자율 +4%p (기본 5%)", "e_lv3": "LV3 영웅 3명을 바로 받음", "x_dice2": "다음 소환 8번은 LV2 영웅", "w_boss": "보스 체력 -35%", "z_wave": "웨이브마다 처음 놓친 적 2마리는 목숨 유지 (보스 제외)", "snipe_range": "원거리 영웅 치명타 확률 +15%p (피해 2.5배)", "execute": "체력 15% 이하인 적은 바로 처치 (보스 제외)", "f_pow_Melee": "근거리 영웅 공격력 +25%", "f_pow_Shot": "중거리 영웅 공격력 +25%", "f_pow_Sniper": "원거리 영웅 공격력 +25%", "p_road": "길 바로 옆 칸 영웅 공격력 +15%", "g_now": "골드 +200을 바로 받음", "d_now": "다이아 +150을 바로 받음", "s_sell2": "영웅을 팔 때 받는 골드 +50%", "o_all": "모든 상점이 열릴 확률 +2%p", "r_luck": "인력사무소 바로 열림. LV3 이상 카드 확률 2배", "n_cap": "이자 최대치 +100 (기본 200)", "z_once": "처음 놓친 적 1마리는 목숨 유지", "pure": "같은 거리 영웅이 60% 이상이면 모두 공격력·공속 +25%"};
+const AUG_DESC={"c_dbl": "금고 2배 도전 성공 확률 +10%p", "p_all": "모든 영웅 사거리 +1칸, 공격력 +10%", "g_rain": "웨이브마다 골드 +60", "d_cheap2": "업그레이드 비용 -30%", "sum_jack2": "소환할 때 LV3 확률 +5%p, LV4 확률 +1%p", "o_wave": "5웨이브마다 닫힌 상점 1곳이 열림", "r_all": "인력사무소 바로 열림. 카드 4장 모두 LV3 이상", "k_safe": "진급실 바로 열림. 진급에 실패해도 영웅이 남음", "h_up": "다음 소환 2번은 LV5 영웅", "e_lv6": "LV6 영웅 1명을 바로 받음", "x_rise": "가장 높은 영웅 3명 레벨 +1 (LV9까지)", "m_free": "소환 비용 -15%", "t_k3": "적을 잡을 때마다 골드 +2", "time_warp": "모든 적 이동 속도 -35%", "z_rev": "목숨이 0이 되면 1번, 목숨 20으로 부활", "god_call": "LV4 이상 합성 2번은 두 레벨 위로", "f_single": "{one}지정 공격 영웅 공격력 +50%", "f_area": "{many}범위 공격 영웅 공격력 +25%", "p_row": "가로줄에 영웅 3명 이상이면 그 줄 공격력 +20%", "u_lv2c": "소환할 때 LV2 확률 +12%p", "o_boss": "보스를 잡으면 닫힌 상점 1곳이 열림", "h_legend": "LV5 이상 1명당 모든 영웅 공격력 +4% (최대 +30%)", "v_boss": "목숨 +15. 보스를 놓쳐도 목숨 -5만", "e_lv4": "LV4 영웅 2명을 바로 받음", "fate_dice": "다음 소환 6번은 LV3 영웅", "t_boss": "보스를 잡으면 골드 +300, 다이아 +150", "w_all": "모든 적 체력 -12%", "z_boss": "보스를 놓쳐도 목숨 유지 (3번까지)", "area_count": "{many}범위 공격 크기 +30%, 맞는 적 +2마리", "trinity": "근·중·원거리 각 3명 이상이면 공격력·공속 +10%", "double_up": "합성할 때 두 레벨 위로 갈 확률 +3.5%p", "boss_hunter": "보스 피해 +100%, 일반 적 피해 +20%", "f_spd_Melee": "근거리 영웅 공속 +25%", "f_spd_Shot": "중거리 영웅 공속 +25%", "f_spd_Sniper": "원거리 영웅 공속 +25%", "p_mid": "가운데 세로줄 영웅 사거리 +1칸", "g_pct": "웨이브 보상 골드 +20%", "d_wave": "웨이브마다 다이아 +50", "k_save": "진급실 바로 열림. 진급 실패 1번은 영웅이 남음", "k_p2": "진급실 바로 열림. 진급 성공 확률 +20%p", "iron_wall": "목숨 +10", "n_rate": "이자율 +4%p (기본 5%)", "e_lv3": "LV3 영웅 3명을 바로 받음", "x_dice2": "다음 소환 8번은 LV2 영웅", "w_boss": "보스 체력 -35%", "z_wave": "웨이브마다 처음 놓친 적 2마리는 목숨 유지 (보스 제외)", "snipe_range": "원거리 영웅 치명타 확률 +15%p (피해 2.5배)", "execute": "체력 15% 이하인 적은 바로 처치 (보스 제외)", "f_pow_Melee": "근거리 영웅 공격력 +25%", "f_pow_Shot": "중거리 영웅 공격력 +25%", "f_pow_Sniper": "원거리 영웅 공격력 +25%", "p_road": "길 바로 옆 칸 영웅 공격력 +15%", "g_now": "골드 +200을 바로 받음", "d_now": "다이아 +150을 바로 받음", "s_sell2": "영웅을 팔 때 받는 골드 +50%", "o_all": "모든 상점이 열릴 확률 +2%p", "r_luck": "인력사무소 바로 열림. LV3 이상 카드 확률 2배", "n_cap": "이자 최대치 +100 (기본 200)", "z_once": "처음 놓친 적 1마리는 목숨 유지", "pure": "같은 거리 영웅이 60% 이상이면 모두 공격력·공속 +25%"};
 for(const a of AUGS)if(AUG_DESC[a.id])a.desc=AUG_DESC[a.id];
 const AUG=Object.fromEntries(AUGS.map(a=>[a.id,a]));
 const AUG_TIER=["bronze","silver","gold","diamond"],AUG_TNAME=["브론즈","실버","골드","다이아"],AUG_TW=[.55,.33,.12];
@@ -325,7 +325,7 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
   const gem=id==="diacasino",unit=gem?"다이아":"골드";
   const ov=shopModal(id,name,`<p class="sHint">네 자리 숫자만큼 ${unit}를 받아요!</p><div class="dReels ${gem?"dia":"gold"}">${[0,1,2,3].map(i=>`<span class="dReel c${i}"><b>0</b></span>`).join("")}<i class="dBig"></i></div><button type="button" class="sBtn ok dSpin">돌리기</button>`,{noBtns:true});
   const spinB=ov.querySelector(".dSpin"),reels=[...ov.querySelectorAll(".dReel b")],body=ov.querySelector(".sBody");
-  const spin=()=>{if(spinB.disabled)return;spinB.disabled=true;shopBusy=true;spinB.textContent="두근두근…";
+  const spin=()=>{if(spinB.disabled)return;spinB.disabled=true;shopBusy=true;spinB.textContent="돌아가는 중…";
     const dg=[0,1,2,3].map(k=>casinoDigit(k,gem)),v=dg[0]*1000+dg[1]*100+dg[2]*10+dg[3];
     const iv=setInterval(()=>{reels.forEach(e=>{if(!e.parentNode.classList.contains("stop"))e.textContent=Math.floor(Math.random()*10)});sfx("reel")},60);
     const order=[3,2,1,0]; // ones stop first, thousands last (the suspense)
@@ -336,13 +336,13 @@ function shopTap(id){if(!S||!running)return;if(!(S.shops&&S.shops[id])){const cm
       const gam=document.createElement("div");gam.className="cGam in";body.append(gam);
       if(!v){gam.innerHTML=`<p class="lost">아쉽다! 0이 나왔어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose;sfx("miss");return}
       sfx(v>=1000?"jackpot":"win");
-      const offer=(msg)=>{gam.innerHTML=`<b class="cAmt"><img alt="" src="ui/nav/ic_${gem?"gem":"gold"}.webp">${pot.toLocaleString()}</b><p>${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 뽑기<small>성공 확률 ${pcTxt(ppNow())}</small></button></div>`;
+      const offer=(msg)=>{gam.innerHTML=`<b class="cAmt"><img alt="" src="ui/nav/ic_${gem?"gem":"gold"}.webp">${pot.toLocaleString()}</b><p>${msg||"보상을 받거나 2배에 도전하세요.<br>도전에 실패하면 보상은 없어요"}</p><div><button type="button" class="cTake">받기<small>${unit} +${pot.toLocaleString()}</small></button><button type="button" class="cDbl">2배 도전<small>성공 확률 ${pcTxt(ppNow())}</small></button></div>`;
         gam.querySelector(".cTake").onclick=()=>{if(busy)return;const a=pot;pay();sfx("coin");gam.innerHTML=`<p class="won">${unit} +${a.toLocaleString()} 받았어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose};
         gam.querySelector(".cDbl").onclick=()=>{if(busy)return;busy=true;const win=Math.random()<ppNow(),a=pot,b=a*2;let n=0;gam.classList.add("rolling");
           const t=setInterval(()=>{{const ca=gam.querySelector(".cAmt");if(ca)ca.lastChild.textContent=(n%2?b:0).toLocaleString()}sfx("tick");if(++n<14)return;clearInterval(t);gam.classList.remove("rolling");busy=false;
             if(win){pot=b;nD++;sfx("jackpot");offer(`성공! 다음 2배는 ${pcTxt(ppNow())}`)}
-            else if(nD===0&&M("cas_sure")){sfx("miss");gam.innerHTML=`<p class="won">2배 실패! 승부사 덕분에 ${unit} +${a.toLocaleString()} 받았어요</p><div><button type="button" class="cTake one">닫기</button></div>`;pay();gam.querySelector(".cTake").onclick=shopClose} /* 12-04 사용자: 첫 2배 확정 성공은 돈복사 → 첫 번 실패 보험으로 바꿈 */
-            else{pot=null;sfx("miss");log(`${name} 2배 뽑기 실패 (${a.toLocaleString()} 잃음)`,"warn");gam.innerHTML=`<p class="lost">꽝! ${unit} ${a.toLocaleString()}이(가) 날아갔어요…</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose}},70)}};
+            else if(nD===0&&M("cas_sure")){sfx("miss");gam.innerHTML=`<p class="won">2배 도전 실패! 든든한 도전 덕분에 ${unit} +${a.toLocaleString()} 받았어요</p><div><button type="button" class="cTake one">닫기</button></div>`;pay();gam.querySelector(".cTake").onclick=shopClose} /* 12-04 사용자: 첫 2배 확정 성공은 돈복사 → 첫 번 실패 보험으로 바꿈 */
+            else{pot=null;sfx("miss");log(`${name} 2배 도전 실패`,"warn");gam.innerHTML=`<p class="lost">아쉬워요! 이번 도전은 실패했어요</p><div><button type="button" class="cTake one">닫기</button></div>`;gam.querySelector(".cTake").onclick=shopClose}},70)}};
       offer()},900+n*450))};
   spinB.onclick=spin;
 }
@@ -354,7 +354,7 @@ function casinoDigit(k,gem){const key=gem?"dia":"gold";let w;
   let t=w.reduce((a,b)=>a+b,0),x=Math.random()*t;for(let d=0;d<10;d++){x-=w[d];if(x<=0)return d}return 0}
 
 // 12-02 "확률" window: every random table in the game, read from the live constants
-const ODDS_TABS=[["summon","소환"],["merge","합성"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","마법 상점"],["goldcasino","황금 금고"],["diacasino","보석 금고"],["lotto","돌림판"],["shops","상점 열림"]];
+const ODDS_TABS=[["summon","소환"],["merge","합성"],["recruit","인력사무소"],["forge","영웅진급실"],["effect","마법 상점"],["goldcasino","황금 금고"],["diacasino","보석 금고"],["lotto","돌림판"],["boss","2배 도전"],["shops","상점 열림"]];
 const pctS=v=>{v*=100;return (v>=10?v.toFixed(1):v>=1?v.toFixed(2):v>=.01?v.toFixed(3):v.toPrecision(2)).replace(/\.?0+$/,"")+"%"};
 function oddsRows(rows){return `<table class="oTab">${rows.map(r=>`<tr>${r.map((c,i)=>`<${i?"td":"th"}>${c}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table>`}
 function oddsBody(tab){
@@ -369,11 +369,11 @@ function oddsBody(tab){
     const pos=["천의 자리","백의 자리","십의 자리","일의 자리"],P=[0,1,2,3].map(k=>{const w=W(k),t=w.reduce((a,b)=>a+b,0);return w.map(x=>x/t)});let h=`<p class="oNote">네 자리 숫자만큼 ${key==="dia"?"다이아":"골드"}를 받아요. 자리마다 숫자 확률:</p><table class="oTab oDig"><tr><th>숫자</th>${pos.map(x=>`<th>${x}</th>`).join("")}</tr>`;
     for(let d=0;d<10;d++)h+=`<tr><th>${d}</th>${P.map(r=>`<td>${pctS(r[d])}</td>`).join("")}</tr>`;h+=`</table><p class="oSub">받는 금액</p>`;const p0=P[0][0],p00=p0*P[1][0];const sum=[["1,000 이상",1-p0],["100 ~ 999",p0-p00],["100 미만",p00]];h+=oddsRows(sum.map(([n,q])=>[n,pctS(q)]));return h}
   if(tab==="lotto"){const P=lotMultP(),ev=Object.entries(P).reduce((a,[m,p])=>a+m*p,0);
-    return `<p class="oNote">돌림판 티켓은 처음에 1장, 그 뒤 5웨이브마다 1장 받아요. 티켓 1장으로 1번, 골드를 ${LOT_STEP} 단위로 걸고 돌려요. 바늘이 멈춘 칸의 배율만큼 받아요. 칸 넓이가 곧 확률이에요.</p>`
-      +oddsRows(Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>[m?`<b style="color:${LOT_COL[m]}">${m}배</b>`:"꽝 (0배)",pctS(P[m])]))
-      +`<p class="oNote">평균으로는 건 골드의 ${Math.round(ev*100)}%가 돌아와요.</p>`}
+    return `<p class="oNote">돌림판 티켓은 처음에 1장, 그 뒤 5웨이브마다 1장 받아요. 티켓 1장으로 1번, 골드를 ${LOT_STEP} 단위로 넣고 돌려요. 바늘이 멈춘 칸의 배율만큼 받아요. 칸 넓이가 곧 확률이에요.</p>`
+      +oddsRows(Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>[m?`<b style="color:${LOT_COL[m]}">${m}배</b>`:"다음 기회 (0배)",pctS(P[m])]))
+      +`<p class="oNote">평균으로는 넣은 골드의 ${Math.round(ev*100)}%가 돌아와요.</p>`}
   if(tab==="shops")return `<p class="oNote">웨이브가 끝날 때마다 닫힌 상점이 이 확률로 열려요.</p>`+oddsRows(SHOPS.map(o=>[o.name,pctS(shopP(o.id))]));
-  if(tab==="boss")return `<p class="oNote">보스 보상·금고 당첨 뒤 2배 뽑기. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 받지 못해요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 2배`,pctS(Math.pow(.5,n))]));
+  if(tab==="boss")return `<p class="oNote">보스 보상·금고 보상을 받은 뒤 2배 도전. 성공할 때마다 다음 확률이 절반이 돼요. 실패하면 그 보상은 없어요.</p>`+oddsRows([1,2,3,4,5].map(n=>[`${n}번째 도전`,pctS(Math.pow(.5,n))]));
   return ""}
 function showOdds(tab){if(modalUp())return;tab=tab||"summon";
   const ov=shopModal("recruit","확률",`<div class="oTabs">${ODDS_TABS.map(([k,n])=>`<button type="button" class="oT${k===tab?" on":""}" data-k="${k}">${n}</button>`).join("")}</div><div class="oBody">${oddsBody(tab)}</div>`,{cls:"oddsP"});

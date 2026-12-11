@@ -530,13 +530,13 @@ function lotto(){
   const sec=seg.map((s,k)=>{const[x0,y0]=pt(s.a0,RS),[x1,y1]=pt(s.a1,RS);return `<path class="wSec s${k}" d="M100 100L${x0} ${y0}A${RS} ${RS} 0 ${s.a1-s.a0>180?1:0} 1 ${x1} ${y1}Z" fill="${LOT_COL[s.m]}"/>`}).join("");
   const lines=seg.map(s=>{const[x,y]=pt(s.a0,RS);return `<line x1="100" y1="100" x2="${x}" y2="${y}"/>`}).join("");
   const labs=seg.map(s=>{const c=(s.a0+s.a1)/2,thin=s.a1-s.a0<30,[x,y]=pt(c,thin?67:s.a1-s.a0>120?50:56),r0=-(lotRot%360);
-    return `<text class="wTx${thin?" thin":""}" x="${x}" y="${y}" data-x="${x}" data-y="${y}" transform="rotate(${r0} ${x} ${y})">${s.m?"x"+s.m:"꽝"}</text>`}).join(""); /* labels stay upright: counter-rotated every frame */
+    return `<text class="wTx${thin?" thin":""}" x="${x}" y="${y}" data-x="${x}" data-y="${y}" transform="rotate(${r0} ${x} ${y})">${s.m?"x"+s.m:"다음 기회"}</text>`}).join(""); /* labels stay upright: counter-rotated every frame */
   const bulbs=[...Array(NB)].map((_,k)=>{const[x,y]=pt(k*360/NB,90.5);return `<circle class="wBulb" cx="${x}" cy="${y}" r="3.2"/>`}).join("");
   const svg=`<svg class="wSvg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#14284E"/><circle cx="100" cy="100" r="94" fill="#FFF7E3"/><circle cx="100" cy="100" r="86" fill="#14284E"/><g class="wRot" transform="rotate(${lotRot%360} 100 100)">${sec}<g stroke="#14284E" stroke-width="3" stroke-linecap="round">${lines}</g>${labs}<circle cx="100" cy="100" r="${RS}" fill="none" stroke="#14284E" stroke-width="3"/></g><g class="wBulbs">${bulbs}</g><circle cx="100" cy="100" r="15" fill="#FFF7E3" stroke="#14284E" stroke-width="4"/><circle cx="96" cy="96" r="4" fill="#fff"/></svg>`;
-  const P=lotMultP(),mk=m=>"m"+String(m).replace(".","_"),leg=Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>`<span class="wLg ${mk(m)}"><i style="background:${LOT_COL[m]}"></i>${m?"x"+m:"꽝"} ${Math.round(P[m]*1000)/10}%</span>`).join("");
+  const P=lotMultP(),mk=m=>"m"+String(m).replace(".","_"),leg=Object.keys(P).map(Number).sort((a,b)=>a-b).map(m=>`<span class="wLg ${mk(m)}"><i style="background:${LOT_COL[m]}"></i>${m?"x"+m:"다음 기회"} ${Math.round(P[m]*1000)/10}%</span>`).join("");
   ov.innerHTML=`<button type="button" class="sX rlX" aria-label="닫기"></button><div class="augBanner2 rlBan"><span>돌림판</span></div><div class="augSpin wheelMode rlSpin"><div class="wWrap2">${svg}<i class="wNdl"></i></div><p class="wRes"></p><div class="wLeg">${leg}</div></div>
     <div class="lwBet"><button type="button" class="lwB" data-d="-1">−</button><b class="lwAmt"></b><button type="button" class="lwB" data-d="1">+</button></div>
-    <div class="lwQ"><button type="button" data-q="min">최소</button><button type="button" data-q="half">절반</button><button type="button" data-q="all">전부</button></div>
+    <div class="lwQ"><button type="button" data-q="min">최소</button><button type="button" data-q="half">절반</button><button type="button" data-q="all">최대</button></div>
     <button type="button" class="sBtn ok lwSpin">돌리기</button><p class="lwTk"></p>${oddsLink("lotto")}`;
   ov.hidden=false;shopOpen=true;if(S.sel){S.sel=null;renderPanels()}
   const tx=[...ov.querySelectorAll(".wTx")],sp=ov.querySelector(".rlSpin"),g=ov.querySelector(".wRot"),nd=ov.querySelector(".wNdl"),res=ov.querySelector(".wRes"),amt=ov.querySelector(".lwAmt"),spinB=ov.querySelector(".lwSpin"),tkP=ov.querySelector(".lwTk"),ctl=[...ov.querySelectorAll(".lwB,.lwQ button")];
@@ -549,7 +549,7 @@ function lotto(){
   ov.querySelectorAll(".lwQ button").forEach(b=>b.onclick=()=>{const q=b.dataset.q,mx=maxBet();bet=q==="min"?LOT_STEP:q==="all"?mx:Math.max(LOT_STEP,Math.floor(mx/2/LOT_STEP)*LOT_STEP);draw();sfx("tick")});
   spinB.onclick=()=>{if(busy)return;let stake;
     if(S.ore<bet){draw();if(S.ore<LOT_STEP)return}if(bet<LOT_STEP||!(S.lotTk>0))return;S.lotTk--;S.ore-=bet;stake=bet;S.lotBet=bet;
-    busy=true;lottoBusy=true;draw();spinB.textContent="두근두근…";sp.className="augSpin wheelMode rlSpin";res.textContent="";ov.querySelectorAll(".wSec.win,.wLg.on").forEach(e=>e.classList.remove("win","on"));renderPanels();
+    busy=true;lottoBusy=true;draw();spinB.textContent="돌아가는 중…";sp.className="augSpin wheelMode rlSpin";res.textContent="";ov.querySelectorAll(".wSec.win,.wLg.on").forEach(e=>e.classList.remove("win","on"));renderPanels();
     let r=Math.random()*100,k=0;for(;k<seg.length-1;k++){if((r-=seg[k].w)<0)break}
     const s=seg[k],th=s.a0+(s.a1-s.a0)*(.2+.6*Math.random()),cur=lotRot,R=cur+360*5+(((360-th-cur)%360)+360)%360,OV=Math.min(6,(s.a1-th)*.6),T=3400,D=R-cur;
     const t0=performance.now();let lastPeg=Math.floor(cur/(360/NB)),kick=0,lastTk=0;
@@ -561,10 +561,10 @@ function lotto(){
     requestAnimationFrame(step);
     function fin(){const m=s.m;let pay=Math.round(stake*m),txt;sfx("reel");
       sp.classList.add("done");ov.querySelector(".wSec.s"+k).classList.add("win");const lg=ov.querySelector(".wLg."+mk(m));if(lg)lg.classList.add("on");
-      if(m===0){txt="꽝!";sfx("miss")} /* 12-04 사용자: 돌림판 증강(꽝 보험·안전 베팅권) 뺌 */
-      else{txt=`x${m}! 골드 +${pay.toLocaleString()}`;sfx(m>=3?"jackpot":"win");if(m>=5)banner(`x${m} 대박!`,LOT_COL[m])}
+      if(m===0){txt="아쉬워요! 다음 기회에";sfx("miss")} /* 12-04 사용자: 돌림판 증강(꽝 보험·안전 베팅권) 뺌 */
+      else{txt=`x${m}! 골드 +${pay.toLocaleString()}`;sfx(m>=3?"jackpot":"win");if(m>=5)banner(`x${m} 성공!`,LOT_COL[m])}
       res.textContent=txt;res.style.color=m?LOT_COL[m]:"#C9D0E0";
-      if(pay)S.ore+=pay;log(`돌림판 ${m?"x"+m:"꽝"} (${stake.toLocaleString()} 걸고 ${pay.toLocaleString()})`,m>=2?"good":"warn");
+      if(pay)S.ore+=pay;log(`돌림판 ${m?"x"+m:"다음 기회"} (${stake.toLocaleString()} 넣고 ${pay.toLocaleString()} 받음)`,m>=2?"good":"warn");
       busy=false;lottoBusy=false;draw();renderPanels()}};
   draw();
 }
@@ -592,13 +592,13 @@ const BOSS_GOLD=200;let bossSpin=false;
 const pcTxt=p=>{const v=p*100;return (v>=10?Math.round(v):v>=1?+v.toFixed(1):+v.toFixed(2))+"%"};
 function bossGambleHTML(bx,msg,fx){
   bx.classList.add("bossP");const st=Math.min(5,1+(S.bN||0));
-  bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A(`ui/boss/gold_${st}.webp`)}"><i class="bgFx${fx?" "+fx:""}"></i></div><b class="bgAmt" id="bgAmt">${S.bPot.toLocaleString()}</b><p class="bgMsg">${msg||"보상을 받거나 2배에 도전하세요.<br>실패하면 받지 못해요"}</p>
-  <div class="bgBtns"><button type="button" class="bgTake" id="bgTake">받기<small>골드 +${S.bPot.toLocaleString()}</small></button><button type="button" class="bgDbl" id="bgDbl">2배 뽑기<small>성공 확률 ${pcTxt(S.bP)}</small></button></div>`;
+  bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A(`ui/boss/gold_${st}.webp`)}"><i class="bgFx${fx?" "+fx:""}"></i></div><b class="bgAmt" id="bgAmt">${S.bPot.toLocaleString()}</b><p class="bgMsg">${msg||"보상을 받거나 2배에 도전하세요.<br>도전에 실패하면 보상은 없어요"}</p>
+  ${oddsLink("boss")}<div class="bgBtns"><button type="button" class="bgTake" id="bgTake">받기<small>골드 +${S.bPot.toLocaleString()}</small></button><button type="button" class="bgDbl" id="bgDbl">2배 도전<small>성공 확률 ${pcTxt(S.bP)}</small></button></div>`;
   $("bgTake").onclick=()=>{if(bossSpin)return;S.ore+=S.bPot;log(`보스 보상 골드 +${S.bPot}`,"good");sfx("coin");bossDone()};
   $("bgDbl").onclick=()=>{if(bossSpin)return;bossSpin=true;const win=Math.random()<S.bP,el=$("bgAmt"),a=S.bPot,b=a*2;let n=0;bx.classList.add("rolling");
     const t=setInterval(()=>{el.textContent=(n%2?b:0).toLocaleString();sfx("tick");if(++n<14)return;clearInterval(t);bx.classList.remove("rolling");bossSpin=false;
       if(win){S.bPot=b;S.bP/=2;S.bN=(S.bN||0)+1;sfx("jackpot");bossGambleHTML(bx,`성공! 다음 2배는 ${pcTxt(S.bP)}`,"win")}
-      else{sfx("miss");bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A("ui/boss/gold_lost.webp")}"><i class="bgFx lose"></i></div><b class="bgAmt lose">0</b><p class="bgMsg">꽝! ${a.toLocaleString()}골드가 날아갔어요…</p><div class="bgBtns one"><button type="button" class="bgTake" id="bgOk">확인</button></div>`;log(`보스 보상 2배 뽑기 실패 (${a}골드 잃음)`,"warn");$("bgOk").onclick=bossDone}},70)}}
+      else{sfx("miss");bx.innerHTML=`<h2>${S.bossRound?S.bossRound+"라운드 클리어!":"보스 처치 보상"}</h2><div class="bgPot"><img alt="" src="${A("ui/boss/gold_lost.webp")}"><i class="bgFx lose"></i></div><b class="bgAmt lose">0</b><p class="bgMsg">아쉬워요! 이번 도전은 실패했어요</p><div class="bgBtns one"><button type="button" class="bgTake" id="bgOk">확인</button></div>`;log(`보스 보상 2배 도전 실패`,"warn");$("bgOk").onclick=bossDone}},70)}}
 function bossDone(){S.tok.boss=Math.max(0,S.tok.boss-1);S.bPot=null;S.bN=0;$("rewardBox").classList.remove("bossP");renderPanels();showReward()}
 function useBoss(kind){
   if(S.tok.boss<1)return;S.tok.boss--;
@@ -1129,7 +1129,7 @@ function renderPanels(){
   const row=([k,n])=>{const lv=upgShown(k),cost=upgCostOf(k),st=Math.round(upgStep(k)*100),cur=Math.round(upgStep(k)*lv*100);
     const mine=TOWERS.filter(t=>(isType(k)?typeKey(t)===k:t.upg===k)&&ownTypes.has(t.i));
     return `<div class="row up ${mine.length?"":"dim"}">${({Melee:1,Shot:1,Sniper:1})[k]?`<img class="gi" alt="" src="ui/icons/line_${({Melee:"near",Shot:"mid",Sniper:"far"})[k]}_one.webp">`:`<img class="gi" alt="" src="ui/icons/type_${k==="Area"?"many":"one"}.webp">`}<div><b class="un" style="color:${UPG_COL[k]}">${n}</b><small class="ud">공격력 +${cur}% → <b class="nx">+${cur+st}%</b></small><small class="udm" data-dk="${k}">${dmgTxt(k)}</small><span class="ui">${mine.length?mine.slice(0,4).map(t=>`${ICON0[t.i]?`<img alt="${t.name}" src="${ICON0[t.i]}">`:`<i class="icPh"></i>`}`).join("")+(mine.length>4?`<small>+${mine.length-4}</small>`:""):`<small>보유 영웅 없음</small>`}</span></div><span class="lv">Lv${lv}</span><button class="btn gem" data-u="${k}" ${S.gas<cost?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${cost}</button></div>`};
-  $("pUpg").innerHTML=`<p class="upH">계열별 <small>레벨당 공격력 +${Math.round(UPG_LINE_K*100)}%</small></p><div class="rows">${order.map(row).join("")}</div><p class="upH">공격 방식별 <small>레벨당 공격력 +${Math.round(UPG_TYPE_K*100)}%</small></p><div class="rows">${UPGS_T.filter(u=>liveKey(u[0])).map(row).join("")}</div><p class="upH">강화 칸 <small>판의 칸 하나가 무작위로 강화돼요 · 그 칸 영웅 공격력 ×2</small></p><div class="rows"><div class="row up powRow"><img class="powI" alt="" src="ui/icons/pow_slot.webp"><div><b class="un" style="color:#C98A00">강화 칸 뽑기</b><small class="ud">뽑을 때마다 비싸져요 · 어느 칸이 될지는 무작위</small></div><span class="lv">${(S.powSlots||[]).length}칸</span><button class="btn gem" id="powBuy" ${(S.powSlots||[]).length>=POW_MAX()||S.gas<powCost()?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${(S.powSlots||[]).length>=POW_MAX()?"완료":powCost()}</button></div></div>`;
+  $("pUpg").innerHTML=`<p class="upH">계열별 <small>레벨당 공격력 +${Math.round(UPG_LINE_K*100)}%</small></p><div class="rows">${order.map(row).join("")}</div><p class="upH">공격 방식별 <small>레벨당 공격력 +${Math.round(UPG_TYPE_K*100)}%</small></p><div class="rows">${UPGS_T.filter(u=>liveKey(u[0])).map(row).join("")}</div><p class="upH">강화 칸 <small>판의 칸 하나가 무작위로 강화돼요 · 그 칸 영웅 공격력 ×2</small></p><div class="rows"><div class="row up powRow"><img class="powI" alt="" src="ui/icons/pow_slot.webp"><div><b class="un" style="color:#C98A00">강화 칸 열기</b><small class="ud">뽑을 때마다 비싸져요 · 어느 칸이 될지는 무작위</small></div><span class="lv">${(S.powSlots||[]).length}칸</span><button class="btn gem" id="powBuy" ${(S.powSlots||[]).length>=POW_MAX()||S.gas<powCost()?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 6-10 11L2 10z"/></svg>${(S.powSlots||[]).length>=POW_MAX()?"완료":powCost()}</button></div></div>`;
   $("pUpg").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>buyUpg(b.dataset.u));{const pb=$("powBuy");if(pb)pb.onclick=buyPow}
   // missions
   $("pMis").innerHTML=`<div class="rows">${MISSIONS.map((d,i)=>`<div class="row mis"><img class="mi" alt="" src="ui/missions/icon_mission_${i+1}.png"><div>${i+1}단계 · ${d.name}<small>권장 ${MIS_REC[i]}웨이브부터 · 보상 골드 +${d.reward}</small><small>놓치면 목숨 -10</small></div><span class="lv misLv">${misLeft(i)>0?misLeft(i)+"웨이브 뒤":""}</span><button class="btn" data-m="${i}" ${misLeft(i)>0||!running?"disabled":""}>도전</button></div>`).join("")}</div>`;
